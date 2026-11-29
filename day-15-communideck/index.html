@@ -597,6 +597,141 @@
       .card-native { font-size: 18px; }
       .card-visual { width: 36px; height: 36px; font-size: 20px; }
     }
+
+    /* Cultural Tips Banner */
+    .culture-tip-bar {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    /* U30AI Card & Free Lives & BYOK Modal */
+    .u30-ai-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .u30-ai-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .u30-ai-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+    .u30-lives-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0E1638;
+      color: #F8FAFC;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .u30-hearts { display: inline-flex; align-items: center; gap: 3px; }
+    .u30-heart { width: 13px; height: 12px; display: inline-block; }
+    .u30-ai-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 640px) { .u30-ai-form { grid-template-columns: 1fr; } }
+    .u30-ai-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .u30-ai-output {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 111, 226, 0.25);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+    .u30-gameover {
+      margin-top: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .u30-prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .u30-prov-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .u30-prov-btn.active { background: #0E1638; color: #fff; border-color: #0E1638; }
+    .u30-steps {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .u30-steps a { color: var(--accent); font-weight: 600; }
+    .u30-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 22, 56, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .u30-modal-backdrop.open { display: flex; }
+    .u30-modal {
+      background: #FFFFFF;
+      color: #111827;
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
   </style>
 </head>
 <body>
@@ -635,6 +770,32 @@
         </label>
       </div>
       <div class="lang-pills" id="targetLangPills"></div>
+    </section>
+
+    <!-- Cultural Tip Banner -->
+    <div class="culture-tip-bar" id="cultureTipBar"></div>
+
+    <!-- AI Custom Situation Phrase Generator -->
+    <section class="u30-ai-card" aria-label="AI Custom Situation Phrase Generator">
+      <div class="u30-ai-head">
+        <div class="u30-ai-title">
+          <span>✨</span>
+          <span data-i18n="aiTitle">AI Custom Situation Phrase Generator</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="u30-lives-bar" id="u30LivesBar"></div>
+          <button class="btn btn-sm" id="u30OpenKeyBtn" type="button" data-i18n="aiConnectBtn">Connect your AI</button>
+        </div>
+      </div>
+      <div class="u30-ai-form">
+        <input class="u30-ai-input" id="u30AiSituation" type="text" data-i18n-ph="aiSituationPh" placeholder="Describe any travel situation (e.g. Vegetarian without fish sauce at a night market)..." />
+        <button class="btn btn-primary btn-sm" id="u30AiRunBtn" type="button">✨ <span data-i18n="aiGenBtn">Generate Phrases</span></button>
+      </div>
+      <div class="u30-gameover" id="u30GameOver" hidden>
+        <span data-i18n="aiGameOver">Game over. Plug in your own key to keep playing, no limit.</span>
+        <button class="btn btn-sm" id="u30UseKeyBtn" type="button" data-i18n="aiUseOwnKey">Use my own key</button>
+      </div>
+      <div class="u30-ai-output" id="u30AiOutput" hidden></div>
     </section>
 
     <!-- Category & Search Bar -->
@@ -718,6 +879,34 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Connect Your AI (BYOK) Modal -->
+  <div class="u30-modal-backdrop" id="u30AiModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
+    <div class="u30-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="u30ModalTitle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;" data-i18n="modalTitle">Connect your AI</h3>
+        <button class="btn btn-sm" id="u30ModalClose" type="button">✕</button>
+      </div>
+      <div class="u30-prov-pills" id="u30ProvPills"></div>
+      <div class="u30-steps" id="u30Steps"></div>
+      <div class="form-field">
+        <label for="u30Endpoint" data-i18n="lblEndpoint">Endpoint URL</label>
+        <input id="u30Endpoint" type="text" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="form-field">
+        <label for="u30Model" data-i18n="lblModel">Model</label>
+        <input id="u30Model" type="text" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="form-field">
+        <label for="u30ApiKey" data-i18n="lblKey">API Key (stored locally in your browser)</label>
+        <input id="u30ApiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your API key..." />
+      </div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button class="btn btn-sm" id="u30ClearKeyBtn" type="button" data-i18n="clearKey">Clear Key</button>
+        <button class="btn btn-primary btn-sm" id="u30SaveKeyBtn" type="button" data-i18n="saveKey">Save &amp; Use Unlimited</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day15_communideck_v1';
@@ -770,7 +959,21 @@
           unfinishedTitle: "What's still unfinished",
           unfinished1: "Voice playback uses your device's built-in SpeechSynthesis voices — some OSes do not ship Thai or Arabic voices offline unless downloaded in system settings.",
           unfinished2: 'Custom cards are stored for the currently selected language only and are not auto-translated across all 6 languages.',
-          unfinished3: 'No two-way speech-to-text reply capture yet — CommuniDeck is built for clear one-way showing and speaking.'
+          unfinished3: 'No two-way speech-to-text reply capture yet — CommuniDeck is built for clear one-way showing and speaking.',
+          aiTitle: 'AI Custom Situation Phrase Generator',
+          aiConnectBtn: 'Connect your AI',
+          aiSituationPh: 'Describe any travel situation (e.g. Vegetarian without fish sauce at a night market)...',
+          aiGenBtn: 'Generate Phrases',
+          aiGameOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          aiUseOwnKey: 'Use my own key',
+          modalTitle: 'Connect your AI',
+          lblEndpoint: 'Endpoint URL',
+          lblModel: 'Model',
+          lblKey: 'API Key (stored locally in your browser)',
+          clearKey: 'Clear Key',
+          saveKey: 'Save & Use Unlimited',
+          aiUnlimited: '∞ Your own key, no limit',
+          aiLivesLeft: 'Free lives'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
@@ -799,7 +1002,21 @@
           unfinishedTitle: 'Ce qui reste inachevé',
           unfinished1: 'La lecture vocale utilise les voix système de votre appareil — certains OS n’incluent pas les voix thaï ou arabe hors-ligne sans téléchargement préalable.',
           unfinished2: 'Les cartes personnalisées sont enregistrées pour la langue sélectionnée uniquement, sans traduction automatique.',
-          unfinished3: 'Pas encore de capture vocale bidirectionnelle — CommuniDeck reste centré sur l’affichage clair et la lecture.'
+          unfinished3: 'Pas encore de capture vocale bidirectionnelle — CommuniDeck reste centré sur l’affichage clair et la lecture.',
+          aiTitle: 'Générateur IA de Phrases sur Mesure',
+          aiConnectBtn: 'Connecter votre IA',
+          aiSituationPh: 'Décrivez une situation (ex. Végétarien sans sauce poisson au marché de nuit)...',
+          aiGenBtn: 'Générer les phrases',
+          aiGameOver: 'Game over. Branchez votre propre clé pour continuer sans limite.',
+          aiUseOwnKey: 'Utiliser ma propre clé',
+          modalTitle: 'Connecter votre IA',
+          lblEndpoint: 'URL de l’endpoint',
+          lblModel: 'Modèle',
+          lblKey: 'Clé API (stockée localement dans votre navigateur)',
+          clearKey: 'Effacer',
+          saveKey: 'Enregistrer (sans limite)',
+          aiUnlimited: '∞ Votre clé, sans limite',
+          aiLivesLeft: 'Vies gratuites'
         }
       };
 
@@ -1448,8 +1665,187 @@
         showToast(t('cardAdded'));
       });
 
+      /* ================= CULTURAL TIPS + U30AI ================= */
+      const CULTURAL_TIPS = {
+        th: { en: 'Thailand tip: Add "khrap" (male) or "kha" (female) at the end of phrases for warmth and respect. Smile first before showing your card.', fr: 'Conseil Thaïlande : Ajoutez « khrap » (homme) ou « kha » (femme) en fin de phrase par politesse. Souriez avant de montrer votre carte.' },
+        ja: { en: 'Japan tip: Bow slightly when saying "Sumimasen" (Excuse me). Tipping is not practiced and can cause confusion.', fr: 'Conseil Japon : Inclinez légèrement la tête en disant « Sumimasen ». Le pourboire ne se pratique pas.' },
+        es: { en: 'Spain / LatAm tip: Start with "Perdón" or "Disculpe" before asking for help — warmth goes a long way.', fr: 'Conseil Espagne / Amérique latine : Commencez toujours par « Perdón » ou « Disculpe » avant de demander.' },
+        fr: { en: 'France tip: Always say "Bonjour" before asking any question in shops, cafés, or taxis.', fr: 'Conseil France : Dites toujours « Bonjour » avant de poser une question dans un commerce ou un taxi.' },
+        en: { en: 'English tip: "Excuse me, could you help me?" opens almost every conversation politely.', fr: 'Conseil Anglais : « Excuse me, could you help me? » ouvre presque toutes les conversations poliment.' },
+        ar: { en: 'Arabic tip: "As-salamu alaykum" or "Marhaba" + "Shukran" is warmly appreciated everywhere.', fr: 'Conseil Arabe : « Marhaba » et « Shukran » sont toujours très chaleureusement appréciés.' }
+      };
+
+      function renderCultureTip() {
+        const bar = document.getElementById('cultureTipBar');
+        if (!bar) return;
+        const tip = CULTURAL_TIPS[state.targetLang];
+        bar.innerHTML = `<span>💡</span><span>${tip ? (tip[state.uiLang] || tip.en) : ''}</span>`;
+      }
+
+      const U30AI = {
+        app: 'day-15-communideck',
+        cfgKey: 'u30ai_byok_v1',
+        free: { left: 5, total: 5, offline: false },
+        prov: 'gemini',
+        providers: {
+          gemini: { name: 'Gemini', fmt: 'gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey' },
+          anthropic: { name: 'Anthropic', fmt: 'anthropic', url: 'https://api.anthropic.com/v1/messages', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys' },
+          openai: { name: 'OpenAI', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys' },
+          grok: { name: 'Grok', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions', model: 'grok-3-mini', link: 'https://console.x.ai/' },
+          custom: { name: 'Custom', fmt: 'openai', url: '', model: '', link: '' }
+        },
+        loadCfg() {
+          try {
+            const c = JSON.parse(localStorage.getItem(this.cfgKey) || 'null');
+            if (c && this.providers[c.prov]) return c;
+          } catch (e) {}
+          return { prov: 'gemini', endpoint: this.providers.gemini.url, model: this.providers.gemini.model, key: '' };
+        },
+        saveCfg(c) { try { localStorage.setItem(this.cfgKey, JSON.stringify(c)); } catch (e) {} },
+        heartSvg(filled) {
+          return `<svg class="u30-heart" viewBox="0 0 13 12" aria-hidden="true"><path fill="${filled ? '#FF4D6D' : '#334155'}" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v2h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H2V8H1V6H0V2h1V1h1V0z"/></svg>`;
+        },
+        renderLives() {
+          const bar = document.getElementById('u30LivesBar');
+          const go = document.getElementById('u30GameOver');
+          if (!bar) return;
+          const cfg = this.loadCfg();
+          if (cfg.key) {
+            bar.innerHTML = `<span>${t('aiUnlimited')}</span>`;
+            if (go) go.hidden = true;
+            return;
+          }
+          const hearts = Array.from({ length: this.free.total }, (_, i) => this.heartSvg(i < this.free.left)).join('');
+          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${t('aiLivesLeft')}</span>`;
+          if (go) go.hidden = !(this.free.left === 0 || this.free.offline);
+        },
+        async fetchLives() {
+          try {
+            const r = await fetch('/api/ai?app=' + encodeURIComponent(this.app), { cache: 'no-store' });
+            if (r.status === 503 || !r.ok) { this.free.offline = true; this.free.left = 0; this.renderLives(); return; }
+            const j = await r.json();
+            if (typeof j.left === 'number') { this.free.left = j.left; this.free.total = j.total || 5; this.free.offline = false; }
+          } catch (e) { this.free.offline = true; this.free.left = 0; }
+          this.renderLives();
+        },
+        async run(prompt) {
+          const cfg = this.loadCfg();
+          if (!cfg.key) {
+            const r = await fetch('/api/ai', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ app: this.app, prompt })
+            });
+            const j = await r.json().catch(() => null);
+            if (j && typeof j.left === 'number') { this.free.left = j.left; this.renderLives(); }
+            if (r.status === 503 || r.status === 429) { this.free.left = 0; this.renderLives(); throw new Error(t('aiGameOver')); }
+            if (!r.ok || !j || typeof j.text !== 'string') throw new Error('AI request failed');
+            return j.text;
+          }
+          const p = this.providers[cfg.prov] || this.providers.custom;
+          const url = (cfg.endpoint || p.url).replace('{model}', encodeURIComponent(cfg.model || p.model));
+          const headers = { 'content-type': 'application/json' };
+          let body;
+          if (p.fmt === 'gemini') {
+            headers['x-goog-api-key'] = cfg.key;
+            body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7 } };
+          } else if (p.fmt === 'anthropic') {
+            headers['x-api-key'] = cfg.key;
+            headers['anthropic-version'] = '2023-06-01';
+            headers['anthropic-dangerous-direct-browser-access'] = 'true';
+            body = { model: cfg.model || p.model, max_tokens: 1000, messages: [{ role: 'user', content: prompt }] };
+          } else {
+            headers['authorization'] = 'Bearer ' + cfg.key;
+            body = { model: cfg.model || p.model, messages: [{ role: 'user', content: prompt }] };
+          }
+          const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data) throw new Error((data && data.error && data.error.message) || 'Provider error');
+          if (p.fmt === 'gemini') return (((data.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+          if (p.fmt === 'anthropic') return (data.content || []).map(c => c.text || '').join('');
+          return (((data.choices || [])[0] || {}).message || {}).content || '';
+        }
+      };
+
+      function openU30Modal() {
+        const cfg = U30AI.loadCfg();
+        U30AI.prov = cfg.prov;
+        renderU30ModalFields(cfg);
+        document.getElementById('u30AiModal').classList.add('open');
+      }
+      function renderU30ModalFields(cfg) {
+        const pills = document.getElementById('u30ProvPills');
+        pills.innerHTML = Object.keys(U30AI.providers).map(k =>
+          `<button type="button" class="u30-prov-btn ${U30AI.prov === k ? 'active' : ''}" data-prov="${k}">${U30AI.providers[k].name}</button>`
+        ).join('');
+        pills.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            U30AI.prov = b.dataset.prov;
+            const p = U30AI.providers[U30AI.prov];
+            renderU30ModalFields({ prov: U30AI.prov, endpoint: p.url, model: p.model, key: document.getElementById('u30ApiKey').value });
+          });
+        });
+        const p = U30AI.providers[U30AI.prov];
+        document.getElementById('u30Endpoint').value = cfg.endpoint || p.url;
+        document.getElementById('u30Model').value = cfg.model || p.model;
+        document.getElementById('u30ApiKey').value = cfg.key || '';
+        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${p.link}</a>` : 'your provider dashboard';
+        document.getElementById('u30Steps').innerHTML = state.uiLang === 'fr'
+          ? `1. Ouvrez ${linkHtml} et créez une clé API.<br>2. Copiez-la et collez-la ci-dessous.<br>3. Enregistrez : elle reste uniquement dans votre <code>localStorage</code>.`
+          : `1. Open ${linkHtml} and create an API key.<br>2. Copy and paste it below.<br>3. Save — your key stays strictly in your browser <code>localStorage</code>.`;
+      }
+      document.getElementById('u30OpenKeyBtn').addEventListener('click', openU30Modal);
+      document.getElementById('u30UseKeyBtn').addEventListener('click', openU30Modal);
+      document.getElementById('u30ModalClose').addEventListener('click', () => document.getElementById('u30AiModal').classList.remove('open'));
+      document.getElementById('u30SaveKeyBtn').addEventListener('click', () => {
+        U30AI.saveCfg({
+          prov: U30AI.prov,
+          endpoint: document.getElementById('u30Endpoint').value.trim(),
+          model: document.getElementById('u30Model').value.trim(),
+          key: document.getElementById('u30ApiKey').value.trim()
+        });
+        document.getElementById('u30AiModal').classList.remove('open');
+        U30AI.renderLives();
+        showToast(t('cardAdded'));
+      });
+      document.getElementById('u30ClearKeyBtn').addEventListener('click', () => {
+        U30AI.saveCfg({ prov: 'gemini', endpoint: U30AI.providers.gemini.url, model: U30AI.providers.gemini.model, key: '' });
+        document.getElementById('u30ApiKey').value = '';
+        U30AI.renderLives();
+      });
+
+      document.getElementById('u30AiRunBtn').addEventListener('click', async () => {
+        const sit = document.getElementById('u30AiSituation').value.trim() || 'Ordering street food with no peanuts';
+        const out = document.getElementById('u30AiOutput');
+        const btn = document.getElementById('u30AiRunBtn');
+        const langObj = TARGET_LANGS.find(l => l.code === state.targetLang) || TARGET_LANGS[0];
+        btn.disabled = true;
+        out.hidden = false;
+        out.textContent = state.uiLang === 'fr' ? 'Génération en cours...' : 'Generating travel phrases...';
+        try {
+          const prompt = `UI language: ${state.uiLang}. Target travel language: ${langObj.label}. Situation: "${sit}". Generate 3 polite, natural, high-utility travel phrases with native script, clear phonetic pronunciation, and 1 cultural tip.`;
+          const txt = await U30AI.run(prompt);
+          out.textContent = txt;
+        } catch (err) {
+          out.textContent = err.message || 'Error';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      const _origRenderAll = renderAll;
+      renderAll = function () {
+        _origRenderAll();
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          el.placeholder = t(el.getAttribute('data-i18n-ph'));
+        });
+        renderCultureTip();
+        U30AI.renderLives();
+      };
+
       loadState();
       renderAll();
+      U30AI.fetchLives();
     })();
   </script>
 </body>

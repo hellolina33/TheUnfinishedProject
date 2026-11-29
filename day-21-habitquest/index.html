@@ -687,6 +687,75 @@
       .quest-form { grid-template-columns: 1fr; }
       .heatmap-grid { grid-template-columns: repeat(7, 1fr); }
     }
+
+    /* U30AI Free Lives Bar & BYOK Modal */
+    .u30-lives {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #14192E;
+      color: #FAF6EE;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 #10B981;
+    }
+    .u30-lv-lbl {
+      font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+    }
+    .u30-hearts { display: flex; gap: 4px; align-items: center; }
+    .u30-heart { width: 20px; height: 18px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #F97316; }
+    .u30-heart.lost rect { fill: #4A4640; }
+    .u30-lv-msg { font-size: 11.5px; color: #D7DDF0; }
+    .u30-lv-btn {
+      background: #10B981;
+      color: #06281E;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .u30-lv-btn:hover { background: #34D399; }
+    .u30-own-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #6EE7B7;
+      font-weight: 700;
+    }
+    .u30-steps {
+      background: #F4F1EA;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .u30-steps ol { padding-left: 18px; }
+    .u30-key-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .u30-key-links a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0E1638;
+      background: #FFFFFF;
+      border: 1px solid #D9D5CA;
+      border-radius: 999px;
+      padding: 3px 9px;
+      text-decoration: none;
+    }
+    .u30-key-links a:hover { border-color: #10B981; color: #059669; }
   </style>
 </head>
 <body>
@@ -770,11 +839,13 @@
 
         <div class="card">
           <div class="coach-head">
-            <h3 data-i18n="coachTitle">🦉 Guild Coach Reflection</h3>
-            <button id="byokBtn" class="btn btn-sm" type="button" data-i18n="byokBtn">✨ BYOK AI</button>
+            <h3 data-i18n="coachTitle">🦉 Guild Coach Debrief</h3>
+            <button id="byokBtn" class="btn btn-sm" type="button" data-i18n="byokBtn">Connect your AI</button>
           </div>
+          <div id="u30LivesBar" class="u30-lives"></div>
           <div id="coachBubble" class="coach-bubble"></div>
-          <div class="coach-actions">
+          <div class="coach-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="askCoachTopBtn" class="btn btn-sm btn-primary" type="button" data-i18n="askCoach">✨ Ask Guild Coach</button>
             <button id="refreshCoachBtn" class="btn btn-sm" type="button" data-i18n="refreshCoach">New Local Reflection</button>
           </div>
         </div>
@@ -842,18 +913,42 @@
     </section>
   </main>
 
-  <!-- BYOK Guild Coach Modal -->
+  <!-- Connect your AI (BYOK) Modal -->
   <div id="aiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="modal">
-      <h3 id="aiModalTitle" data-i18n="modalTitle">BYOK AI Guild Coach</h3>
-      <p data-i18n="modalDesc">Connect your own API key to get a warm, personalized 3-sentence reflection based on your recent quests, rest shields, and daily logs. Stored strictly in localStorage.</p>
+      <h3 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h3>
+      <div class="u30-steps">
+        <ol>
+          <li data-i18n="byokStep1">Pick a provider below and grab a free/personal API key:</li>
+          <li data-i18n="byokStep2">Paste your key below and click Save Key (stored only in your browser's localStorage).</li>
+          <li data-i18n="byokStep3">Enjoy unlimited AI Guild Coach debriefs directly from your browser.</li>
+        </ol>
+        <div class="u30-key-links">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini Key ↗</a>
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Key ↗</a>
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Key ↗</a>
+          <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI) Key ↗</a>
+        </div>
+      </div>
       <div class="field">
         <label for="aiProvider" data-i18n="lblProvider">Provider</label>
         <select id="aiProvider">
-          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+          <option value="gemini">Gemini (gemini-2.5-flash)</option>
+          <option value="anthropic">Anthropic (claude-sonnet-4-20250514)</option>
           <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="anthropic">Anthropic (claude-3-5-haiku-latest)</option>
+          <option value="grok">Grok (grok-3-mini)</option>
+          <option value="custom">Custom (OpenAI-compatible)</option>
         </select>
+      </div>
+      <div id="u30CustomFields" style="display:none;">
+        <div class="field">
+          <label for="u30CustomUrl" data-i18n="byokCustomUrl">Custom Endpoint URL</label>
+          <input id="u30CustomUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
+        </div>
+        <div class="field">
+          <label for="u30CustomModel" data-i18n="byokCustomModel">Model ID</label>
+          <input id="u30CustomModel" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
+        </div>
       </div>
       <div class="field">
         <label for="aiKeyInput" data-i18n="lblApiKey">API Key (local browser only)</label>
@@ -862,7 +957,8 @@
       <div class="modal-actions">
         <button id="clearKeyBtn" class="btn btn-sm" type="button" data-i18n="clearKey">Clear Key</button>
         <button id="closeModalBtn" class="btn btn-sm" type="button" data-i18n="closeBtn">Close</button>
-        <button id="runCoachAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="askCoach">Ask Guild Coach</button>
+        <button id="saveKeyBtn" class="btn btn-sm" type="button" data-i18n="saveKey">Save Key</button>
+        <button id="runCoachAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="askCoach">✨ Ask Guild Coach</button>
       </div>
     </div>
   </div>
@@ -892,8 +988,8 @@
           activateShield: 'Use Rest Shield for Today',
           shieldActiveBtn: '🛡️ Rest Shield Active Today (Undo)',
           noShieldsLeft: 'No Shields Left (Complete 5 active days to earn +1)',
-          coachTitle: '🦉 Guild Coach Reflection',
-          byokBtn: '✨ BYOK AI',
+          coachTitle: '🦉 Guild Coach Debrief',
+          byokBtn: 'Connect your AI',
           refreshCoach: 'New Local Reflection',
           questsHeading: "Today's Quests",
           addQuest: 'Add Quest',
@@ -909,15 +1005,25 @@
           unfinishedTitle: "What's unfinished",
           u1: 'All quest history lives in your browser’s localStorage (no cloud sync or push reminders) — use Backup JSON occasionally if you switch devices.',
           u2: 'No multi-week boss campaigns, custom weekday schedules (e.g., Mon/Wed/Fri only), or shared party quests yet.',
-          u3: 'The offline Guild Coach uses deterministic heuristics; connecting a BYOK Gemini/OpenAI/Anthropic key unlocks genuinely tailored reflections.',
-          modalTitle: 'BYOK AI Guild Coach',
-          modalDesc: 'Connect your own API key to get a warm, personalized 3-sentence reflection based on your recent quests, rest shields, and daily logs. Stored strictly in localStorage.',
+          u3: 'The offline Guild Coach uses deterministic heuristics; Free Lives or a BYOK Gemini/Anthropic/OpenAI/Grok key unlocks tailored RPG debriefs.',
+          modalTitle: 'Connect your AI',
+          byokStep1: 'Pick a provider below and grab a free/personal API key:',
+          byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
+          byokStep3: 'Enjoy unlimited AI Guild Coach debriefs directly from your browser.',
+          byokCustomUrl: 'Custom Endpoint URL',
+          byokCustomModel: 'Model ID',
           lblProvider: 'Provider',
           lblApiKey: 'API Key (local browser only)',
           clearKey: 'Clear Key',
           closeBtn: 'Close',
-          askCoach: 'Ask Guild Coach',
+          saveKey: 'Save Key',
+          askCoach: '✨ Ask Guild Coach',
           thinking: 'Consulting Guild...',
+          livesLbl: 'Free lives',
+          livesLeft: '{n}/{m} left',
+          livesOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          livesOwn: '∞ Your own key, no limit',
+          livesBtn: 'Use my own key',
           chimeOn: '🔔 Chime: ON',
           chimeOff: '🔕 Chime: OFF',
           classes: { apprentice: 'Apprentice', builder: 'Builder', strategist: 'Strategist', sage: 'Sage' },
@@ -931,7 +1037,8 @@
           toastReset: 'Demo journal restored.',
           toastShieldOn: 'Rest Day Shield activated. Take a breather!',
           toastShieldOff: 'Rest Day Shield removed for today.',
-          toastNoKey: 'Please enter an API key first.',
+          toastNoKey: 'Free lives over or offline. Connect your own AI key to continue.',
+          toastKeySaved: 'API key saved locally!',
           toastKeyCleared: 'API key cleared.',
           toastAiErr: 'AI call failed. Showing local reflection instead.',
           toastHtmlDown: 'Standalone HTML downloaded!'
@@ -951,8 +1058,8 @@
           activateShield: 'Activer le Bouclier aujourd’hui',
           shieldActiveBtn: '🛡️ Bouclier actif aujourd’hui (Annuler)',
           noShieldsLeft: 'Aucun bouclier dispo (+1 tous les 5 jours actifs)',
-          coachTitle: '🦉 Conseil du Coach de Guilde',
-          byokBtn: '✨ IA BYOK',
+          coachTitle: '🦉 Débrief du Coach de Guilde',
+          byokBtn: 'Connecter votre IA',
           refreshCoach: 'Nouvelle réflexion locale',
           questsHeading: 'Quêtes du jour',
           addQuest: 'Ajouter',
@@ -968,15 +1075,25 @@
           unfinishedTitle: 'Ce qui reste inachevé',
           u1: 'Tout l’historique reste dans le localStorage de votre navigateur (pas de synchro cloud ni rappels push) — exportez en JSON de temps en temps.',
           u2: 'Pas encore de campagnes multi-semaines, de jours personnalisés (ex: Lun/Mer/Ven) ni de quêtes en équipe.',
-          u3: 'Le Coach hors-ligne utilise des règles locales ; brancher votre propre clé Gemini/OpenAI/Anthropic débloque une réflexion vraiment personnalisée.',
-          modalTitle: 'Coach de Guilde IA (BYOK)',
-          modalDesc: 'Ajoutez votre propre clé API pour recevoir un retour bienveillant en 3 phrases basé sur vos quêtes, boucliers et notes. Stocké uniquement dans localStorage.',
+          u3: 'Le Coach hors-ligne utilise des règles locales ; les Vies gratuites ou une clé BYOK débloquent un débrief RPG sur mesure.',
+          modalTitle: 'Connecter votre IA',
+          byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
+          byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
+          byokStep3: 'Profitez de débriefs IA illimités directement depuis votre navigateur.',
+          byokCustomUrl: 'URL de l’endpoint personnalisé',
+          byokCustomModel: 'ID du modèle',
           lblProvider: 'Fournisseur',
           lblApiKey: 'Clé API (navigateur local uniquement)',
           clearKey: 'Effacer clé',
           closeBtn: 'Fermer',
-          askCoach: 'Consulter le Coach',
+          saveKey: 'Enregistrer la clé',
+          askCoach: '✨ Consulter le Coach',
           thinking: 'Consultation...',
+          livesLbl: 'Vies gratuites',
+          livesLeft: '{n}/{m} restantes',
+          livesOver: 'Game over. Branchez votre propre clé pour continuer, sans limite.',
+          livesOwn: '∞ Votre propre clé, sans limite',
+          livesBtn: 'Utiliser ma clé',
           chimeOn: '🔔 Son : ON',
           chimeOff: '🔕 Son : OFF',
           classes: { apprentice: 'Apprenti', builder: 'Bâtisseur', strategist: 'Stratège', sage: 'Sage' },
@@ -990,7 +1107,8 @@
           toastReset: 'Journal démo réinitialisé.',
           toastShieldOn: 'Bouclier Repos activé. Reposez-vous bien !',
           toastShieldOff: 'Bouclier Repos retiré pour aujourd’hui.',
-          toastNoKey: 'Veuillez saisir une clé API.',
+          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre propre clé IA.',
+          toastKeySaved: 'Clé API enregistrée localement !',
           toastKeyCleared: 'Clé API supprimée.',
           toastAiErr: 'Appel IA échoué. Réflexion locale affichée.',
           toastHtmlDown: 'HTML autonome téléchargé !'
@@ -1470,18 +1588,193 @@
         renderAll();
       });
 
-      // BYOK AI Guild Coach
-      async function runCoachAi() {
-        const provider = els.aiProvider.value;
-        const apiKey = els.aiKeyInput.value.trim();
-        if (!apiKey) {
-          showToast(t('toastNoKey'));
-          return;
-        }
-        try { localStorage.setItem(AI_KEY_STORAGE, JSON.stringify({ provider, apiKey })); } catch (_) {}
+      // =========================================================================
+      // U30AI — Free Lives + BYOK System (app: "day-21-habitquest")
+      // =========================================================================
+      const U30AI = (() => {
+        const APP_SLUG = 'day-21-habitquest';
+        const STORE_KEY = 'u30_byok_config_v1';
+        const PROVIDERS = {
+          gemini: { model: 'gemini-2.5-flash' },
+          anthropic: { model: 'claude-sonnet-4-20250514' },
+          openai: { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
+          grok: { model: 'grok-3-mini', url: 'https://api.x.ai/v1/chat/completions' },
+          custom: { model: '', url: '' }
+        };
 
+        let left = 5;
+        let total = 5;
+        let serverOffline = false;
+
+        const barEl = document.getElementById('u30LivesBar');
+        const customFieldsEl = document.getElementById('u30CustomFields');
+        const customUrlEl = document.getElementById('u30CustomUrl');
+        const customModelEl = document.getElementById('u30CustomModel');
+
+        function loadConfig() {
+          try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function saveConfig(cfg) {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function hasOwnKey() {
+          const cfg = loadConfig();
+          return Boolean(cfg.key && cfg.key.trim());
+        }
+
+        function heartSvg(full) {
+          return `<svg class="u30-heart ${full ? 'full' : 'lost'}" viewBox="0 0 9 8" aria-hidden="true">` +
+            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
+            '<rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>' +
+            '<rect x="0" y="2" width="9" height="2"/>' +
+            '<rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/>' +
+            '<rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/>' +
+            '</svg>';
+        }
+
+        function renderLives() {
+          if (!barEl) return;
+          if (hasOwnKey()) {
+            barEl.innerHTML = `<span class="u30-own-pill">${t('livesOwn')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else if (serverOffline || left <= 0) {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(false);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesOver')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(i < left);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesLeft').replace('{n}', left).replace('{m}', total)}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          }
+          const btn = document.getElementById('u30OpenByok');
+          if (btn) btn.addEventListener('click', openModal);
+        }
+
+        function openModal() {
+          const cfg = loadConfig();
+          els.aiProvider.value = cfg.provider || 'gemini';
+          els.aiKeyInput.value = cfg.key || '';
+          customUrlEl.value = cfg.customUrl || '';
+          customModelEl.value = cfg.customModel || '';
+          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
+          els.aiModal.classList.add('open');
+        }
+
+        els.aiProvider.addEventListener('change', () => {
+          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
+        });
+
+        async function fetchLives() {
+          try {
+            const res = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`);
+            if (!res.ok) { serverOffline = true; left = 0; renderLives(); return; }
+            const j = await res.json();
+            left = typeof j.left === 'number' ? j.left : 0;
+            total = typeof j.total === 'number' ? j.total : 5;
+            serverOffline = false;
+          } catch (e) {
+            serverOffline = true;
+            left = 0;
+          }
+          renderLives();
+        }
+
+        async function ask(prompt, systemPrompt) {
+          const cfg = loadConfig();
+          if (cfg.key && cfg.key.trim()) {
+            const prov = cfg.provider || 'gemini';
+            const key = cfg.key.trim();
+            if (prov === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { maxOutputTokens: 500, temperature: 0.7 }
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Gemini error (' + r.status + ')');
+              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || '').join('');
+            }
+            if (prov === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-api-key': key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                  model: PROVIDERS.anthropic.model,
+                  max_tokens: 500,
+                  system: systemPrompt,
+                  messages: [{ role: 'user', content: prompt }]
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Anthropic error (' + r.status + ')');
+              return (j.content || []).map((c) => c.text || '').join('');
+            }
+            const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
+            const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
+            if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+              body: JSON.stringify({
+                model,
+                messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
+                max_tokens: 500,
+                temperature: 0.7
+              })
+            });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j) throw new Error('Provider error (' + r.status + ')');
+            return (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+
+          if (serverOffline || left <= 0) {
+            return null;
+          }
+
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: APP_SLUG, prompt })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (typeof j.left === 'number') left = j.left;
+          if (typeof j.total === 'number') total = j.total;
+          if (r.status === 503 || r.status === 429) {
+            if (r.status === 503) serverOffline = true;
+            renderLives();
+            return null;
+          }
+          renderLives();
+          if (!r.ok) throw new Error(j.error || 'AI error');
+          return j.text || '';
+        }
+
+        fetchLives();
+        return { ask, renderLives, openModal, saveConfig, loadConfig, hasOwnKey };
+      })();
+
+      // AI Guild Coach Debrief
+      async function runCoachAi() {
+        const topBtn = document.getElementById('askCoachTopBtn');
         els.runCoachAiBtn.disabled = true;
+        if (topBtn) topBtn.disabled = true;
         els.runCoachAiBtn.textContent = t('thinking');
+        if (topBtn) topBtn.textContent = t('thinking');
 
         const stats = calcStats();
         const recent = [];
@@ -1490,44 +1783,16 @@
           const e = state.history[dk];
           if (e) recent.push(`${dk}: ${e.shield ? 'REST SHIELD' : (e.done.length + ' quests, ' + e.xp + ' XP')}${e.log ? ' | log: ' + e.log : ''}`);
         }
-        const prompt = `You are a warm, guilt-free RPG Guild Coach for ${state.heroName} (Level ${stats.level} ${stats.classKey}, ${stats.momentum14}/14 momentum days). Reply in ${lang === 'fr' ? 'French' : 'English'} in 3 short, encouraging sentences (no markdown). Give one gentle suggestion for tomorrow based on their quests (${state.quests.map((q) => q.title).join(', ')}) and recent 7 days:\n${recent.join('\n')}`;
+        const sys = 'You are a supportive Guild Coach for habit building. Given the user\'s quests and completion log, give a brief, encouraging RPG-themed debrief and 1 small quest tweak for tomorrow in the requested language (en or fr).';
+        const prompt = `Language: ${lang === 'fr' ? 'fr' : 'en'}. Hero: ${state.heroName} (Level ${stats.level} ${stats.classKey}, ${stats.momentum14}/14 momentum days, ${state.shieldsLeft} rest shields left). Quests: ${state.quests.map((q) => q.title).join(', ')}. Recent 7 days:\n${recent.join('\n')}`;
 
         try {
-          let text = '';
-          if (provider === 'gemini') {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Gemini error');
-            text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          } else if (provider === 'openai') {
-            const res = await fetch('https://api.openai.com/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-              body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'OpenAI error');
-            text = data.choices?.[0]?.message?.content || '';
-          } else {
-            const res = await fetch('https://api.anthropic.com/v1/messages', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': apiKey,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              },
-              body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 300, messages: [{ role: 'user', content: prompt }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Anthropic error');
-            text = data.content?.[0]?.text || '';
+          const text = await U30AI.ask(prompt, sys);
+          if (text === null) {
+            showToast(t('toastNoKey'));
+            U30AI.openModal();
+            return;
           }
-
           aiCoachMessage = text.trim();
           els.aiModal.classList.remove('open');
           renderAll();
@@ -1536,28 +1801,35 @@
           showToast(t('toastAiErr'));
         } finally {
           els.runCoachAiBtn.disabled = false;
+          if (topBtn) topBtn.disabled = false;
           els.runCoachAiBtn.textContent = t('askCoach');
+          if (topBtn) topBtn.textContent = t('askCoach');
         }
       }
 
-      els.byokBtn.addEventListener('click', () => {
-        try {
-          const saved = JSON.parse(localStorage.getItem(AI_KEY_STORAGE) || 'null');
-          if (saved) {
-            els.aiProvider.value = saved.provider || 'gemini';
-            els.aiKeyInput.value = saved.apiKey || '';
-          }
-        } catch (_) {}
-        els.aiModal.classList.add('open');
-      });
+      els.byokBtn.addEventListener('click', () => U30AI.openModal());
       els.closeModalBtn.addEventListener('click', () => els.aiModal.classList.remove('open'));
       els.aiModal.addEventListener('click', (e) => { if (e.target === els.aiModal) els.aiModal.classList.remove('open'); });
+      document.getElementById('saveKeyBtn').addEventListener('click', () => {
+        U30AI.saveConfig({
+          provider: els.aiProvider.value,
+          key: els.aiKeyInput.value.trim(),
+          customUrl: document.getElementById('u30CustomUrl').value.trim(),
+          customModel: document.getElementById('u30CustomModel').value.trim()
+        });
+        U30AI.renderLives();
+        els.aiModal.classList.remove('open');
+        showToast(t('toastKeySaved'));
+      });
       els.clearKeyBtn.addEventListener('click', () => {
-        try { localStorage.removeItem(AI_KEY_STORAGE); } catch (_) {}
         els.aiKeyInput.value = '';
+        U30AI.saveConfig({ provider: els.aiProvider.value, key: '' });
+        U30AI.renderLives();
         showToast(t('toastKeyCleared'));
       });
       els.runCoachAiBtn.addEventListener('click', runCoachAi);
+      const askCoachTopBtn = document.getElementById('askCoachTopBtn');
+      if (askCoachTopBtn) askCoachTopBtn.addEventListener('click', runCoachAi);
 
       // JSON Backup / Restore / Reset
       els.exportJsonBtn.addEventListener('click', () => {
@@ -1604,6 +1876,7 @@
         lang = lang === 'en' ? 'fr' : 'en';
         aiCoachMessage = null;
         applyI18n();
+        U30AI.renderLives();
       });
 
       els.downloadHtmlBtn.addEventListener('click', () => {

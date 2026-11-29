@@ -734,6 +734,158 @@
       flex-direction: column;
       gap: 5px;
     }
+
+    /* U30AI Free Lives + BYOK Modal + AI Stress-Test Card */
+    .ai-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .ai-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .u30-lives {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      background: #0E1638;
+      color: #FAF6EE;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--terracotta);
+      font-size: 12px;
+    }
+    .u30-lives .lv-lbl {
+      font: 800 10px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFB08F;
+    }
+    .u30-lives .hearts { display: flex; gap: 4px; align-items: center; }
+    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: var(--terracotta); }
+    .u30-heart.lost rect { fill: #434B6E; }
+    .u30-lives .lv-count { font: 800 15px/1 'JetBrains Mono', monospace; }
+    .u30-lives .lv-count small { font-size: 11px; color: #B9C0DB; font-weight: 600; }
+    .u30-lives .lv-own { font: 700 13px/1.2 'JetBrains Mono', monospace; color: #6EE7B7; }
+    .u30-lives .lv-msg { flex-basis: 100%; font-size: 12px; color: #E2E8F0; margin: 2px 0 0; }
+    .u30-lives.over .lv-lbl { color: #FF8F7A; }
+    .ai-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .ai-output {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+    .ai-output.empty { color: var(--ink-muted); font-style: italic; }
+    .bkk-directory {
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bkk-dir-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .bkk-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .bkk-chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .bkk-chip small { color: var(--ink-muted); font-weight: 500; margin-left: 4px; }
+
+    /* BYOK Modal */
+    .u30-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 22, 56, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .u30-backdrop.open { display: flex; }
+    .u30-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .u30-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .u30-modal-head h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+    }
+    .u30-prov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .u30-prov-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .u30-prov-btn.active {
+      background: #0E1638;
+      color: #FFFFFF;
+      border-color: #0E1638;
+    }
+    .u30-steps {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 12px 0;
+    }
+    .u30-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .u30-steps a { color: var(--terracotta); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -769,6 +921,7 @@
 
     <!-- Preloaded Bangkok Condo Presets -->
     <section class="preset-strip" id="presetStrip"></section>
+    <div class="bkk-directory" id="bkkDirectory"></div>
 
     <!-- Calculator + Live KPIs -->
     <section class="workspace">
@@ -989,6 +1142,29 @@
       </div>
     </section>
 
+    <!-- AI Deal Stress-Test & Due Diligence -->
+    <section class="ai-card" id="aiStressCard">
+      <div class="ai-card-head">
+        <div>
+          <h2 class="card-title" style="margin-bottom:4px;" data-i18n="aiTitle">AI Deal Stress-Test &amp; Due Diligence</h2>
+          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="aiSub">
+            Stress-test your yield, CAM fees, vacancy buffer, and transit/lifestyle trade-offs before wiring a deposit.
+          </p>
+        </div>
+        <div class="u30-lives" id="u30LivesBar"></div>
+      </div>
+
+      <div class="ai-actions">
+        <button class="btn btn-primary" id="runAiStressBtn" type="button" data-i18n="aiBtn">Stress-Test Deal with AI</button>
+        <button class="btn btn-secondary" id="runLocalStressBtn" type="button" data-i18n="aiLocalBtn">Instant Local Stress-Test</button>
+        <button class="btn btn-secondary btn-sm" id="openByokBtn" type="button" data-i18n="openByok">Connect your AI</button>
+      </div>
+
+      <div class="ai-output empty" id="aiStressOutput" data-i18n="aiPlaceholder">
+        Select or configure a property above, then run an AI Deal Stress-Test (uses Free Lives or your own API key) or an Instant Local Stress-Test.
+      </div>
+    </section>
+
     <!-- Honest What's Unfinished Section -->
     <section class="unfinished">
       <h2 data-i18n="unfTitle">What's still unfinished</h2>
@@ -999,6 +1175,49 @@
       </ul>
     </section>
   </main>
+
+  <!-- Connect your AI (BYOK) Modal -->
+  <div class="u30-backdrop" id="u30ByokModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
+    <div class="u30-modal">
+      <div class="u30-modal-head">
+        <h3 id="u30ModalTitle" data-i18n="byokModalTitle">Connect your AI</h3>
+        <button class="icon-btn" id="closeByokBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="u30-prov-grid" id="u30ProvGrid">
+        <button class="u30-prov-btn active" data-prov="gemini" type="button">Gemini</button>
+        <button class="u30-prov-btn" data-prov="anthropic" type="button">Anthropic</button>
+        <button class="u30-prov-btn" data-prov="openai" type="button">OpenAI</button>
+        <button class="u30-prov-btn" data-prov="grok" type="button">Grok</button>
+        <button class="u30-prov-btn" data-prov="custom" type="button">Custom</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="u30Model" data-i18n="lblModel">Model</label>
+          <input type="text" id="u30Model" />
+        </div>
+        <div class="field" id="u30EndpointWrap" style="display:none;">
+          <label for="u30Endpoint" data-i18n="lblEndpoint">Endpoint URL</label>
+          <input type="text" id="u30Endpoint" placeholder="https://api.example.com/v1/chat/completions" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="u30ApiKey" data-i18n="lblApiKey">Your API Key</label>
+        <input type="password" id="u30ApiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key here..." />
+      </div>
+      <div class="u30-steps">
+        <strong data-i18n="byokStepsTitle">3-step setup (stored locally in your browser):</strong>
+        <ol>
+          <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></li>
+          <li data-i18n="byokStep2">Paste your API key above and click Save Key.</li>
+          <li data-i18n="byokStep3">Your key is saved in localStorage and sent only from your browser to the chosen provider.</li>
+        </ol>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-primary" id="saveByokBtn" type="button" data-i18n="saveKey">Save Key</button>
+        <button class="btn btn-secondary" id="clearByokBtn" type="button" data-i18n="clearKey">Clear Key</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -1063,6 +1282,100 @@
           interestRate: 5.2,
           loanYears: 20,
           lifestyle: { transit: 10, light: 7, quiet: 4, walk: 9, amenities: 8 }
+        }
+      ];
+
+      // Real Bangkok condo projects from Hipflat dataset (condo_alpha/src/constants.ts)
+      const HIPFLAT_BKK = [
+        {
+          id: 'hf-noble33',
+          name: 'Noble Around 33',
+          area: 'Soi Sukhumvit 33, Khlong Tan Nuea (2020 · 25F · 194u)',
+          currency: 'THB',
+          purchasePrice: 7400000,
+          closingCosts: 240000,
+          monthlyRent: 34000,
+          camFee: 2800,
+          vacancyPct: 5,
+          mgmtPct: 8,
+          useMortgage: false,
+          downPct: 30,
+          interestRate: 5.2,
+          loanYears: 20,
+          meta: 'Trendy · Fair · ~450m BTS Phrom Phong',
+          lifestyle: { transit: 9, light: 8, quiet: 7, walk: 9, amenities: 9 }
+        },
+        {
+          id: 'hf-onnut',
+          name: 'Knightsbridge Prime Onnut',
+          area: 'Sukhumvit 77, Phra Khanong Nuea (2020 · 47F · 154u)',
+          currency: 'THB',
+          purchasePrice: 3650000,
+          closingCosts: 130000,
+          monthlyRent: 19500,
+          camFee: 1950,
+          vacancyPct: 4,
+          mgmtPct: 8,
+          useMortgage: false,
+          downPct: 30,
+          interestRate: 5.2,
+          loanYears: 20,
+          meta: 'Residential · Underpriced · ~550m BTS On Nut',
+          lifestyle: { transit: 8, light: 9, quiet: 6, walk: 8, amenities: 8 }
+        },
+        {
+          id: 'hf-walden',
+          name: 'Walden Asoke',
+          area: 'Soi Sukhumvit 23, Vadhana (2020 · 8F · 88u)',
+          currency: 'THB',
+          purchasePrice: 6800000,
+          closingCosts: 210000,
+          monthlyRent: 31000,
+          camFee: 2650,
+          vacancyPct: 6,
+          mgmtPct: 8,
+          useMortgage: false,
+          downPct: 30,
+          interestRate: 5.2,
+          loanYears: 20,
+          meta: 'Business · Fair · Low-rise boutique near BTS Asok',
+          lifestyle: { transit: 9, light: 7, quiet: 8, walk: 9, amenities: 8 }
+        },
+        {
+          id: 'hf-ideoq36',
+          name: 'Ideo Q Sukhumvit 36',
+          area: 'Soi Napha Sap, Khlong Toei (2020 · 48F · 192u)',
+          currency: 'THB',
+          purchasePrice: 7900000,
+          closingCosts: 260000,
+          monthlyRent: 35000,
+          camFee: 3100,
+          vacancyPct: 6,
+          mgmtPct: 8,
+          useMortgage: false,
+          downPct: 30,
+          interestRate: 5.2,
+          loanYears: 20,
+          meta: 'Trendy · Fair · ~450m BTS Thong Lo',
+          lifestyle: { transit: 9, light: 9, quiet: 7, walk: 8, amenities: 10 }
+        },
+        {
+          id: 'hf-room21',
+          name: 'The Room Sukhumvit 21',
+          area: 'Asok Montri Rd, Vadhana (2013 · 28F · 223u)',
+          currency: 'THB',
+          purchasePrice: 6400000,
+          closingCosts: 220000,
+          monthlyRent: 30000,
+          camFee: 2400,
+          vacancyPct: 4,
+          mgmtPct: 6,
+          useMortgage: false,
+          downPct: 30,
+          interestRate: 5.0,
+          loanYears: 20,
+          meta: 'Business · Underpriced · Direct Asoke CBD access',
+          lifestyle: { transit: 10, light: 8, quiet: 5, walk: 9, amenities: 8 }
         }
       ];
 
@@ -1711,9 +2024,336 @@
         });
       }
 
+      /* ================= HIPFLAT DIRECTORY CHIPS ================= */
+      function renderBkkDirectory() {
+        const dir = document.getElementById('bkkDirectory');
+        if (!dir) return;
+        const lbl = lang === 'fr' ? 'Annuaire Bangkok (Hipflat) :' : 'Bangkok Hipflat Quick-Load:';
+        dir.innerHTML = `<span class="bkk-dir-label">${lbl}</span>` + HIPFLAT_BKK.map(p =>
+          `<button class="bkk-chip" type="button" data-hf="${p.id}" title="${p.meta}">${p.name}<small>฿${(p.purchasePrice / 1e6).toFixed(1)}M</small></button>`
+        ).join('');
+        dir.querySelectorAll('.bkk-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = HIPFLAT_BKK.find(x => x.id === btn.dataset.hf);
+            if (!found) return;
+            state.current = clone(found);
+            saveState();
+            syncInputsFromState();
+            renderAll();
+            showToast(found.name);
+          });
+        });
+      }
+
+      /* ================= U30AI MODULE (day-28-condo-alpha) ================= */
+      const U30AI = (function () {
+        const APP_SLUG = 'day-28-condo-alpha';
+        const KEY_STORE = 'u30_byok_v1';
+        const PROVIDERS = {
+          gemini: { name: 'Gemini', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey', linkLabel: 'Google AI Studio', fmt: 'gemini' },
+          anthropic: { name: 'Anthropic', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys', linkLabel: 'Anthropic Console', fmt: 'anthropic' },
+          openai: { name: 'OpenAI', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys', linkLabel: 'OpenAI Platform', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions' },
+          grok: { name: 'Grok', model: 'grok-3-mini', link: 'https://console.x.ai/', linkLabel: 'xAI Console', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions' },
+          custom: { name: 'Custom', model: 'gpt-4o-mini', link: 'https://openrouter.ai/keys', linkLabel: 'Custom / OpenRouter', fmt: 'openai', url: '' }
+        };
+
+        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
+        let free = { left: 5, total: 5, offline: false };
+
+        function loadCfg() {
+          try {
+            const raw = localStorage.getItem(KEY_STORE);
+            if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
+          } catch (e) {}
+        }
+        function saveCfg() {
+          try { localStorage.setItem(KEY_STORE, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function heartSvg(cls) {
+          return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
+            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
+            '<rect x="0" y="1" width="4" height="2"/><rect x="5" y="1" width="4" height="2"/>' +
+            '<rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/>' +
+            '<rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/>' +
+            '<rect x="4" y="7" width="1" height="1"/></svg>';
+        }
+        function renderLives() {
+          const el = document.getElementById('u30LivesBar');
+          if (!el) return;
+          const isFr = lang === 'fr';
+          if (cfg.key) {
+            el.className = 'u30-lives own';
+            el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies IA' : 'Free Lives'}</span><span class="lv-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>`;
+            return;
+          }
+          const over = free.left <= 0 || free.offline;
+          el.className = 'u30-lives' + (over ? ' over' : '');
+          let hearts = '';
+          for (let i = 0; i < free.total; i++) hearts += heartSvg(i < free.left && !free.offline ? 'full' : 'lost');
+          el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies gratuites' : 'Free Lives'}</span>` +
+            `<span class="hearts">${hearts}</span>` +
+            `<span class="lv-count">${free.offline ? 0 : free.left}<small>/${free.total}</small></span>` +
+            (over ? `<p class="lv-msg"><b>${isFr ? 'Game over.' : 'Game over.'}</b> ${isFr ? 'Branchez votre propre clé pour jouer sans limite.' : 'Plug in your own key to keep playing, no limit.'}</p><button class="btn btn-primary btn-sm" id="u30InlineByokBtn" type="button">${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>` : '');
+          const inlineBtn = document.getElementById('u30InlineByokBtn');
+          if (inlineBtn) inlineBtn.addEventListener('click', openModal);
+        }
+        async function fetchLives() {
+          try {
+            const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
+            if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
+            if (!r.ok) return;
+            const j = await r.json();
+            if (typeof j.left === 'number') {
+              free = { left: j.left, total: j.total || 5, offline: false };
+              renderLives();
+            }
+          } catch (e) {
+            free.offline = true;
+            renderLives();
+          }
+        }
+        function openModal() {
+          const m = document.getElementById('u30ByokModal');
+          if (!m) return;
+          syncModalFields();
+          m.classList.add('open');
+        }
+        function closeModal() {
+          const m = document.getElementById('u30ByokModal');
+          if (m) m.classList.remove('open');
+        }
+        function syncModalFields() {
+          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.prov === cfg.prov);
+          });
+          const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
+          document.getElementById('u30Model').value = cfg.model || p.model;
+          document.getElementById('u30Endpoint').value = cfg.endpoint || '';
+          document.getElementById('u30EndpointWrap').style.display = cfg.prov === 'custom' ? 'flex' : 'none';
+          document.getElementById('u30ApiKey').value = cfg.key || '';
+          const linkStep = document.getElementById('u30KeyLinkStep');
+          if (linkStep) {
+            linkStep.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') +
+              `<a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>`;
+          }
+        }
+        async function ask(prompt, systemFallback) {
+          if (cfg.key) {
+            const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
+            const model = cfg.model || p.model;
+            if (p.fmt === 'gemini') {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+              const r = await fetch(url, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemFallback }] },
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { maxOutputTokens: 1200, temperature: 0.7 }
+                })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+            }
+            if (p.fmt === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'content-type': 'application/json',
+                  'x-api-key': cfg.key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                  model: model,
+                  max_tokens: 1200,
+                  system: systemFallback,
+                  messages: [{ role: 'user', content: prompt }]
+                })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+              return (j.content || []).map(c => c.text || '').join('');
+            }
+            const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
+            if (!url) throw new Error('Missing custom endpoint URL');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
+              body: JSON.stringify({
+                model: model,
+                messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }]
+              })
+            });
+            const j = await r.json();
+            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+            return (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ app: APP_SLUG, prompt: prompt })
+          });
+          const j = await r.json().catch(() => null);
+          if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
+          if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); throw new Error(lang === 'fr' ? 'Mode hors-ligne : branchez votre propre clé IA.' : 'Offline mode: plug in your own AI key.'); }
+          if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+          return j.text;
+        }
+        function init() {
+          loadCfg();
+          renderLives();
+          fetchLives();
+          document.getElementById('openByokBtn').addEventListener('click', openModal);
+          document.getElementById('closeByokBtn').addEventListener('click', closeModal);
+          document.getElementById('u30ByokModal').addEventListener('click', (e) => {
+            if (e.target.id === 'u30ByokModal') closeModal();
+          });
+          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              cfg.prov = btn.dataset.prov;
+              cfg.model = PROVIDERS[cfg.prov].model;
+              syncModalFields();
+            });
+          });
+          document.getElementById('saveByokBtn').addEventListener('click', () => {
+            cfg.model = document.getElementById('u30Model').value.trim() || PROVIDERS[cfg.prov].model;
+            cfg.endpoint = document.getElementById('u30Endpoint').value.trim();
+            cfg.key = document.getElementById('u30ApiKey').value.trim();
+            saveCfg();
+            renderLives();
+            closeModal();
+            showToast(lang === 'fr' ? 'Clé IA enregistrée dans localStorage' : 'AI key saved in localStorage');
+          });
+          document.getElementById('clearByokBtn').addEventListener('click', () => {
+            cfg.key = '';
+            saveCfg();
+            syncModalFields();
+            renderLives();
+          });
+        }
+        return { init, ask, renderLives, openModal };
+      })();
+
+      function localStressTest(p, m) {
+        const isFr = lang === 'fr';
+        const rentShock = p.monthlyRent * 0.85;
+        const vacShockAnnual = rentShock * 12 * (1 - (p.vacancyPct + 6) / 100);
+        const opEx = (p.camFee * 12) + (rentShock * 12 * (1 - (p.vacancyPct + 6) / 100) * (p.mgmtPct / 100));
+        const shockedNetYield = ((vacShockAnnual - opEx) / (p.purchasePrice + p.closingCosts)) * 100;
+        const camRatio = p.monthlyRent > 0 ? (p.camFee / p.monthlyRent) * 100 : 0;
+        if (isFr) {
+          return [
+            `📊 STRESS-TEST LOCAL — ${p.name} (${p.area})`,
+            `• Rendement net actuel : ${m.netYield.toFixed(2)}% | Sous choc (-15% loyer, +6% vacance) : ${shockedNetYield.toFixed(2)}%`,
+            `• Poids des charges (CAM) : ${camRatio.toFixed(1)}% du loyer brut ${camRatio > 12 ? '(⚠️ élevé, >12%)' : '(✓ sain, <12%)'}`,
+            `• Score Lifestyle : ${m.lifestyleScore}/100 (Transit ${p.lifestyle.transit}/10, Calme ${p.lifestyle.quiet}/10)`,
+            ``,
+            `🔍 3 questions de due diligence avant d'acheter :`,
+            `1. Quel est le taux d'occupation locative réel de l'immeuble hors saison touristique ?`,
+            `2. Une assemblée de copropriété prévoit-elle des travaux majeurs ou une hausse des charges CAM ?`,
+            `3. À quel prix/m² se sont vendus les 3 derniers lots comparables (pas les prix affichés) ?`
+          ].join('\n');
+        }
+        return [
+          `📊 LOCAL STRESS-TEST — ${p.name} (${p.area})`,
+          `• Current Net Yield: ${m.netYield.toFixed(2)}% | Under shock (-15% rent, +6% vacancy): ${shockedNetYield.toFixed(2)}%`,
+          `• CAM Fee Drag: ${camRatio.toFixed(1)}% of gross rent ${camRatio > 12 ? '(⚠️ heavy, >12%)' : '(✓ healthy, <12%)'}`,
+          `• Lifestyle Score: ${m.lifestyleScore}/100 (Transit ${p.lifestyle.transit}/10, Quiet ${p.lifestyle.quiet}/10)`,
+          ``,
+          `🔍 3 Due-Diligence Questions Before Buying:`,
+          `1. What is the building's actual off-peak occupancy rate and foreign quota remaining?`,
+          `2. Are any sinking-fund assessments or CAM fee hikes scheduled by the Juristic Person?`,
+          `3. What did the last 3 comparable units actually close at (not asking price)?`
+        ].join('\n');
+      }
+
+      document.getElementById('runLocalStressBtn').addEventListener('click', () => {
+        const m = computeMetrics(state.current);
+        const out = document.getElementById('aiStressOutput');
+        out.classList.remove('empty');
+        out.textContent = localStressTest(state.current, m);
+      });
+
+      document.getElementById('runAiStressBtn').addEventListener('click', async () => {
+        const p = state.current;
+        const m = computeMetrics(p);
+        const out = document.getElementById('aiStressOutput');
+        const btn = document.getElementById('runAiStressBtn');
+        btn.disabled = true;
+        out.classList.remove('empty');
+        out.textContent = lang === 'fr' ? 'Analyse IA en cours...' : 'Running AI stress-test...';
+        const prompt = [
+          `Language: ${lang === 'fr' ? 'French' : 'English'}`,
+          `Property: ${p.name} (${p.area})`,
+          `Currency: ${p.currency}`,
+          `Purchase Price: ${p.purchasePrice}, Closing: ${p.closingCosts}`,
+          `Monthly Rent: ${p.monthlyRent}, CAM Fee: ${p.camFee}/mo`,
+          `Vacancy: ${p.vacancyPct}%, Management: ${p.mgmtPct}%, Mortgage: ${p.useMortgage ? 'Yes (' + p.downPct + '% down, ' + p.interestRate + '%)' : 'No (All-cash)'}`,
+          `Computed Gross Yield: ${m.grossYield.toFixed(2)}%, Net Yield: ${m.netYield.toFixed(2)}%, CoC: ${m.cashOnCash.toFixed(2)}%, Alpha Score: ${m.alphaScore}/100`,
+          `Lifestyle (1-10): Transit=${p.lifestyle.transit}, Light=${p.lifestyle.light}, Quiet=${p.lifestyle.quiet}, Walk=${p.lifestyle.walk}, Amenities=${p.lifestyle.amenities}`
+        ].join('\n');
+        try {
+          const text = await U30AI.ask(prompt, "You are a candid real-estate investment analyst. Stress-test the user's property numbers (yield, CAM fees, vacancy, transit/lifestyle) and highlight 3 due-diligence questions to ask before buying. Remind briefly it is not financial advice.");
+          out.textContent = text;
+        } catch (err) {
+          out.textContent = (lang === 'fr' ? 'Erreur IA : ' : 'AI Error: ') + (err.message || err) + '\n\n' + localStressTest(p, m);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Extend applyLanguage to also refresh AI section & Hipflat bar
+      const origApplyLang = applyLanguage;
+      applyLanguage = function () {
+        origApplyLang();
+        const extra = {
+          en: {
+            aiTitle: 'AI Deal Stress-Test & Due Diligence',
+            aiSub: 'Stress-test your yield, CAM fees, vacancy buffer, and transit/lifestyle trade-offs before wiring a deposit.',
+            aiBtn: 'Stress-Test Deal with AI',
+            aiLocalBtn: 'Instant Local Stress-Test',
+            openByok: 'Connect your AI',
+            byokModalTitle: 'Connect your AI',
+            lblModel: 'Model',
+            lblEndpoint: 'Endpoint URL',
+            lblApiKey: 'Your API Key',
+            byokStepsTitle: '3-step setup (stored locally in your browser):',
+            byokStep2: 'Paste your API key above and click Save Key.',
+            byokStep3: 'Your key is saved in localStorage and sent only from your browser to the chosen provider.',
+            saveKey: 'Save Key',
+            clearKey: 'Clear Key'
+          },
+          fr: {
+            aiTitle: 'Stress-Test IA & Due Diligence',
+            aiSub: 'Testez votre rendement, les charges CAM, la vacance et les compromis quartier avant de signer.',
+            aiBtn: 'Stress-Tester avec l’IA',
+            aiLocalBtn: 'Stress-Test Local Instantané',
+            openByok: 'Connecter votre IA',
+            byokModalTitle: 'Connecter votre IA',
+            lblModel: 'Modèle',
+            lblEndpoint: 'URL Endpoint',
+            lblApiKey: 'Votre clé API',
+            byokStepsTitle: 'Configuration en 3 étapes (stockée dans votre navigateur) :',
+            byokStep2: 'Collez votre clé API ci-dessus et cliquez sur Enregistrer.',
+            byokStep3: 'Votre clé reste dans localStorage et part uniquement vers le fournisseur choisi.',
+            saveKey: 'Enregistrer',
+            clearKey: 'Effacer'
+          }
+        }[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (extra[k]) el.textContent = extra[k];
+        });
+        renderBkkDirectory();
+        U30AI.renderLives();
+      };
+
       loadState();
       syncInputsFromState();
       bindEvents();
+      U30AI.init();
       applyLanguage();
     })();
   </script>

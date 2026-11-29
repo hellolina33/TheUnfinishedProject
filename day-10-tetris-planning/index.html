@@ -703,6 +703,81 @@
       z-index: 200;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* U30AI Free Lives, Advisor & BYOK Modal */
+    .advisor-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .advisor-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .advisor-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .advisor-output {
+      margin-top: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .u30-lives {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      padding: 10px 14px; background: #0E1638; color: #FAF6EE;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .u30-lv-lbl { font: 700 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #93C5FD; }
+    .u30-hearts { display: flex; gap: 5px; align-items: center; }
+    .u30-heart { width: 22px; height: 19px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #FF5A1F; }
+    .u30-heart.lost rect { fill: #3E4566; }
+    .u30-heart.pop { animation: u30hp 0.65s ease-out; }
+    @keyframes u30hp { 0% { transform: scale(1); } 30% { transform: scale(1.4) rotate(-8deg); } 65% { transform: scale(0.85) rotate(6deg); } 100% { transform: scale(1); } }
+    .u30-lv-count { font: 700 15px/1 var(--font-mono); color: #FFFFFF; }
+    .u30-lv-count small { font-size: 12px; color: #94A3B8; font-weight: 600; }
+    .u30-lv-own { font: 700 13.5px/1.2 var(--font-mono); color: #86EFAC; }
+    .u30-lv-msg { flex-basis: 100%; font-size: 12.5px; color: #E2E8F0; margin: 2px 0 0; }
+    .u30-lv-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: #FF5A1F; color: #FFFFFF;
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; margin-left: auto;
+    }
+    .u30-lv-btn.ghost { background: rgba(255,255,255,0.1); color: #FAF6EE; }
+    .u30-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(14, 22, 56, 0.55); backdrop-filter: blur(4px);
+      display: grid; place-items: center; padding: 16px; z-index: 300;
+    }
+    .u30-modal-backdrop[hidden] { display: none !important; }
+    .u30-modal-card {
+      width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto;
+      background: #FFFFFF; border-radius: 20px; border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(14, 22, 56, 0.28); padding: 22px;
+    }
+    .u30-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .u30-modal-head h2 { font-size: 20px; font-weight: 800; }
+    .u30-close { border: 1px solid var(--border); background: #F1F5F9; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+    .u30-provs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .u30-prov-btn {
+      border: 1px solid var(--border); background: #F8FAFC; color: var(--ink);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .u30-prov-btn.on { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .u30-steps {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--muted);
+    }
+    .u30-steps ol { padding-left: 18px; display: grid; gap: 4px; }
+    .u30-steps a { color: #1D4ED8; font-weight: 700; text-decoration: underline; }
+    .u30-field { margin-bottom: 12px; }
+    .u30-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .u30-field input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13.5px; }
   </style>
 </head>
 <body>
@@ -812,6 +887,24 @@
       </div>
     </section>
 
+    <!-- AI Meeting Cadence & Async Advisor -->
+    <section class="advisor-card">
+      <div class="advisor-head">
+        <div>
+          <div class="section-title">🤖 <span data-i18n="advisorTitle">AI Meeting Cadence &amp; Async Advisor</span></div>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px" data-i18n="advisorSub">Propose the fairest recurring rotation, async handoff tips, and a ready-to-send 3-line invite for this team.</p>
+        </div>
+        <div class="u30-lives" id="u30LivesBar"></div>
+      </div>
+      <div class="advisor-actions">
+        <button class="btn btn-primary" id="btnAskAdvisor">✨ <span data-i18n="askAdvisorBtn">Propose Fair Cadence &amp; Invite</span></button>
+        <button class="btn btn-soft" id="btnLocalAdvisor">⚡ <span data-i18n="localAdvisorBtn">Instant Offline Rotation</span></button>
+        <button class="btn btn-soft" id="btnOpenByok">🔑 <span data-i18n="u30ConnectBtn">Connect your AI</span></button>
+        <button class="btn btn-soft" id="btnCopyAdvisor" hidden>📋 <span data-i18n="copyAdvisorBtn">Copy Advice</span></button>
+      </div>
+      <div class="advisor-output" id="advisorOutput" hidden></div>
+    </section>
+
     <!-- Honest What's Unfinished -->
     <section class="unfinished">
       <h3>🚧 <span data-i18n="unfinishedTitle">What's unfinished</span></h3>
@@ -824,6 +917,48 @@
   </main>
 
   <div class="toast" id="toast"></div>
+
+  <!-- Connect your AI (BYOK) Modal -->
+  <div class="u30-modal-backdrop" id="u30ByokModal" hidden>
+    <div class="u30-modal-card" role="dialog" aria-modal="true" aria-labelledby="u30ByokTitle">
+      <div class="u30-modal-head">
+        <div>
+          <h2 id="u30ByokTitle" data-i18n="u30ByokTitle">Connect your AI</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px" data-i18n="u30ByokSub">Plug in your own API key to play with zero limits. Stored only in this browser.</p>
+        </div>
+        <button type="button" class="u30-close" id="u30ByokClose" aria-label="Close">×</button>
+      </div>
+      <div class="u30-provs" id="u30ProvList"></div>
+      <div class="u30-steps">
+        <ol>
+          <li id="u30Step1"></li>
+          <li data-i18n="u30Step2">Paste your API key below — it stays in this browser’s localStorage only.</li>
+          <li data-i18n="u30Step3">Click Save Key to unlock unlimited direct browser-to-provider AI calls.</li>
+        </ol>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="u30-field">
+          <label for="u30Endpoint" data-i18n="u30EndpointLbl">Endpoint</label>
+          <input type="text" id="u30Endpoint" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="u30-field">
+          <label for="u30Model" data-i18n="u30ModelLbl">Model</label>
+          <input type="text" id="u30Model" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+      <div class="u30-field">
+        <label for="u30ApiKey" data-i18n="u30KeyLbl">Your API Key</label>
+        <input type="password" id="u30ApiKey" placeholder="Paste your API key here" autocomplete="off">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+        <button type="button" class="btn btn-soft btn-sm" id="u30ClearKey" data-i18n="u30ClearKey">Clear Saved Key</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-soft" id="u30CancelByok" data-i18n="u30Cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="u30SaveByok" data-i18n="u30SaveKey">Save Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -901,7 +1036,27 @@
           resetToast: 'Reset to 4-person international team.',
           addedToast: 'Teammate added!',
           minOneToast: 'Keep at least 1 teammate on the board.',
-          scoreRowLabel: 'Fit Score'
+          scoreRowLabel: 'Fit Score',
+          advisorTitle: 'AI Meeting Cadence & Async Advisor',
+          advisorSub: 'Propose the fairest recurring rotation, async handoff tips, and a ready-to-send 3-line invite for this team.',
+          askAdvisorBtn: 'Propose Fair Cadence & Invite',
+          localAdvisorBtn: 'Instant Offline Rotation',
+          copyAdvisorBtn: 'Copy Advice',
+          u30ConnectBtn: 'Connect your AI',
+          u30ByokTitle: 'Connect your AI',
+          u30ByokSub: 'Plug in your own API key to play with zero limits. Stored only in this browser.',
+          u30Step2: 'Paste your API key below — it stays in this browser’s localStorage only.',
+          u30Step3: 'Click Save Key to unlock unlimited direct browser-to-provider AI calls.',
+          u30EndpointLbl: 'Endpoint',
+          u30ModelLbl: 'Model',
+          u30KeyLbl: 'Your API Key',
+          u30ClearKey: 'Clear Saved Key',
+          u30Cancel: 'Cancel',
+          u30SaveKey: 'Save Key',
+          u30LivesLbl: 'FREE LIVES',
+          u30LivesOwn: 'Your own key, no limit',
+          u30GameOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          u30UseOwnBtn: 'Use my own key'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
@@ -941,7 +1096,27 @@
           resetToast: 'Équipe démo (4 personnes) restaurée.',
           addedToast: 'Membre ajouté !',
           minOneToast: 'Gardez au moins 1 personne dans la grille.',
-          scoreRowLabel: 'Score'
+          scoreRowLabel: 'Score',
+          advisorTitle: 'Conseiller IA Cadence & Asynchrone',
+          advisorSub: 'Propose la rotation récurrente la plus équitable, des conseils async et une invitation prête à envoyer.',
+          askAdvisorBtn: 'Proposer une cadence & invitation',
+          localAdvisorBtn: 'Rotation locale instantanée',
+          copyAdvisorBtn: 'Copier le conseil',
+          u30ConnectBtn: 'Connecter votre IA',
+          u30ByokTitle: 'Connecter votre IA',
+          u30ByokSub: 'Branchez votre propre clé API pour jouer sans limite. Stockée uniquement dans ce navigateur.',
+          u30Step2: 'Collez votre clé API ci-dessous — elle reste uniquement dans le localStorage de ce navigateur.',
+          u30Step3: 'Cliquez sur Enregistrer pour débloquer les appels directs illimités.',
+          u30EndpointLbl: 'Endpoint',
+          u30ModelLbl: 'Modèle',
+          u30KeyLbl: 'Votre clé API',
+          u30ClearKey: 'Effacer la clé',
+          u30Cancel: 'Annuler',
+          u30SaveKey: 'Enregistrer',
+          u30LivesLbl: 'VIES GRATUITES',
+          u30LivesOwn: 'Votre propre clé, sans limite',
+          u30GameOver: 'Game over. Branchez votre propre clé pour continuer sans limite.',
+          u30UseOwnBtn: 'Utiliser ma clé'
         }
       };
 
@@ -1529,7 +1704,303 @@
         URL.revokeObjectURL(url);
       });
 
+      /* ==================== U30AI (FREE LIVES + 5-PROVIDER BYOK) & CADENCE ADVISOR ==================== */
+      const U30_PROVS = {
+        gemini:    { n: 'Gemini',    fmt: 'gemini',    model: 'gemini-2.5-flash',         url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', keyUrl: 'https://aistudio.google.com/apikey' },
+        anthropic: { n: 'Anthropic', fmt: 'anthropic', model: 'claude-sonnet-4-20250514', url: 'https://api.anthropic.com/v1/messages',                                           keyUrl: 'https://console.anthropic.com/settings/keys' },
+        openai:    { n: 'OpenAI',    fmt: 'openai',    model: 'gpt-4o-mini',              url: 'https://api.openai.com/v1/chat/completions',                                      keyUrl: 'https://platform.openai.com/api-keys' },
+        grok:      { n: 'Grok',      fmt: 'openai',    model: 'grok-3-mini',              url: 'https://api.x.ai/v1/chat/completions',                                            keyUrl: 'https://console.x.ai/' },
+        custom:    { n: 'Custom',    fmt: 'openai',    model: '',                         url: '',                                                                                keyUrl: '' }
+      };
+      const U30_HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
+      function u30HeartSvg(cls) {
+        return '<svg class="u30-heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' + U30_HEART.map(c => `<rect x="${c[0]}" y="${c[1]}" width="1" height="1"/>`).join('') + '</svg>';
+      }
+
+      const U30AI = {
+        app: 'day-10-tetris-planning',
+        cfgKey: 'u30_byok_day10_v1',
+        prov: 'gemini',
+        endpoint: U30_PROVS.gemini.url,
+        model: U30_PROVS.gemini.model,
+        key: '',
+        free: { left: 5, total: 5, offline: false },
+        prevLeft: null,
+
+        init() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(this.cfgKey) || 'null');
+            if (saved && U30_PROVS[saved.prov]) {
+              this.prov = saved.prov;
+              this.endpoint = saved.endpoint || U30_PROVS[saved.prov].url;
+              this.model = saved.model || U30_PROVS[saved.prov].model;
+              this.key = saved.key || '';
+            }
+          } catch (_) {}
+          this.render();
+          this.fetchLives();
+        },
+        saveCfg() {
+          try { localStorage.setItem(this.cfgKey, JSON.stringify({ prov: this.prov, endpoint: this.endpoint, model: this.model, key: this.key })); } catch (_) {}
+          this.render();
+        },
+        async fetchLives() {
+          if (!window.fetch) return;
+          try {
+            const r = await fetch('/api/ai?app=' + encodeURIComponent(this.app), { cache: 'no-store' });
+            if (!r.ok) throw new Error('offline');
+            const j = await r.json();
+            if (typeof j.left === 'number') {
+              this.free = { left: j.left, total: j.total || 5, offline: false };
+              this.render();
+            }
+          } catch (_) {
+            this.free = { left: 0, total: 5, offline: true };
+            this.render();
+          }
+        },
+        render() {
+          const bar = document.getElementById('u30LivesBar');
+          if (!bar) return;
+          bar.replaceChildren();
+          const lbl = document.createElement('span');
+          lbl.className = 'u30-lv-lbl';
+          lbl.textContent = t('u30LivesLbl');
+          if (this.key) {
+            const own = document.createElement('span');
+            own.className = 'u30-lv-own';
+            own.textContent = '∞ ' + t('u30LivesOwn');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'u30-lv-btn ghost';
+            btn.textContent = t('u30ConnectBtn');
+            btn.addEventListener('click', () => this.openModal());
+            bar.append(lbl, own, btn);
+            return;
+          }
+          const f = this.free;
+          const hs = document.createElement('span');
+          hs.className = 'u30-hearts';
+          let html = '';
+          for (let i = 0; i < f.total; i++) {
+            const full = i < f.left;
+            const popped = this.prevLeft != null && this.prevLeft > f.left && i >= f.left && i < this.prevLeft;
+            html += u30HeartSvg(full ? 'full' : 'lost' + (popped ? ' pop' : ''));
+          }
+          hs.innerHTML = html;
+          const cnt = document.createElement('span');
+          cnt.className = 'u30-lv-count';
+          cnt.innerHTML = `${f.left}<small>/${f.total}</small>`;
+          bar.append(lbl, hs, cnt);
+          if (f.left <= 0 || f.offline) {
+            const msg = document.createElement('p');
+            msg.className = 'u30-lv-msg';
+            msg.textContent = t('u30GameOver');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'u30-lv-btn';
+            btn.textContent = t('u30UseOwnBtn');
+            btn.addEventListener('click', () => this.openModal());
+            bar.append(msg, btn);
+          }
+          this.prevLeft = f.left;
+          this.renderProvs();
+        },
+        renderProvs() {
+          const list = document.getElementById('u30ProvList');
+          if (!list) return;
+          list.replaceChildren();
+          Object.keys(U30_PROVS).forEach(id => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'u30-prov-btn' + (this.prov === id ? ' on' : '');
+            b.textContent = U30_PROVS[id].n;
+            b.addEventListener('click', () => {
+              this.prov = id;
+              this.endpoint = U30_PROVS[id].url;
+              this.model = U30_PROVS[id].model;
+              this.syncInputs();
+              this.renderProvs();
+            });
+            list.appendChild(b);
+          });
+          const step1 = document.getElementById('u30Step1');
+          if (step1) {
+            const p = U30_PROVS[this.prov];
+            if (p.keyUrl) {
+              step1.innerHTML = (state.lang === 'fr' ? '1. Récupérez une clé sur ' : '1. Get a key at ') +
+                `<a href="${p.keyUrl}" target="_blank" rel="noopener noreferrer">${p.n} Console ↗</a>.`;
+            } else {
+              step1.textContent = state.lang === 'fr'
+                ? '1. Saisissez votre endpoint OpenAI-compatible et votre modèle.'
+                : '1. Enter your OpenAI-compatible endpoint and model.';
+            }
+          }
+        },
+        syncInputs() {
+          document.getElementById('u30Endpoint').value = this.endpoint;
+          document.getElementById('u30Model').value = this.model;
+          document.getElementById('u30ApiKey').value = this.key;
+        },
+        openModal() {
+          this.syncInputs();
+          this.renderProvs();
+          document.getElementById('u30ByokModal').hidden = false;
+          document.getElementById('u30ApiKey').focus();
+        },
+        closeModal() {
+          document.getElementById('u30ByokModal').hidden = true;
+        },
+        async ask(system, prompt) {
+          if (this.key) {
+            const p = U30_PROVS[this.prov];
+            let url = (this.endpoint || p.url).trim();
+            const model = (this.model || p.model).trim();
+            const headers = { 'Content-Type': 'application/json' };
+            let body, pick;
+            if (p.fmt === 'anthropic') {
+              Object.assign(headers, {
+                'x-api-key': this.key,
+                'anthropic-version': '2023-06-01',
+                'anthropic-dangerous-direct-browser-access': 'true'
+              });
+              body = { model, max_tokens: 900, system, messages: [{ role: 'user', content: prompt }] };
+              pick = j => (j.content || []).map(c => c.text || '').join('');
+            } else if (p.fmt === 'gemini') {
+              url = url.replace('{model}', encodeURIComponent(model));
+              headers['x-goog-api-key'] = this.key;
+              body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] };
+              pick = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+            } else {
+              headers.Authorization = 'Bearer ' + this.key;
+              body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] };
+              pick = j => (((j.choices || [])[0] || {}).message || {}).content || '';
+            }
+            const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+            if (!res.ok) throw new Error(p.n + ' HTTP ' + res.status);
+            const data = await res.json();
+            return pick(data);
+          }
+          if (this.free.left <= 0 || this.free.offline) throw new Error(t('u30GameOver'));
+          const res = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: this.app, prompt })
+          });
+          const j = await res.json().catch(() => null);
+          if (j && typeof j.left === 'number') {
+            this.free.left = j.left;
+            this.render();
+          }
+          if (!res.ok) {
+            if (res.status === 429) { this.free.left = 0; this.render(); }
+            throw new Error((j && j.error) || ('HTTP ' + res.status));
+          }
+          return (j && j.text) || '';
+        }
+      };
+      window.U30AI = U30AI;
+
+      function buildLocalCadenceAdvice() {
+        const hoursEval = evaluateAllHours();
+        const top = [...hoursEval].sort((a, b) => b.score - a.score).slice(0, 2);
+        const slotA = top[0], slotB = top[1] || top[0];
+        const stretchedA = slotA.details.filter(d => d.status !== 'work').map(d => `${d.member.name} (${d.localStr})`);
+        if (state.lang === 'fr') {
+          return [
+            `📅 Rotation équitable suggérée (${state.meetingTitle || 'Sync'}) :`,
+            `• Semaines impaires : ${String(slotA.hour).padStart(2,'0')}:00 (${state.refTz}) — Score ${slotA.score}/100` + (stretchedA.length ? ` · Effort pour ${stretchedA.join(', ')}` : ' · Tous en horaires bureau'),
+            `• Semaines paires : ${String(slotB.hour).padStart(2,'0')}:00 (${state.refTz}) — Score ${slotB.score}/100 pour répartir le décalage.`,
+            ``,
+            `⚡ Conseils asynchrone :`,
+            `• Enregistrez un Loom/résumé de 3 min et partagez l'ordre du jour 24h avant.`,
+            ``,
+            `✉️ Invitation prête à copier :`,
+            `« Bonjour l'équipe ! Pour respecter tous les fuseaux, alternons ${state.meetingTitle || 'notre sync'} entre ${String(slotA.hour).padStart(2,'0')}:00 et ${String(slotB.hour).padStart(2,'0')}:00 (${state.refTz}). Ordre du jour asynchrone ouvert 24h avant ! »`
+          ].join('\n');
+        }
+        return [
+          `📅 Suggested Fair Rotation (${state.meetingTitle || 'Sync'}):`,
+          `• Odd weeks: ${String(slotA.hour).padStart(2,'0')}:00 (${state.refTz}) — Score ${slotA.score}/100` + (stretchedA.length ? ` · Stretch for ${stretchedA.join(', ')}` : ' · Everyone in work hours'),
+          `• Even weeks: ${String(slotB.hour).padStart(2,'0')}:00 (${state.refTz}) — Score ${slotB.score}/100 to balance timezone load.`,
+          ``,
+          `⚡ Async Handoff Tips:`,
+          `• Record a 3-min recap + post agenda 24h ahead so off-hours teammates can contribute async.`,
+          ``,
+          `✉️ Ready-to-send Invite:`,
+          `"Hi team! To keep things fair across timezones, let's alternate ${state.meetingTitle || 'our sync'} between ${String(slotA.hour).padStart(2,'0')}:00 and ${String(slotB.hour).padStart(2,'0')}:00 (${state.refTz}). Async notes open 24h prior!"`
+        ].join('\n');
+      }
+
+      document.getElementById('btnOpenByok').addEventListener('click', () => U30AI.openModal());
+      document.getElementById('u30ByokClose').addEventListener('click', () => U30AI.closeModal());
+      document.getElementById('u30CancelByok').addEventListener('click', () => U30AI.closeModal());
+      document.getElementById('u30ByokModal').addEventListener('click', (e) => {
+        if (e.target.id === 'u30ByokModal') U30AI.closeModal();
+      });
+      document.getElementById('u30SaveByok').addEventListener('click', () => {
+        U30AI.endpoint = document.getElementById('u30Endpoint').value.trim();
+        U30AI.model = document.getElementById('u30Model').value.trim();
+        U30AI.key = document.getElementById('u30ApiKey').value.trim();
+        U30AI.saveCfg();
+        U30AI.closeModal();
+        showToast(U30AI.key ? (state.lang === 'fr' ? 'Clé API enregistrée !' : 'API key saved!') : t('u30ClearKey'));
+      });
+      document.getElementById('u30ClearKey').addEventListener('click', () => {
+        document.getElementById('u30ApiKey').value = '';
+        U30AI.key = '';
+        U30AI.saveCfg();
+      });
+
+      document.getElementById('btnLocalAdvisor').addEventListener('click', () => {
+        const out = document.getElementById('advisorOutput');
+        out.textContent = buildLocalCadenceAdvice();
+        out.hidden = false;
+        document.getElementById('btnCopyAdvisor').hidden = false;
+      });
+
+      document.getElementById('btnAskAdvisor').addEventListener('click', async () => {
+        const btn = document.getElementById('btnAskAdvisor');
+        const out = document.getElementById('advisorOutput');
+        if (!U30AI.key && (U30AI.free.left <= 0 || U30AI.free.offline)) {
+          U30AI.openModal();
+          return;
+        }
+        btn.disabled = true;
+        out.hidden = false;
+        out.textContent = state.lang === 'fr' ? 'Analyse des fuseaux horaires en cours…' : 'Analyzing team timezones & fairness…';
+        try {
+          const hoursEval = evaluateAllHours();
+          const topSlots = [...hoursEval].sort((a, b) => b.score - a.score).slice(0, 3).map(s =>
+            `${String(s.hour).padStart(2,'0')}:00 ${state.refTz} (score ${s.score}/100): ` +
+            s.details.map(d => `${d.member.name} ${d.localStr} [${d.status}]`).join(', ')
+          );
+          const prompt = [
+            `Language: ${state.lang === 'fr' ? 'French' : 'English'}`,
+            `Meeting: ${state.meetingTitle} (${state.duration} min)`,
+            `Team: ${state.team.map(m => `${m.name} (${m.city}, ${m.tz}, work ${m.start}:00-${m.end}:00)`).join('; ')}`,
+            `Top overlap options:\n${topSlots.join('\n')}`,
+            `Propose the fairest recurring meeting cadence (or rotation), 2 async handoff tips, and a crisp 3-line Slack/email invite.`
+          ].join('\n');
+          const system = 'You are a global remote-team operations advisor. Be concise, practical, and return plain text with clear headings.';
+          const reply = await U30AI.ask(system, prompt);
+          out.textContent = reply.trim();
+          document.getElementById('btnCopyAdvisor').hidden = false;
+        } catch (err) {
+          out.textContent = (state.lang === 'fr' ? 'Erreur : ' : 'Error: ') + (err?.message || 'Request failed');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnCopyAdvisor').addEventListener('click', async () => {
+        const text = document.getElementById('advisorOutput').textContent;
+        try { await navigator.clipboard.writeText(text); } catch (_) {}
+        showToast(t('copiedToast'));
+      });
+
       populateDropdowns();
+      U30AI.init();
       render();
     })();
   </script>

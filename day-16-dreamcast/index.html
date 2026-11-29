@@ -70,9 +70,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 8, 22, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0E1638;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       padding: 10px 18px;
     }
     .challenge-bar-inner {
@@ -728,6 +727,117 @@
       transition: all 0.25s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* U30AI Free Lives Bar */
+    .lives-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 0 0 20px;
+      padding: 11px 16px;
+      background: rgba(14, 22, 56, 0.85);
+      border: 1px solid rgba(247, 201, 126, 0.35);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .lives-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .lives-hearts { display: flex; gap: 5px; align-items: center; }
+    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #FF6B6B; }
+    .u30-heart.lost rect { fill: rgba(255,255,255,0.14); }
+    .u30-heart.pop { animation: u30pop 0.65s ease-out; }
+    @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
+    .lives-count { font-weight: 800; font-size: 14px; color: #FFF8EE; font-variant-numeric: tabular-nums; }
+    .lives-msg { font-size: 13px; color: var(--text-muted); flex: 1; min-width: 180px; }
+    .lives-bar.over { border-color: rgba(253, 164, 175, 0.55); }
+    .lives-bar.over .lives-msg { color: #FECDD3; font-weight: 600; }
+    .lives-own { font-size: 13.5px; font-weight: 700; color: var(--mint); }
+
+    /* Provider Pills & 3-Step Guide in Modal */
+    .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .prov-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .prov-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .key-steps {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
+    .key-link { color: var(--gold); font-weight: 700; text-decoration: underline; }
+
+    /* Ambience & Night-Light */
+    .amb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .amb-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .amb-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .nightlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #04030A;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+    }
+    .nightlight-overlay.open { display: flex; }
+    .nightlight-moon {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF7DF, #F7C97E 60%, #9E7332);
+      box-shadow: 0 0 60px rgba(247, 201, 126, 0.28);
+      animation: breatheMoon 6s ease-in-out infinite alternate;
+    }
+    @keyframes breatheMoon { 0%{transform:scale(0.95);opacity:0.75} 100%{transform:scale(1.06);opacity:1} }
+    .nightlight-clock { font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 4rem); color: rgba(247, 201, 126, 0.72); letter-spacing: 0.04em; }
+    .nightlight-hint { font-size: 13px; color: rgba(191, 182, 214, 0.55); }
   </style>
 </head>
 <body>
@@ -759,9 +869,13 @@
         </p>
       </div>
       <div class="hero-actions">
-        <button class="btn btn-secondary" id="openByokBtn" type="button">✨ <span data-i18n="byokBtn">Optional BYOK AI</span></button>
+        <button class="btn btn-secondary" id="nightLightBtn" type="button">🌙 <span data-i18n="nightLightBtn">Night-Light</span></button>
+        <button class="btn btn-secondary" id="openByokBtn" type="button">✨ <span data-i18n="byokBtn">Connect AI</span></button>
       </div>
     </section>
+
+    <!-- U30AI Free Lives Bar -->
+    <div class="lives-bar" id="u30LivesBar"></div>
 
     <div class="studio-grid">
       <!-- Left: Story Builder -->
@@ -823,9 +937,24 @@
           </div>
         </div>
 
+        <div class="field-group">
+          <div class="field-label"><span data-i18n="voiceLabel">Narrator Voice</span></div>
+          <select id="voicePersonaSelect" class="select-input">
+            <option value="leda">🌙 Douceur Lunaire (Leda · Calm)</option>
+            <option value="puck">🧚 Lutin Joyeux (Puck · Playful)</option>
+            <option value="charon">🦉 Le Sage (Charon · Deep)</option>
+            <option value="enceladus">🌬️ Esprit du Vent (Enceladus · Whisper)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cozyDetailInput"><span data-i18n="cozyDetailLabel">Cozy Detail / Moral (Optional)</span></label>
+          <input id="cozyDetailInput" class="text-input" type="text" maxlength="80" placeholder="e.g. A blue plush bunny named Pip · Kindness" />
+        </div>
+
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="generateBtn">✨ <span data-i18n="weaveBtn">Weave Bedtime Story</span></button>
-          <button type="button" class="btn btn-secondary" id="aiGenerateBtn" title="Generate with BYOK AI">🤖 AI</button>
+          <button type="button" class="btn btn-secondary" id="aiGenerateBtn" title="Generate Original AI Story">🤖 <span data-i18n="aiGenBtn">AI Story</span></button>
         </div>
       </aside>
 
@@ -855,13 +984,20 @@
               <input type="range" id="speedSlider" class="range-slider" min="0.65" max="1.05" step="0.03" value="0.84" />
             </div>
 
-            <!-- Lullaby Chimes -->
+            <!-- Lullaby Chimes + Pink-Noise Ambience -->
             <div class="audio-box">
               <div class="audio-box-head">
-                <span data-i18n="lullabyLabel">Lullaby Chimes</span>
+                <span data-i18n="lullabyLabel">Lullaby &amp; Ambience</span>
                 <button type="button" class="toggle-pill" id="lullabyToggle">OFF</button>
               </div>
               <input type="range" id="lullabyVol" class="range-slider" min="0.05" max="0.6" step="0.05" value="0.25" />
+              <div class="amb-pills" id="ambPills">
+                <button type="button" class="amb-pill active" data-amb="chimes">✨ Chimes</button>
+                <button type="button" class="amb-pill" data-amb="rain">🌧 Rain</button>
+                <button type="button" class="amb-pill" data-amb="ocean">🌊 Ocean</button>
+                <button type="button" class="amb-pill" data-amb="wind">🍃 Wind</button>
+                <button type="button" class="amb-pill" data-amb="fire">🔥 Fire</button>
+              </div>
             </div>
 
             <!-- Sleep Fade-Out Timer -->
@@ -926,34 +1062,47 @@
     </section>
   </main>
 
-  <!-- BYOK AI Modal -->
+  <!-- Night-Light Bedtime Overlay -->
+  <div class="nightlight-overlay" id="nightLightOverlay" role="dialog" aria-label="Night-Light Mode">
+    <div class="nightlight-moon"></div>
+    <div class="nightlight-clock" id="nightLightClock">21:30</div>
+    <div class="nightlight-hint" id="nightLightTitle">DreamCast</div>
+    <div class="nightlight-hint" data-i18n="nightLightHint">Tap anywhere to wake screen</div>
+  </div>
+
+  <!-- Connect Your AI (BYOK) Modal -->
   <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokTitle">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="byokTitle" data-i18n="byokModalTitle">Bring Your Own AI Key (Optional)</h3>
+        <h3 id="byokTitle" data-i18n="byokModalTitle">Connect your AI</h3>
         <button type="button" class="icon-close" id="closeByokBtn" aria-label="Close">✕</button>
       </div>
       <div class="privacy-note" data-i18n="byokPrivacy">
         🔒 Your API key is stored only in your browser's localStorage and sent directly from your browser to the provider you choose.
       </div>
+      <div class="prov-pills" id="provPills">
+        <button type="button" class="prov-pill active" data-prov="gemini">Gemini</button>
+        <button type="button" class="prov-pill" data-prov="anthropic">Anthropic</button>
+        <button type="button" class="prov-pill" data-prov="openai">OpenAI</button>
+        <button type="button" class="prov-pill" data-prov="grok">Grok</button>
+        <button type="button" class="prov-pill" data-prov="custom">Custom</button>
+      </div>
+      <div class="key-steps" id="keyStepsBox"></div>
+      <div class="field-group" id="customEndpointGroup" style="display:none;">
+        <label class="field-label" for="aiEndpointInput" data-i18n="endpointLabel">API Endpoint URL</label>
+        <input id="aiEndpointInput" class="text-input" type="text" placeholder="https://api.example.com/v1/chat/completions" autocomplete="off" />
+      </div>
       <div class="field-group">
-        <label class="field-label" for="aiProvider" data-i18n="providerLabel">Provider</label>
-        <select id="aiProvider" class="select-input">
-          <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
-          <option value="anthropic">Anthropic (claude-3-5-haiku-latest)</option>
-        </select>
+        <label class="field-label" for="aiModelInput" data-i18n="modelLabel">Model</label>
+        <input id="aiModelInput" class="text-input" type="text" autocomplete="off" />
       </div>
       <div class="field-group">
         <label class="field-label" for="aiKeyInput" data-i18n="apiKeyLabel">API Key</label>
-        <input id="aiKeyInput" class="text-input" type="password" placeholder="sk-... / AIza... / sk-ant-..." autocomplete="off" />
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="aiExtraInput" data-i18n="extraDetailLabel">Optional Cozy Detail (e.g., favorite stuffed toy)</label>
-        <input id="aiExtraInput" class="text-input" type="text" placeholder="A blue plush bunny named Pip" />
+        <input id="aiKeyInput" class="text-input" type="password" placeholder="AIza... / sk-ant-... / sk-..." autocomplete="off" />
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
         <button type="button" class="btn btn-primary" id="saveAndGenAiBtn" data-i18n="saveGenAi">Save Key &amp; Generate AI Story</button>
+        <button type="button" class="btn btn-secondary" id="saveKeyOnlyBtn" data-i18n="saveKeyOnly">Save Key</button>
         <button type="button" class="btn btn-ghost" id="clearKeyBtn" data-i18n="clearKey">Clear Key</button>
       </div>
       <div class="ai-error" id="aiErrorMsg"></div>
@@ -974,7 +1123,12 @@
           downloadHtml: '⬇ Download HTML',
           badge: 'Cozy Night-Time Story Studio · 100% Local',
           heroSub: 'Weave a gentle, multi-chapter bedtime story or kids podcast in seconds. Plays offline with warm chimes, slow narration, and a sleep fade-out timer.',
-          byokBtn: 'Optional BYOK AI',
+          byokBtn: 'Connect AI',
+          nightLightBtn: 'Night-Light',
+          nightLightHint: 'Tap anywhere to wake screen',
+          voiceLabel: 'Narrator Voice',
+          cozyDetailLabel: 'Cozy Detail / Moral (Optional)',
+          aiGenBtn: 'AI Story',
           builderTitle: "Tonight's Episode",
           surprise: '🎲 Surprise',
           childNameLabel: "Child's Name",
@@ -1003,7 +1157,7 @@
           playingStatus: 'Reading softly… Chapter',
           pausedStatus: 'Paused — tap play to resume',
           voicePace: 'Voice Pace',
-          lullabyLabel: 'Lullaby Chimes',
+          lullabyLabel: 'Lullaby & Ambience',
           sleepTimer: 'Sleep Fade-Out',
           timerOff: 'Off',
           saveStory: 'Save Favorite',
@@ -1016,19 +1170,20 @@
           unfinishedTitle: "What's still unfinished",
           unfinishedIntro: 'DreamCast is a single-file prototype built in one day for The Unfinished 30. It works completely offline, but a few magical touches are still missing:',
           unfin1: 'Browser SpeechSynthesis voices vary wildly by OS (macOS & iOS sound warmest; some Linux browsers sound robotic). Real studio-grade neural voices would need a paid TTS API.',
-          unfin2: 'The offline story engine weaves modular scenes and dialogue, so after 10–15 nights you may recognize familiar story rhythms unless you plug in a BYOK AI key.',
-          unfin3: 'No real MP3 podcast export or background lock-screen audio session yet—keeping the screen dimmed works best for now.',
-          byokModalTitle: 'Bring Your Own AI Key (Optional)',
+          unfin2: 'The offline story engine weaves modular scenes and dialogue, so after 10–15 nights you may recognize familiar story rhythms unless you use the AI Story Generator.',
+          unfin3: 'No real MP3 podcast export or background lock-screen audio session yet—Night-Light mode works best for now.',
+          byokModalTitle: 'Connect your AI',
           byokPrivacy: "🔒 Your API key is stored only in your browser's localStorage and sent directly from your browser to the provider you choose.",
-          providerLabel: 'Provider',
+          endpointLabel: 'API Endpoint URL',
+          modelLabel: 'Model',
           apiKeyLabel: 'API Key',
-          extraDetailLabel: 'Optional Cozy Detail (e.g., favorite stuffed toy)',
           saveGenAi: 'Save Key & Generate AI Story',
+          saveKeyOnly: 'Save Key',
           clearKey: 'Clear Key',
           chapterLabel: 'Chapter',
           readMin: 'min listen',
           offlineBadge: 'Offline Story Engine',
-          aiBadge: 'BYOK AI Original',
+          aiBadge: 'AI Original Story',
           savedToast: 'Story saved to this device ⭐',
           keyCleared: 'API key removed from localStorage',
           timerDone: 'Sweet dreams — audio gently faded out 🌙',
@@ -1040,7 +1195,12 @@
           downloadHtml: '⬇ Télécharger HTML',
           badge: 'Studio d’histoires du soir · 100% Local',
           heroSub: 'Créez une douce histoire du soir ou un mini-podcast enfant en quelques secondes. Fonctionne hors-ligne avec carillons apaisants, narration lente et minuteur d’endormissement.',
-          byokBtn: 'IA BYOK (Optionnel)',
+          byokBtn: 'Connecter mon IA',
+          nightLightBtn: 'Veilleuse',
+          nightLightHint: 'Touchez l’écran pour le réveiller',
+          voiceLabel: 'Voix du conteur',
+          cozyDetailLabel: 'Détail doux / Morale (Optionnel)',
+          aiGenBtn: 'Histoire IA',
           builderTitle: 'L’épisode de ce soir',
           surprise: '🎲 Surprise',
           childNameLabel: 'Prénom de l’enfant',
@@ -1069,7 +1229,7 @@
           playingStatus: 'Lecture douce… Chapitre',
           pausedStatus: 'En pause — appuyez pour reprendre',
           voicePace: 'Rythme de la voix',
-          lullabyLabel: 'Carillons Berceuse',
+          lullabyLabel: 'Berceuse & Ambiance',
           sleepTimer: 'Extinction Douce',
           timerOff: 'Off',
           saveStory: 'Sauvegarder',
@@ -1082,14 +1242,15 @@
           unfinishedTitle: 'Ce qui reste inachevé',
           unfinishedIntro: 'DreamCast est un prototype mono-fichier réalisé en un jour pour The Unfinished 30. Tout marche hors-ligne, mais quelques touches magiques manquent encore :',
           unfin1: 'Les voix SpeechSynthesis du navigateur varient beaucoup selon l’OS (macOS et iOS sont plus chaleureux ; certains navigateurs Linux restent robotiques). De vraies voix neuronales demanderaient une API payante.',
-          unfin2: 'Le moteur hors-ligne assemble des scènes modulaires : après 10–15 soirs, vous reconnaîtrez certains rythmes narratifs sauf si vous ajoutez votre propre clé IA (BYOK).',
-          unfin3: 'Pas encore d’export MP3 ni de lecture écran verrouillé native : laisser l’écran tamisé reste la meilleure option.',
-          byokModalTitle: 'Votre propre clé IA (Optionnel)',
+          unfin2: 'Le moteur hors-ligne assemble des scènes modulaires : après 10–15 soirs, vous reconnaîtrez certains rythmes narratifs sauf si vous utilisez le générateur IA.',
+          unfin3: 'Pas encore d’export MP3 ni de lecture écran verrouillé native : le mode Veilleuse reste la meilleure option.',
+          byokModalTitle: 'Connecter votre IA',
           byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur choisi.',
-          providerLabel: 'Fournisseur',
+          endpointLabel: 'URL de l’API',
+          modelLabel: 'Modèle',
           apiKeyLabel: 'Clé API',
-          extraDetailLabel: 'Détail doux optionnel (ex : doudou préféré)',
           saveGenAi: 'Enregistrer & Générer avec l’IA',
+          saveKeyOnly: 'Enregistrer la clé',
           clearKey: 'Effacer la clé',
           chapterLabel: 'Chapitre',
           readMin: 'min d’écoute',
@@ -1519,13 +1680,17 @@
           return;
         }
 
+        const voicePersona = $('voicePersonaSelect') ? $('voicePersonaSelect').value : 'leda';
+        const personaPitch = { leda: 0.94, puck: 1.06, charon: 0.80, enceladus: 0.88 }[voicePersona] || 0.94;
+        const personaRateMul = { leda: 1.0, puck: 1.06, charon: 0.92, enceladus: 0.95 }[voicePersona] || 1.0;
+
         const ch = state.currentStory.chapters[idx];
         const text = `${ch.title}. ${ch.paragraphs.join(' ')}`;
         const utter = new SpeechSynthesisUtterance(text);
         const targetLang = state.currentStory.lang || state.lang;
         utter.lang = targetLang === 'fr' ? 'fr-FR' : 'en-US';
-        utter.rate = state.speechRate;
-        utter.pitch = 0.94;
+        utter.rate = Math.max(0.55, Math.min(1.15, state.speechRate * personaRateMul));
+        utter.pitch = personaPitch;
         const voice = pickVoice(targetLang);
         if (voice) utter.voice = voice;
 
@@ -1804,111 +1969,366 @@
         URL.revokeObjectURL(a.href);
       });
 
-      // ---------- BYOK AI Generation ----------
+      // ---------- Pink-Noise Ambience Engine (from Player.tsx) ----------
+      let ambMode = 'chimes';
+      let noiseSource = null;
+
+      function createPinkNoiseBuffer(ctx) {
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      }
+
+      function stopPinkNoise() {
+        if (noiseSource) { try { noiseSource.stop(); } catch (_) {} noiseSource = null; }
+      }
+
+      function startPinkNoise(mode) {
+        stopPinkNoise();
+        if (!audioCtx || !masterGain || mode === 'chimes') return;
+        const filter = audioCtx.createBiquadFilter();
+        if (mode === 'rain') { filter.type = 'lowpass'; filter.frequency.value = 820; }
+        else if (mode === 'ocean') { filter.type = 'lowpass'; filter.frequency.value = 320; }
+        else if (mode === 'wind') { filter.type = 'bandpass'; filter.frequency.value = 420; }
+        else if (mode === 'fire') { filter.type = 'highpass'; filter.frequency.value = 140; }
+        const nGain = audioCtx.createGain();
+        nGain.gain.value = 0.35;
+        noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = createPinkNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        noiseSource.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(masterGain);
+        noiseSource.start();
+      }
+
+      $('ambPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.amb-pill');
+        if (!pill) return;
+        ambMode = pill.dataset.amb;
+        $('ambPills').querySelectorAll('.amb-pill').forEach(p => p.classList.toggle('active', p === pill));
+        if (state.lullabyOn) {
+          if (ambMode === 'chimes') stopPinkNoise();
+          else startPinkNoise(ambMode);
+        }
+      });
+
+      // Hook into lullabyToggle to also manage pink noise
+      $('lullabyToggle').addEventListener('click', () => {
+        setTimeout(() => {
+          if (state.lullabyOn && ambMode !== 'chimes') startPinkNoise(ambMode);
+          else if (!state.lullabyOn) stopPinkNoise();
+        }, 20);
+      });
+
+      // ---------- Night-Light Bedtime Overlay ----------
+      let nlClockInterval = null;
+      function updateNlClock() {
+        const now = new Date();
+        $('nightLightClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (state.currentStory) $('nightLightTitle').textContent = state.currentStory.title;
+      }
+      $('nightLightBtn').addEventListener('click', () => {
+        updateNlClock();
+        $('nightLightOverlay').classList.add('open');
+        nlClockInterval = setInterval(updateNlClock, 10000);
+      });
+      $('nightLightOverlay').addEventListener('click', () => {
+        $('nightLightOverlay').classList.remove('open');
+        if (nlClockInterval) { clearInterval(nlClockInterval); nlClockInterval = null; }
+      });
+
+      // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
+      const U30_PROVS = {
+        gemini:    { name: 'Google Gemini', model: 'gemini-2.5-flash', url: 'https://aistudio.google.com/apikey', placeholder: 'AIza...' },
+        anthropic: { name: 'Anthropic Claude', model: 'claude-sonnet-4-20250514', url: 'https://console.anthropic.com/settings/keys', placeholder: 'sk-ant-...' },
+        openai:    { name: 'OpenAI', model: 'gpt-4o-mini', url: 'https://platform.openai.com/api-keys', placeholder: 'sk-...' },
+        grok:      { name: 'xAI Grok', model: 'grok-3-mini', url: 'https://console.x.ai/', placeholder: 'xai-...' },
+        custom:    { name: 'Custom OpenAI-Compatible', model: 'gpt-4o-mini', url: '', placeholder: 'sk-...' }
+      };
+
+      const U30AI = {
+        app: 'day-16-dreamcast',
+        left: 0,
+        total: 5,
+        offline: false,
+        prov: 'gemini',
+        model: 'gemini-2.5-flash',
+        endpoint: '',
+        key: '',
+
+        loadConfig() {
+          try {
+            const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
+            if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
+            this.model = cfg.model || U30_PROVS[this.prov].model;
+            this.endpoint = cfg.endpoint || '';
+            this.key = cfg.key || '';
+          } catch (_) {}
+        },
+
+        saveConfig() {
+          try {
+            localStorage.setItem(STORAGE_BYOK, JSON.stringify({
+              provider: this.prov,
+              model: this.model,
+              endpoint: this.endpoint,
+              key: this.key
+            }));
+          } catch (_) {}
+        },
+
+        async fetchLives() {
+          try {
+            const r = await fetch(`/api/ai?app=${encodeURIComponent(this.app)}`, { cache: 'no-store' });
+            if (!r.ok) { this.offline = true; this.left = 0; this.renderLives(); return; }
+            const j = await r.json();
+            if (typeof j.left === 'number') {
+              this.left = j.left;
+              this.total = j.total || 5;
+              this.offline = false;
+            }
+          } catch (_) {
+            this.offline = true;
+            this.left = 0;
+          }
+          this.renderLives();
+        },
+
+        heartSvg(full, pop) {
+          return `<svg class="u30-heart ${full ? 'full' : 'lost'}${pop ? ' pop' : ''}" viewBox="0 0 11 10" aria-hidden="true"><rect x="1" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="0" y="2" width="5" height="3"/><rect x="6" y="2" width="5" height="3"/><rect x="1" y="5" width="9" height="2"/><rect x="2" y="7" width="7" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg>`;
+        },
+
+        renderLives(popIdx = -1) {
+          const bar = $('u30LivesBar');
+          if (!bar) return;
+          const isFr = state.lang === 'fr';
+          this.loadConfig();
+
+          if (this.key) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">AI CREDITS</span>
+              <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
+              <span class="lives-msg">${U30_PROVS[this.prov].name} · ${this.model}</span>
+              <button type="button" class="btn btn-secondary" id="livesChangeKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
+            `;
+            $('livesChangeKeyBtn').addEventListener('click', openByokModal);
+            return;
+          }
+
+          const hearts = Array.from({ length: this.total }, (_, i) => this.heartSvg(i < this.left, i === popIdx)).join('');
+          if (this.left > 0) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">${isFr ? 'VIES GRATUITES IA' : 'FREE AI LIVES'}</span>
+              <div class="lives-hearts">${hearts}</div>
+              <span class="lives-count">${this.left}/${this.total}</span>
+              <span class="lives-msg">${isFr ? 'Générez des histoires IA originales gratuitement.' : 'Generate original AI bedtime stories for free.'}</span>
+              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
+          } else {
+            bar.className = 'lives-bar over';
+            bar.innerHTML = `
+              <span class="lives-lbl">GAME OVER</span>
+              <div class="lives-hearts">${hearts}</div>
+              <span class="lives-count">0/${this.total}</span>
+              <span class="lives-msg">${isFr ? 'Game over. Branchez votre propre clé pour continuer sans limite.' : 'Game over. Plug in your own key to keep playing, no limit.'}</span>
+              <button type="button" class="btn btn-primary" id="livesUseKeyBtn" style="padding:6px 14px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
+          }
+        },
+
+        async call(prompt) {
+          this.loadConfig();
+          if (this.key) {
+            const p = this.prov;
+            const m = this.model || U30_PROVS[p].model;
+            if (p === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.key },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error(j.error?.message || 'Gemini error');
+              return j.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('') || '';
+            }
+            if (p === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-api-key': this.key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({ model: m, max_tokens: 1600, messages: [{ role: 'user', content: prompt }] })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
+              return j.content?.map(c => c.text || '').join('') || '';
+            }
+            const url = p === 'grok'
+              ? 'https://api.x.ai/v1/chat/completions'
+              : (p === 'custom' && this.endpoint ? this.endpoint : 'https://api.openai.com/v1/chat/completions');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
+              body: JSON.stringify({ model: m, messages: [{ role: 'user', content: prompt }] })
+            });
+            const j = await r.json();
+            if (!r.ok) throw new Error(j.error?.message || 'AI error');
+            return j.choices?.[0]?.message?.content || '';
+          }
+
+          if (this.left <= 0) {
+            openByokModal();
+            throw new Error(state.lang === 'fr' ? 'Game over : ajoutez votre propre clé API.' : 'Game over: plug in your own API key.');
+          }
+
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: this.app, prompt })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (typeof j.left === 'number') {
+            const lostIdx = j.left;
+            this.left = j.left;
+            this.renderLives(lostIdx);
+          }
+          if (!r.ok) {
+            if (r.status === 429) { this.left = 0; this.renderLives(); openByokModal(); }
+            throw new Error(j.error || 'AI service unavailable');
+          }
+          return j.text || '';
+        }
+      };
+
       const byokModal = $('byokModal');
-      const aiProviderEl = $('aiProvider');
       const aiKeyInput = $('aiKeyInput');
-      const aiExtraInput = $('aiExtraInput');
+      const aiModelInput = $('aiModelInput');
+      const aiEndpointInput = $('aiEndpointInput');
       const aiErrorMsg = $('aiErrorMsg');
 
-      function loadByokConfig() {
-        try {
-          const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
-          if (cfg.provider) aiProviderEl.value = cfg.provider;
-          if (cfg.key) aiKeyInput.value = cfg.key;
-        } catch (_) {}
+      function renderModalProvider() {
+        const p = U30AI.prov;
+        const info = U30_PROVS[p];
+        const isFr = state.lang === 'fr';
+        $('provPills').querySelectorAll('.prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p));
+        $('customEndpointGroup').style.display = p === 'custom' ? 'grid' : 'none';
+        aiModelInput.value = U30AI.model || info.model;
+        aiKeyInput.placeholder = info.placeholder;
+        aiEndpointInput.value = U30AI.endpoint || '';
+        const linkHtml = info.url
+          ? `<a class="key-link" href="${info.url}" target="_blank" rel="noopener">${isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →'}</a>`
+          : (isFr ? 'Utilisez n’importe quel endpoint compatible OpenAI' : 'Use any OpenAI-compatible endpoint');
+        $('keyStepsBox').innerHTML = `
+          <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
+          <ol>
+            <li>${linkHtml}</li>
+            <li>${isFr ? 'Copiez et collez votre clé API ci-dessous.' : 'Copy and paste your API key below.'}</li>
+            <li>${isFr ? 'Enregistrez : elle reste dans votre navigateur (localStorage).' : 'Save: it stays in your browser localStorage only.'}</li>
+          </ol>
+        `;
       }
 
       function openByokModal() {
-        loadByokConfig();
+        U30AI.loadConfig();
+        aiKeyInput.value = U30AI.key;
         aiErrorMsg.textContent = '';
+        renderModalProvider();
         byokModal.classList.add('open');
       }
+
+      $('provPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.prov-pill');
+        if (!btn) return;
+        U30AI.prov = btn.dataset.prov;
+        U30AI.model = U30_PROVS[U30AI.prov].model;
+        renderModalProvider();
+      });
 
       $('openByokBtn').addEventListener('click', openByokModal);
       $('closeByokBtn').addEventListener('click', () => byokModal.classList.remove('open'));
       byokModal.addEventListener('click', (e) => { if (e.target === byokModal) byokModal.classList.remove('open'); });
 
+      $('saveKeyOnlyBtn').addEventListener('click', () => {
+        U30AI.model = aiModelInput.value.trim() || U30_PROVS[U30AI.prov].model;
+        U30AI.endpoint = aiEndpointInput.value.trim();
+        U30AI.key = aiKeyInput.value.trim();
+        U30AI.saveConfig();
+        U30AI.renderLives();
+        byokModal.classList.remove('open');
+        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
+      });
+
       $('clearKeyBtn').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_BYOK);
+        U30AI.key = '';
         aiKeyInput.value = '';
+        U30AI.renderLives();
         showToast(I18N[state.lang].keyCleared);
       });
 
       async function generateWithAi() {
-        const provider = aiProviderEl.value;
-        const key = aiKeyInput.value.trim();
-        if (!key) {
-          openByokModal();
-          aiErrorMsg.textContent = state.lang === 'fr' ? 'Ajoutez votre clé API d’abord.' : 'Please enter your API key first.';
-          return;
-        }
-        try { localStorage.setItem(STORAGE_BYOK, JSON.stringify({ provider, key })); } catch (_) {}
-
         const d = STORY_DATA[state.lang];
         const child = (state.name || 'Lina').trim();
-        const extra = aiExtraInput.value.trim();
+        const extra = ($('cozyDetailInput')?.value || '').trim();
+        const persona = $('voicePersonaSelect')?.value || 'leda';
         const langName = state.lang === 'fr' ? 'French' : 'English';
 
         const prompt = `Write a cozy, calming 4-chapter bedtime story in ${langName} for a child named ${child} (age ${state.age}).
 Companion: ${d.companions[state.companion].name}.
 Setting: ${d.settings[state.setting].name}.
 Theme: ${state.theme}.
-${extra ? 'Include this cozy detail: ' + extra : ''}
+Narrator style: ${persona}.
+${extra ? 'Include this cozy detail or moral: ' + extra : ''}
 Return ONLY valid JSON with this exact shape:
 {"title":"...","subtitle":"...","chapters":[{"title":"1. ...","paragraphs":["...","..."]},{"title":"2. ...","paragraphs":["...","..."]},{"title":"3. ...","paragraphs":["...","..."]},{"title":"4. ...","paragraphs":["...","..."]}]}`;
 
+        const btn = $('aiGenerateBtn');
+        const oldBtnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = '⏳…';
         aiErrorMsg.textContent = I18N[state.lang].generatingAi;
-        try {
-          let rawText = '';
-          if (provider === 'openai') {
-            const res = await fetch('https://api.openai.com/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-              body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                response_format: { type: 'json_object' },
-                messages: [{ role: 'user', content: prompt }]
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'OpenAI error');
-            rawText = data.choices[0].message.content;
-          } else if (provider === 'gemini') {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: 'application/json' }
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Gemini error');
-            rawText = data.candidates[0].content.parts[0].text;
-          } else {
-            const res = await fetch('https://api.anthropic.com/v1/messages', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': key,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              },
-              body: JSON.stringify({
-                model: 'claude-3-5-haiku-latest',
-                max_tokens: 1400,
-                messages: [{ role: 'user', content: prompt }]
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Anthropic error');
-            rawText = data.content[0].text;
-          }
 
-          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
-          if (!parsed.chapters || !parsed.chapters.length) throw new Error('Invalid story format');
+        try {
+          const rawText = await U30AI.call(prompt);
+          let parsed = null;
+          try {
+            const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+            parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
+          } catch (_) {}
+
+          if (!parsed || !parsed.chapters || !parsed.chapters.length) {
+            // Fallback: wrap plain-text AI response into 4 soothing chapters
+            const paras = rawText.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+            parsed = {
+              title: `${child} & ${d.companions[state.companion].short}`,
+              subtitle: d.settings[state.setting].name,
+              chapters: [0,1,2,3].map(i => ({
+                title: `${i + 1}. ${I18N[state.lang].chapterLabel} ${i + 1}`,
+                paragraphs: [paras[i] || paras[0] || rawText]
+              }))
+            };
+          }
 
           stopNarration();
           renderStory({
@@ -1925,18 +2345,25 @@ Return ONLY valid JSON with this exact shape:
             chapters: parsed.chapters
           });
           byokModal.classList.remove('open');
-          showToast('✨ AI Story ready!');
+          showToast('✨ ' + (state.lang === 'fr' ? 'Histoire IA prête !' : 'AI Story ready!'));
         } catch (err) {
           aiErrorMsg.textContent = 'Error: ' + (err.message || 'Could not reach AI provider');
+          showToast(err.message || 'AI error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = oldBtnHtml;
         }
       }
 
-      $('saveAndGenAiBtn').addEventListener('click', generateWithAi);
-      $('aiGenerateBtn').addEventListener('click', () => {
-        loadByokConfig();
-        if (aiKeyInput.value.trim()) generateWithAi();
-        else openByokModal();
+      $('saveAndGenAiBtn').addEventListener('click', () => {
+        U30AI.model = aiModelInput.value.trim() || U30_PROVS[U30AI.prov].model;
+        U30AI.endpoint = aiEndpointInput.value.trim();
+        U30AI.key = aiKeyInput.value.trim();
+        U30AI.saveConfig();
+        U30AI.renderLives();
+        generateWithAi();
       });
+      $('aiGenerateBtn').addEventListener('click', generateWithAi);
 
       // ---------- Builder Interactions ----------
       childNameInput.addEventListener('input', () => {
@@ -2013,6 +2440,7 @@ Return ONLY valid JSON with this exact shape:
           renderStory(state.currentStory);
         }
         renderSavedList();
+        U30AI.renderLives();
       }
 
       $('langToggle').addEventListener('click', () => {
@@ -2033,6 +2461,8 @@ Return ONLY valid JSON with this exact shape:
 
       // ---------- Init ----------
       initStars();
+      U30AI.loadConfig();
+      U30AI.fetchLives();
       applyLanguage();
     })();
   </script>

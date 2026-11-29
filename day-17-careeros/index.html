@@ -574,6 +574,82 @@
       transition: all 0.22s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* U30AI Free Lives Bar */
+    .lives-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 0 0 18px;
+      padding: 11px 16px;
+      background: #0E1638;
+      color: #F8FAFC;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 20px rgba(14, 22, 56, 0.14);
+    }
+    .lives-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+    }
+    .lives-hearts { display: flex; gap: 5px; align-items: center; }
+    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #FF6B6B; }
+    .u30-heart.lost rect { fill: rgba(255,255,255,0.18); }
+    .u30-heart.pop { animation: u30pop 0.65s ease-out; }
+    @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
+    .lives-count { font-weight: 800; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
+    .lives-msg { font-size: 13px; color: #CBD5E1; flex: 1; min-width: 180px; }
+    .lives-bar.over { border: 2px solid #FB7185; }
+    .lives-bar.over .lives-msg { color: #FECDD3; font-weight: 600; }
+    .lives-own { font-size: 13.5px; font-weight: 700; color: #6EE7B7; }
+
+    /* Provider Pills & 3-Step Guide */
+    .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .prov-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .prov-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .key-steps {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
+    .key-link { color: var(--accent); font-weight: 700; text-decoration: underline; }
+    .ai-prep-box {
+      margin-top: 12px;
+      background: #F6F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .ai-prep-box.show { display: block; }
   </style>
 </head>
 <body>
@@ -611,6 +687,9 @@
         <button type="button" class="btn btn-secondary" id="resetDemoBtn" data-i18n="resetDemo">↺ Demo</button>
       </div>
     </section>
+
+    <!-- U30AI Free Lives Bar -->
+    <div class="lives-bar" id="u30LivesBar"></div>
 
     <!-- Quick Stats Bar -->
     <section class="stats-grid">
@@ -659,7 +738,10 @@
           <h2 style="font-family:var(--font-display); font-size:1.3rem;" data-i18n="outreachTitle">Outreach &amp; Follow-Up Generator</h2>
           <p style="font-size:13.5px; color:var(--ink-muted);" data-i18n="outreachSub">Pick a role from your board to draft a clean message in 1 click—or connect your own AI key for a bespoke pitch.</p>
         </div>
-        <button type="button" class="btn btn-soft" id="openByokBtn">✨ <span data-i18n="byokAiPitch">BYOK AI Pitch</span></button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="runAiQuickBtn">✨ <span data-i18n="aiQuickBtn">AI Outreach + 3 Prep Qs</span></button>
+          <button type="button" class="btn btn-soft" id="openByokBtn">🔑 <span data-i18n="byokAiPitch">Connect AI</span></button>
+        </div>
       </div>
 
       <div class="studio-grid">
@@ -674,6 +756,7 @@
               <button type="button" class="tpl-tab active" data-tpl="cold" data-i18n="tplCold">Cold DM</button>
               <button type="button" class="tpl-tab" data-tpl="thankyou" data-i18n="tplThankYou">Post-Interview</button>
               <button type="button" class="tpl-tab" data-tpl="nudge" data-i18n="tplNudge">Gentle Nudge</button>
+              <button type="button" class="tpl-tab" data-tpl="negotiate" data-i18n="tplNegotiate">Negotiate</button>
             </div>
           </div>
           <div class="field">
@@ -698,6 +781,7 @@
             </div>
             <span id="aiStatusHint" style="font-size:12px; color:var(--ink-muted);"></span>
           </div>
+          <div id="aiPrepBox" class="ai-prep-box"></div>
         </div>
       </div>
     </section>
@@ -781,9 +865,12 @@
 
         <!-- Per-role Interview Prep Checklist (shown when editing) -->
         <div class="checklist-box" id="checklistSection" style="display:none;">
-          <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:13.5px;" data-i18n="prepTitle">Interview Prep Checklist</strong>
-            <span id="prepProgressText" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">0/4</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn btn-soft btn-sm" id="aiRolePrepBtn">✨ <span data-i18n="aiRolePrepBtn">AI Prep Qs</span></button>
+              <span id="prepProgressText" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">0/4</span>
+            </div>
           </div>
           <div class="progress-track"><div class="progress-fill" id="prepProgressFill" style="width:0%;"></div></div>
           <div id="checklistItems"></div>
@@ -804,30 +891,39 @@
     </div>
   </div>
 
-  <!-- BYOK AI Modal -->
+  <!-- Connect Your AI (BYOK) Modal -->
   <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true">
-    <div class="modal" style="max-width:480px;">
+    <div class="modal" style="max-width:500px;">
       <div class="modal-head">
-        <h3 data-i18n="byokModalTitle">BYOK AI Tailored Pitch</h3>
+        <h3 data-i18n="byokModalTitle">Connect your AI</h3>
         <button type="button" class="close-btn" id="closeByokModal">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--mint); background:var(--mint-soft); padding:10px 12px; border-radius:10px; margin-bottom:14px;" data-i18n="byokPrivacy">
         🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.
       </p>
+      <div class="prov-pills" id="provPills">
+        <button type="button" class="prov-pill active" data-prov="gemini">Gemini</button>
+        <button type="button" class="prov-pill" data-prov="anthropic">Anthropic</button>
+        <button type="button" class="prov-pill" data-prov="openai">OpenAI</button>
+        <button type="button" class="prov-pill" data-prov="grok">Grok</button>
+        <button type="button" class="prov-pill" data-prov="custom">Custom</button>
+      </div>
+      <div class="key-steps" id="keyStepsBox"></div>
+      <div class="field" id="customEndpointGroup" style="display:none;">
+        <label for="aiEndpointInput" data-i18n="endpointLabel">API Endpoint URL</label>
+        <input id="aiEndpointInput" class="input" type="text" placeholder="https://api.example.com/v1/chat/completions" />
+      </div>
       <div class="field">
-        <label for="aiProvider">Provider</label>
-        <select id="aiProvider" class="select">
-          <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
-          <option value="anthropic">Anthropic (claude-3-5-haiku-latest)</option>
-        </select>
+        <label for="aiModelInput" data-i18n="modelLabel">Model</label>
+        <input id="aiModelInput" class="input" type="text" />
       </div>
       <div class="field">
         <label for="aiKeyInput">API Key</label>
-        <input id="aiKeyInput" class="input" type="password" placeholder="sk-... / AIza... / sk-ant-..." />
+        <input id="aiKeyInput" class="input" type="password" placeholder="AIza... / sk-ant-... / sk-..." />
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" class="btn btn-primary" id="runAiPitchBtn" data-i18n="genAiPitch">Generate Tailored Pitch</button>
+        <button type="button" class="btn btn-primary" id="runAiPitchBtn" data-i18n="genAiPitch">Save Key &amp; Generate AI Pitch</button>
+        <button type="button" class="btn btn-secondary" id="saveKeyOnlyBtn" data-i18n="saveKeyOnly">Save Key</button>
         <button type="button" class="btn btn-secondary" id="clearAiKeyBtn" data-i18n="clearKey">Clear Key</button>
       </div>
       <div id="aiErrBox" style="color:var(--red); font-size:12.5px; margin-top:10px;"></div>
@@ -882,6 +978,13 @@
           generatedDraftLabel: 'Ready-to-Send Draft',
           copyDraft: 'Copy Message',
           resetTemplate: 'Reset Template',
+          byokAiPitch: 'Connect AI',
+          aiQuickBtn: 'AI Outreach + 3 Prep Qs',
+          aiRolePrepBtn: 'AI Prep Qs',
+          tplNegotiate: 'Negotiate',
+          endpointLabel: 'API Endpoint URL',
+          modelLabel: 'Model',
+          saveKeyOnly: 'Save Key',
           unfinishedTitle: "What's still unfinished",
           unfinishedIntro: 'CareerOS is a day-17 single-file prototype. It stores everything cleanly in your browser, with a few real limitations to keep in mind:',
           unfin1: 'No email/calendar sync or browser push reminders—follow-up badges only alert you when you open the page.',
@@ -900,9 +1003,9 @@
           deleteRole: 'Delete',
           cancel: 'Cancel',
           saveRole: 'Save Opportunity',
-          byokModalTitle: 'BYOK AI Tailored Pitch',
+          byokModalTitle: 'Connect your AI',
           byokPrivacy: '🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.',
-          genAiPitch: 'Generate Tailored Pitch',
+          genAiPitch: 'Save Key & Generate AI Pitch',
           clearKey: 'Clear Key',
           stage_wishlist: 'Wishlist',
           stage_applied: 'Applied',
@@ -933,13 +1036,19 @@
           filterFreelance: 'Freelance',
           boardHint: 'Cliquez une carte pour la checklist d’entretien · Utilisez ← / → pour déplacer',
           outreachTitle: 'Générateur de Messages & Relances',
-          outreachSub: 'Choisissez une opportunité du tableau pour rédiger un message en 1 clic — ou branchez votre clé IA.',
-          byokAiPitch: 'Pitch IA (BYOK)',
+          outreachSub: 'Choisissez une opportunité du tableau pour rédiger un message en 1 clic — ou utilisez l’IA intégrée.',
+          byokAiPitch: 'Connecter mon IA',
+          aiQuickBtn: 'Message IA + 3 Questions',
+          aiRolePrepBtn: 'Questions IA',
           selectOppLabel: 'Opportunité',
           templateTypeLabel: 'Modèle',
           tplCold: 'DM d’approche',
           tplThankYou: 'Merci post-entretien',
           tplNudge: 'Relance douce',
+          tplNegotiate: 'Négociation',
+          endpointLabel: 'URL de l’API',
+          modelLabel: 'Modèle',
+          saveKeyOnly: 'Enregistrer la clé',
           yourNameLabel: 'Votre prénom',
           yourAngleLabel: 'Votre preuve / super-pouvoir en 1 ligne',
           generatedDraftLabel: 'Message prêt à envoyer',
@@ -963,9 +1072,9 @@
           deleteRole: 'Supprimer',
           cancel: 'Annuler',
           saveRole: 'Enregistrer',
-          byokModalTitle: 'Pitch Sur-Mesure via IA (BYOK)',
+          byokModalTitle: 'Connecter votre IA',
           byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur.',
-          genAiPitch: 'Générer le pitch IA',
+          genAiPitch: 'Enregistrer & Générer avec l’IA',
           clearKey: 'Effacer la clé',
           stage_wishlist: 'À explorer',
           stage_applied: 'Postulé',
@@ -1314,6 +1423,8 @@
             text = `Hi ${contact},\n\nI’ve been following ${item.company}’s work closely and saw the ${item.role} opening. Over the past few years I’ve ${angle}.\n\nI put together two quick ideas relevant to what your team is building—would you be open to a brief 15-minute chat next week?\n\nWarmly,\n${me}`;
           } else if (tpl === 'thankyou') {
             text = `Hi ${contact},\n\nThank you for the thoughtful conversation about the ${item.role} role at ${item.company}. Hearing how your team approaches the roadmap made me even more excited about the challenge.\n\nGiven my background—where I’ve ${angle}—I’d love to help accelerate those next milestones. Looking forward to next steps!\n\nBest,\n${me}`;
+          } else if (tpl === 'negotiate') {
+            text = `Hi ${contact},\n\nThank you so much for the ${item.role} offer at ${item.company}—I’m genuinely excited about joining the team.\n\nBased on my scope of impact (${angle}) and market benchmarks for this level, I’d love to explore adjusting the ${item.type === 'freelance' ? 'day rate' : 'base compensation'} closer to [Target]. Is there flexibility there so we can sign right away?\n\nWarmly,\n${me}`;
           } else {
             text = `Hi ${contact},\n\nHope your week is going smoothly! Just floating a quick, gentle note to check in on the ${item.role} process at ${item.company}.\n\nStill very enthusiastic about the team and happy to share any extra examples if helpful. No rush at all.\n\nBest,\n${me}`;
           }
@@ -1322,12 +1433,15 @@
             text = `Bonjour ${contact},\n\nJe suis de près ce que construit ${item.company} et j’ai vu votre besoin autour du poste ${item.role}. Ces dernières années, j’ai ${angle}.\n\nJ’aurais plaisir à vous partager deux idées concrètes liées à vos enjeux actuels — seriez-vous disponible pour un rapide échange de 15 minutes la semaine prochaine ?\n\nBien cordialement,\n${me}`;
           } else if (tpl === 'thankyou') {
             text = `Bonjour ${contact},\n\nUn grand merci pour notre échange autour du poste ${item.role} chez ${item.company}. Découvrir vos priorités produit m’a donné encore plus envie de contribuer à la suite.\n\nAvec mon parcours (${angle}), je suis convaincu de pouvoir apporter de la valeur rapidement. Au plaisir de la suite !\n\nBien à vous,\n${me}`;
+          } else if (tpl === 'negotiate') {
+            text = `Bonjour ${contact},\n\nUn grand merci pour l’offre autour du poste ${item.role} chez ${item.company} — je suis vraiment enthousiaste à l’idée de rejoindre l’équipe.\n\nCompte tenu de mon expérience (${angle}) et des standards du marché sur ce périmètre, serait-il possible d’ajuster la rémunération vers [Cible] afin que nous puissions finaliser dès cette semaine ?\n\nBien cordialement,\n${me}`;
           } else {
             text = `Bonjour ${contact},\n\nJ’espère que votre semaine se passe bien ! Je me permets une petite relance toute simple concernant le processus ${item.role} chez ${item.company}.\n\nJe reste très enthousiaste à l’idée d’échanger avec l’équipe et disponible si vous avez besoin d’éléments complémentaires.\n\nBelle journée,\n${me}`;
           }
         }
         $('outreachOutput').value = text;
         $('aiStatusHint').textContent = '';
+        $('aiPrepBox').classList.remove('show');
       }
 
       // ---------- Add / Edit Modal + Checklist ----------
@@ -1438,78 +1552,295 @@
         renderAll();
       });
 
-      // ---------- BYOK AI Pitch ----------
+      // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
+      const U30_PROVS = {
+        gemini:    { name: 'Google Gemini', model: 'gemini-2.5-flash', url: 'https://aistudio.google.com/apikey', placeholder: 'AIza...' },
+        anthropic: { name: 'Anthropic Claude', model: 'claude-sonnet-4-20250514', url: 'https://console.anthropic.com/settings/keys', placeholder: 'sk-ant-...' },
+        openai:    { name: 'OpenAI', model: 'gpt-4o-mini', url: 'https://platform.openai.com/api-keys', placeholder: 'sk-...' },
+        grok:      { name: 'xAI Grok', model: 'grok-3-mini', url: 'https://console.x.ai/', placeholder: 'xai-...' },
+        custom:    { name: 'Custom OpenAI-Compatible', model: 'gpt-4o-mini', url: '', placeholder: 'sk-...' }
+      };
+
+      const U30AI = {
+        app: 'day-17-careeros',
+        left: 0,
+        total: 5,
+        offline: false,
+        prov: 'gemini',
+        model: 'gemini-2.5-flash',
+        endpoint: '',
+        key: '',
+
+        loadConfig() {
+          try {
+            const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
+            if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
+            this.model = cfg.model || U30_PROVS[this.prov].model;
+            this.endpoint = cfg.endpoint || '';
+            this.key = cfg.key || '';
+          } catch (_) {}
+        },
+
+        saveConfig() {
+          try {
+            localStorage.setItem(STORAGE_BYOK, JSON.stringify({
+              provider: this.prov,
+              model: this.model,
+              endpoint: this.endpoint,
+              key: this.key
+            }));
+          } catch (_) {}
+        },
+
+        async fetchLives() {
+          try {
+            const r = await fetch(`/api/ai?app=${encodeURIComponent(this.app)}`, { cache: 'no-store' });
+            if (!r.ok) { this.offline = true; this.left = 0; this.renderLives(); return; }
+            const j = await r.json();
+            if (typeof j.left === 'number') {
+              this.left = j.left;
+              this.total = j.total || 5;
+              this.offline = false;
+            }
+          } catch (_) {
+            this.offline = true;
+            this.left = 0;
+          }
+          this.renderLives();
+        },
+
+        heartSvg(full, pop) {
+          return `<svg class="u30-heart ${full ? 'full' : 'lost'}${pop ? ' pop' : ''}" viewBox="0 0 11 10" aria-hidden="true"><rect x="1" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="0" y="2" width="5" height="3"/><rect x="6" y="2" width="5" height="3"/><rect x="1" y="5" width="9" height="2"/><rect x="2" y="7" width="7" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg>`;
+        },
+
+        renderLives(popIdx = -1) {
+          const bar = $('u30LivesBar');
+          if (!bar) return;
+          const isFr = state.lang === 'fr';
+          this.loadConfig();
+
+          if (this.key) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">AI CREDITS</span>
+              <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
+              <span class="lives-msg">${U30_PROVS[this.prov].name} · ${this.model}</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="livesChangeKeyBtn">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
+            `;
+            $('livesChangeKeyBtn').addEventListener('click', openByokModal);
+            return;
+          }
+
+          const hearts = Array.from({ length: this.total }, (_, i) => this.heartSvg(i < this.left, i === popIdx)).join('');
+          if (this.left > 0) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">${isFr ? 'VIES GRATUITES IA' : 'FREE AI LIVES'}</span>
+              <div class="lives-hearts">${hearts}</div>
+              <span class="lives-count">${this.left}/${this.total}</span>
+              <span class="lives-msg">${isFr ? 'Messages sur-mesure & questions d’entretien IA.' : 'Tailored outreach & interview prep questions via AI.'}</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
+          } else {
+            bar.className = 'lives-bar over';
+            bar.innerHTML = `
+              <span class="lives-lbl">GAME OVER</span>
+              <div class="lives-hearts">${hearts}</div>
+              <span class="lives-count">0/${this.total}</span>
+              <span class="lives-msg">${isFr ? 'Game over. Branchez votre propre clé pour continuer sans limite.' : 'Game over. Plug in your own key to keep playing, no limit.'}</span>
+              <button type="button" class="btn btn-primary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
+          }
+        },
+
+        async call(prompt) {
+          this.loadConfig();
+          if (this.key) {
+            const p = this.prov;
+            const m = this.model || U30_PROVS[p].model;
+            if (p === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.key },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error(j.error?.message || 'Gemini error');
+              return j.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('') || '';
+            }
+            if (p === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-api-key': this.key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({ model: m, max_tokens: 900, messages: [{ role: 'user', content: prompt }] })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
+              return j.content?.map(c => c.text || '').join('') || '';
+            }
+            const url = p === 'grok'
+              ? 'https://api.x.ai/v1/chat/completions'
+              : (p === 'custom' && this.endpoint ? this.endpoint : 'https://api.openai.com/v1/chat/completions');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
+              body: JSON.stringify({ model: m, messages: [{ role: 'user', content: prompt }] })
+            });
+            const j = await r.json();
+            if (!r.ok) throw new Error(j.error?.message || 'AI error');
+            return j.choices?.[0]?.message?.content || '';
+          }
+
+          if (this.left <= 0) {
+            openByokModal();
+            throw new Error(state.lang === 'fr' ? 'Game over : ajoutez votre propre clé API.' : 'Game over: plug in your own API key.');
+          }
+
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: this.app, prompt })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (typeof j.left === 'number') {
+            const lostIdx = j.left;
+            this.left = j.left;
+            this.renderLives(lostIdx);
+          }
+          if (!r.ok) {
+            if (r.status === 429) { this.left = 0; this.renderLives(); openByokModal(); }
+            throw new Error(j.error || 'AI service unavailable');
+          }
+          return j.text || '';
+        }
+      };
+
+      function renderModalProvider() {
+        const p = U30AI.prov;
+        const info = U30_PROVS[p];
+        const isFr = state.lang === 'fr';
+        $('provPills').querySelectorAll('.prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p));
+        $('customEndpointGroup').style.display = p === 'custom' ? 'grid' : 'none';
+        $('aiModelInput').value = U30AI.model || info.model;
+        $('aiKeyInput').placeholder = info.placeholder;
+        $('aiEndpointInput').value = U30AI.endpoint || '';
+        const linkHtml = info.url
+          ? `<a class="key-link" href="${info.url}" target="_blank" rel="noopener">${isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →'}</a>`
+          : (isFr ? 'Utilisez n’importe quel endpoint compatible OpenAI' : 'Use any OpenAI-compatible endpoint');
+        $('keyStepsBox').innerHTML = `
+          <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
+          <ol>
+            <li>${linkHtml}</li>
+            <li>${isFr ? 'Copiez et collez votre clé API ci-dessous.' : 'Copy and paste your API key below.'}</li>
+            <li>${isFr ? 'Enregistrez : elle reste dans votre navigateur (localStorage).' : 'Save: it stays in your browser localStorage only.'}</li>
+          </ol>
+        `;
+      }
+
       function openByokModal() {
-        try {
-          const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
-          if (cfg.provider) $('aiProvider').value = cfg.provider;
-          if (cfg.key) $('aiKeyInput').value = cfg.key;
-        } catch (_) {}
+        U30AI.loadConfig();
+        $('aiKeyInput').value = U30AI.key;
         $('aiErrBox').textContent = '';
+        renderModalProvider();
         $('byokModal').classList.add('open');
       }
+
+      $('provPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.prov-pill');
+        if (!btn) return;
+        U30AI.prov = btn.dataset.prov;
+        U30AI.model = U30_PROVS[U30AI.prov].model;
+        renderModalProvider();
+      });
 
       $('openByokBtn').addEventListener('click', openByokModal);
       $('closeByokModal').addEventListener('click', () => $('byokModal').classList.remove('open'));
       $('byokModal').addEventListener('click', (e) => { if (e.target === $('byokModal')) $('byokModal').classList.remove('open'); });
-      $('clearAiKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_BYOK);
-        $('aiKeyInput').value = '';
-        showToast('API key cleared');
+
+      $('saveKeyOnlyBtn').addEventListener('click', () => {
+        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
+        U30AI.endpoint = $('aiEndpointInput').value.trim();
+        U30AI.key = $('aiKeyInput').value.trim();
+        U30AI.saveConfig();
+        U30AI.renderLives();
+        $('byokModal').classList.remove('open');
+        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
       });
 
-      $('runAiPitchBtn').addEventListener('click', async () => {
-        const provider = $('aiProvider').value;
-        const key = $('aiKeyInput').value.trim();
-        if (!key) { $('aiErrBox').textContent = 'Enter an API key first.'; return; }
-        try { localStorage.setItem(STORAGE_BYOK, JSON.stringify({ provider, key })); } catch (_) {}
+      $('clearAiKeyBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_BYOK);
+        U30AI.key = '';
+        $('aiKeyInput').value = '';
+        U30AI.renderLives();
+        showToast(state.lang === 'fr' ? 'Clé API supprimée' : 'API key cleared');
+      });
 
+      async function runAiOutreachAndPrep() {
         const item = state.items.find(i => i.id === $('outreachRoleSelect').value) || state.items[0];
         if (!item) return;
         const langName = state.lang === 'fr' ? 'French' : 'English';
-        const prompt = `Write a concise, warm, high-craft ${state.selectedTpl} outreach message in ${langName} (max 110 words) from ${$('senderNameInput').value || 'Salah'} to ${item.contact || 'Hiring Team'} at ${item.company} regarding the ${item.role} (${item.type}) opportunity. Sender proof point: ${$('senderAngleInput').value}. Extra context: ${item.notes || 'none'}. No hype or buzzwords.`;
+        const prompt = `In ${langName}:
+1) Write a concise, human, non-cringe ${state.selectedTpl} outreach message (max 100 words) from ${$('senderNameInput').value || 'Salah'} to ${item.contact || 'Hiring Team'} at ${item.company} for the ${item.role} (${item.type}) role. Proof point: ${$('senderAngleInput').value}. Context: ${item.notes || 'none'}.
+2) Then add a clear separator "---INTERVIEW PREP---" followed by 3 sharp, role-specific interview prep questions to expect for ${item.role} at ${item.company}.`;
 
-        $('aiErrBox').textContent = 'Generating…';
+        const btn = $('runAiQuickBtn');
+        const oldHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = '⏳…';
+        $('aiErrBox').textContent = state.lang === 'fr' ? 'Génération…' : 'Generating…';
+
         try {
-          let reply = '';
-          if (provider === 'openai') {
-            const res = await fetch('https://api.openai.com/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-              body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'OpenAI error');
-            reply = data.choices[0].message.content;
-          } else if (provider === 'gemini') {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Gemini error');
-            reply = data.candidates[0].content.parts[0].text;
-          } else {
-            const res = await fetch('https://api.anthropic.com/v1/messages', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': key,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              },
-              body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 450, messages: [{ role: 'user', content: prompt }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Anthropic error');
-            reply = data.content[0].text;
+          const reply = await U30AI.call(prompt);
+          const parts = reply.split(/---INTERVIEW PREP---/i);
+          $('outreachOutput').value = (parts[0] || reply).trim();
+          if (parts[1] && parts[1].trim()) {
+            $('aiPrepBox').textContent = (state.lang === 'fr' ? '🎯 3 Questions d’entretien ciblées :\n' : '🎯 3 Tailored Interview Prep Questions:\n') + parts[1].trim();
+            $('aiPrepBox').classList.add('show');
           }
-          $('outreachOutput').value = reply.trim();
-          $('aiStatusHint').textContent = '✨ Tailored via BYOK AI';
+          $('aiStatusHint').textContent = '✨ ' + (state.lang === 'fr' ? 'Généré via IA' : 'Generated via AI');
           $('byokModal').classList.remove('open');
         } catch (err) {
           $('aiErrBox').textContent = 'Error: ' + err.message;
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = oldHtml;
+        }
+      }
+
+      $('runAiQuickBtn').addEventListener('click', runAiOutreachAndPrep);
+      $('runAiPitchBtn').addEventListener('click', () => {
+        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
+        U30AI.endpoint = $('aiEndpointInput').value.trim();
+        U30AI.key = $('aiKeyInput').value.trim();
+        U30AI.saveConfig();
+        U30AI.renderLives();
+        runAiOutreachAndPrep();
+      });
+
+      $('aiRolePrepBtn').addEventListener('click', async () => {
+        const company = $('fCompany').value.trim() || 'this company';
+        const role = $('fRole').value.trim() || 'this role';
+        const langName = state.lang === 'fr' ? 'French' : 'English';
+        const btn = $('aiRolePrepBtn');
+        btn.disabled = true;
+        try {
+          const reply = await U30AI.call(`In ${langName}, give 3 concise, high-signal interview prep questions (1 line each, bulleted) for a ${role} candidate at ${company}. Notes: ${$('fNotes').value || 'none'}.`);
+          const lines = reply.split('\n').map(l => l.replace(/^[-*•\d.)\s]+/, '').trim()).filter(Boolean).slice(0, 3);
+          lines.forEach(q => state.tempChecklist.push({ text: '🎯 ' + q, done: false }));
+          renderChecklistUI();
+          showToast(state.lang === 'fr' ? '3 questions ajoutées à la checklist !' : '3 AI prep questions added!');
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
         }
       });
 
@@ -1627,9 +1958,12 @@
         renderStats();
         renderBoard();
         populateOutreachSelect();
+        U30AI.renderLives();
       }
 
       state.items = loadItems();
+      U30AI.loadConfig();
+      U30AI.fetchLives();
       applyLanguage();
     })();
   </script>

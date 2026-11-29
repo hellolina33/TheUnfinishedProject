@@ -734,6 +734,102 @@
       .tab-pane { padding: 15px; }
       .lp-body { padding: 18px 14px; }
     }
+
+    /* U30AI Free Lives Bar & BYOK Modal */
+    .u30-lives-wrap {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .u30-lives {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      background: #14192E;
+      color: #FAF6EE;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 #FF5C35;
+    }
+    .u30-lv-lbl {
+      font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFB08F;
+    }
+    .u30-hearts { display: flex; gap: 5px; align-items: center; }
+    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #FF5C35; }
+    .u30-heart.lost rect { fill: #4A4640; }
+    .u30-lv-msg { font-size: 12px; color: #D7DDF0; }
+    .u30-lv-btn {
+      background: #FF5C35;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .u30-lv-btn:hover { background: #FF7552; }
+    .u30-own-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #3FD0A0;
+      font-weight: 700;
+    }
+    .ai-post-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #14192E;
+      color: #F4F6FC;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .ai-post-box.visible { display: block; }
+    .ai-post-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFB08F;
+      margin-bottom: 6px;
+    }
+    .u30-steps {
+      background: #F4F1EA;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .u30-steps ol { padding-left: 18px; }
+    .u30-key-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .u30-key-links a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0E1638;
+      background: #FFFFFF;
+      border: 1px solid #D9D5CA;
+      border-radius: 999px;
+      padding: 3px 9px;
+      text-decoration: none;
+    }
+    .u30-key-links a:hover { border-color: #FF5C35; color: #FF5C35; }
   </style>
 </head>
 <body>
@@ -761,10 +857,15 @@
         <p class="lead" data-i18n="lead">Turn a rough project idea into a ready-to-paste landing page blueprint, a 14-day multi-channel launch calendar, and a ship-ready checklist in seconds.</p>
       </div>
       <div class="header-actions">
-        <button id="aiModalBtn" class="btn" type="button" data-i18n="byokBtn">✨ BYOK AI Polish</button>
+        <button id="runAiBtnTop" class="btn btn-dark" type="button" data-i18n="byokBtn">✨ AI Polish Copy & Post</button>
+        <button id="aiModalBtn" class="btn" type="button" data-i18n="connectAiBtn">Connect your AI</button>
         <button id="exportMdBtn" class="btn btn-primary" type="button" data-i18n="exportMd">Export Launch Kit (.md)</button>
       </div>
     </section>
+
+    <div class="u30-lives-wrap">
+      <div id="u30LivesBar" class="u30-lives"></div>
+    </div>
 
     <section class="workspace">
       <!-- Left Brief Form -->
@@ -839,6 +940,7 @@
             </div>
             <div id="lpPreviewBody" class="lp-body"></div>
           </div>
+          <div id="aiPostBox" class="ai-post-box" aria-live="polite"></div>
         </div>
 
         <!-- Tab 2: 14-Day Launch Calendar -->
@@ -885,18 +987,42 @@
     </section>
   </main>
 
-  <!-- BYOK AI Polish Modal -->
+  <!-- Connect your AI (BYOK) Modal -->
   <div id="aiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="modal">
-      <h3 id="aiModalTitle" data-i18n="modalTitle">BYOK AI Copy Polish</h3>
-      <p data-i18n="modalDesc">Optional: bring your own API key to rewrite the Landing Page Blueprint headline, value props, and FAQ with sharper positioning. Your key stays strictly in browser localStorage.</p>
+      <h3 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h3>
+      <div class="u30-steps">
+        <ol>
+          <li data-i18n="byokStep1">Pick a provider below and grab a free/personal API key:</li>
+          <li data-i18n="byokStep2">Paste your key below and click Save Key (stored only in your browser's localStorage).</li>
+          <li data-i18n="byokStep3">Enjoy unlimited AI copy & launch post polishing directly from your browser.</li>
+        </ol>
+        <div class="u30-key-links">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini Key ↗</a>
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Key ↗</a>
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Key ↗</a>
+          <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI) Key ↗</a>
+        </div>
+      </div>
       <div class="field">
         <label for="aiProvider" data-i18n="lblProvider">Provider</label>
         <select id="aiProvider">
-          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+          <option value="gemini">Gemini (gemini-2.5-flash)</option>
+          <option value="anthropic">Anthropic (claude-sonnet-4-20250514)</option>
           <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="anthropic">Anthropic (claude-3-5-haiku-latest)</option>
+          <option value="grok">Grok (grok-3-mini)</option>
+          <option value="custom">Custom (OpenAI-compatible)</option>
         </select>
+      </div>
+      <div id="u30CustomFields" style="display:none;">
+        <div class="field">
+          <label for="u30CustomUrl" data-i18n="byokCustomUrl">Custom Endpoint URL</label>
+          <input id="u30CustomUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
+        </div>
+        <div class="field">
+          <label for="u30CustomModel" data-i18n="byokCustomModel">Model ID</label>
+          <input id="u30CustomModel" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
+        </div>
       </div>
       <div class="field">
         <label for="aiKeyInput" data-i18n="lblApiKey">API Key (stored locally only)</label>
@@ -905,7 +1031,8 @@
       <div class="modal-actions">
         <button id="clearKeyBtn" class="btn btn-sm" type="button" data-i18n="clearKey">Clear Key</button>
         <button id="closeModalBtn" class="btn btn-sm" type="button" data-i18n="closeBtn">Close</button>
-        <button id="runAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="runPolish">Polish Blueprint with AI</button>
+        <button id="saveKeyBtn" class="btn btn-sm btn-dark" type="button" data-i18n="saveKey">Save Key</button>
+        <button id="runAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="runPolish">Polish Copy & Post</button>
       </div>
     </div>
   </div>
@@ -972,7 +1099,8 @@
           badge: 'One-Click SaaS & Side-Project Launchpad',
           title: 'AutoLaunch',
           lead: 'Turn a rough project idea into a ready-to-paste landing page blueprint, a 14-day multi-channel launch calendar, and a ship-ready checklist in seconds.',
-          byokBtn: '✨ BYOK AI Polish',
+          byokBtn: '✨ AI Polish Copy & Post',
+          connectAiBtn: 'Connect your AI',
           exportMd: 'Export Launch Kit (.md)',
           presetsKicker: 'Try a realistic preset',
           briefKicker: 'Project Brief',
@@ -1000,24 +1128,36 @@
           copyDraft: 'Copy Draft',
           unfinishedTitle: "What's unfinished",
           u1: 'Offline generation relies on structured copywriting templates rather than real competitor research or live keyword data — always tweak the drafts so they sound like your own voice.',
-          u2: 'Direct browser calls to OpenAI / Anthropic / Gemini in BYOK mode depend on provider CORS policies (Gemini and OpenAI work reliably from browser; Anthropic requires their direct-browser header).',
+          u2: 'Direct browser calls to OpenAI / Anthropic / Gemini / Grok in BYOK mode depend on provider CORS policies (Anthropic requires their direct-browser header).',
           u3: 'No direct social scheduling, OG image canvas exporter, or Stripe checkout generator yet.',
-          modalTitle: 'BYOK AI Copy Polish',
-          modalDesc: 'Optional: bring your own API key to rewrite the Landing Page Blueprint headline, value props, and FAQ with sharper positioning. Your key stays strictly in browser localStorage.',
+          modalTitle: 'Connect your AI',
+          byokStep1: 'Pick a provider below and grab a free/personal API key:',
+          byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
+          byokStep3: 'Enjoy unlimited AI copy & launch post polishing directly from your browser.',
+          byokCustomUrl: 'Custom Endpoint URL',
+          byokCustomModel: 'Model ID',
           lblProvider: 'Provider',
           lblApiKey: 'API Key (stored locally only)',
           clearKey: 'Clear Key',
           closeBtn: 'Close',
-          runPolish: 'Polish Blueprint with AI',
+          saveKey: 'Save Key',
+          runPolish: 'Polish Copy & Post',
           polishing: 'Polishing...',
+          livesLbl: 'Free lives',
+          livesLeft: '{n}/{m} left',
+          livesOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          livesOwn: '∞ Your own key, no limit',
+          livesBtn: 'Use my own key',
+          aiPostTitle: '✨ AI-Polished Copy & Day-1 Launch Post',
           toastHtmlCopied: 'Landing Page HTML copied!',
           toastMdCopied: 'Copywriting copied!',
           toastDraftCopied: 'Post draft copied!',
           toastExported: 'Launch Kit Markdown downloaded!',
           toastReset: 'Progress & brief reset.',
-          toastAiOk: 'Landing blueprint polished with AI!',
+          toastAiOk: 'Copy & Day-1 Launch Post polished with AI!',
           toastAiErr: 'AI call failed. Check key/CORS or continue offline.',
-          toastNoKey: 'Please enter an API key first.',
+          toastNoKey: 'Free lives over or offline. Connect your own AI key to continue.',
+          toastKeySaved: 'API key saved locally!',
           toastKeyCleared: 'API key removed from localStorage.',
           toastHtmlDown: 'Standalone HTML downloaded!',
           shippedSuffix: 'shipped'
@@ -1027,7 +1167,8 @@
           badge: 'Rampe de lancement SaaS & Side-Project',
           title: 'AutoLaunch',
           lead: 'Transformez une idée de projet en plan de landing page prêt à coller, calendrier de lancement sur 14 jours et checklist pré-décollage en quelques secondes.',
-          byokBtn: '✨ Polish IA (BYOK)',
+          byokBtn: '✨ Polish IA Copy & Post',
+          connectAiBtn: 'Connecter votre IA',
           exportMd: 'Exporter le Kit (.md)',
           presetsKicker: 'Tester un exemple réaliste',
           briefKicker: 'Brief du projet',
@@ -1055,24 +1196,36 @@
           copyDraft: 'Copier brouillon',
           unfinishedTitle: 'Ce qui reste inachevé',
           u1: 'La génération hors-ligne repose sur des frameworks éditoriaux structurés et non sur une étude concurrentielle en direct — ajustez toujours les brouillons à votre voix.',
-          u2: 'Les appels navigateur directs en mode BYOK dépendent des règles CORS des fournisseurs (Gemini et OpenAI fonctionnent bien ; Anthropic requiert son en-tête navigateur).',
+          u2: 'Les appels navigateur directs en mode BYOK dépendent des règles CORS des fournisseurs (Anthropic requiert son en-tête navigateur).',
           u3: 'Pas encore de planification sociale automatique, de générateur d’image OG ni de lien Stripe intégré.',
-          modalTitle: 'Polish Copywriting IA (BYOK)',
-          modalDesc: 'Optionnel : utilisez votre propre clé API pour affiner le titre, les bénéfices et la FAQ de la landing page. Votre clé reste uniquement dans localStorage.',
+          modalTitle: 'Connecter votre IA',
+          byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
+          byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
+          byokStep3: 'Profitez d’appels IA illimités directement depuis votre navigateur.',
+          byokCustomUrl: 'URL de l’endpoint personnalisé',
+          byokCustomModel: 'ID du modèle',
           lblProvider: 'Fournisseur',
           lblApiKey: 'Clé API (stockée localement uniquement)',
           clearKey: 'Effacer clé',
           closeBtn: 'Fermer',
-          runPolish: 'Améliorer avec l’IA',
+          saveKey: 'Enregistrer la clé',
+          runPolish: 'Améliorer Copy & Post',
           polishing: 'Amélioration...',
+          livesLbl: 'Vies gratuites',
+          livesLeft: '{n}/{m} restantes',
+          livesOver: 'Game over. Branchez votre propre clé pour continuer, sans limite.',
+          livesOwn: '∞ Votre propre clé, sans limite',
+          livesBtn: 'Utiliser ma clé',
+          aiPostTitle: '✨ Copywriting & Post Jour 1 affinés par IA',
           toastHtmlCopied: 'HTML de la landing page copié !',
           toastMdCopied: 'Copywriting copié !',
           toastDraftCopied: 'Brouillon copié !',
           toastExported: 'Kit de lancement (.md) téléchargé !',
           toastReset: 'Progression et brief réinitialisés.',
-          toastAiOk: 'Blueprint affiné par l’IA !',
+          toastAiOk: 'Copywriting et Post Jour 1 affinés par l’IA !',
           toastAiErr: 'Appel IA échoué. Vérifiez la clé/CORS ou restez hors-ligne.',
-          toastNoKey: 'Veuillez saisir une clé API.',
+          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre propre clé IA.',
+          toastKeySaved: 'Clé API enregistrée localement !',
           toastKeyCleared: 'Clé API supprimée de localStorage.',
           toastHtmlDown: 'HTML autonome téléchargé !',
           shippedSuffix: 'prêt'
@@ -1648,78 +1801,240 @@
         return lines.join('\n');
       }
 
-      // BYOK AI Polish Call
-      async function runByokPolish() {
-        const provider = els.aiProvider.value;
-        const apiKey = els.aiKeyInput.value.trim();
-        if (!apiKey) {
-          showToast(t('toastNoKey'));
-          return;
+      // =========================================================================
+      // U30AI — Free Lives + BYOK System (app: "day-20-autolaunch")
+      // =========================================================================
+      const U30AI = (() => {
+        const APP_SLUG = 'day-20-autolaunch';
+        const STORE_KEY = 'u30_byok_config_v1';
+        const PROVIDERS = {
+          gemini: { model: 'gemini-2.5-flash' },
+          anthropic: { model: 'claude-sonnet-4-20250514' },
+          openai: { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
+          grok: { model: 'grok-3-mini', url: 'https://api.x.ai/v1/chat/completions' },
+          custom: { model: '', url: '' }
+        };
+
+        let left = 5;
+        let total = 5;
+        let serverOffline = false;
+
+        const barEl = document.getElementById('u30LivesBar');
+        const customFieldsEl = document.getElementById('u30CustomFields');
+        const customUrlEl = document.getElementById('u30CustomUrl');
+        const customModelEl = document.getElementById('u30CustomModel');
+
+        function loadConfig() {
+          try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; }
         }
-        try {
-          localStorage.setItem(AI_KEY_STORAGE, JSON.stringify({ provider, apiKey }));
-        } catch (_) {}
+        function saveConfig(cfg) {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function hasOwnKey() {
+          const cfg = loadConfig();
+          return Boolean(cfg.key && cfg.key.trim());
+        }
 
+        function heartSvg(full) {
+          return `<svg class="u30-heart ${full ? 'full' : 'lost'}" viewBox="0 0 9 8" aria-hidden="true">` +
+            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
+            '<rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>' +
+            '<rect x="0" y="2" width="9" height="2"/>' +
+            '<rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/>' +
+            '<rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/>' +
+            '</svg>';
+        }
+
+        function renderLives() {
+          if (!barEl) return;
+          if (hasOwnKey()) {
+            barEl.innerHTML = `<span class="u30-own-pill">${t('livesOwn')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else if (serverOffline || left <= 0) {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(false);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesOver')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(i < left);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesLeft').replace('{n}', left).replace('{m}', total)}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          }
+          const btn = document.getElementById('u30OpenByok');
+          if (btn) btn.addEventListener('click', openModal);
+        }
+
+        function openModal() {
+          const cfg = loadConfig();
+          els.aiProvider.value = cfg.provider || 'gemini';
+          els.aiKeyInput.value = cfg.key || '';
+          customUrlEl.value = cfg.customUrl || '';
+          customModelEl.value = cfg.customModel || '';
+          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
+          els.aiModal.classList.add('open');
+        }
+
+        els.aiProvider.addEventListener('change', () => {
+          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
+        });
+
+        async function fetchLives() {
+          try {
+            const res = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`);
+            if (!res.ok) { serverOffline = true; left = 0; renderLives(); return; }
+            const j = await res.json();
+            left = typeof j.left === 'number' ? j.left : 0;
+            total = typeof j.total === 'number' ? j.total : 5;
+            serverOffline = false;
+          } catch (e) {
+            serverOffline = true;
+            left = 0;
+          }
+          renderLives();
+        }
+
+        async function ask(prompt, systemPrompt) {
+          const cfg = loadConfig();
+          if (cfg.key && cfg.key.trim()) {
+            const prov = cfg.provider || 'gemini';
+            const key = cfg.key.trim();
+            if (prov === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { maxOutputTokens: 1100, temperature: 0.7 }
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Gemini error (' + r.status + ')');
+              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || '').join('');
+            }
+            if (prov === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-api-key': key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                  model: PROVIDERS.anthropic.model,
+                  max_tokens: 1100,
+                  system: systemPrompt,
+                  messages: [{ role: 'user', content: prompt }]
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Anthropic error (' + r.status + ')');
+              return (j.content || []).map((c) => c.text || '').join('');
+            }
+            const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
+            const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
+            if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+              body: JSON.stringify({
+                model,
+                messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
+                max_tokens: 1100,
+                temperature: 0.7
+              })
+            });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j) throw new Error('Provider error (' + r.status + ')');
+            return (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+
+          if (serverOffline || left <= 0) {
+            return null;
+          }
+
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: APP_SLUG, prompt })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (typeof j.left === 'number') left = j.left;
+          if (typeof j.total === 'number') total = j.total;
+          if (r.status === 503 || r.status === 429) {
+            if (r.status === 503) serverOffline = true;
+            renderLives();
+            return null;
+          }
+          renderLives();
+          if (!r.ok) throw new Error(j.error || 'AI error');
+          return j.text || '';
+        }
+
+        fetchLives();
+        return { ask, renderLives, openModal, saveConfig, loadConfig, hasOwnKey };
+      })();
+
+      // AI Copy & Launch Post Polisher
+      async function runAiPolish() {
+        const topBtn = document.getElementById('runAiBtnTop');
+        const aiPostBox = document.getElementById('aiPostBox');
         els.runAiBtn.disabled = true;
+        if (topBtn) topBtn.disabled = true;
         els.runAiBtn.textContent = t('polishing');
+        if (topBtn) topBtn.textContent = t('polishing');
 
-        const prompt = `You are a sharp indie SaaS copywriter. Return ONLY valid JSON (no markdown fences) in ${lang === 'fr' ? 'French' : 'English'} with keys: badge, headline, subhead, cta, trust, props (array of 3 objects with title, desc), faqs (array of 3 objects with q, a), bottomTitle, bottomSub.
+        const sys = 'You are a pragmatic indie-SaaS launch strategist. Rewrite and sharpen the user\'s landing page hero headline, subheadline, 3 value props, and Day-1 launch post in the requested language (en or fr). Zero hype, concrete benefits.';
+        const prompt = `Language: ${lang === 'fr' ? 'fr' : 'en'}.
 Project Name: ${state.brief.name}
 Pitch: ${state.brief.pitch}
 Audience: ${state.brief.audience}
 Pricing: ${state.brief.pricing}
-Tone: ${state.brief.tone}`;
+Tone: ${state.brief.tone}
+
+Return ONLY valid JSON (no markdown fences) with keys:
+headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punchy Day-1 launch post ready for LinkedIn/X).`;
 
         try {
-          let rawText = '';
-          if (provider === 'gemini') {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Gemini error');
-            rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          } else if (provider === 'openai') {
-            const res = await fetch('https://api.openai.com/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-              body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                messages: [{ role: 'user', content: prompt }],
-                temperature: 0.7
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'OpenAI error');
-            rawText = data.choices?.[0]?.message?.content || '';
-          } else {
-            const res = await fetch('https://api.anthropic.com/v1/messages', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': apiKey,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              },
-              body: JSON.stringify({
-                model: 'claude-3-5-haiku-latest',
-                max_tokens: 900,
-                messages: [{ role: 'user', content: prompt }]
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Anthropic error');
-            rawText = data.content?.[0]?.text || '';
+          const rawText = await U30AI.ask(prompt, sys);
+          if (rawText === null) {
+            showToast(t('toastNoKey'));
+            U30AI.openModal();
+            return;
           }
-
           const cleaned = rawText.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(cleaned);
-          if (!parsed.headline || !Array.isArray(parsed.props)) throw new Error('Invalid JSON shape');
-          state.aiOverride = parsed;
-          saveState();
-          renderAll();
+          let parsed = null;
+          try {
+            parsed = JSON.parse(cleaned);
+          } catch (_) {
+            const m = cleaned.match(/\{[\s\S]*\}/);
+            if (m) parsed = JSON.parse(m[0]);
+          }
+          if (parsed && parsed.headline && Array.isArray(parsed.props)) {
+            state.aiOverride = {
+              ...buildBlueprint(),
+              headline: parsed.headline,
+              subhead: parsed.subhead || buildBlueprint().subhead,
+              cta: parsed.cta || buildBlueprint().cta,
+              trust: parsed.trust || buildBlueprint().trust,
+              props: parsed.props.slice(0, 3)
+            };
+            saveState();
+            renderAll();
+            if (parsed.day1Post && aiPostBox) {
+              aiPostBox.classList.add('visible');
+              aiPostBox.innerHTML = `<div class="ai-post-kicker">${t('aiPostTitle')}</div>` + esc(parsed.day1Post);
+            }
+          } else if (aiPostBox) {
+            aiPostBox.classList.add('visible');
+            aiPostBox.innerHTML = `<div class="ai-post-kicker">${t('aiPostTitle')}</div>` + esc(rawText);
+          }
           els.aiModal.classList.remove('open');
           showToast(t('toastAiOk'));
         } catch (err) {
@@ -1727,7 +2042,9 @@ Tone: ${state.brief.tone}`;
           showToast(t('toastAiErr'));
         } finally {
           els.runAiBtn.disabled = false;
+          if (topBtn) topBtn.disabled = false;
           els.runAiBtn.textContent = t('runPolish');
+          if (topBtn) topBtn.textContent = t('byokBtn');
         }
       }
 
@@ -1845,26 +2162,31 @@ Tone: ${state.brief.tone}`;
       });
 
       // Modal events
-      els.aiModalBtn.addEventListener('click', () => {
-        try {
-          const saved = JSON.parse(localStorage.getItem(AI_KEY_STORAGE) || 'null');
-          if (saved) {
-            els.aiProvider.value = saved.provider || 'gemini';
-            els.aiKeyInput.value = saved.apiKey || '';
-          }
-        } catch (_) {}
-        els.aiModal.classList.add('open');
-      });
+      els.aiModalBtn.addEventListener('click', () => U30AI.openModal());
       els.closeModalBtn.addEventListener('click', () => els.aiModal.classList.remove('open'));
       els.aiModal.addEventListener('click', (e) => {
         if (e.target === els.aiModal) els.aiModal.classList.remove('open');
       });
+      document.getElementById('saveKeyBtn').addEventListener('click', () => {
+        U30AI.saveConfig({
+          provider: els.aiProvider.value,
+          key: els.aiKeyInput.value.trim(),
+          customUrl: document.getElementById('u30CustomUrl').value.trim(),
+          customModel: document.getElementById('u30CustomModel').value.trim()
+        });
+        U30AI.renderLives();
+        els.aiModal.classList.remove('open');
+        showToast(t('toastKeySaved'));
+      });
       els.clearKeyBtn.addEventListener('click', () => {
-        try { localStorage.removeItem(AI_KEY_STORAGE); } catch (_) {}
         els.aiKeyInput.value = '';
+        U30AI.saveConfig({ provider: els.aiProvider.value, key: '' });
+        U30AI.renderLives();
         showToast(t('toastKeyCleared'));
       });
-      els.runAiBtn.addEventListener('click', runByokPolish);
+      els.runAiBtn.addEventListener('click', runAiPolish);
+      const runAiBtnTop = document.getElementById('runAiBtnTop');
+      if (runAiBtnTop) runAiBtnTop.addEventListener('click', runAiPolish);
 
       // Top bar: EN/FR & Download HTML
       els.langToggle.addEventListener('click', () => {
@@ -1874,6 +2196,7 @@ Tone: ${state.brief.tone}`;
           state.aiOverride = null;
         }
         applyI18n();
+        U30AI.renderLives();
       });
 
       els.downloadHtmlBtn.addEventListener('click', () => {

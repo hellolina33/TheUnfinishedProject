@@ -473,16 +473,16 @@ Try Day 29 here: https://the-unfinished-30.vercel.app/day-29-infinite-webtoon/ (
 
 ---
 
-## Day 30 · Foutez-vous la Paix (Sun 20 Dec)
+## Day 30 · Le Guide Inversé du Burn-Out (Sun 20 Dec)
 
 ### Post
 Day 30 of 30. We made it.
 
 For the past month, I opened the drawer on 30 unfinished prototypes I'd built over the years — tools for work, focus, family, audio, travel and sanity — and handed them over for free.
 
-For the final day, I wanted to end with the most personal one: an interactive digital edition of my book, **Foutez-vous la Paix** (in French and English).
+For the final day, I wanted to end with the most personal one: the interactive edition of my book, **Le Guide Inversé du Burn-Out** (*Foutez-vous la Paix* in French).
 
-Six short chapters on the noise of constant performance, the trap of unfinished things, and learning when "good enough" is enough — with reading themes, a personal quote notebook, 60-second breathing pauses, and shareable quote cards.
+No positive-thinking clichés. Just the 8 mechanisms your "Inner Team" uses to burn you out (the Hyper-Ambitious Hamster, the Corporate Poodle, the Elephant in the Open Space), interactive self-checks, the Survivor Arsenal, quote cards, and an AI Inner-Team Decoder (free tries included, or plug your own key).
 
 Thank you to everyone who tested a tool, left a comment, or rebuilt one for their team. Now I'm taking my own advice for the holidays.
 
@@ -493,4 +493,4 @@ Which of the 30 prototypes was the most useful — or the most surprising — to
 #TheUnfinished30
 
 ### First comment
-Read Day 30 here: https://the-unfinished-30.vercel.app/day-30-foutez-vous-la-paix/ — and all 30 prototypes remain free and downloadable here: https://the-unfinished-30.vercel.app. Happy holidays!
+Read Day 30 here: https://the-unfinished-30.vercel.app/day-30-guide-inverse/ — and all 30 prototypes remain free and downloadable here: https://the-unfinished-30.vercel.app. Happy holidays!

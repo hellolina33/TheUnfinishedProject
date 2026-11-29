@@ -529,6 +529,20 @@
       display: grid;
       gap: 6px;
     }
+
+    /* Mood Tuner & Keyboard Shortcuts */
+    .vibe-tuner { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+    .vibe-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vibe-input { flex: 1; min-width: 210px; background: rgba(0,0,0,0.32); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--text); font-size: 13px; font-family: inherit; }
+    .vibe-input:focus { outline: none; border-color: var(--amber); }
+    .vibe-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .vibe-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .vibe-chip:hover { color: var(--text); border-color: var(--amber); }
+    .narrator-line { font-family: var(--mono); font-size: 11.5px; color: #FFD79A; background: rgba(247, 178, 80, 0.08); border: 1px solid rgba(247, 178, 80, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .kbd-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .kbd-hint kbd { background: rgba(255,255,255,0.08); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 10px; color: var(--text); }
+    .pomo-sync { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 10px; cursor: pointer; user-select: none; }
+    .pomo-sync input { accent-color: var(--amber); }
   </style>
 </head>
 <body>
@@ -598,6 +612,25 @@
           <span class="mixer-val" id="masterVolVal">72%</span>
         </div>
       </div>
+
+      <div class="vibe-tuner">
+        <div class="vibe-row">
+          <input type="text" id="vibePromptInput" class="vibe-input" placeholder="Describe a mood (e.g. rainy midnight lofi, deep space focus, ocean zen)..." />
+          <button type="button" class="btn btn-amber" id="tuneVibeBtn" data-i18n="tuneVibe">✦ Tune Mood</button>
+        </div>
+        <div class="vibe-chips">
+          <button type="button" class="vibe-chip" data-vibe="rainy midnight lofi">🌧 Rainy Midnight Lo-Fi</button>
+          <button type="button" class="vibe-chip" data-vibe="deep space focus">🛸 Deep Space Focus</button>
+          <button type="button" class="vibe-chip" data-vibe="solar pulse energy">⚡ Solar Pulse</button>
+          <button type="button" class="vibe-chip" data-vibe="zen ocean chimes">🌊 Zen Ocean</button>
+        </div>
+        <div class="narrator-line" id="narratorLine">VIBE-FM DJ · Ready on 92.4 MHz — press Space to tune in.</div>
+        <div class="kbd-hint">
+          <span><kbd>Space</kbd> <span data-i18n="kbdPlay">Play/Pause</span></span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> <span data-i18n="kbdChan">Channels</span></span>
+          <span><kbd>M</kbd> <span data-i18n="kbdMute">Mute</span></span>
+        </div>
+      </div>
     </section>
 
     <!-- Lower Modules -->
@@ -652,6 +685,10 @@
           <button type="button" class="btn btn-amber" id="pomoStartBtn" data-i18n="pomoStart">Start Session</button>
           <button type="button" class="btn" id="pomoResetBtn" data-i18n="pomoReset">Reset</button>
         </div>
+        <label class="pomo-sync">
+          <input type="checkbox" id="pomoSyncChk" checked />
+          <span data-i18n="pomoSync">Auto-tune radio when focus session starts</span>
+        </label>
       </div>
     </section>
 
@@ -738,7 +775,12 @@
           unfinishedTitle: "What's unfinished",
           u1: 'All 4 stations are synthesized live using lightweight Web Audio oscillators and noise buffers — they are meditative loops rather than full human-produced studio tracks.',
           u2: 'Mobile browsers may pause Web Audio when the screen locks or the tab is backgrounded due to OS power-saving policies.',
-          u3: 'No audio recording/export of your custom mix yet, and the Pomodoro session counter resets if you clear browser localStorage.'
+          u3: 'No audio recording/export of your custom mix yet, and the Pomodoro session counter resets if you clear browser localStorage.',
+          tuneVibe: '✦ Tune Mood',
+          kbdPlay: 'Play/Pause',
+          kbdChan: 'Channels',
+          kbdMute: 'Mute',
+          pomoSync: 'Auto-tune radio when focus session starts'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
@@ -768,7 +810,12 @@
           unfinishedTitle: 'Ce qui reste inachevé',
           u1: 'Les 4 stations sont synthétisées en direct via des oscillateurs et filtres Web Audio — ce sont des boucles méditatives plutôt que des morceaux studio complets.',
           u2: 'Les navigateurs mobiles peuvent mettre en pause Web Audio lorsque l’écran se verrouille à cause des politiques d’économie d’énergie.',
-          u3: 'Pas encore d’export audio de votre mix personnalisé, et le compteur de sessions Pomodoro dépend du localStorage du navigateur.'
+          u3: 'Pas encore d’export audio de votre mix personnalisé, et le compteur de sessions Pomodoro dépend du localStorage du navigateur.',
+          tuneVibe: '✦ Régler l’ambiance',
+          kbdPlay: 'Lecture/Pause',
+          kbdChan: 'Stations',
+          kbdMute: 'Muet',
+          pomoSync: 'Allumer la radio au démarrage du minuteur'
         }
       };
 
@@ -1513,6 +1560,75 @@
         a.download = 'day-27-vibe-fm.html';
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      });
+
+      /* ================= OFFLINE MOOD TUNER & KEYBOARD SHORTCUTS ================= */
+      function applyMoodText(raw) {
+        const q = (raw || '').toLowerCase();
+        let idx = 0, vinyl = 22, rain = 15, bass = 40;
+        if (q.includes('lofi') || q.includes('lo-fi') || q.includes('jazz') || q.includes('midnight') || q.includes('cafe')) {
+          idx = 2; vinyl = 48; rain = 35; bass = 52;
+        } else if (q.includes('zen') || q.includes('ocean') || q.includes('chime') || q.includes('calm') || q.includes('sleep')) {
+          idx = 3; vinyl = 8; rain = 55; bass = 28;
+        } else if (q.includes('pulse') || q.includes('solar') || q.includes('energy') || q.includes('fast') || q.includes('work')) {
+          idx = 1; vinyl = 12; rain = 5; bass = 68;
+        } else {
+          idx = 0; vinyl = 20; rain = q.includes('rain') || q.includes('pluie') ? 60 : 18; bass = 45;
+        }
+        prefs.vinyl = vinyl; prefs.rain = rain; prefs.bass = bass;
+        document.getElementById('vinylSlider').value = vinyl;
+        document.getElementById('vinylVal').textContent = vinyl + '%';
+        document.getElementById('rainSlider').value = rain;
+        document.getElementById('rainVal').textContent = rain + '%';
+        document.getElementById('bassSlider').value = bass;
+        document.getElementById('bassVal').textContent = bass + '%';
+        if (vinylGain) vinylGain.gain.setTargetAtTime((vinyl / 100) * 0.38, ctx.currentTime, 0.05);
+        if (rainGain) rainGain.gain.setTargetAtTime((rain / 100) * 0.45, ctx.currentTime, 0.05);
+        if (subFilter) subFilter.gain.setTargetAtTime((bass / 100) * 12, ctx.currentTime, 0.05);
+        selectStation(idx, true);
+        if (!isPlaying) togglePower();
+        const st = STATIONS[idx];
+        document.getElementById('narratorLine').textContent = lang === 'fr'
+          ? `VIBE-FM DJ · Calé sur ${st.freq} MHz (${st.name}) — Vinyle ${vinyl}%, Pluie ${rain}%, Sub ${bass}%`
+          : `VIBE-FM DJ · Locked onto ${st.freq} MHz (${st.name}) — Vinyl ${vinyl}%, Rain ${rain}%, Sub ${bass}%`;
+      }
+
+      document.getElementById('tuneVibeBtn').addEventListener('click', () => {
+        applyMoodText(document.getElementById('vibePromptInput').value);
+      });
+      document.getElementById('vibePromptInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') applyMoodText(e.target.value);
+      });
+      document.querySelectorAll('.vibe-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          document.getElementById('vibePromptInput').value = ch.dataset.vibe;
+          applyMoodText(ch.dataset.vibe);
+        });
+      });
+
+      const _origTogglePomo = togglePomo;
+      togglePomo = function () {
+        const wasRunning = pomoRunning;
+        _origTogglePomo();
+        if (!wasRunning && pomoRunning && document.getElementById('pomoSyncChk').checked && !isPlaying) {
+          togglePower();
+        }
+      };
+
+      let savedVolBeforeMute = prefs.master || 72;
+      document.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.code === 'Space') { e.preventDefault(); togglePower(); }
+        else if (e.key >= '1' && e.key <= '4') { selectStation(Number(e.key) - 1, true); }
+        else if (e.key === 'm' || e.key === 'M') {
+          if (prefs.master > 0) { savedVolBeforeMute = prefs.master; prefs.master = 0; }
+          else { prefs.master = savedVolBeforeMute || 72; }
+          document.getElementById('masterVol').value = prefs.master;
+          document.getElementById('masterVolVal').textContent = prefs.master + '%';
+          if (masterGain && isPlaying) masterGain.gain.setTargetAtTime((prefs.master / 100) * 0.75, ctx.currentTime, 0.04);
+          savePrefs();
+        }
       });
 
       applyI18n();

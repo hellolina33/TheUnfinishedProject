@@ -746,11 +746,63 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Free Lives & AI Mentor */
+    .mentor-section { margin-bottom: 24px; }
+    .mentor-card { padding: 20px 22px; background: linear-gradient(135deg, var(--paper) 0%, #F4FAF7 100%); border-color: #CFE6DC; }
+    .mentor-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mentor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lives { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; margin-bottom: 12px; }
+    .lives.own { background: var(--mint-soft); border-color: #BEEAD9; color: #175742; }
+    .lives.over { background: var(--rose-soft); border-color: #F0C4CE; color: #7C2337; }
+    .lv-lbl { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .lives.own .lv-lbl { color: #175742; }
+    .lives .hearts { display: flex; gap: 5px; align-items: center; }
+    .heart { width: 14px; height: 12px; display: block; }
+    .heart.full rect { fill: #D94862; }
+    .heart.lost rect { fill: #D5D0C4; }
+    .heart.pop { animation: heartPop 0.38s ease; }
+    @keyframes heartPop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+    .lv-count { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+    .lv-count small { color: var(--ink-muted); font-weight: 500; }
+    .lv-own { font-weight: 600; font-size: 12px; }
+    .lv-msg { font-size: 12px; margin: 0 4px; }
+    .mentor-output { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 13.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; display: none; }
+    .mentor-output.show { display: block; }
+    .mentor-meta { font-size: 11px; color: var(--ink-muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* Modals (Zen Wizard & BYOK) */
+    .u30-modal-bg { position: fixed; inset: 0; background: rgba(14, 22, 56, 0.56); backdrop-filter: blur(4px); z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .u30-modal-bg.open { display: flex; }
+    .u30-modal { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.24); }
+    .u30-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .u30-modal-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.1; }
+    .u30-x { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+    .wiz-bars { display: flex; gap: 6px; margin-bottom: 18px; }
+    .wiz-bar { height: 4px; flex: 1; border-radius: 999px; background: var(--line); transition: background 0.25s; }
+    .wiz-bar.on { background: var(--mint); }
+    .wiz-step-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint); margin-bottom: 4px; }
+    .wiz-step-desc { font-size: 14px; color: var(--ink-muted); margin-bottom: 14px; }
+    .wiz-input { width: 100%; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-family: var(--sans); font-size: 14px; background: #fff; color: var(--ink); margin-bottom: 12px; }
+    .wiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 480px) { .wiz-opts { grid-template-columns: 1fr; } }
+    .wiz-opt { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); transition: all 0.15s; }
+    .wiz-opt:hover { border-color: var(--mint); }
+    .wiz-opt.sel { background: var(--mint-soft); border-color: var(--mint); color: #175742; }
+    .wiz-pact { background: #18201C; color: #FFFDF9; padding: 18px; border-radius: 14px; font-family: var(--serif); font-size: 20px; font-style: italic; text-align: center; margin-bottom: 14px; }
+    .wiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+    .prov-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .prov-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .prov-btn.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .byok-steps { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-muted); margin-bottom: 12px; }
+    .byok-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .byok-steps a { color: var(--mint); font-weight: 600; }
+    .field-lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 4px; }
+
     /* Print-ready 1-page A4 sheet */
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #FFFFFF; font-size: 11px; }
-      .u30-bar, .toolbar, .demo-banner, .unfinished, .no-print, .toast { display: none !important; }
+      .u30-bar, .toolbar, .demo-banner, .unfinished, .no-print, .toast, .mentor-section, .u30-modal-bg { display: none !important; }
       .wrap { padding: 0; max-width: 100%; }
       .hero { margin-bottom: 10px; padding-bottom: 8px; }
       .hero h1 { font-size: 24px; }
@@ -810,7 +862,8 @@
         <p class="hero-sub" data-i18n="subtitle">One annual North Star, six quarterly milestones across life's pillars, and four weekly non-negotiables. Calm clarity on a single page.</p>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn btn-mint" id="clearMineBtn" data-i18n="clearStart">✦ Clear & Start Mine</button>
+        <button type="button" class="btn btn-mint" id="openWizardBtn" data-i18n="openWizard">✦ Zen Setup Wizard</button>
+        <button type="button" class="btn" id="clearMineBtn" data-i18n="clearStart">Clear & Start Mine</button>
         <button type="button" class="btn" id="loadDemoBtn" data-i18n="loadDemo">Load Example</button>
         <button type="button" class="btn" id="exportJsonBtn" data-i18n="exportJson">Export JSON</button>
         <button type="button" class="btn" id="importJsonBtn" data-i18n="importJson">Import</button>
@@ -848,6 +901,7 @@
             <option value="Q4">Q4 · Oct–Dec</option>
           </select>
           <span class="pill-select" id="overallScorePill" style="background:var(--mint-soft);border-color:#BEEAD9;color:#175742;">0%</span>
+          <span class="pill-select no-print" id="xpLevelPill" style="background:var(--amber-soft);border-color:#EBD4A7;color:#7A4E0B;">Lvl 1 · 0 XP</span>
         </div>
         <input type="text" id="northStarTitle" class="ns-title-input" placeholder="Your guiding sentence for the year..." />
         <textarea id="northStarWhy" class="ns-why-input" rows="2" placeholder="Why this matters deeply right now..."></textarea>
@@ -933,6 +987,32 @@
       </div>
     </section>
 
+    <!-- AI 1-6-4 FOCUS MENTOR -->
+    <section class="mentor-section no-print" aria-labelledby="secMentor-title">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="step-num">✦</span>
+          <h2 id="secMentor-title" data-i18n="mentorTitle">AI 1-6-4 Focus Mentor</h2>
+        </div>
+        <span class="section-hint" data-i18n="mentorHint">Spots overcommitment & sharpens your weekly focus.</span>
+      </div>
+      <div class="card mentor-card">
+        <div id="u30LivesBar" class="lives" hidden></div>
+        <div class="mentor-top">
+          <div class="mentor-actions">
+            <button type="button" class="btn btn-mint" id="askMentorBtn" data-i18n="askMentor">✦ Review My 1-6-4 Plan</button>
+            <button type="button" class="btn" id="offlineAuditBtn" data-i18n="offlineAudit">Offline Audit</button>
+            <button type="button" class="btn" id="openByokBtn" data-i18n="yourAiBtn">🔑 Your AI</button>
+          </div>
+          <span id="mentorProfileBadge" style="font-size:12px;color:var(--ink-muted);font-family:var(--mono);"></span>
+        </div>
+        <div id="mentorOutput" class="mentor-output" role="region" aria-live="polite"></div>
+        <div class="mentor-meta">
+          <span id="mentorNotice" data-i18n="mentorNoticeDefault">Uses free server tries when available, or your own browser-stored key.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- HONEST WHAT'S UNFINISHED -->
     <section class="unfinished">
       <h3 data-i18n="unfinishedTitle">What's unfinished</h3>
@@ -945,6 +1025,54 @@
   </main>
 
   <div class="toast" id="toast"></div>
+
+  <!-- ZEN 1-6-4 SETUP WIZARD MODAL -->
+  <div class="u30-modal-bg" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+    <div class="u30-modal">
+      <div class="u30-modal-head">
+        <h3 id="wizTitle" data-i18n="wizModalTitle">Zen 1-6-4 Setup Wizard</h3>
+        <button type="button" class="u30-x" id="closeWizardBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="wiz-bars" id="wizBars"></div>
+      <div id="wizBody"></div>
+      <div class="wiz-foot">
+        <button type="button" class="btn" id="wizPrevBtn" data-i18n="wizBack">← Back</button>
+        <button type="button" class="btn btn-mint" id="wizNextBtn" data-i18n="wizNext">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECT YOUR AI (BYOK) MODAL -->
+  <div class="u30-modal-bg" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokTitle">
+    <div class="u30-modal">
+      <div class="u30-modal-head">
+        <h3 id="byokTitle" data-i18n="byokModalTitle">Connect your AI</h3>
+        <button type="button" class="u30-x" id="closeByokBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="byok-steps">
+        <ol>
+          <li data-i18n="byokStep1">Pick a provider below and open its key page.</li>
+          <li data-i18n="byokStep2">Create an API key and paste it below (saved only in your browser localStorage).</li>
+          <li data-i18n="byokStep3">Save & close — enjoy unlimited AI reviews directly from your browser.</li>
+        </ol>
+      </div>
+      <span class="field-lbl" data-i18n="byokProviderLbl">Provider</span>
+      <div class="prov-grid" id="byokProvGrid"></div>
+      <p style="font-size:12px;margin-bottom:10px;"><a id="byokKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="byokGetKey">↗ Get an API key for this provider</a></p>
+      <label class="field-lbl" for="byokModelInput" data-i18n="byokModelLbl">Model</label>
+      <input type="text" id="byokModelInput" class="wiz-input" />
+      <div id="byokEndpointWrap" style="display:none;">
+        <label class="field-lbl" for="byokEndpointInput" data-i18n="byokEndpointLbl">Custom OpenAI-compatible endpoint</label>
+        <input type="text" id="byokEndpointInput" class="wiz-input" placeholder="https://api.example.com/v1/chat/completions" />
+      </div>
+      <label class="field-lbl" for="byokKeyInput" data-i18n="byokKeyLbl">API Key</label>
+      <input type="password" id="byokKeyInput" class="wiz-input" placeholder="Paste your API key..." />
+      <div class="wiz-foot">
+        <button type="button" class="btn" id="byokClearBtn" data-i18n="byokClear">Remove Key</button>
+        <button type="button" class="btn btn-mint" id="byokSaveBtn" data-i18n="byokSave">Save Key</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1009,7 +1137,39 @@
           toastEmptyRef: 'Write a quick reflection note before saving.',
           avgProgress: 'Quarter avg',
           clarityWord: 'Clarity',
-          deleteLog: 'Remove'
+          deleteLog: 'Remove',
+          openWizard: '✦ Zen Setup Wizard',
+          mentorTitle: 'AI 1-6-4 Focus Mentor',
+          mentorHint: 'Spots overcommitment & sharpens your weekly focus.',
+          askMentor: '✦ Review My 1-6-4 Plan',
+          offlineAudit: 'Offline Audit',
+          yourAiBtn: '🔑 Your AI',
+          mentorNoticeDefault: 'Free tries go to Gemini via this site server. Plug in your own key anytime for unlimited use.',
+          livesLbl: 'Free lives',
+          livesOwn: 'Your own key, no limit',
+          livesOver: 'Game over.',
+          livesOverMsg: 'Plug in your own key to keep playing, no limit.',
+          livesBtn: 'Use my own key',
+          livesLeft: '{n} of {m} free tries left',
+          mentorLoading: 'Reviewing your 1-6-4 architecture…',
+          wizModalTitle: 'Zen 1-6-4 Setup Wizard',
+          wizBack: '← Back',
+          wizNext: 'Continue →',
+          wizFinish: '✦ Apply Blueprint',
+          byokModalTitle: 'Connect your AI',
+          byokStep1: 'Pick a provider below and open its key page.',
+          byokStep2: 'Create an API key and paste it below (saved only in your browser localStorage).',
+          byokStep3: 'Save & close — enjoy unlimited AI reviews directly from your browser.',
+          byokProviderLbl: 'Provider',
+          byokGetKey: '↗ Get an API key for this provider',
+          byokModelLbl: 'Model',
+          byokEndpointLbl: 'Custom OpenAI-compatible endpoint',
+          byokKeyLbl: 'API Key',
+          byokClear: 'Remove Key',
+          byokSave: 'Save Key',
+          toastWizApplied: 'Zen 1-6-4 blueprint applied!',
+          toastKeySaved: 'API key saved locally in browser.',
+          toastKeyCleared: 'API key removed.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
@@ -1057,7 +1217,39 @@
           toastEmptyRef: 'Écrivez quelques mots avant d’enregistrer.',
           avgProgress: 'Moy. trimestre',
           clarityWord: 'Clarté',
-          deleteLog: 'Supprimer'
+          deleteLog: 'Supprimer',
+          openWizard: '✦ Assistant Zen 1-6-4',
+          mentorTitle: 'Mentor Focus IA 1-6-4',
+          mentorHint: 'Détecte la surcharge & affine votre priorité de la semaine.',
+          askMentor: '✦ Analyser mon plan 1-6-4',
+          offlineAudit: 'Audit hors-ligne',
+          yourAiBtn: '🔑 Votre IA',
+          mentorNoticeDefault: 'Les essais gratuits passent par Gemini sur ce serveur. Branchez votre propre clé à tout moment.',
+          livesLbl: 'Vies gratuites',
+          livesOwn: 'Votre clé, sans limite',
+          livesOver: 'Game over.',
+          livesOverMsg: 'Branchez votre propre clé pour continuer, sans limite.',
+          livesBtn: 'Utiliser ma clé',
+          livesLeft: '{n} sur {m} essais gratuits',
+          mentorLoading: 'Analyse de votre architecture 1-6-4…',
+          wizModalTitle: 'Assistant de configuration Zen 1-6-4',
+          wizBack: '← Retour',
+          wizNext: 'Continuer →',
+          wizFinish: '✦ Appliquer le plan',
+          byokModalTitle: 'Connecter votre IA',
+          byokStep1: 'Choisissez un fournisseur ci-dessous et ouvrez sa page de clé.',
+          byokStep2: 'Créez une clé API et collez-la ci-dessous (stockée uniquement dans votre navigateur).',
+          byokStep3: 'Enregistrez — profitez d’analyses IA illimitées directement depuis votre navigateur.',
+          byokProviderLbl: 'Fournisseur',
+          byokGetKey: '↗ Obtenir une clé API pour ce fournisseur',
+          byokModelLbl: 'Modèle',
+          byokEndpointLbl: 'Endpoint compatible OpenAI personnalisé',
+          byokKeyLbl: 'Clé API',
+          byokClear: 'Supprimer la clé',
+          byokSave: 'Enregistrer',
+          toastWizApplied: 'Plan Zen 1-6-4 appliqué !',
+          toastKeySaved: 'Clé API enregistrée dans le navigateur.',
+          toastKeyCleared: 'Clé API supprimée.'
         }
       };
 
@@ -1558,6 +1750,316 @@
         a.download = 'day-25-odyssey-1-6-4.html';
         a.click();
         URL.revokeObjectURL(a.href);
+      });
+
+      function renderXP() {
+        const msXP = (state.milestones || []).reduce((acc, m) => acc + Math.round((m.progress || 0) * 5), 0);
+        const ritXP = (state.rituals || []).reduce((acc, r) => acc + ((r.days || []).filter(Boolean).length * 20), 0);
+        const xp = msXP + ritXP;
+        const lvl = Math.floor(xp / 500) + 1;
+        const pill = document.getElementById('xpLevelPill');
+        if (pill) pill.textContent = `Lvl ${lvl} · ${xp} XP`;
+        const badge = document.getElementById('mentorProfileBadge');
+        if (badge && state.profile) {
+          badge.textContent = [state.profile.name, state.profile.chronotype, state.profile.vibe].filter(Boolean).join(' · ');
+        }
+      }
+
+      const _origRenderAll = renderAll;
+      renderAll = function () {
+        _origRenderAll();
+        renderXP();
+        if (window.U30AI) window.U30AI.renderLives();
+      };
+
+      /* ================= U30AI (Free Lives + BYOK) ================= */
+      window.U30AI = (function () {
+        const APP_SLUG = 'day-25-odyssey';
+        const CFG_KEY = 'u30_ai_cfg_v1';
+        const KEY_STORAGE = 'u30_ai_key_v1';
+        const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
+        const PROVS = {
+          gemini:    { name: 'Gemini',    fmt: 'gemini',    model: 'gemini-2.5-flash',          link: 'https://aistudio.google.com/apikey',           url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent' },
+          anthropic: { name: 'Anthropic', fmt: 'anthropic', model: 'claude-sonnet-4-20250514',  link: 'https://console.anthropic.com/settings/keys',  url: 'https://api.anthropic.com/v1/messages' },
+          openai:    { name: 'OpenAI',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: 'https://api.openai.com/v1/chat/completions' },
+          grok:      { name: 'Grok',      fmt: 'openai',    model: 'grok-3-mini',               link: 'https://console.x.ai/',                        url: 'https://api.x.ai/v1/chat/completions' },
+          custom:    { name: 'Custom',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: '' }
+        };
+
+        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '' };
+        try { const saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); if (saved && PROVS[saved.prov]) cfg = saved; } catch (e) {}
+        let key = '';
+        try { key = localStorage.getItem(KEY_STORAGE) || ''; } catch (e) {}
+        let free = { left: 0, total: 0, offline: false };
+        let prevLeft = null;
+
+        function heartSvg(cls) {
+          return '<svg class="heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' + HEART.map(c => '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1"/>').join('') + '</svg>';
+        }
+
+        function renderLives() {
+          const el = document.getElementById('u30LivesBar');
+          if (!el) return;
+          if (!key && !free.total && !free.offline) { el.hidden = true; return; }
+          el.hidden = false;
+          el.replaceChildren();
+          const lbl = document.createElement('span'); lbl.className = 'lv-lbl'; lbl.textContent = t('livesLbl');
+          if (key) {
+            el.className = 'lives own';
+            const o = document.createElement('span'); o.className = 'lv-own'; o.textContent = '∞ ' + t('livesOwn');
+            el.append(lbl, o);
+            return;
+          }
+          const over = free.left <= 0 || free.offline;
+          el.className = 'lives' + (over ? ' over' : '');
+          if (free.total > 0) {
+            const hs = document.createElement('span'); hs.className = 'hearts';
+            let html = '';
+            for (let i = 0; i < free.total; i++) {
+              const full = i < free.left;
+              const popped = prevLeft !== null && prevLeft > free.left && i >= free.left && i < prevLeft;
+              html += heartSvg(full ? 'full' : 'lost' + (popped ? ' pop' : ''));
+            }
+            hs.innerHTML = html;
+            const cnt = document.createElement('span'); cnt.className = 'lv-count'; cnt.innerHTML = free.left + '<small>/' + free.total + '</small>';
+            el.append(lbl, hs, cnt);
+          } else {
+            el.append(lbl);
+          }
+          if (over) {
+            const m = document.createElement('span'); m.className = 'lv-msg'; m.innerHTML = '<b>' + escapeHtml(t('livesOver')) + '</b> ' + escapeHtml(t('livesOverMsg'));
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-mint'; b.style.cssText = 'padding:4px 10px;font-size:11px;'; b.textContent = t('livesBtn');
+            b.addEventListener('click', openModal);
+            el.append(m, b);
+          }
+          prevLeft = free.left;
+        }
+
+        function loadFree() {
+          if (!window.fetch) return;
+          fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' })
+            .then(r => r.ok ? r.json().then(j => ({ ok: true, j })) : { ok: false, status: r.status })
+            .then(res => {
+              if (res.ok && res.j && typeof res.j.left === 'number') {
+                free = { left: res.j.left, total: res.j.total || res.j.left, offline: false };
+              } else if (res.status === 503) {
+                free = { left: 0, total: 5, offline: true };
+              }
+              renderLives();
+            }).catch(() => { free = { left: 0, total: 0, offline: true }; renderLives(); });
+        }
+
+        async function call(systemPrompt, userPrompt) {
+          if (!key && free.left > 0) {
+            const r = await fetch('/api/ai', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ app: APP_SLUG, prompt: userPrompt })
+            });
+            const j = await r.json().catch(() => null);
+            if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
+            if (!r.ok) {
+              if (r.status === 429 || r.status === 503) { free.left = 0; free.offline = (r.status === 503); renderLives(); }
+              throw new Error((j && j.error) || 'api_error');
+            }
+            return j.text;
+          }
+          if (!key) { openModal(); throw new Error('no_key'); }
+          const p = PROVS[cfg.prov] || PROVS.gemini;
+          const model = (cfg.model || p.model).trim();
+          let url = (cfg.prov === 'custom' ? cfg.endpoint : p.url).trim();
+          const headers = { 'content-type': 'application/json' };
+          let body, pick;
+          if (p.fmt === 'anthropic') {
+            headers['x-api-key'] = key;
+            headers['anthropic-version'] = '2023-06-01';
+            headers['anthropic-dangerous-direct-browser-access'] = 'true';
+            body = { model, max_tokens: 900, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] };
+            pick = j => (j.content || []).map(c => c.text || '').join('');
+          } else if (p.fmt === 'gemini') {
+            url = url.replace('{model}', encodeURIComponent(model));
+            headers['x-goog-api-key'] = key;
+            body = { systemInstruction: { parts: [{ text: systemPrompt }] }, contents: [{ role: 'user', parts: [{ text: userPrompt }] }] };
+            pick = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+          } else {
+            headers['authorization'] = 'Bearer ' + key;
+            body = { model, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
+            pick = j => (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+          const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+          const j = await r.json().catch(() => null);
+          if (!r.ok || !j) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+          return pick(j);
+        }
+
+        function renderProvGrid() {
+          const grid = document.getElementById('byokProvGrid');
+          grid.replaceChildren();
+          Object.keys(PROVS).forEach(id => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'prov-btn' + (cfg.prov === id ? ' sel' : '');
+            b.textContent = PROVS[id].name;
+            b.addEventListener('click', () => {
+              cfg.prov = id;
+              cfg.model = PROVS[id].model;
+              document.getElementById('byokModelInput').value = cfg.model;
+              document.getElementById('byokKeyLink').href = PROVS[id].link;
+              document.getElementById('byokEndpointWrap').style.display = id === 'custom' ? 'block' : 'none';
+              renderProvGrid();
+            });
+            grid.appendChild(b);
+          });
+          document.getElementById('byokModelInput').value = cfg.model || PROVS[cfg.prov].model;
+          document.getElementById('byokEndpointInput').value = cfg.endpoint || '';
+          document.getElementById('byokKeyLink').href = PROVS[cfg.prov].link;
+          document.getElementById('byokEndpointWrap').style.display = cfg.prov === 'custom' ? 'block' : 'none';
+          document.getElementById('byokKeyInput').value = key;
+        }
+
+        function openModal() {
+          renderProvGrid();
+          document.getElementById('byokModal').classList.add('open');
+        }
+        function closeModal() {
+          document.getElementById('byokModal').classList.remove('open');
+        }
+
+        document.getElementById('openByokBtn').addEventListener('click', openModal);
+        document.getElementById('closeByokBtn').addEventListener('click', closeModal);
+        document.getElementById('byokSaveBtn').addEventListener('click', () => {
+          cfg.model = document.getElementById('byokModelInput').value.trim() || PROVS[cfg.prov].model;
+          cfg.endpoint = document.getElementById('byokEndpointInput').value.trim();
+          key = document.getElementById('byokKeyInput').value.trim();
+          try {
+            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+            if (key) localStorage.setItem(KEY_STORAGE, key);
+            else localStorage.removeItem(KEY_STORAGE);
+          } catch (e) {}
+          renderLives();
+          closeModal();
+          showToast(t('toastKeySaved'));
+        });
+        document.getElementById('byokClearBtn').addEventListener('click', () => {
+          key = '';
+          document.getElementById('byokKeyInput').value = '';
+          try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
+          renderLives();
+          showToast(t('toastKeyCleared'));
+        });
+
+        loadFree();
+        return { call, renderLives, openModal };
+      })();
+
+      /* ================= AI 1-6-4 FOCUS MENTOR ================= */
+      function runOfflineAudit() {
+        const ms = state.milestones || [];
+        const weakest = ms.reduce((min, m) => (m.progress < min.progress ? m : min), ms[0]);
+        const strongest = ms.reduce((max, m) => (m.progress > max.progress ? m : max), ms[0]);
+        const ritualTotal = (state.rituals || []).reduce((a, r) => a + (r.days || []).filter(Boolean).length, 0);
+        const wPillar = PILLARS.find(p => p.id === weakest.pillar);
+        const sPillar = PILLARS.find(p => p.id === strongest.pillar);
+        const out = document.getElementById('mentorOutput');
+        if (lang === 'fr') {
+          out.textContent = `Audit Hors-Ligne 1-6-4 (${state.quarter} ${state.year})\n\n• Étoile Polaire : ${state.northStarTitle || '(non définie)'}\n• Pilier moteur : ${sPillar ? sPillar.fr : ''} (${strongest.progress}%)\n• Pilier le plus négligé : ${wPillar ? wPillar.fr : ''} (${weakest.progress}%) → "${weakest.title || '—'}"\n• Régularité hebdo : ${ritualTotal} / 28 coches (${Math.round((ritualTotal/28)*100)}%)\n\nRecommandation : Bloquez un créneau de 45 min cette semaine uniquement pour faire passer "${wPillar ? wPillar.fr : ''}" au palier suivant.`;
+        } else {
+          out.textContent = `Offline 1-6-4 Diagnostic (${state.quarter} ${state.year})\n\n• North Star: ${state.northStarTitle || '(not set)'}\n• Strongest pillar: ${sPillar ? sPillar.en : ''} (${strongest.progress}%)\n• Most neglected pillar: ${wPillar ? wPillar.en : ''} (${weakest.progress}%) → "${weakest.title || '—'}"\n• Weekly rhythm: ${ritualTotal} / 28 checks (${Math.round((ritualTotal/28)*100)}%)\n\nRecommendation: Protect one 45-minute block this week solely to advance "${wPillar ? wPillar.en : ''}" to the next progress step.`;
+        }
+        out.classList.add('show');
+      }
+
+      document.getElementById('offlineAuditBtn').addEventListener('click', runOfflineAudit);
+      document.getElementById('askMentorBtn').addEventListener('click', async () => {
+        const out = document.getElementById('mentorOutput');
+        out.textContent = t('mentorLoading');
+        out.classList.add('show');
+        const msText = (state.milestones || []).map((m, i) => `${i+1}. [${m.pillar}] ${m.title || 'empty'} (${m.progress}%)`).join('\n');
+        const ritText = (state.rituals || []).map((r, i) => `${i+1}. ${r.title || 'empty'} (${(r.days||[]).filter(Boolean).length}/7 days)`).join('\n');
+        const prof = state.profile ? `Profile: ${state.profile.name || 'Anon'}, Chronotype: ${state.profile.chronotype || '-'}, Obstacle: ${state.profile.obstacle || '-'}, Vibe: ${state.profile.vibe || '-'}` : '';
+        const prompt = `Language: ${lang}\n${prof}\n1 North Star: ${state.northStarTitle} — Why: ${state.northStarWhy}\n6 Quarterly Milestones:\n${msText}\n4 Weekly Non-Negotiables:\n${ritText}\nReview this 1-6-4 plan, spot any overcommitment or imbalance, and give 1 sharper weekly focus.`;
+        try {
+          const text = await window.U30AI.call('You are a calm life-architecture mentor using the 1-6-4 method. Review the user 1 North Star, 6 milestones, and 4 weekly non-negotiables, spot overcommitment, and suggest 1 sharper weekly focus in the requested language (en or fr).', prompt);
+          out.textContent = text;
+        } catch (err) {
+          runOfflineAudit();
+        }
+      });
+
+      /* ================= ZEN 1-6-4 SETUP WIZARD ================= */
+      const wiz = { step: 0, name: '', vision: '', sector: 'Projects & Business', chronotype: 'Early Bird (5h–9h)', obstacle: 'Analysis Paralysis', vibe: 'Direct & Unfiltered' };
+      const WIZ_STEPS = [
+        { id: 'identity', enTitle: '01. Identity & Biology', frTitle: '01. Identité & Biologie', enDesc: 'Your callsign & peak attention window.', frDesc: 'Votre nom & votre pic d’attention biologique.', field: 'chronotype', opts: ['Early Bird (5h–9h)', 'Deep Noon (10h–14h)', 'Late Peak (17h–21h)', 'Night Owl (22h–2h)'], hasName: true },
+        { id: 'vision', enTitle: '02. Vision & Sector', frTitle: '02. Vision & Secteur', enDesc: 'Where 80% of your energy goes this year.', frDesc: 'Où 80% de votre énergie ira cette année.', field: 'sector', opts: ['Projects & Business', 'Physical Performance', 'Wisdom & Learning', 'Art & Creation'], hasVision: true },
+        { id: 'obstacle', enTitle: '03. Friction Point', frTitle: '03. Point de Friction', enDesc: 'What usually derails your momentum?', frDesc: 'Quel est votre point de rupture habituel ?', field: 'obstacle', opts: ['Analysis Paralysis', 'Pure Procrastination', 'Mental Fatigue', 'Loss of Meaning'] },
+        { id: 'vibe', enTitle: '04. Mentor Tone', frTitle: '04. Ton du Mentor', enDesc: 'How should your 1-6-4 Focus Mentor speak?', frDesc: 'Comment le Mentor doit-il moduler son ton ?', field: 'vibe', opts: ['Analytical & Crisp', 'Direct & Unfiltered', 'Warm & Human', 'Socratic / Questioning'] },
+        { id: 'pact', enTitle: '05. The Pact', frTitle: '05. Le Pacte', enDesc: 'Ready to reduce noise and honor your time?', frDesc: 'Prêt à réduire le bruit et honorer votre temps ?', isPact: true }
+      ];
+
+      function renderWizard() {
+        const s = WIZ_STEPS[wiz.step];
+        const bars = document.getElementById('wizBars');
+        bars.replaceChildren();
+        WIZ_STEPS.forEach((_, i) => {
+          const d = document.createElement('div');
+          d.className = 'wiz-bar' + (i <= wiz.step ? ' on' : '');
+          bars.appendChild(d);
+        });
+        const body = document.getElementById('wizBody');
+        body.replaceChildren();
+        const st = document.createElement('div'); st.className = 'wiz-step-title'; st.textContent = lang === 'fr' ? s.frTitle : s.enTitle;
+        const sd = document.createElement('div'); sd.className = 'wiz-step-desc'; sd.textContent = lang === 'fr' ? s.frDesc : s.enDesc;
+        body.append(st, sd);
+
+        if (s.hasName) {
+          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input';
+          inp.placeholder = lang === 'fr' ? 'Votre prénom ou pseudonyme…' : 'Your name or callsign…';
+          inp.value = wiz.name;
+          inp.addEventListener('input', e => { wiz.name = e.target.value; });
+          body.appendChild(inp);
+        }
+        if (s.hasVision) {
+          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input';
+          inp.placeholder = lang === 'fr' ? 'Votre Étoile Polaire en une phrase…' : 'Your North Star in one crisp sentence…';
+          inp.value = wiz.vision;
+          inp.addEventListener('input', e => { wiz.vision = e.target.value; });
+          body.appendChild(inp);
+        }
+        if (s.opts) {
+          const grid = document.createElement('div'); grid.className = 'wiz-opts';
+          s.opts.forEach(opt => {
+            const b = document.createElement('button'); b.type = 'button';
+            b.className = 'wiz-opt' + (wiz[s.field] === opt ? ' sel' : '');
+            b.textContent = opt;
+            b.addEventListener('click', () => { wiz[s.field] = opt; renderWizard(); });
+            grid.appendChild(b);
+          });
+          body.appendChild(grid);
+        }
+        if (s.isPact) {
+          const pact = document.createElement('div'); pact.className = 'wiz-pact';
+          pact.textContent = lang === 'fr' ? '« Je m’engage à réduire le bruit et à honorer mon temps quotidiennement. »' : '“I commit to reducing noise and honoring my time daily.”';
+          body.appendChild(pact);
+        }
+        document.getElementById('wizPrevBtn').style.visibility = wiz.step === 0 ? 'hidden' : 'visible';
+        document.getElementById('wizNextBtn').textContent = wiz.step === WIZ_STEPS.length - 1 ? t('wizFinish') : t('wizNext');
+      }
+
+      document.getElementById('openWizardBtn').addEventListener('click', () => { wiz.step = 0; renderWizard(); document.getElementById('wizardModal').classList.add('open'); });
+      document.getElementById('closeWizardBtn').addEventListener('click', () => document.getElementById('wizardModal').classList.remove('open'));
+      document.getElementById('wizPrevBtn').addEventListener('click', () => { if (wiz.step > 0) { wiz.step--; renderWizard(); } });
+      document.getElementById('wizNextBtn').addEventListener('click', () => {
+        if (wiz.step < WIZ_STEPS.length - 1) { wiz.step++; renderWizard(); return; }
+        state.profile = { name: wiz.name.trim() || 'Explorer', chronotype: wiz.chronotype, obstacle: wiz.obstacle, vibe: wiz.vibe, sector: wiz.sector };
+        if (wiz.vision.trim()) {
+          state.northStarTitle = wiz.vision.trim();
+          state.northStarWhy = `${wiz.sector} · ${wiz.chronotype} · ${wiz.vibe}`;
+          state.isDemo = false;
+        }
+        saveState();
+        renderAll();
+        document.getElementById('wizardModal').classList.remove('open');
+        showToast(t('toastWizApplied'));
       });
 
       renderAll();

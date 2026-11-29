@@ -696,6 +696,228 @@
       .track-name { max-width: 210px; }
       .btn-export { width: 100%; }
     }
+
+    /* AI Pacing & Delivery Advisor + U30AI Free Lives + BYOK Modal */
+    .advisor-panel {
+      margin-top: 18px;
+      background: #F1EFE7;
+      border: 1px solid var(--chassis-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .advisor-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .advisor-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .advisor-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .advisor-form {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .advisor-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-family: var(--mono);
+    }
+    .advisor-field select,
+    .advisor-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--chassis-border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    .advisor-field select:focus,
+    .advisor-field input:focus {
+      outline: 2px solid var(--mint);
+      border-color: var(--mint);
+    }
+    .advisor-output {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--deck);
+      color: #E8ECF8;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .advisor-output.visible { display: block; }
+    .advisor-output-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mint-bright);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* U30AI Free Lives Bar */
+    .u30-lives {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      background: var(--deck);
+      color: #FAF6EE;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--mint);
+    }
+    .u30-lv-lbl {
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint-bright);
+    }
+    .u30-hearts { display: flex; gap: 5px; align-items: center; }
+    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: var(--coral); }
+    .u30-heart.lost rect { fill: #4A4640; }
+    .u30-lv-msg { font-size: 12px; color: #D7DDF0; }
+    .u30-lv-btn {
+      background: var(--mint);
+      color: #0D1614;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .u30-lv-btn:hover { background: var(--mint-bright); }
+    .u30-own-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--mint-bright);
+      font-weight: 700;
+    }
+
+    /* U30AI BYOK Modal */
+    .u30-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 22, 56, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .u30-modal-backdrop.open { display: flex; }
+    .u30-modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--chassis);
+      color: var(--ink);
+      border: 1px solid var(--chassis-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(14, 22, 56, 0.35);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .u30-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .u30-modal-head h3 { font-size: 18px; font-weight: 700; }
+    .u30-close {
+      background: transparent;
+      border: 1px solid var(--chassis-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .u30-steps {
+      background: #EFECE3;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .u30-steps ol { padding-left: 18px; }
+    .u30-key-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .u30-key-links a {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--bar-bg);
+      background: #FFFFFF;
+      border: 1px solid var(--chassis-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      text-decoration: none;
+    }
+    .u30-key-links a:hover { border-color: var(--mint); color: var(--mint); }
+    .u30-field { margin-bottom: 12px; }
+    .u30-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .u30-field select,
+    .u30-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--chassis-border);
+      background: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    .u30-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .advisor-form { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -867,6 +1089,35 @@
           </div>
         </div>
       </div>
+
+      <!-- AI Pacing & Delivery Advisor -->
+      <div class="advisor-panel">
+        <div class="advisor-head">
+          <div>
+            <div class="advisor-title">✨ <span data-i18n="advisorTitle">AI Pacing & Delivery Advisor</span></div>
+            <p class="advisor-sub" data-i18n="advisorSub">Get tailored speed, trim, and delivery advice for your current clip.</p>
+          </div>
+          <div id="u30LivesBar" class="u30-lives"></div>
+        </div>
+        <div class="advisor-form">
+          <div class="advisor-field">
+            <label for="useCaseSelect" data-i18n="useCaseLbl">Audio Use Case</label>
+            <select id="useCaseSelect">
+              <option value="podcast" data-i18n="ucPodcast">Podcast / Interview</option>
+              <option value="voiceover" data-i18n="ucVoiceover">Product Demo / Voiceover</option>
+              <option value="language" data-i18n="ucLanguage">Language Learning</option>
+              <option value="music" data-i18n="ucMusic">Music Practice</option>
+              <option value="reel" data-i18n="ucReel">Social Reel / Hook</option>
+            </select>
+          </div>
+          <div class="advisor-field">
+            <label for="advisorNoteInput" data-i18n="advisorNoteLbl">Goal or context (optional)</label>
+            <input id="advisorNoteInput" type="text" placeholder="e.g. Fast-paced LinkedIn demo under 45s..." />
+          </div>
+          <button id="askAdvisorBtn" class="btn btn-primary" type="button" data-i18n="askAdvisorBtn">Get AI Advice</button>
+        </div>
+        <div id="advisorOutput" class="advisor-output" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="unfinished">
@@ -880,6 +1131,57 @@
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Connect your AI (BYOK) Modal -->
+  <div id="u30AiModal" class="u30-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
+    <div class="u30-modal">
+      <div class="u30-modal-head">
+        <h3 id="u30ModalTitle" data-i18n="byokTitle">Connect your AI</h3>
+        <button id="u30CloseModal" class="u30-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="u30-steps">
+        <ol>
+          <li data-i18n="byokStep1">Pick a provider below and grab a free/personal API key:</li>
+          <li data-i18n="byokStep2">Paste your key below and click Save Key (stored only in your browser's localStorage).</li>
+          <li data-i18n="byokStep3">Enjoy unlimited AI calls directly from your browser.</li>
+        </ol>
+        <div class="u30-key-links">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini Key ↗</a>
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Key ↗</a>
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Key ↗</a>
+          <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI) Key ↗</a>
+        </div>
+      </div>
+      <div class="u30-field">
+        <label for="u30Provider" data-i18n="byokProvider">Provider</label>
+        <select id="u30Provider">
+          <option value="gemini">Gemini (gemini-2.5-flash)</option>
+          <option value="anthropic">Anthropic (claude-sonnet-4-20250514)</option>
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+          <option value="grok">Grok (grok-3-mini)</option>
+          <option value="custom">Custom (OpenAI-compatible)</option>
+        </select>
+      </div>
+      <div id="u30CustomFields" style="display:none;">
+        <div class="u30-field">
+          <label for="u30CustomUrl" data-i18n="byokCustomUrl">Custom Endpoint URL</label>
+          <input id="u30CustomUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
+        </div>
+        <div class="u30-field">
+          <label for="u30CustomModel" data-i18n="byokCustomModel">Model ID</label>
+          <input id="u30CustomModel" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
+        </div>
+      </div>
+      <div class="u30-field">
+        <label for="u30ApiKey" data-i18n="byokKeyLbl">Your API Key</label>
+        <input id="u30ApiKey" type="password" placeholder="Paste your key..." />
+      </div>
+      <div class="u30-modal-actions">
+        <button id="u30ClearKey" class="btn btn-secondary" type="button" data-i18n="byokClear">Clear Key</button>
+        <button id="u30SaveKey" class="btn btn-primary" type="button" data-i18n="byokSave">Save Key</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -923,7 +1225,38 @@
           toastLoaded: 'Audio decoded and ready!',
           toastError: 'Could not decode this audio file.',
           toastExported: 'WAV exported successfully!',
-          toastHtml: 'Standalone HTML downloaded!'
+          toastHtml: 'Standalone HTML downloaded!',
+          advisorTitle: 'AI Pacing & Delivery Advisor',
+          advisorSub: 'Get tailored speed, trim, and delivery advice for your current clip.',
+          useCaseLbl: 'Audio Use Case',
+          ucPodcast: 'Podcast / Interview',
+          ucVoiceover: 'Product Demo / Voiceover',
+          ucLanguage: 'Language Learning',
+          ucMusic: 'Music Practice',
+          ucReel: 'Social Reel / Hook',
+          advisorNoteLbl: 'Goal or context (optional)',
+          advisorNotePh: 'e.g. Fast-paced LinkedIn demo under 45s...',
+          askAdvisorBtn: 'Get AI Advice',
+          advisorThinking: 'Analyzing pacing...',
+          advisorOfflineLabel: 'Offline Pacing Guide (No server/key)',
+          advisorAiLabel: 'AI Pacing & Delivery Advisor',
+          livesLbl: 'Free lives',
+          livesLeft: '{n}/{m} left',
+          livesOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          livesOwn: '∞ Your own key, no limit',
+          livesBtn: 'Use my own key',
+          byokTitle: 'Connect your AI',
+          byokStep1: 'Pick a provider below and grab a free/personal API key:',
+          byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
+          byokStep3: 'Enjoy unlimited AI calls directly from your browser.',
+          byokProvider: 'Provider',
+          byokCustomUrl: 'Custom Endpoint URL',
+          byokCustomModel: 'Model ID',
+          byokKeyLbl: 'Your API Key',
+          byokClear: 'Clear Key',
+          byokSave: 'Save Key',
+          toastKeySaved: 'API key saved locally!',
+          toastKeyCleared: 'API key cleared.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
@@ -964,7 +1297,38 @@
           toastLoaded: 'Fichier audio décodé et prêt !',
           toastError: 'Impossible de décoder ce fichier audio.',
           toastExported: 'Fichier WAV exporté !',
-          toastHtml: 'Fichier HTML autonome téléchargé !'
+          toastHtml: 'Fichier HTML autonome téléchargé !',
+          advisorTitle: 'Conseiller IA Rythme & Débit',
+          advisorSub: 'Obtenez des conseils de vitesse, découpe et débit adaptés à votre extrait.',
+          useCaseLbl: 'Usage audio',
+          ucPodcast: 'Podcast / Interview',
+          ucVoiceover: 'Démo produit / Voix off',
+          ucLanguage: 'Apprentissage de langue',
+          ucMusic: 'Pratique musicale',
+          ucReel: 'Reel Social / Hook',
+          advisorNoteLbl: 'Objectif ou contexte (optionnel)',
+          advisorNotePh: 'ex. Démo LinkedIn rythmée sous 45s...',
+          askAdvisorBtn: 'Demander à l’IA',
+          advisorThinking: 'Analyse du rythme...',
+          advisorOfflineLabel: 'Guide de rythme hors-ligne (sans serveur/clé)',
+          advisorAiLabel: 'Conseiller IA Rythme & Débit',
+          livesLbl: 'Vies gratuites',
+          livesLeft: '{n}/{m} restantes',
+          livesOver: 'Game over. Branchez votre propre clé pour continuer, sans limite.',
+          livesOwn: '∞ Votre propre clé, sans limite',
+          livesBtn: 'Utiliser ma clé',
+          byokTitle: 'Connecter votre IA',
+          byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
+          byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
+          byokStep3: 'Profitez d’appels IA illimités directement depuis votre navigateur.',
+          byokProvider: 'Fournisseur',
+          byokCustomUrl: 'URL de l’endpoint personnalisé',
+          byokCustomModel: 'ID du modèle',
+          byokKeyLbl: 'Votre clé API',
+          byokClear: 'Effacer la clé',
+          byokSave: 'Enregistrer la clé',
+          toastKeySaved: 'Clé API enregistrée localement !',
+          toastKeyCleared: 'Clé API effacée.'
         }
       };
 
@@ -1821,8 +2185,274 @@
         showToast(t('toastHtml'));
       });
 
+      // =========================================================================
+      // U30AI — Free Lives + BYOK System (app: "day-19-audio-speed")
+      // =========================================================================
+      const U30AI = (() => {
+        const APP_SLUG = 'day-19-audio-speed';
+        const STORE_KEY = 'u30_byok_config_v1';
+        const PROVIDERS = {
+          gemini: { model: 'gemini-2.5-flash' },
+          anthropic: { model: 'claude-sonnet-4-20250514' },
+          openai: { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
+          grok: { model: 'grok-3-mini', url: 'https://api.x.ai/v1/chat/completions' },
+          custom: { model: '', url: '' }
+        };
+
+        let left = 5;
+        let total = 5;
+        let serverOffline = false;
+
+        const barEl = document.getElementById('u30LivesBar');
+        const modalEl = document.getElementById('u30AiModal');
+        const providerEl = document.getElementById('u30Provider');
+        const customFieldsEl = document.getElementById('u30CustomFields');
+        const customUrlEl = document.getElementById('u30CustomUrl');
+        const customModelEl = document.getElementById('u30CustomModel');
+        const apiKeyEl = document.getElementById('u30ApiKey');
+
+        function loadConfig() {
+          try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function saveConfig(cfg) {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function hasOwnKey() {
+          const cfg = loadConfig();
+          return Boolean(cfg.key && cfg.key.trim());
+        }
+
+        function heartSvg(full) {
+          return `<svg class="u30-heart ${full ? 'full' : 'lost'}" viewBox="0 0 9 8" aria-hidden="true">` +
+            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
+            '<rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>' +
+            '<rect x="0" y="2" width="9" height="2"/>' +
+            '<rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/>' +
+            '<rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/>' +
+            '</svg>';
+        }
+
+        function renderLives() {
+          if (!barEl) return;
+          if (hasOwnKey()) {
+            barEl.innerHTML = `<span class="u30-own-pill">${t('livesOwn')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else if (serverOffline || left <= 0) {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(false);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesOver')}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          } else {
+            let hearts = '';
+            for (let i = 0; i < total; i++) hearts += heartSvg(i < left);
+            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
+              `<div class="u30-hearts">${hearts}</div>` +
+              `<span class="u30-lv-msg">${t('livesLeft').replace('{n}', left).replace('{m}', total)}</span>` +
+              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
+          }
+          const btn = document.getElementById('u30OpenByok');
+          if (btn) btn.addEventListener('click', openModal);
+        }
+
+        function openModal() {
+          const cfg = loadConfig();
+          providerEl.value = cfg.provider || 'gemini';
+          apiKeyEl.value = cfg.key || '';
+          customUrlEl.value = cfg.customUrl || '';
+          customModelEl.value = cfg.customModel || '';
+          customFieldsEl.style.display = providerEl.value === 'custom' ? 'block' : 'none';
+          modalEl.classList.add('open');
+        }
+        function closeModal() { modalEl.classList.remove('open'); }
+
+        providerEl.addEventListener('change', () => {
+          customFieldsEl.style.display = providerEl.value === 'custom' ? 'block' : 'none';
+        });
+        document.getElementById('u30CloseModal').addEventListener('click', closeModal);
+        modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+        document.getElementById('u30SaveKey').addEventListener('click', () => {
+          saveConfig({
+            provider: providerEl.value,
+            key: apiKeyEl.value.trim(),
+            customUrl: customUrlEl.value.trim(),
+            customModel: customModelEl.value.trim()
+          });
+          renderLives();
+          closeModal();
+          showToast(t('toastKeySaved'));
+        });
+        document.getElementById('u30ClearKey').addEventListener('click', () => {
+          apiKeyEl.value = '';
+          saveConfig({ provider: providerEl.value, key: '' });
+          renderLives();
+          showToast(t('toastKeyCleared'));
+        });
+
+        async function fetchLives() {
+          try {
+            const res = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`);
+            if (!res.ok) { serverOffline = true; left = 0; renderLives(); return; }
+            const j = await res.json();
+            left = typeof j.left === 'number' ? j.left : 0;
+            total = typeof j.total === 'number' ? j.total : 5;
+            serverOffline = false;
+          } catch (e) {
+            serverOffline = true;
+            left = 0;
+          }
+          renderLives();
+        }
+
+        async function ask(prompt, systemPrompt) {
+          const cfg = loadConfig();
+          if (cfg.key && cfg.key.trim()) {
+            const prov = cfg.provider || 'gemini';
+            const key = cfg.key.trim();
+            if (prov === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { maxOutputTokens: 900, temperature: 0.7 }
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Gemini API error (' + r.status + ')');
+              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || '').join('');
+            }
+            if (prov === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-api-key': key,
+                  'anthropic-version': '2023-06-01',
+                  'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                  model: PROVIDERS.anthropic.model,
+                  max_tokens: 900,
+                  system: systemPrompt,
+                  messages: [{ role: 'user', content: prompt }]
+                })
+              });
+              const j = await r.json().catch(() => null);
+              if (!r.ok || !j) throw new Error('Anthropic API error (' + r.status + ')');
+              return (j.content || []).map((c) => c.text || '').join('');
+            }
+            const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
+            const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
+            if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+              body: JSON.stringify({
+                model,
+                messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
+                max_tokens: 900,
+                temperature: 0.7
+              })
+            });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j) throw new Error('Provider API error (' + r.status + ')');
+            return (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+
+          if (serverOffline || left <= 0) {
+            return null; // Caller uses deterministic offline fallback
+          }
+
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app: APP_SLUG, prompt })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (typeof j.left === 'number') left = j.left;
+          if (typeof j.total === 'number') total = j.total;
+          if (r.status === 503 || r.status === 429) {
+            if (r.status === 503) serverOffline = true;
+            renderLives();
+            return null;
+          }
+          renderLives();
+          if (!r.ok) throw new Error(j.error || 'AI error');
+          return j.text || '';
+        }
+
+        fetchLives();
+        return { ask, renderLives, openModal, hasOwnKey };
+      })();
+
+      // AI Pacing & Delivery Advisor
+      const advisorOutputEl = document.getElementById('advisorOutput');
+      const useCaseSelectEl = document.getElementById('useCaseSelect');
+      const advisorNoteEl = document.getElementById('advisorNoteInput');
+      const askAdvisorBtn = document.getElementById('askAdvisorBtn');
+
+      function offlinePacingFallback(uc) {
+        const trimDur = Math.max(0.1, trimEnd - trimStart);
+        const outDur = trimDur / speed;
+        const map = {
+          en: {
+            podcast: `• Ideal Speed: 1.15x–1.25x with Preserve Pitch ON keeps conversational warmth while tightening pauses.\n• Trim Tip: Trim any dead air at the start (${trimStart.toFixed(2)}s) and trailing breath (${trimEnd.toFixed(2)}s).\n• Current Output: ${outDur.toFixed(2)}s at ${speed.toFixed(2)}x.`,
+            voiceover: `• Ideal Speed: 1.05x–1.15x (Preserve Pitch ON) adds crisp product-demo energy without sounding rushed.\n• Trim Tip: Cut right before the first transient so the demo hooks in the first 0.5s.\n• Current Output: ${outDur.toFixed(2)}s.`,
+            language: `• Ideal Speed: 0.75x–0.85x (Preserve Pitch ON) lets you hear consonant endings clearly without vocal distortion.\n• Loop Tip: Toggle Loop ON over a 3–5s phrase to shadow pronunciation.\n• Current Output: ${outDur.toFixed(2)}s.`,
+            music: `• Ideal Speed: 0.70x–0.85x (Preserve Pitch ON) to transcribe riffs in tune, or 1.0x with Pitch OFF for varispeed tape color.\n• Current Output: ${outDur.toFixed(2)}s at ${speed.toFixed(2)}x.`,
+            reel: `• Ideal Speed: 1.15x–1.30x (Preserve Pitch ON) keeps retention high for short-form hooks.\n• Target: Keep trimmed output under 30–45s (currently ${outDur.toFixed(2)}s).`
+          },
+          fr: {
+            podcast: `• Vitesse idéale : 1.15x–1.25x avec Tonalité préservée ON pour garder la chaleur de la voix tout en resserrant les silences.\n• Découpe : Coupez le blanc initial (${trimStart.toFixed(2)}s) et la respiration finale (${trimEnd.toFixed(2)}s).\n• Durée actuelle : ${outDur.toFixed(2)}s à ${speed.toFixed(2)}x.`,
+            voiceover: `• Vitesse idéale : 1.05x–1.15x (Tonalité ON) pour une démo produit dynamique sans paraître pressé.\n• Découpe : Coupez juste avant la première attaque pour accrocher dès 0.5s.\n• Durée actuelle : ${outDur.toFixed(2)}s.`,
+            language: `• Vitesse idéale : 0.75x–0.85x (Tonalité ON) pour bien distinguer chaque syllabe sans voix déformée.\n• Boucle : Activez Boucle ON sur 3–5s pour répéter à voix haute.\n• Durée actuelle : ${outDur.toFixed(2)}s.`,
+            music: `• Vitesse idéale : 0.70x–0.85x (Tonalité ON) pour relever un passage dans la bonne tonalité, ou Tonalité OFF pour un effet bande.\n• Durée actuelle : ${outDur.toFixed(2)}s.`,
+            reel: `• Vitesse idéale : 1.15x–1.30x (Tonalité ON) pour maximiser la rétention sur les formats courts.\n• Cible : Gardez la sortie sous 30–45s (actuellement ${outDur.toFixed(2)}s).`
+          }
+        };
+        return (map[lang] && map[lang][uc]) || map.en.podcast;
+      }
+
+      askAdvisorBtn.addEventListener('click', async () => {
+        const uc = useCaseSelectEl.value;
+        const ucText = useCaseSelectEl.options[useCaseSelectEl.selectedIndex].textContent;
+        const note = advisorNoteEl.value.trim();
+        const origDur = audioBuffer ? audioBuffer.duration : 0;
+        const trimDur = Math.max(0.1, trimEnd - trimStart);
+        const outDur = trimDur / speed;
+
+        askAdvisorBtn.disabled = true;
+        advisorOutputEl.classList.add('visible');
+        advisorOutputEl.innerHTML = `<div class="advisor-output-meta">${t('advisorThinking')}</div>`;
+
+        const prompt = `Language: ${lang}. Track: "${trackTitle}". Original duration: ${origDur.toFixed(2)}s. Trimmed: ${trimStart.toFixed(2)}s to ${trimEnd.toFixed(2)}s (${trimDur.toFixed(2)}s). Current speed: ${speed.toFixed(2)}x (output ${outDur.toFixed(2)}s). Preserve Pitch: ${preservePitch ? 'ON' : 'OFF'}. Use case: ${ucText}. User note: ${note || 'None'}. Give 3 concise, practical bullet points on ideal speed, trim points, and delivery.`;
+        const sys = 'You are an audio production assistant. Give concise, practical advice on ideal playback speed, trim points, and pacing for the user\'s audio use case in the requested language (en or fr).';
+
+        try {
+          const text = await U30AI.ask(prompt, sys);
+          if (text) {
+            advisorOutputEl.innerHTML = `<div class="advisor-output-meta">✨ ${t('advisorAiLabel')}</div>` + text.replace(/</g, '&lt;');
+          } else {
+            advisorOutputEl.innerHTML = `<div class="advisor-output-meta">${t('advisorOfflineLabel')}</div>` + offlinePacingFallback(uc);
+          }
+        } catch (err) {
+          advisorOutputEl.innerHTML = `<div class="advisor-output-meta">${t('advisorOfflineLabel')}</div>` + offlinePacingFallback(uc) + `\n\n(${err.message})`;
+        } finally {
+          askAdvisorBtn.disabled = false;
+        }
+      });
+
       // Boot with synthesized demo phrase so visitors can play immediately
       applyI18n();
+      const origApplyI18n = applyI18n;
+      els.langToggle.addEventListener('click', () => {
+        U30AI.renderLives();
+        if (advisorNoteEl) advisorNoteEl.placeholder = t('advisorNotePh');
+      });
+      if (advisorNoteEl) advisorNoteEl.placeholder = t('advisorNotePh');
       generateDemoAudio(true);
     })();
   </script>

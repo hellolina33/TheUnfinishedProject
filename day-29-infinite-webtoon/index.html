@@ -452,7 +452,7 @@
     }
     .byok-box {
       margin-top: 14px;
-      padding: 12px;
+      padding: 14px;
       border-radius: 12px;
       background: #F6EEF9;
       border: 1.5px solid #D9C9E4;
@@ -462,6 +462,64 @@
       color: var(--ink-muted);
       margin-top: 6px;
     }
+    .u30-lives {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 10px 12px;
+      background: #0E1638;
+      color: #FAF6EE;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 #FF3D7F;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .u30-lives .lv-lbl {
+      font: 800 10px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFB08F;
+    }
+    .u30-lives .hearts { display: flex; gap: 4px; align-items: center; }
+    .u30-heart { width: 20px; height: 18px; display: block; }
+    .u30-heart rect { shape-rendering: crispEdges; }
+    .u30-heart.full rect { fill: #FF3D7F; }
+    .u30-heart.lost rect { fill: #434B6E; }
+    .u30-lives .lv-count { font: 800 14px/1 'JetBrains Mono', monospace; }
+    .u30-lives .lv-count small { font-size: 11px; color: #B9C0DB; font-weight: 600; }
+    .u30-lives .lv-own { font: 700 12px/1.2 'JetBrains Mono', monospace; color: #6EE7B7; }
+    .u30-lives .lv-msg { flex-basis: 100%; font-size: 12px; color: #E2E8F0; margin: 2px 0 0; }
+    .u30-lives.over .lv-lbl { color: #FF8F7A; }
+    .u30-prov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .u30-prov-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1.5px solid #D9C9E4;
+      background: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .u30-prov-btn.active {
+      background: #0E1638;
+      color: #FFFFFF;
+      border-color: #0E1638;
+    }
+    .u30-steps {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .u30-steps ol { padding-left: 16px; margin-top: 4px; }
+    .u30-steps a { color: #FF3D7F; font-weight: 700; }
 
     /* Toast */
     .toast {
@@ -662,29 +720,72 @@
   <div class="modal-backdrop" id="aiModal">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <h2 data-i18n="modalTitle">Script Generator</h2>
+        <h2 data-i18n="modalTitle">AI 4-Panel Comic Scriptwriter</h2>
         <button class="close-x" id="closeAiBtn" type="button" aria-label="Close">×</button>
       </div>
+
+      <div class="u30-lives" id="u30LivesBar"></div>
+
       <label class="ed-label" data-i18n="modalTopicLbl">Comic Topic or Idea</label>
       <input type="text" id="aiTopic" class="ed-input" placeholder="e.g. Deploying on Friday at 5pm" />
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-        <button class="btn btn-cyan" id="localRemixBtn" type="button" data-i18n="btnLocalRemix">Instant Offline Script</button>
-        <button class="btn btn-pink" id="byokGenerateBtn" type="button" data-i18n="btnByokGen">Generate with BYOK AI</button>
+
+      <div class="ed-row" style="margin-top:10px;">
+        <div>
+          <label class="ed-label" data-i18n="modalGenreLbl">Webtoon Genre</label>
+          <select id="aiGenre" class="ed-select">
+            <option value="Modern Slice of Life">Modern Slice of Life</option>
+            <option value="Hunter / Dungeon Action">Hunter / Dungeon Action</option>
+            <option value="Reincarnation / Isekai Fantasy">Reincarnation / Isekai Fantasy</option>
+            <option value="School Life / Romance">School Life / Romance</option>
+            <option value="Murim / Martial Arts">Murim / Martial Arts</option>
+            <option value="Cyberpunk Sci-Fi">Cyberpunk Sci-Fi</option>
+            <option value="Horror / Thriller">Horror / Thriller</option>
+            <option value="Villainess Drama">Villainess Drama</option>
+          </select>
+        </div>
+        <div>
+          <label class="ed-label" data-i18n="modalToneLbl">Story Tone</label>
+          <select id="aiTone" class="ed-select">
+            <option value="COMEDIC">COMEDIC (Exaggerated &amp; witty)</option>
+            <option value="HYPE">HYPE (High energy)</option>
+            <option value="INNER-MONOLOGUE">INNER-MONOLOGUE (Introspective)</option>
+            <option value="DRAMATIC">DRAMATIC (High stakes)</option>
+            <option value="FLUFFY">FLUFFY (Warm &amp; cute)</option>
+            <option value="EDGY">EDGY (Dark anti-hero)</option>
+          </select>
+        </div>
       </div>
 
-      <div class="byok-box">
-        <label class="ed-label" data-i18n="byokTitle">Optional BYOK AI Key (stored only in localStorage)</label>
-        <div class="ed-row" style="margin-bottom:8px;">
-          <select id="aiProvider" class="ed-select">
-            <option value="openai">OpenAI (gpt-4o-mini)</option>
-            <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
-            <option value="anthropic">Anthropic (claude-3-5-haiku)</option>
-          </select>
-          <input type="password" id="aiKey" class="ed-input" placeholder="Paste API key..." />
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-pink" id="byokGenerateBtn" type="button" data-i18n="btnByokGen">Write 4-Panel Script with AI</button>
+        <button class="btn btn-cyan" id="localRemixBtn" type="button" data-i18n="btnLocalRemix">Instant Offline Script</button>
+      </div>
+
+      <div class="byok-box" id="u30ByokBox">
+        <label class="ed-label" data-i18n="byokTitle">Connect your AI (Free Lives or BYOK in localStorage)</label>
+        <div class="u30-prov-grid" id="u30ProvGrid">
+          <button class="u30-prov-btn active" data-prov="gemini" type="button">Gemini</button>
+          <button class="u30-prov-btn" data-prov="anthropic" type="button">Anthropic</button>
+          <button class="u30-prov-btn" data-prov="openai" type="button">OpenAI</button>
+          <button class="u30-prov-btn" data-prov="grok" type="button">Grok</button>
+          <button class="u30-prov-btn" data-prov="custom" type="button">Custom</button>
         </div>
-        <p class="helper-note" data-i18n="byokNote">
-          Zero backend: your key stays in your browser’s localStorage. Don’t have a key? Use "Instant Offline Script" above!
-        </p>
+        <div class="ed-row" style="margin-bottom:8px;">
+          <input type="text" id="u30Model" class="ed-input" placeholder="Model" />
+          <input type="password" id="aiKey" class="ed-input" placeholder="Paste API key..." autocomplete="off" spellcheck="false" />
+        </div>
+        <input type="text" id="u30Endpoint" class="ed-input" placeholder="Custom Endpoint URL (https://...)" style="display:none;margin-bottom:8px;" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-yellow" id="saveByokBtn" type="button" style="padding:6px 12px;font-size:12px;" data-i18n="saveKey">Save Key</button>
+          <button class="btn" id="clearByokBtn" type="button" style="padding:6px 12px;font-size:12px;background:#fff;" data-i18n="clearKey">Clear Key</button>
+        </div>
+        <div class="u30-steps">
+          <ol>
+            <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></li>
+            <li data-i18n="byokStep2">Paste your key above and click Save Key.</li>
+            <li data-i18n="byokStep3">Saved in localStorage; sent only from your browser to your provider.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -1474,54 +1575,161 @@
         showToast(t('toastExport'));
       }
 
+      const U30AI = (function () {
+        const APP_SLUG = 'day-29-infinite-webtoon';
+        const KEY_STORE = 'u30_byok_v1';
+        const PROVIDERS = {
+          gemini: { name: 'Gemini', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey', linkLabel: 'Google AI Studio', fmt: 'gemini' },
+          anthropic: { name: 'Anthropic', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys', linkLabel: 'Anthropic Console', fmt: 'anthropic' },
+          openai: { name: 'OpenAI', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys', linkLabel: 'OpenAI Platform', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions' },
+          grok: { name: 'Grok', model: 'grok-3-mini', link: 'https://console.x.ai/', linkLabel: 'xAI Console', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions' },
+          custom: { name: 'Custom', model: 'gpt-4o-mini', link: 'https://openrouter.ai/keys', linkLabel: 'Custom / OpenRouter', fmt: 'openai', url: '' }
+        };
+        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
+        let free = { left: 5, total: 5, offline: false };
+
+        function loadCfg() {
+          try {
+            const raw = localStorage.getItem(KEY_STORE);
+            if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
+          } catch (e) {}
+        }
+        function saveCfg() {
+          try { localStorage.setItem(KEY_STORE, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function heartSvg(cls) {
+          return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
+            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
+            '<rect x="0" y="1" width="4" height="2"/><rect x="5" y="1" width="4" height="2"/>' +
+            '<rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/>' +
+            '<rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/>' +
+            '<rect x="4" y="7" width="1" height="1"/></svg>';
+        }
+        function renderLives() {
+          const el = document.getElementById('u30LivesBar');
+          if (!el) return;
+          const isFr = lang === 'fr';
+          if (cfg.key) {
+            el.className = 'u30-lives own';
+            el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies IA' : 'Free Lives'}</span><span class="lv-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>`;
+            return;
+          }
+          const over = free.left <= 0 || free.offline;
+          el.className = 'u30-lives' + (over ? ' over' : '');
+          let hearts = '';
+          for (let i = 0; i < free.total; i++) hearts += heartSvg(i < free.left && !free.offline ? 'full' : 'lost');
+          el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies gratuites' : 'Free Lives'}</span>` +
+            `<span class="hearts">${hearts}</span>` +
+            `<span class="lv-count">${free.offline ? 0 : free.left}<small>/${free.total}</small></span>` +
+            (over ? `<p class="lv-msg"><b>${isFr ? 'Game over.' : 'Game over.'}</b> ${isFr ? 'Branchez votre propre clé pour jouer sans limite.' : 'Plug in your own key to keep playing, no limit.'}</p><button class="btn btn-yellow" id="u30FocusKeyBtn" type="button" style="padding:5px 10px;font-size:11px;">${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>` : '');
+          const fb = document.getElementById('u30FocusKeyBtn');
+          if (fb) fb.addEventListener('click', () => document.getElementById('aiKey').focus());
+        }
+        async function fetchLives() {
+          try {
+            const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
+            if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
+            if (!r.ok) return;
+            const j = await r.json();
+            if (typeof j.left === 'number') { free = { left: j.left, total: j.total || 5, offline: false }; renderLives(); }
+          } catch (e) { free.offline = true; renderLives(); }
+        }
+        function syncModal() {
+          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => b.classList.toggle('active', b.dataset.prov === cfg.prov));
+          const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
+          document.getElementById('u30Model').value = cfg.model || p.model;
+          document.getElementById('aiKey').value = cfg.key || '';
+          const ep = document.getElementById('u30Endpoint');
+          ep.value = cfg.endpoint || '';
+          ep.style.display = cfg.prov === 'custom' ? 'block' : 'none';
+          const ls = document.getElementById('u30KeyLinkStep');
+          if (ls) ls.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') + `<a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>`;
+        }
+        async function ask(prompt, systemFallback) {
+          if (cfg.key) {
+            const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
+            const model = cfg.model || p.model;
+            if (p.fmt === 'gemini') {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
+                body: JSON.stringify({ systemInstruction: { parts: [{ text: systemFallback }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200, temperature: 0.8 } })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+            }
+            if (p.fmt === 'anthropic') {
+              const r = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+                body: JSON.stringify({ model, max_tokens: 1200, system: systemFallback, messages: [{ role: 'user', content: prompt }] })
+              });
+              const j = await r.json();
+              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+              return (j.content || []).map(c => c.text || '').join('');
+            }
+            const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
+              body: JSON.stringify({ model, messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }] })
+            });
+            const j = await r.json();
+            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+            return (((j.choices || [])[0] || {}).message || {}).content || '';
+          }
+          const r = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ app: APP_SLUG, prompt })
+          });
+          const j = await r.json().catch(() => null);
+          if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
+          if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); throw new Error('Offline'); }
+          if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+          return j.text;
+        }
+        function init() {
+          loadCfg();
+          syncModal();
+          renderLives();
+          fetchLives();
+          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              cfg.prov = btn.dataset.prov;
+              cfg.model = PROVIDERS[cfg.prov].model;
+              syncModal();
+            });
+          });
+          document.getElementById('saveByokBtn').addEventListener('click', () => {
+            cfg.model = document.getElementById('u30Model').value.trim() || PROVIDERS[cfg.prov].model;
+            cfg.endpoint = document.getElementById('u30Endpoint').value.trim();
+            cfg.key = document.getElementById('aiKey').value.trim();
+            saveCfg();
+            renderLives();
+            showToast(lang === 'fr' ? 'Clé enregistrée !' : 'Key saved!');
+          });
+          document.getElementById('clearByokBtn').addEventListener('click', () => {
+            cfg.key = '';
+            saveCfg();
+            syncModal();
+            renderLives();
+          });
+        }
+        return { init, ask, renderLives };
+      })();
+
       async function generateWithByok() {
         const topic = document.getElementById('aiTopic').value.trim() || 'Remote work meetings';
-        const provider = document.getElementById('aiProvider').value;
-        const key = document.getElementById('aiKey').value.trim();
-        if (!key) {
-          showToast(t('toastNeedKey'));
-          return;
-        }
-        try {
-          localStorage.setItem(AI_KEY_STORAGE, JSON.stringify({ provider, key }));
-        } catch (e) {}
-
+        const genre = document.getElementById('aiGenre').value;
+        const tone = document.getElementById('aiTone').value;
+        const btn = document.getElementById('byokGenerateBtn');
+        btn.disabled = true;
         showToast(t('toastGenerating'));
-        const prompt = `Create a funny 4-panel webtoon comic about "${topic}" in ${lang === 'fr' ? 'French' : 'English'}. Return ONLY valid JSON with shape: {"title":"...","panels":[{"bg":"sky|sunset|mint|yellow|night|cream","charL":"builder|manager|cat|coffee|laptop|none","moodL":"happy|stressed|deadpan|hyped","charR":"builder|manager|cat|coffee|laptop|none","moodR":"happy|stressed|deadpan|hyped","bubbleType":"speech|thought|caption","bubbleSide":"left|right|center","text":"max 12 words","sfx":"SHORT SFX"}]}`;
-
+        const prompt = `Genre: ${genre}\nTone: ${tone}\nTopic: "${topic}"\nLanguage: ${lang === 'fr' ? 'French' : 'English'}\n\nReturn ONLY valid JSON with shape: {"title":"...","panels":[{"bg":"sky|sunset|mint|yellow|night|cream","charL":"builder|manager|cat|coffee|laptop|none","moodL":"happy|stressed|deadpan|hyped","charR":"builder|manager|cat|coffee|laptop|none","moodR":"happy|stressed|deadpan|hyped","bubbleType":"speech|thought|caption","bubbleSide":"left|right|center","text":"max 12 words","sfx":"SHORT SFX"}]}`;
         try {
-          let rawText = '';
-          if (provider === 'openai') {
-            const res = await fetch('https://api.openai.com/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-              body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }], temperature: 0.9 })
-            });
-            const data = await res.json();
-            rawText = data.choices[0].message.content;
-          } else if (provider === 'gemini') {
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const data = await res.json();
-            rawText = data.candidates[0].content.parts[0].text;
-          } else {
-            const res = await fetch('https://api.anthropic.com/v1/messages', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': key,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              },
-              body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 700, messages: [{ role: 'user', content: prompt }] })
-            });
-            const data = await res.json();
-            rawText = data.content[0].text;
-          }
-
+          const rawText = await U30AI.ask(prompt, "You are a witty 4-panel webtoon scriptwriter. Return ONLY valid JSON for a 4-panel comic strip.");
           const match = rawText.match(/\{[\s\S]*\}/);
           const parsed = JSON.parse(match ? match[0] : rawText);
           if (parsed && Array.isArray(parsed.panels) && parsed.panels.length === 4) {
@@ -1537,6 +1745,8 @@
           }
         } catch (err) {
           showToast(t('toastAiError'));
+        } finally {
+          btn.disabled = false;
         }
       }
 
@@ -1551,6 +1761,7 @@
         populateSelectOptions();
         syncEditorFromPanel();
         renderAllPanels();
+        if (typeof U30AI !== 'undefined') U30AI.renderLives();
       }
 
       function bindEvents() {
@@ -1670,15 +1881,7 @@
         });
       }
 
-      // Restore saved BYOK key if any
-      try {
-        const savedAi = JSON.parse(localStorage.getItem(AI_KEY_STORAGE) || 'null');
-        if (savedAi) {
-          document.getElementById('aiProvider').value = savedAi.provider || 'openai';
-          document.getElementById('aiKey').value = savedAi.key || '';
-        }
-      } catch (e) {}
-
+      U30AI.init();
       loadComic();
       bindEvents();
       applyLanguage();
