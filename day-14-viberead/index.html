@@ -10,38 +10,59 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style>
     :root {
-      --bg: #FCF9F2;
-      --surface: #FFFFFF;
-      --surface-warm: #F5EFE2;
-      --ink: #1A1614;
-      --ink-muted: #5F554D;
-      --border: #E5DCCB;
-      --border-strong: #CEC2AC;
-      --lemon: #FFE36E;
-      --lemon-dark: #D9A404;
-      --accent: #D9532F;
-      --accent-soft: #FDECE6;
-      --topbar: #0E1638;
-      --radius: 14px;
-      --shadow-sm: 0 1px 3px rgba(26, 22, 20, 0.06);
-      --shadow-md: 0 10px 28px rgba(26, 22, 20, 0.08);
+      --bg: #FAF6EE;
+      --surface: #FFFDF9;
+      --surface-warm: #F2EADB;
+      --ink: #1C1B19;
+      --ink-muted: #574E45;
+      --border: #DDD3C0;
+      --border-strong: #BFAEA0;
+      --brass: #C9A24D;
+      --brass-soft: #F7ECD0;
+      --lemon: #E8C568;
+      --lemon-dark: #9B7419;
+      --accent: #D95B26;
+      --accent-dark: #B54517;
+      --accent-soft: #FBEAE2;
+      --walnut: #231A14;
+      --walnut-light: #35271E;
+      --topbar: #1C1B19;
+      --radius: 10px;
+      --shadow-sm: 0 2px 6px rgba(28, 27, 25, 0.06);
+      --shadow-md: 0 12px 30px rgba(28, 27, 25, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: linear-gradient(180deg, rgba(217, 91, 38, 0.04) 0%, transparent 240px);
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .player-deck :focus-visible {
+      outline-color: var(--brass);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* Challenge Top Bar */
     .challenge-bar {
       background: var(--topbar);
-      color: #F8FAFC;
+      color: #FAF6EE;
       font-size: 13px;
       padding: 10px 16px;
       display: flex;
@@ -49,7 +70,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 3px solid var(--accent);
     }
     .challenge-bar-left {
       display: flex;
@@ -57,22 +78,22 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .challenge-bar a { color: #F8FAFC; text-decoration: none; font-weight: 600; }
+    .challenge-bar a { color: #FAF6EE; text-decoration: none; font-weight: 600; }
     .challenge-bar a:hover { text-decoration: underline; }
-    .challenge-bar .muted-link { color: #94A3B8; font-weight: 400; }
+    .challenge-bar .muted-link { color: #C2B6A6; font-weight: 400; }
     .challenge-bar-right { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
       background: rgba(255,255,255,0.1);
-      color: #F8FAFC;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px;
+      color: #FAF6EE;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
       padding: 5px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
-    .bar-btn:hover { background: rgba(255,255,255,0.18); }
+    .bar-btn:hover { background: rgba(255,255,255,0.2); }
 
     /* Container */
     .container {
@@ -89,26 +110,29 @@
       gap: 18px;
       flex-wrap: wrap;
       margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--lemon);
-      color: var(--ink);
-      font-size: 12px;
+      background: var(--accent);
+      color: #FFFDF9;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 4px 11px;
-      border-radius: 999px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 3px;
       margin-bottom: 10px;
     }
     h1 {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(30px, 4.2vw, 44px);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
     }
     .hero-sub {
       color: var(--ink-muted);
@@ -116,7 +140,7 @@
       margin-top: 6px;
       max-width: 580px;
     }
-    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     /* Buttons */
     .btn {
@@ -125,36 +149,37 @@
       justify-content: center;
       gap: 7px;
       padding: 9px 15px;
-      border-radius: 10px;
+      border-radius: 7px;
       font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .btn:hover { background: var(--surface-warm); }
+    .btn:hover { background: var(--surface-warm); border-color: var(--ink); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
     .btn-primary {
       background: var(--ink);
-      color: #FFFFFF;
+      color: #FAF6EE;
       border-color: var(--ink);
     }
-    .btn-primary:hover { background: #332B27; }
+    .btn-primary:hover { background: #332F2B; }
     .btn-accent {
       background: var(--accent);
       color: #FFFFFF;
       border-color: var(--accent);
     }
-    .btn-accent:hover { background: #BC4322; }
+    .btn-accent:hover { background: var(--accent-dark); }
     .btn-lemon {
-      background: var(--lemon);
+      background: var(--brass-soft);
       color: var(--ink);
-      border-color: #E2C13A;
+      border-color: var(--brass);
     }
-    .btn-lemon:hover { background: #F7D754; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-lemon:hover { background: #EFE0B6; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
 
     /* Studio Layout */
     .studio-grid {
@@ -264,10 +289,12 @@
       flex-shrink: 0;
     }
 
-    /* Player Deck */
+    /* Hi-Fi Walnut & Brass Cassette Player Deck */
     .player-deck {
-      background: #1A1614;
-      color: #FCF9F2;
+      background: linear-gradient(180deg, var(--walnut-light) 0%, var(--walnut) 100%);
+      color: #FAF6EE;
+      border: 2px solid #4A382C;
+      border-top: 4px solid var(--brass);
       border-radius: var(--radius);
       padding: 20px 22px;
       box-shadow: var(--shadow-md);
@@ -283,38 +310,45 @@
     }
     .player-doc-title {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 23px;
+      font-weight: 700;
       line-height: 1.2;
+      color: #FAF6EE;
     }
     .player-chapter-sub {
       font-size: 13px;
-      color: #C4B8AD;
+      color: #D2C3B2;
       margin-top: 3px;
     }
     .bookmark-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      background: rgba(255, 227, 110, 0.14);
+      background: rgba(201, 162, 77, 0.16);
       color: var(--lemon);
-      border: 1px solid rgba(255, 227, 110, 0.3);
+      border: 1px solid rgba(201, 162, 77, 0.45);
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 4px;
+    }
+    .deck-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Transport Controls */
     .transport-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
     .play-main-btn {
-      background: var(--lemon);
-      color: #1A1614;
-      border: none;
-      border-radius: 999px;
+      background: var(--brass);
+      color: #1C1B19;
+      border: 1px solid #E8C568;
+      border-radius: 6px;
       padding: 11px 22px;
       font-size: 15px;
       font-weight: 700;
@@ -325,15 +359,15 @@
       gap: 8px;
       transition: transform 0.1s ease, background 0.15s ease;
     }
-    .play-main-btn:hover { background: #FFE98A; }
+    .play-main-btn:hover { background: #DCBA6A; }
     .play-main-btn:active { transform: scale(0.98); }
 
     .deck-btn {
-      background: rgba(255,255,255,0.09);
-      color: #FCF9F2;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 10px;
-      padding: 9px 13px;
+      background: rgba(255,255,255,0.08);
+      color: #FAF6EE;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 9px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -342,7 +376,7 @@
     .deck-btn:hover { background: rgba(255,255,255,0.18); }
 
     .progress-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .progress-bar {
       width: 100%;
@@ -353,17 +387,49 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--lemon);
+      background: var(--brass);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .book-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.09);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .book-progress-fill {
+      height: 100%;
+      background: var(--accent);
       width: 0%;
       transition: width 0.25s ease;
     }
     .progress-meta {
       display: flex;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      color: #A89C91;
+      color: #C7B7A6;
       margin-top: 6px;
+    }
+    .kbd-hint {
+      font-size: 11px;
+      color: #A89684;
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kbd-hint kbd {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 4px;
+      padding: 0 5px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #FAF6EE;
     }
 
     /* Sliders & Voice Controls */
@@ -387,36 +453,37 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #B7ABA0;
+      color: #C7B7A6;
       margin-bottom: 5px;
     }
     .ctrl-field select {
       width: 100%;
       padding: 7px 9px;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.08);
-      color: #FCF9F2;
+      color: #FAF6EE;
       font-size: 12.5px;
       font-family: inherit;
     }
-    .ctrl-field select option { background: #1A1614; color: #FCF9F2; }
+    .ctrl-field select option { background: var(--walnut); color: #FAF6EE; }
     .ctrl-field input[type="range"] {
       width: 100%;
-      accent-color: var(--lemon);
+      accent-color: var(--brass);
       cursor: pointer;
     }
 
-    /* Reader Canvas */
+    /* Penguin Classics Reader Canvas */
     .reader-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
+      border-top: 8px solid var(--accent);
       border-radius: var(--radius);
       padding: 26px 28px;
       box-shadow: var(--shadow-sm);
     }
     @media (max-width: 520px) {
-      .reader-card { padding: 18px 16px; }
+      .reader-card { padding: 18px 14px; }
     }
     .reader-header {
       display: flex;
@@ -426,11 +493,11 @@
       flex-wrap: wrap;
       padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--ink);
     }
     .reader-chapter-title {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
     }
     .reader-hint {
@@ -440,24 +507,60 @@
     .reader-body {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 19px;
-      line-height: 1.78;
-      color: #26201D;
+      line-height: 1.82;
+      color: #211D1A;
+      max-width: 68ch;
     }
     .sentence {
       cursor: pointer;
-      border-radius: 5px;
+      border-radius: 4px;
       padding: 1px 3px;
-      transition: background 0.15s ease;
+      transition: background 0.14s ease;
     }
     .sentence:hover {
       background: var(--surface-warm);
     }
     .sentence.speaking {
-      background: var(--lemon);
-      color: #1A1614;
-      box-shadow: 0 0 0 2px rgba(217, 164, 4, 0.25);
+      background: var(--brass-soft);
+      color: #1C1B19;
+      box-shadow: inset 0 -2px 0 var(--accent);
     }
-    .reader-para { margin-bottom: 14px; }
+    .reader-para { margin-bottom: 15px; }
+    .bookmarks-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .bm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bm-chip button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+    }
+    .bm-chip .bm-del { color: var(--ink-muted); font-size: 11px; }
+    .bm-chip .bm-del:hover { color: var(--accent); }
+    @media (max-width: 480px) {
+      .container { padding: 18px 12px 48px; }
+      .btn, .play-main-btn, .deck-btn { min-height: 44px; }
+      .bar-btn { min-height: 36px; }
+      .player-deck { padding: 16px 14px; }
+    }
 
     /* AI Studio Output Box */
     .ai-output {
@@ -674,7 +777,7 @@
     <div class="challenge-bar-left">
       <a href="/">The Unfinished 30 · Day 14/30</a>
       <span style="opacity:0.4">|</span>
-      <a class="muted-link" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a class="muted-link" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="challenge-bar-right">
       <button class="bar-btn" id="langToggle" type="button">FR</button>
@@ -685,13 +788,13 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Audiobook Studio · Zero Backend</div>
+        <div class="eyebrow" data-i18n="eyebrow">Penguin-Style Audiobook Deck · Local First</div>
         <h1>VibeRead</h1>
-        <p class="hero-sub" data-i18n="subtitle">Turn any PDF, Markdown file, or pasted article into a chapterized audiobook right in your browser — with live sentence highlighting and optional Gemini intros.</p>
+        <p class="hero-sub" data-i18n="subtitle">Drop a PDF, Markdown file, or pasted essay to turn it into a chapterized audiobook right in your browser — with live sentence tracking and optional AI summaries.</p>
       </div>
       <div class="hero-actions">
         <div class="u30-lives-bar" id="u30LivesBar"></div>
-        <button class="btn btn-lemon" id="openByokBtn" type="button">✨ <span data-i18n="geminiStudio">Connect your AI</span></button>
+        <button class="btn btn-lemon" id="openByokBtn" type="button">✦ <span data-i18n="geminiStudio">Connect your AI</span></button>
         <button class="btn" id="loadSampleBtn" type="button" data-i18n="loadSample">Load Sample Book</button>
       </div>
     </section>
@@ -702,13 +805,13 @@
         <div class="card">
           <div class="card-title">
             <span data-i18n="sourceHeading">Import Document</span>
-            <span id="pdfStatusBadge" style="font-size:11px;font-weight:600;color:var(--accent)">PDF · MD · TXT</span>
+            <span id="pdfStatusBadge" style="font-size:11px;font-weight:700;color:var(--accent)">PDF · MD · TXT</span>
           </div>
 
           <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF, Markdown, or Text file">
             <div class="dropzone-icon">🎧</div>
             <div class="dropzone-title" data-i18n="dropTitle">Drop a PDF, .md, or .txt file</div>
-            <div class="dropzone-sub" data-i18n="dropSub">or click to browse — stays 100% in your browser</div>
+            <div class="dropzone-sub" data-i18n="dropSub">Max 20 MB PDF · stays 100% in your browser</div>
             <input type="file" id="fileInput" accept=".pdf,.txt,.md,text/plain,text/markdown,application/pdf" style="display:none" />
           </div>
 
@@ -725,24 +828,34 @@
           </div>
           <div class="chapters-list" id="chaptersList"></div>
         </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="bookmarksHeading">Saved Pins</span>
+            <button class="btn btn-sm" id="addBookmarkBtn" type="button" data-i18n="pinHere">+ Pin Spot</button>
+          </div>
+          <div class="bookmarks-list" id="bookmarksList"></div>
+        </div>
       </aside>
 
       <!-- Right Column: Player & Reader -->
       <section>
-        <!-- Dark Player Deck -->
+        <!-- Hi-Fi Cassette Player Deck -->
         <div class="player-deck">
           <div class="player-top">
             <div>
               <div class="player-doc-title" id="docTitle">The 3-Hour Deep Work Shift</div>
               <div class="player-chapter-sub" id="activeChapterSub">Chapter 1 of 3</div>
             </div>
-            <div class="bookmark-pill" id="bookmarkBadge">Saved · Ch 1 · #1</div>
+            <div class="deck-top-right">
+              <div class="bookmark-pill" id="bookmarkBadge">Saved · Ch 1 · #1</div>
+            </div>
           </div>
 
           <div class="transport-row">
             <button class="play-main-btn" id="playPauseBtn" type="button">▶ <span data-i18n="play">Play</span></button>
-            <button class="deck-btn" id="prevSentBtn" type="button" title="Previous sentence">⏮</button>
-            <button class="deck-btn" id="nextSentBtn" type="button" title="Next sentence">⏭</button>
+            <button class="deck-btn" id="prevSentBtn" type="button" title="Previous sentence (←)">⏮</button>
+            <button class="deck-btn" id="nextSentBtn" type="button" title="Next sentence (→)">⏭</button>
             <button class="deck-btn" id="prevChapBtn" type="button" data-i18n="prevChap">← Prev Ch</button>
             <button class="deck-btn" id="nextChapBtn" type="button" data-i18n="nextChap">Next Ch →</button>
             <button class="deck-btn" id="stopBtn" type="button" data-i18n="stop">Stop</button>
@@ -753,8 +866,10 @@
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             <div class="progress-meta">
               <span id="sentenceCounter">Sentence 1 / 10</span>
+              <span id="bookProgressLabel">Book 0%</span>
               <span id="sleepCountdown"></span>
             </div>
+            <div class="book-progress-bar" title="Overall book progress"><div class="book-progress-fill" id="bookProgressFill"></div></div>
           </div>
 
           <div class="controls-grid">
@@ -789,6 +904,12 @@
             <button class="persona-chip" data-persona="Zephyr" type="button">Zephyr · Modern</button>
             <button class="persona-chip" data-persona="Charon" type="button">Charon · News</button>
           </div>
+
+          <div class="kbd-hint" aria-hidden="true">
+            <span><kbd>Space</kbd> Play/Pause</span>
+            <span><kbd>←</kbd>/<kbd>→</kbd> Sentence</span>
+            <span><kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Chapter</span>
+          </div>
         </div>
 
         <!-- Reader + AI Actions -->
@@ -798,15 +919,17 @@
               <h2 class="reader-chapter-title" id="readerChapterTitle">Chapter 1</h2>
               <div class="reader-hint" data-i18n="clickSentenceHint">Click any sentence to jump playback there.</div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-sm" id="fontDecBtn" type="button" title="Smaller text" aria-label="Decrease font size">A−</button>
+              <button class="btn btn-sm" id="fontIncBtn" type="button" title="Larger text" aria-label="Increase font size">A+</button>
               <button class="btn btn-sm" id="localSummaryBtn" type="button" data-i18n="quickSummary">Quick Local Summary</button>
-              <button class="btn btn-sm btn-lemon" id="geminiSummaryBtn" type="button">✨ <span data-i18n="aiSummary">AI Summary</span></button>
+              <button class="btn btn-sm btn-lemon" id="geminiSummaryBtn" type="button">✦ <span data-i18n="aiSummary">AI Summary</span></button>
               <button class="btn btn-sm btn-lemon" id="geminiIntroBtn" type="button">🎙 <span data-i18n="podcastIntro">Podcast Intro</span></button>
             </div>
           </div>
 
           <div class="u30-gameover" id="u30GameOver" hidden>
-            <span data-i18n="aiGameOver">Game over. Plug in your own key to keep playing, no limit.</span>
+            <span data-i18n="aiGameOver">Free AI lives used (or offline). Plug in your own key anytime — PDF reading, TTS, and Quick Local Summary work 100% offline.</span>
             <button class="btn btn-sm btn-primary" id="u30UseKeyBtn" type="button" data-i18n="aiUseOwnKey">Use my own key</button>
           </div>
 
@@ -814,8 +937,9 @@
             <div class="ai-output-head">
               <span class="ai-output-title" id="aiOutputTitle">Summary</span>
               <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" id="copyAiOutputBtn" type="button" data-i18n="copyBtn">Copy</button>
                 <button class="btn btn-sm" id="speakAiOutputBtn" type="button">🔊 <span data-i18n="listen">Listen</span></button>
-                <button class="btn btn-sm" id="closeAiOutputBtn" type="button">✕</button>
+                <button class="btn btn-sm" id="closeAiOutputBtn" type="button" aria-label="Close summary">✕</button>
               </div>
             </div>
             <div class="ai-output-text" id="aiOutputText"></div>
@@ -829,9 +953,9 @@
     <section class="unfinished-box">
       <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="unfinished1">Voice quality depends on your OS and browser's built-in SpeechSynthesis voices — no cloud neural TTS MP3 export yet.</li>
-        <li data-i18n="unfinished2">Scanned/image-only PDFs cannot be read because there is no OCR engine; PDF extraction requires selectable text and pdf.js CDN access.</li>
-        <li data-i18n="unfinished3">Mobile browsers sometimes pause SpeechSynthesis when the screen locks.</li>
+        <li data-i18n="unfinished1">Audio relies on your OS and browser's built-in SpeechSynthesis voices — no cloud neural TTS MP3 export yet.</li>
+        <li data-i18n="unfinished2">Scanned image-only PDFs cannot be extracted without OCR; PDF parsing needs selectable text and pdf.js access.</li>
+        <li data-i18n="unfinished3">Some mobile browsers pause SpeechSynthesis when the screen locks.</li>
       </ul>
     </section>
   </main>
@@ -862,26 +986,36 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day14_viberead_v1';
       const GEMINI_KEY_STORAGE = 'u30_day14_gemini_key';
 
+      const safeStorage = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+        remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+      };
+
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: 'Audiobook Studio · Zero Backend',
-          subtitle: 'Turn any PDF, Markdown file, or pasted article into a chapterized audiobook right in your browser — with live sentence highlighting and optional Gemini intros.',
-          geminiStudio: 'Gemini Studio (BYOK)',
+          eyebrow: 'Penguin-Style Audiobook Deck · Local First',
+          subtitle: 'Drop a PDF, Markdown file, or pasted essay to turn it into a chapterized audiobook right in your browser — with live sentence tracking and optional AI summaries.',
+          geminiStudio: 'Connect your AI',
           loadSample: 'Load Sample Book',
           sourceHeading: 'Import Document',
           dropTitle: 'Drop a PDF, .md, or .txt file',
-          dropSub: 'or click to browse — stays 100% in your browser',
+          dropSub: 'Max 20 MB PDF · stays 100% in your browser',
           pastePlaceholder: 'Or paste any article, essay, or notes here...',
           loadPasted: 'Turn Pasted Text into Audiobook',
           chaptersHeading: 'Chapters',
+          bookmarksHeading: 'Saved Pins',
+          pinHere: '+ Pin Spot',
+          noPins: 'No pins yet — tap "+ Pin Spot" to save a passage.',
+          pinSaved: 'Passage pinned',
           play: 'Play',
           pause: 'Pause',
           prevChap: '← Prev Ch',
@@ -897,53 +1031,61 @@
           aiSummary: 'AI Summary',
           podcastIntro: 'Podcast Intro',
           listen: 'Listen',
+          copyBtn: 'Copy',
+          copiedToast: 'Copied to clipboard',
           unfinishedTitle: "What's still unfinished",
-          unfinished1: "Voice quality depends on your OS and browser's built-in SpeechSynthesis voices — no cloud neural TTS MP3 export yet.",
-          unfinished2: 'Scanned/image-only PDFs cannot be read because there is no OCR engine; PDF extraction requires selectable text and pdf.js CDN access.',
-          unfinished3: 'Mobile browsers sometimes pause SpeechSynthesis when the screen locks.',
-          byokTitle: 'Gemini Studio (Bring Your Own Key)',
-          byokDesc: "Add a free Gemini API key to generate crisp chapter summaries or 30-second podcast intros. Your key stays strictly in your browser's localStorage and calls Google's API directly.",
+          unfinished1: "Audio relies on your OS and browser's built-in SpeechSynthesis voices — no cloud neural TTS MP3 export yet.",
+          unfinished2: 'Scanned image-only PDFs cannot be extracted without OCR; PDF parsing needs selectable text and pdf.js access.',
+          unfinished3: 'Some mobile browsers pause SpeechSynthesis when the screen locks.',
+          byokTitle: 'Connect your AI',
           clearKey: 'Clear Key',
           cancel: 'Cancel',
-          saveKey: 'Save Key',
+          saveKey: 'Save & Use Unlimited',
           chapterOf: 'Chapter {i} of {n}',
           sentenceOf: 'Sentence {i} / {n}',
-          savedBookmark: 'Bookmark · Ch {c} · #{s}',
+          bookPct: 'Book {p}%',
+          savedBookmark: 'Pos · Ch {c} · #{s}',
           sleepLeft: 'Sleep in {t}',
           sleepTriggered: 'Sleep timer paused playback',
           noSpeech: 'Speech synthesis is not supported in this browser.',
-          pdfOffline: 'PDF library unavailable offline — please paste text or upload .txt/.md.',
+          pdfOffline: 'PDF library unavailable offline — paste text or upload a .txt/.md file instead.',
+          pdfTooBig: 'File is too large (max 20 MB for PDF, 2 MB for TXT/MD).',
           pdfExtracting: 'Extracting text from PDF...',
           pdfEmpty: 'No selectable text found in this PDF (it may be scanned images).',
           loadedDoc: 'Audiobook ready!',
-          needKey: 'Add a Gemini API key first (or use Quick Local Summary).',
-          thinking: 'Generating with Gemini...',
+          thinking: 'Drafting with AI...',
           localSummaryTitle: 'Quick Local Summary (Offline)',
-          aiSummaryTitle: 'Gemini Chapter Summary',
-          aiIntroTitle: 'Gemini Podcast Intro',
+          aiSummaryTitle: 'AI Chapter Summary',
+          aiIntroTitle: 'AI Podcast Intro',
           keySaved: 'API key saved locally — unlimited mode active',
           keyCleared: 'API key removed',
+          invalidUrl: 'Endpoint URL must start with https://',
           voiceStyleLabel: 'Voice Persona',
-          aiGameOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          aiGameOver: 'Free AI lives used (or offline). Plug in your own key anytime — PDF reading, TTS, and Quick Local Summary work 100% offline.',
           aiUseOwnKey: 'Use my own key',
           lblEndpoint: 'Endpoint URL',
           lblModel: 'Model',
           lblKey: 'API Key (stored locally in your browser)',
-          aiUnlimited: '∞ Your own key, no limit',
-          aiLivesLeft: 'Free lives'
+          aiUnlimited: '∞ Your own key',
+          aiLivesLeft: 'Free lives',
+          aiOfflineBadge: 'Offline · Player works locally'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Studio Livre Audio · 100% Local',
-          subtitle: 'Transformez un PDF, un fichier Markdown ou un article collé en livre audio chapitré dans votre navigateur — avec suivi phrase par phrase et intros Gemini optionnelles.',
-          geminiStudio: 'Studio Gemini (Clé perso)',
+          eyebrow: 'Lecteur Livre Audio · 100% Local',
+          subtitle: 'Déposez un PDF, un fichier Markdown ou un essai collé pour le transformer en livre audio chapitré dans votre navigateur — avec suivi phrase par phrase et résumés IA optionnels.',
+          geminiStudio: 'Connecter votre IA',
           loadSample: 'Charger le livre démo',
           sourceHeading: 'Importer un document',
           dropTitle: 'Déposez un PDF, .md ou .txt',
-          dropSub: 'ou cliquez pour parcourir — tout reste dans votre navigateur',
+          dropSub: 'Max 20 Mo PDF · tout reste dans votre navigateur',
           pastePlaceholder: 'Ou collez un article, un essai ou vos notes ici...',
           loadPasted: 'Transformer en livre audio',
           chaptersHeading: 'Chapitres',
+          bookmarksHeading: 'Repères enregistrés',
+          pinHere: '+ Épingler',
+          noPins: 'Aucun repère — cliquez sur « + Épingler » pour marquer un passage.',
+          pinSaved: 'Passage épinglé',
           play: 'Écouter',
           pause: 'Pause',
           prevChap: '← Ch. préc.',
@@ -959,43 +1101,44 @@
           aiSummary: 'Résumé IA',
           podcastIntro: 'Intro Podcast',
           listen: 'Écouter',
+          copyBtn: 'Copier',
+          copiedToast: 'Copié dans le presse-papiers',
           unfinishedTitle: 'Ce qui reste inachevé',
-          unfinished1: 'La qualité des voix dépend des voix système SpeechSynthesis de votre appareil — pas encore d’export MP3 neuronal.',
-          unfinished2: 'Les PDF scannés en images ne sont pas lisibles sans OCR ; l’extraction PDF utilise pdf.js via CDN.',
+          unfinished1: 'L’audio dépend des voix système SpeechSynthesis de votre appareil — pas encore d’export MP3 neuronal.',
+          unfinished2: 'Les PDF scannés en images ne sont pas extractibles sans OCR ; la lecture PDF exige du texte sélectionnable.',
           unfinished3: 'Certains navigateurs mobiles mettent en pause la lecture lorsque l’écran se verrouille.',
-          byokTitle: 'Studio Gemini (Clé API personnelle)',
-          byokDesc: 'Ajoutez votre clé API Gemini pour générer des résumés de chapitre ou une intro façon podcast. La clé reste uniquement dans votre localStorage.',
+          byokTitle: 'Connecter votre IA',
           clearKey: 'Effacer',
           cancel: 'Annuler',
-          saveKey: 'Enregistrer',
+          saveKey: 'Enregistrer (sans limite)',
           chapterOf: 'Chapitre {i} sur {n}',
           sentenceOf: 'Phrase {i} / {n}',
-          savedBookmark: 'Repère · Ch {c} · #{s}',
+          bookPct: 'Livre {p}%',
+          savedBookmark: 'Pos · Ch {c} · #{s}',
           sleepLeft: 'Veille dans {t}',
           sleepTriggered: 'Minuteur de veille : lecture en pause',
           noSpeech: 'La synthèse vocale n’est pas prise en charge par ce navigateur.',
           pdfOffline: 'Bibliothèque PDF indisponible hors-ligne — collez le texte ou importez un .txt/.md.',
+          pdfTooBig: 'Fichier trop volumineux (max 20 Mo en PDF, 2 Mo en TXT/MD).',
           pdfExtracting: 'Extraction du texte PDF...',
           pdfEmpty: 'Aucun texte sélectionnable trouvé dans ce PDF.',
           loadedDoc: 'Livre audio prêt !',
-          needKey: 'Ajoutez d’abord une clé API Gemini (ou utilisez le Résumé local).',
-          thinking: 'Génération avec Gemini...',
+          thinking: 'Rédaction IA en cours...',
           localSummaryTitle: 'Résumé local rapide (Hors-ligne)',
-          aiSummaryTitle: 'Résumé du chapitre (Gemini)',
-          aiIntroTitle: 'Intro Podcast (Gemini)',
+          aiSummaryTitle: 'Résumé du chapitre (IA)',
+          aiIntroTitle: 'Intro Podcast (IA)',
           keySaved: 'Clé API enregistrée — mode sans limite actif',
           keyCleared: 'Clé API supprimée',
+          invalidUrl: 'L’URL de l’endpoint doit commencer par https://',
           voiceStyleLabel: 'Style de voix',
-          aiGameOver: 'Game over. Branchez votre propre clé pour continuer sans limite.',
+          aiGameOver: 'Vies IA épuisées (ou hors-ligne). Branchez votre clé à tout moment — la lecture PDF, l’audio et le résumé local fonctionnent 100% hors-ligne.',
           aiUseOwnKey: 'Utiliser ma propre clé',
           lblEndpoint: 'URL de l’endpoint',
           lblModel: 'Modèle',
           lblKey: 'Clé API (stockée localement dans votre navigateur)',
-          aiUnlimited: '∞ Votre clé, sans limite',
+          aiUnlimited: '∞ Votre clé',
           aiLivesLeft: 'Vies gratuites',
-          byokTitle: 'Connecter votre IA',
-          geminiStudio: 'Connecter votre IA',
-          saveKey: 'Enregistrer (sans limite)'
+          aiOfflineBadge: 'Hors-ligne · Lecteur actif'
         }
       };
 
@@ -1045,7 +1188,9 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         sentenceIdx: 0,
         rate: 1.0,
         pitch: 1.0,
-        voiceURI: ''
+        voiceURI: '',
+        fontSize: 19,
+        bookmarks: []
       };
 
       let isPlaying = false;
@@ -1067,19 +1212,19 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
       }
 
       function saveState() {
-        try {
-          const toSave = {
-            lang: state.lang,
-            docTitle: state.docTitle,
-            rawText: state.rawText.slice(0, 120000),
-            chapterIdx: state.chapterIdx,
-            sentenceIdx: state.sentenceIdx,
-            rate: state.rate,
-            pitch: state.pitch,
-            voiceURI: state.voiceURI
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
-        } catch (e) {}
+        const toSave = {
+          lang: state.lang,
+          docTitle: state.docTitle,
+          rawText: state.rawText.slice(0, 120000),
+          chapterIdx: state.chapterIdx,
+          sentenceIdx: state.sentenceIdx,
+          rate: state.rate,
+          pitch: state.pitch,
+          voiceURI: state.voiceURI,
+          fontSize: state.fontSize,
+          bookmarks: Array.isArray(state.bookmarks) ? state.bookmarks.slice(0, 20) : []
+        };
+        safeStorage.set(STORAGE_KEY, JSON.stringify(toSave));
       }
 
       function splitSentences(text) {
@@ -1437,6 +1582,21 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
           t('savedBookmark').replace('{c}', state.chapterIdx + 1).replace('{s}', cur + 1);
         document.getElementById('progressFill').style.width = (((cur + 1) / total) * 100) + '%';
 
+        // Overall book progress
+        let totalBookSents = 0;
+        let doneBookSents = 0;
+        state.chapters.forEach((c, idx) => {
+          const len = Math.max(1, c.sentences.length);
+          totalBookSents += len;
+          if (idx < state.chapterIdx) doneBookSents += len;
+          else if (idx === state.chapterIdx) doneBookSents += (cur + 1);
+        });
+        const bookPct = Math.round((doneBookSents / Math.max(1, totalBookSents)) * 100);
+        const bpFill = document.getElementById('bookProgressFill');
+        const bpLabel = document.getElementById('bookProgressLabel');
+        if (bpFill) bpFill.style.width = bookPct + '%';
+        if (bpLabel) bpLabel.textContent = t('bookPct').replace('{p}', bookPct);
+
         document.querySelectorAll('#readerBody .sentence').forEach(el => {
           const idx = Number(el.dataset.sentIdx);
           const active = idx === cur;
@@ -1447,28 +1607,84 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         });
       }
 
+      function renderBookmarks() {
+        const list = document.getElementById('bookmarksList');
+        if (!list) return;
+        list.innerHTML = '';
+        const pins = (state.bookmarks || []).filter(b => b && b.docTitle === state.docTitle);
+        if (!pins.length) {
+          const empty = document.createElement('div');
+          empty.style.fontSize = '12px';
+          empty.style.color = 'var(--ink-muted)';
+          empty.textContent = t('noPins');
+          list.appendChild(empty);
+          return;
+        }
+        pins.forEach(pin => {
+          const chip = document.createElement('span');
+          chip.className = 'bm-chip';
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.textContent = `Ch ${pin.chapterIdx + 1} · #${pin.sentenceIdx + 1}`;
+          jumpBtn.title = pin.snippet || '';
+          jumpBtn.addEventListener('click', () => {
+            const wasPlaying = isPlaying;
+            stopPlayback();
+            state.chapterIdx = Math.max(0, Math.min(pin.chapterIdx, state.chapters.length - 1));
+            const ch = state.chapters[state.chapterIdx];
+            state.sentenceIdx = Math.max(0, Math.min(pin.sentenceIdx, Math.max(0, (ch ? ch.sentences.length : 1) - 1)));
+            saveState();
+            renderAll();
+            if (wasPlaying) startPlayback();
+          });
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'bm-del';
+          delBtn.setAttribute('aria-label', 'Remove pin');
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== pin.id);
+            saveState();
+            renderBookmarks();
+          });
+          chip.appendChild(jumpBtn);
+          chip.appendChild(delBtn);
+          list.appendChild(chip);
+        });
+      }
+
       function renderAll() {
         applyI18n();
         document.getElementById('rateRange').value = state.rate;
         document.getElementById('rateVal').textContent = state.rate.toFixed(2).replace(/0$/, '') + 'x';
         document.getElementById('pitchRange').value = state.pitch;
         document.getElementById('pitchVal').textContent = state.pitch.toFixed(2).replace(/0$/, '');
+        document.getElementById('readerBody').style.fontSize = Math.max(15, Math.min(26, state.fontSize || 19)) + 'px';
         renderChaptersList();
         renderReaderBody();
+        renderBookmarks();
       }
 
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      // File Handling (TXT, MD, PDF)
+      // File Handling (TXT, MD, PDF) with size guards
       async function handleFile(file) {
         if (!file) return;
-        const name = file.name.replace(/\.[^.]+$/, '');
-        if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
+        const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+        const maxBytes = isPdf ? 20 * 1024 * 1024 : 2 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showToast(t('pdfTooBig'));
+          return;
+        }
+        const name = file.name.replace(/\.[^.]+$/, '').slice(0, 100);
+        if (isPdf) {
           if (!window.pdfjsLib) {
             showToast(t('pdfOffline'));
             return;
@@ -1539,13 +1755,13 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         },
         loadCfg() {
           try {
-            const c = JSON.parse(localStorage.getItem(this.cfgKey) || 'null');
+            const c = JSON.parse(safeStorage.get(this.cfgKey) || 'null');
             if (c && this.providers[c.prov]) return c;
           } catch (e) {}
-          const legacyKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+          const legacyKey = safeStorage.get(GEMINI_KEY_STORAGE) || '';
           return { prov: 'gemini', endpoint: this.providers.gemini.url, model: this.providers.gemini.model, key: legacyKey };
         },
-        saveCfg(c) { try { localStorage.setItem(this.cfgKey, JSON.stringify(c)); } catch (e) {} },
+        saveCfg(c) { safeStorage.set(this.cfgKey, JSON.stringify(c)); },
         heartSvg(filled) {
           return `<svg class="u30-heart" viewBox="0 0 13 12" aria-hidden="true"><path fill="${filled ? '#FF4D6D' : '#334155'}" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v2h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H2V8H1V6H0V2h1V1h1V0z"/></svg>`;
         },
@@ -1555,13 +1771,18 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
           if (!bar) return;
           const cfg = this.loadCfg();
           if (cfg.key) {
-            bar.innerHTML = `<span>${t('aiUnlimited') || '∞ Your own key, no limit'}</span>`;
+            bar.innerHTML = `<span>${escapeHtml(t('aiUnlimited'))}</span>`;
             if (go) go.hidden = true;
             return;
           }
+          if (this.free.offline) {
+            bar.innerHTML = `<span>${escapeHtml(t('aiOfflineBadge'))}</span>`;
+            if (go) go.hidden = false;
+            return;
+          }
           const hearts = Array.from({ length: this.free.total }, (_, i) => this.heartSvg(i < this.free.left)).join('');
-          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${t('aiLivesLeft') || 'Free lives'}</span>`;
-          if (go) go.hidden = !(this.free.left === 0 || this.free.offline);
+          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${escapeHtml(t('aiLivesLeft'))}</span>`;
+          if (go) go.hidden = !(this.free.left === 0);
         },
         async fetchLives() {
           try {
@@ -1582,12 +1803,13 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
             });
             const j = await r.json().catch(() => null);
             if (j && typeof j.left === 'number') { this.free.left = j.left; this.renderLives(); }
-            if (r.status === 503 || r.status === 429) { this.free.left = 0; this.renderLives(); throw new Error(t('aiGameOver') || 'Game over. Plug in your own key to keep playing, no limit.'); }
+            if (r.status === 503 || r.status === 429) { this.free.left = 0; this.renderLives(); throw new Error(t('aiGameOver')); }
             if (!r.ok || !j || typeof j.text !== 'string') throw new Error('AI request failed');
             return j.text;
           }
           const p = this.providers[cfg.prov] || this.providers.custom;
           const url = (cfg.endpoint || p.url).replace('{model}', encodeURIComponent(cfg.model || p.model));
+          if (!/^https:\/\//i.test(url)) throw new Error(t('invalidUrl'));
           const headers = { 'content-type': 'application/json' };
           let body;
           if (p.fmt === 'gemini') {
@@ -1615,6 +1837,10 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
       async function runGemini(mode) {
         const ch = state.chapters[state.chapterIdx];
         if (!ch) return;
+        const btnSum = document.getElementById('geminiSummaryBtn');
+        const btnInt = document.getElementById('geminiIntroBtn');
+        btnSum.disabled = true;
+        btnInt.disabled = true;
         const chapterText = ch.sentences.join(' ').slice(0, 4000);
         const langName = state.lang === 'fr' ? 'French' : 'English';
         const prompt = mode === 'intro'
@@ -1627,6 +1853,9 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
           showAiBox(mode === 'intro' ? t('aiIntroTitle') : t('aiSummaryTitle'), text.trim());
         } catch (err) {
           showAiBox(mode === 'intro' ? t('aiIntroTitle') : t('aiSummaryTitle'), err.message || 'Error');
+        } finally {
+          btnSum.disabled = false;
+          btnInt.disabled = false;
         }
       }
 
@@ -1653,7 +1882,7 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         document.getElementById('u30Endpoint').value = cfg.endpoint || p.url;
         document.getElementById('u30Model').value = cfg.model || p.model;
         document.getElementById('geminiKeyInput').value = cfg.key || '';
-        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${p.link}</a>` : 'your provider dashboard';
+        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.link}</a>` : 'your provider dashboard';
         document.getElementById('u30Steps').innerHTML = state.lang === 'fr'
           ? `1. Ouvrez ${linkHtml} et créez une clé API.<br>2. Copiez-la et collez-la ci-dessous.<br>3. Enregistrez : elle reste uniquement dans votre <code>localStorage</code>.`
           : `1. Open ${linkHtml} and create an API key.<br>2. Copy and paste it below.<br>3. Save — your key stays strictly in your browser <code>localStorage</code>.`;
@@ -1685,7 +1914,11 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
       });
 
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        const keyInput = document.getElementById('geminiKeyInput');
+        const prevVal = keyInput ? keyInput.value : '';
+        if (keyInput) keyInput.value = '';
         const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+        if (keyInput) keyInput.value = prevVal;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1702,10 +1935,39 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         showToast(t('loadedDoc'));
       });
 
+      document.getElementById('addBookmarkBtn').addEventListener('click', () => {
+        const ch = state.chapters[state.chapterIdx];
+        if (!ch) return;
+        const snippet = (ch.sentences[state.sentenceIdx] || '').slice(0, 80);
+        if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+        state.bookmarks.unshift({
+          id: 'bm_' + Date.now(),
+          docTitle: state.docTitle,
+          chapterIdx: state.chapterIdx,
+          sentenceIdx: state.sentenceIdx,
+          snippet
+        });
+        state.bookmarks = state.bookmarks.slice(0, 20);
+        saveState();
+        renderBookmarks();
+        showToast(t('pinSaved'));
+      });
+
+      document.getElementById('fontDecBtn').addEventListener('click', () => {
+        state.fontSize = Math.max(15, (state.fontSize || 19) - 2);
+        document.getElementById('readerBody').style.fontSize = state.fontSize + 'px';
+        saveState();
+      });
+      document.getElementById('fontIncBtn').addEventListener('click', () => {
+        state.fontSize = Math.min(26, (state.fontSize || 19) + 2);
+        document.getElementById('readerBody').style.fontSize = state.fontSize + 'px';
+        saveState();
+      });
+
       const dropzone = document.getElementById('dropzone');
       const fileInput = document.getElementById('fileInput');
       dropzone.addEventListener('click', () => fileInput.click());
-      dropzone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+      dropzone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
       dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
       dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
       dropzone.addEventListener('drop', e => {
@@ -1771,6 +2033,27 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         if (wasPlaying) startPlayback();
       });
 
+      // Keyboard shortcuts (Space: play/pause, Left/Right: sentence, Shift+Left/Right: chapter, Esc: modal)
+      document.addEventListener('keydown', e => {
+        const modal = document.getElementById('byokModal');
+        if (e.code === 'Escape' && modal && modal.classList.contains('open')) {
+          closeByokModal();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          document.getElementById('playPauseBtn').click();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          document.getElementById(e.shiftKey ? 'prevChapBtn' : 'prevSentBtn').click();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          document.getElementById(e.shiftKey ? 'nextChapBtn' : 'nextSentBtn').click();
+        }
+      });
+
       document.getElementById('voiceSelect').addEventListener('change', e => {
         state.voiceURI = e.target.value;
         saveState();
@@ -1799,6 +2082,14 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
       document.getElementById('closeAiOutputBtn').addEventListener('click', () => {
         document.getElementById('aiOutputBox').classList.remove('show');
       });
+      document.getElementById('copyAiOutputBtn').addEventListener('click', () => {
+        if (!currentAiText) return;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(currentAiText).then(() => showToast(t('copiedToast'))).catch(() => showToast(t('copiedToast')));
+        } else {
+          showToast(t('copiedToast'));
+        }
+      });
       document.getElementById('speakAiOutputBtn').addEventListener('click', () => {
         if (!currentAiText || !('speechSynthesis' in window)) return;
         stopPlayback();
@@ -1813,19 +2104,28 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
       document.getElementById('openByokBtn').addEventListener('click', openByokModal);
       document.getElementById('u30UseKeyBtn').addEventListener('click', openByokModal);
       document.getElementById('closeByokBtn').addEventListener('click', closeByokModal);
+      document.getElementById('byokModal').addEventListener('click', e => {
+        if (e.target.id === 'byokModal') closeByokModal();
+      });
       document.getElementById('saveKeyBtn').addEventListener('click', () => {
+        const endpoint = document.getElementById('u30Endpoint').value.trim();
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        if (key && endpoint && !/^https:\/\//i.test(endpoint)) {
+          showToast(t('invalidUrl'));
+          return;
+        }
         U30AI.saveCfg({
           prov: U30AI.prov,
-          endpoint: document.getElementById('u30Endpoint').value.trim(),
+          endpoint,
           model: document.getElementById('u30Model').value.trim(),
-          key: document.getElementById('geminiKeyInput').value.trim()
+          key
         });
         closeByokModal();
         U30AI.renderLives();
         showToast(t('keySaved'));
       });
       document.getElementById('clearKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        safeStorage.remove(GEMINI_KEY_STORAGE);
         U30AI.saveCfg({ prov: 'gemini', endpoint: U30AI.providers.gemini.url, model: U30AI.providers.gemini.model, key: '' });
         document.getElementById('geminiKeyInput').value = '';
         closeByokModal();
@@ -1857,7 +2157,8 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         });
       });
 
-      // Waveform Visualizer
+      // Brass VU Waveform Visualizer (respects prefers-reduced-motion)
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function drawWave() {
         const cv = document.getElementById('waveformCanvas');
         if (!cv) return;
@@ -1868,11 +2169,11 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         const gap = 3;
         const now = Date.now() / 160;
         for (let i = 0; i < bars; i++) {
-          const h = isPlaying ? (6 + Math.abs(Math.sin(now + i * 0.55)) * 20) : 4;
-          ctx.fillStyle = isPlaying ? '#FFE36E' : 'rgba(255,255,255,0.22)';
+          const h = isPlaying ? (reduceMotion ? 12 : (6 + Math.abs(Math.sin(now + i * 0.55)) * 20)) : 4;
+          ctx.fillStyle = isPlaying ? '#C9A24D' : 'rgba(255,255,255,0.22)';
           ctx.fillRect(i * (bw + gap), (cv.height - h) / 2, bw, h);
         }
-        requestAnimationFrame(drawWave);
+        if (!reduceMotion) requestAnimationFrame(drawWave);
       }
       drawWave();
 
@@ -1880,13 +2181,25 @@ Paradoxalement, terminer votre travail le plus exigeant avant le déjeuner vous 
         window.speechSynthesis.onvoiceschanged = populateVoices;
       }
 
-      // Init
+      // Init (with safe schema validation)
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = safeStorage.get(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.rawText) {
-            state = { ...state, ...parsed };
+          if (parsed && typeof parsed.rawText === 'string' && parsed.rawText.trim()) {
+            state = {
+              ...state,
+              lang: parsed.lang === 'fr' ? 'fr' : 'en',
+              docTitle: String(parsed.docTitle || 'Untitled').slice(0, 120),
+              rawText: parsed.rawText,
+              chapterIdx: Math.max(0, parseInt(parsed.chapterIdx, 10) || 0),
+              sentenceIdx: Math.max(0, parseInt(parsed.sentenceIdx, 10) || 0),
+              rate: Math.max(0.75, Math.min(2.0, parseFloat(parsed.rate) || 1.0)),
+              pitch: Math.max(0.7, Math.min(1.4, parseFloat(parsed.pitch) || 1.0)),
+              voiceURI: typeof parsed.voiceURI === 'string' ? parsed.voiceURI : '',
+              fontSize: Math.max(15, Math.min(26, parseInt(parsed.fontSize, 10) || 19)),
+              bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter(b => b && typeof b.chapterIdx === 'number' && typeof b.sentenceIdx === 'number').slice(0, 20) : []
+            };
             loadDocument(state.docTitle, state.rawText, false);
           } else {
             loadDocument(SAMPLES.en.title, SAMPLES.en.text, true);

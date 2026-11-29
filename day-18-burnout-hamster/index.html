@@ -10,26 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #FAF5EC;
-      --paper-card: #FFFDF8;
-      --paper-warm: #F3E9D8;
-      --ink: #1D1815;
-      --ink-muted: #5F554D;
-      --border: #E4D7C5;
-      --accent: #D85334;
-      --peach: #FFB894;
-      --peach-soft: #FFE7D9;
-      --sage: #387559;
-      --sage-soft: #E5F4EC;
-      --amber: #C77A14;
-      --amber-soft: #FFF2DC;
-      --red: #C83A2B;
-      --red-soft: #FDE9E6;
+      --paper: #F6F4EF;
+      --paper-card: #FFFFFF;
+      --paper-warm: #ECE8DF;
+      --ink: #0D0D0D;
+      --ink-muted: #45423E;
+      --border: #0D0D0D;
+      --border-soft: #CFCBC2;
+      --accent: #D92626;
+      --peach: #D92626;
+      --peach-soft: #FDE8E8;
+      --sage: #14532D;
+      --sage-soft: #E6F4EA;
+      --amber: #92400E;
+      --amber-soft: #FEF3C7;
+      --red: #D92626;
+      --red-soft: #FEE2E2;
       --font-serif: 'Newsreader', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --radius-lg: 2px;
+      --radius-md: 2px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,16 +42,24 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .u30-heart.pop { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 
     /* Challenge Top Bar */
     .challenge-bar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #1C1715;
-      color: #FAF5EC;
+      background: #0D0D0D;
+      color: #F6F4EF;
       padding: 10px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 2px solid var(--accent);
     }
     .challenge-bar-inner {
       max-width: 1120px;
@@ -63,23 +72,24 @@
       font-size: 13px;
     }
     .challenge-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-left a { color: #FAF5EC; text-decoration: none; font-weight: 600; }
-    .challenge-left a:hover { color: var(--peach); }
+    .challenge-left a { color: #F6F4EF; text-decoration: none; font-weight: 700; font-family: var(--font-mono); font-size: 12px; }
+    .challenge-left a:hover { color: var(--accent); }
     .challenge-sep { opacity: 0.35; }
     .challenge-right { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FAF5EC;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
+      border: 1px solid rgba(246, 244, 239, 0.35);
+      background: transparent;
+      color: #F6F4EF;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 2px;
       cursor: pointer;
     }
-    .bar-btn:hover { border-color: var(--peach); color: var(--peach); }
+    .bar-btn:hover { border-color: var(--accent); color: #fff; background: var(--accent); }
 
     /* Layout */
     .book-layout {
@@ -87,23 +97,28 @@
       margin: 0 auto;
       padding: 32px 18px 72px;
       display: grid;
-      grid-template-columns: 1fr 270px;
+      grid-template-columns: minmax(0, 1fr) 270px;
       gap: 34px;
       align-items: start;
     }
     @media (max-width: 920px) {
       .book-layout { grid-template-columns: 1fr; gap: 22px; }
     }
+    @media (max-width: 420px) {
+      .book-layout { padding: 20px 12px 56px; }
+      .selfcheck-section { padding: 18px 14px; }
+      .slider-poles { flex-direction: column; gap: 4px; }
+      .pole-right { text-align: left; }
+    }
 
-    /* Sticky Wheel Meter */
+    /* Sticky Zine Wheel Meter */
     .wheel-rail {
       position: sticky;
       top: 66px;
       background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(29, 24, 21, 0.06);
       text-align: center;
     }
     @media (max-width: 920px) {
@@ -118,6 +133,7 @@
         gap: 14px;
         text-align: left;
         padding: 10px 14px;
+        box-shadow: 3px 3px 0 var(--ink);
       }
       .wheel-svg-wrap { width: 64px !important; height: 64px !important; margin: 0 !important; flex-shrink: 0; }
       .wheel-extra { display: none; }
@@ -129,12 +145,13 @@
     }
     .rpm-readout {
       font-family: var(--font-mono);
-      font-size: 1.55rem;
-      font-weight: 600;
+      font-size: 1.65rem;
+      font-weight: 700;
       line-height: 1.1;
     }
     .rpm-sub {
-      font-size: 11px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
@@ -142,10 +159,14 @@
     }
     .zone-pill {
       display: inline-block;
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: 2px solid currentColor;
+      transform: rotate(-1.5deg);
       margin-bottom: 10px;
     }
     .zone-cruising { background: var(--sage-soft); color: var(--sage); }
@@ -154,54 +175,54 @@
 
     .rail-btn {
       width: 100%;
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       background: var(--paper);
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 9px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 7px 10px;
       cursor: pointer;
       margin-top: 6px;
     }
-    .rail-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .rail-btn:hover { background: var(--ink); color: #F6F4EF; }
 
-    /* Editorial Cover */
+    /* Editorial Punk Zine Cover */
     .book-cover {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 28px;
-      margin-bottom: 32px;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 26px;
+      margin-bottom: 30px;
     }
     .chapter-kicker {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
     .privacy-pill {
-      background: var(--sage-soft);
-      color: var(--sage);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
+      background: var(--ink);
+      color: #F6F4EF;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
     .book-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.25rem, 4.8vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
       margin-bottom: 14px;
     }
     .book-title em { color: var(--accent); font-style: italic; }
@@ -222,29 +243,31 @@
     /* Buttons */
     .btn {
       appearance: none;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 42px;
       padding: 10px 16px;
-      border-radius: 12px;
+      border-radius: 2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       text-decoration: none;
-      transition: all 0.16s;
+      transition: all 0.14s;
     }
-    .btn-primary { background: var(--ink); color: #FAF5EC; }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-secondary { background: var(--paper-card); border-color: var(--border); color: var(--ink); }
-    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--ink); color: #F6F4EF; box-shadow: 3px 3px 0 var(--accent); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
+    .btn-secondary { background: var(--paper-card); color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: #F6F4EF; }
 
     /* Reading Sections */
     .chapter-card {
       margin-bottom: 34px;
       padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--ink);
     }
     .ch-num {
       font-family: var(--font-mono);
@@ -338,15 +361,14 @@
     /* Wheel Speed Self-Check */
     .selfcheck-section {
       background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
       padding: 26px 24px;
       margin-top: 12px;
-      box-shadow: 0 14px 36px rgba(29, 24, 21, 0.05);
     }
     .slider-row {
       padding: 14px 0;
-      border-bottom: 1px solid #F0E6D7;
+      border-bottom: 1px dashed var(--border-soft);
     }
     .slider-row:last-of-type { border-bottom: none; }
     .slider-poles {
@@ -354,7 +376,7 @@
       justify-content: space-between;
       gap: 14px;
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 8px;
     }
     .pole-left { color: var(--sage); }
@@ -372,19 +394,18 @@
     .slider-num {
       font-family: var(--font-mono);
       font-size: 12.5px;
-      font-weight: 600;
-      width: 30px;
+      font-weight: 700;
+      width: 34px;
       text-align: right;
-      color: var(--ink-muted);
+      color: var(--ink);
     }
 
     /* Result Box */
     .result-panel {
       margin-top: 22px;
       padding: 20px;
-      border-radius: var(--radius-md);
       background: var(--paper);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
     }
     .result-head {
       display: flex;
@@ -396,8 +417,23 @@
     }
     .result-title {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 600;
+    }
+    .saboteur-stamp {
+      margin: 12px 0 14px;
+      padding: 10px 14px;
+      background: #0D0D0D;
+      color: #F6F4EF;
+      border-left: 4px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .saboteur-stamp strong {
+      color: #FCA5A5;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
     .brakes-list {
       display: grid;
@@ -406,9 +442,8 @@
     }
     .brake-card {
       background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      border-left: 5px solid var(--accent);
       padding: 12px 14px;
     }
     .brake-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
@@ -418,13 +453,12 @@
     .card-export-box {
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--ink);
     }
     .promise-input {
       width: 100%;
       background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 2px solid var(--ink);
       padding: 10px 12px;
       font-family: var(--font-serif);
       font-size: 15px;
@@ -434,30 +468,32 @@
     }
     .promise-input:focus { border-color: var(--accent); }
     .card-preview {
-      background: #1D1815;
-      color: #FAF5EC;
-      border-radius: 16px;
+      background: #0D0D0D;
+      color: #F6F4EF;
       padding: 22px;
       margin-bottom: 14px;
-      border: 2px solid var(--peach);
+      border: 3px solid var(--accent);
+      box-shadow: 5px 5px 0 var(--ink);
     }
     .card-preview-top {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--peach);
+      color: #FCA5A5;
       margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-preview h4 {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       margin-bottom: 8px;
     }
     .card-preview ul {
       padding-left: 18px;
       font-size: 13px;
-      color: #E7DDD0;
+      color: #E5E0D8;
       display: grid;
       gap: 5px;
       margin-bottom: 12px;
@@ -465,9 +501,9 @@
     .card-preview-promise {
       font-family: var(--font-serif);
       font-style: italic;
-      color: var(--peach);
+      color: #FCA5A5;
       font-size: 14.5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px dashed rgba(255, 255, 255, 0.28);
       padding-top: 10px;
     }
 
@@ -475,13 +511,32 @@
     .unfinished {
       margin-top: 38px;
       background: var(--paper-card);
-      border: 1px dashed #CFAF94;
-      border-radius: var(--radius-lg);
+      border: 2px dashed var(--ink);
       padding: 20px 22px;
     }
-    .unfinished h3 { font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 8px; }
+    .unfinished h3 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 8px; }
     .unfinished p, .unfinished li { font-size: 13.5px; color: var(--ink-muted); }
     .unfinished ul { padding-left: 18px; margin-top: 8px; display: grid; gap: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      background: #0D0D0D;
+      color: #F6F4EF;
+      border: 2px solid var(--accent);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     /* U30AI Free Lives Bar */
     .lives-bar {
@@ -491,10 +546,9 @@
       gap: 8px 14px;
       margin: 0 0 24px;
       padding: 12px 16px;
-      background: #0E1638;
-      color: #FAF5EC;
-      border-radius: var(--radius-md);
-      box-shadow: 0 6px 20px rgba(14, 22, 56, 0.14);
+      background: #0D0D0D;
+      color: #F6F4EF;
+      border: 2px solid #0D0D0D;
     }
     .lives-lbl {
       font-size: 11px;
@@ -598,7 +652,7 @@
       <div class="challenge-left">
         <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 18/30</a>
         <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener" data-i18n="barAuthor">by Salah Khenissi</a>
+        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
       </div>
       <div class="challenge-right">
         <button class="bar-btn" id="langToggle" type="button">FR</button>
@@ -651,6 +705,7 @@
             <span class="zone-pill zone-overheating" id="resultZonePill">Overheating</span>
           </div>
           <p id="resultDiagnosis" style="font-family:var(--font-serif); font-size:1.05rem; color:var(--ink);"></p>
+          <div class="saboteur-stamp" id="localSaboteurStamp"></div>
 
           <div style="margin-top:16px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent);" data-i18n="brakesHeading">
             3 Gentle Micro-Brakes to Pull This Week
@@ -661,7 +716,7 @@
           <div class="ai-coach-wrap">
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn btn-primary" id="askAiCoachBtn">🤖 <span data-i18n="askAiCoachBtn">AI Inner Saboteur Coach</span></button>
-              <span style="font-size:12.5px; color:var(--ink-muted);" data-i18n="aiCoachSub">Names your dominant inner voice &amp; gives 3 custom micro-brakes.</span>
+              <span style="font-size:12.5px; color:var(--ink-muted);" data-i18n="aiCoachSub">Optional AI deep-dive on your reflections &amp; 3 custom micro-brakes.</span>
             </div>
             <div class="ai-coach-box" id="aiCoachBox"></div>
           </div>
@@ -684,7 +739,8 @@
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn btn-primary" id="downloadCardBtn">⬇ <span data-i18n="downloadCard">Download Reflection Card (PNG)</span></button>
+              <button type="button" class="btn btn-primary" id="downloadCardBtn">⬇ <span data-i18n="downloadCard">Download PNG Card</span></button>
+              <button type="button" class="btn btn-secondary" id="exportMdBtn">📄 <span data-i18n="exportMd">Export Notes (.md)</span></button>
               <button type="button" class="btn btn-secondary" id="resetAllBtn" data-i18n="resetPrivate">Reset My Private Answers</button>
             </div>
           </div>
@@ -783,6 +839,8 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <script>
     (function () {
       'use strict';
@@ -823,13 +881,34 @@
           brakesHeading: '3 Gentle Micro-Brakes to Pull This Week',
           promiseLabel: 'Optional: Write one gentle promise to yourself for this week',
           promisePlaceholder: 'This week, I will close my laptop at 18:30 twice without guilt.',
-          downloadCard: 'Download Reflection Card (PNG)',
+          downloadCard: 'Download PNG Card',
+          exportMd: 'Export Notes (.md)',
           resetPrivate: 'Reset My Private Answers',
+          confirmReset: 'Confirm Erase?',
+          resetDoneToast: 'Private answers cleared ✓',
+          cardDoneToast: 'Reflection PNG downloaded ✓',
+          mdDoneToast: 'Private notes exported (.md) ✓',
+          storageWarn: 'Could not save to browser storage (private mode or full).',
+          saboteurLabel: 'DETECTED INNER SABOTEUR (OFFLINE)',
+          saboteurs: {
+            overachiever: {
+              name: 'The Compulsive Overachiever',
+              note: 'Moves every goalpost the second you cross it. Treats rest like a moral failure.'
+            },
+            perfectionist: {
+              name: 'The Anxious Perfectionist',
+              note: 'Polishes slide 47 at 11 PM so nobody can ever catch a flaw.'
+            },
+            pleaser: {
+              name: 'The Corporate People-Pleaser',
+              note: 'Says yes in 12 seconds, then quietly burns out carrying everyone else’s urgency.'
+            }
+          },
           unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: "This interactive chapter is a one-day prototype inspired by Salah Khenissi's writing on burnout. A few honest boundaries:",
-          unfin1: 'This is a self-reflection mirror, not a clinical diagnostic tool. If you feel persistently depleted, numb, or anxious, please talk to a doctor or therapist.',
-          unfin2: 'Only Stage I ("The Hamster on Steroids") is written here—the later stages of the burnout arc (cynicism, quiet detachment, and recovery) are still in draft form.',
-          unfin3: 'Reflections are stored only in browser localStorage with no multi-week trend chart yet.',
+          unfinishedIntro: "This interactive zine chapter is a Day-18 prototype built from Salah Khenissi's writing on burnout. Chapter 1, local saboteur diagnosis, self-check, PNG card, and Markdown export all run offline—a few honest boundaries:",
+          unfin1: 'Self-reflection mirror, NOT a clinical diagnostic tool. If you feel persistently depleted, numb, or anxious, please talk to a doctor or therapist.',
+          unfin2: 'Only Stage I ("The Hamster on Steroids") is published here—later stages (cynicism, quiet detachment, recovery) are still in draft form.',
+          unfin3: 'Reflections stay strictly in browser localStorage with no multi-week trend chart yet (use Export Notes .md to keep a copy).',
           zones: {
             cruising: {
               label: 'Cruising',
@@ -975,13 +1054,34 @@
           brakesHeading: '3 Micro-Freins Doux à Tirer Cette Semaine',
           promiseLabel: 'Optionnel : Écrivez une petite promesse réaliste pour cette semaine',
           promisePlaceholder: 'Cette semaine, je ferme mon ordinateur à 18h30 deux fois sans culpabiliser.',
-          downloadCard: 'Télécharger ma Carte Réflexion (PNG)',
+          downloadCard: 'Télécharger la Carte PNG',
+          exportMd: 'Exporter mes Notes (.md)',
           resetPrivate: 'Effacer mes réponses privées',
+          confirmReset: 'Confirmer ?',
+          resetDoneToast: 'Réponses privées effacées ✓',
+          cardDoneToast: 'Carte PNG téléchargée ✓',
+          mdDoneToast: 'Notes privées exportées (.md) ✓',
+          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).',
+          saboteurLabel: 'SABOTEUR INTÉRIEUR DÉTECTÉ (HORS-LIGNE)',
+          saboteurs: {
+            overachiever: {
+              name: 'L’Ambitieux Compulsif',
+              note: 'Déplace la ligne d’arrivée dès que vous la franchissez. Traite le repos comme une faute.'
+            },
+            perfectionist: {
+              name: 'Le Perfectionniste Anxieux',
+              note: 'Retouche la slide 47 à 23h pour que personne ne trouve jamais de faille.'
+            },
+            pleaser: {
+              name: 'Le Caniche Corporate',
+              note: 'Dit oui en 12 secondes, puis s’épuise à porter les urgences des autres.'
+            }
+          },
           unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'Ce chapitre interactif est un prototype d’un jour inspiré des écrits de Salah Khenissi sur le burnout. Quelques limites honnêtes :',
-          unfin1: 'Ceci est un miroir de réflexion, pas un outil de diagnostic médical. Si vous vous sentez durablement vidé, anxieux ou détaché, parlez-en à un médecin ou un thérapeute.',
-          unfin2: 'Seul le Stade I (« Le Hamster sous Stéroïdes ») est présent ici : les étapes suivantes (cynisme, effacement silencieux, reconstruction) sont encore en brouillon.',
-          unfin3: 'Vos réflexions restent uniquement dans le localStorage, sans suivi d’évolution multi-semaines pour l’instant.',
+          unfinishedIntro: 'Ce chapitre-zine est un prototype du Jour 18 issu des écrits de Salah Khenissi. Chapitre 1, diagnostic local, auto-test, carte PNG et export Markdown tournent hors-ligne — quelques limites honnêtes :',
+          unfin1: 'Miroir de réflexion, PAS un diagnostic médical. Si vous vous sentez durablement vidé, anxieux ou détaché, parlez-en à un médecin ou un thérapeute.',
+          unfin2: 'Seul le Stade I (« Le Hamster sous Stéroïdes ») est publié ici : les étapes suivantes (cynisme, effacement, reconstruction) sont encore en brouillon.',
+          unfin3: 'Vos réflexions restent dans le localStorage sans courbe multi-semaines (utilisez Exporter mes Notes .md pour archiver).',
           zones: {
             cruising: {
               label: 'Vitesse de Croisière',
@@ -1096,36 +1196,60 @@
         }
       };
 
+      const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
       const state = {
         lang: 'en',
         sliders: [4, 3, 4, 3, 3, 4, 3, 3], // Preloaded realistic Overheating demo (~62 RPM)
         reflections: ['', '', '', ''],
         promise: '',
         scrollBoost: 0,
-        motionPaused: false
+        motionPaused: prefersReducedMotion
       };
 
       const $ = (id) => document.getElementById(id);
 
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      const safeStore = {
+        get(key, fallback = null) {
+          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+          catch (_) { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, val); return true; }
+          catch (_) { showToast(CONTENT[state.lang].storageWarn); return false; }
+        },
+        remove(key) {
+          try { localStorage.removeItem(key); } catch (_) {}
+        }
+      };
+
       function loadSaved() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeStore.get(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.sliders) && parsed.sliders.length === 8) state.sliders = parsed.sliders;
-          if (Array.isArray(parsed.reflections) && parsed.reflections.length === 4) state.reflections = parsed.reflections;
+          if (Array.isArray(parsed.sliders) && parsed.sliders.length === 8) state.sliders = parsed.sliders.map(v => Math.max(1, Math.min(5, parseInt(v, 10) || 3)));
+          if (Array.isArray(parsed.reflections) && parsed.reflections.length === 4) state.reflections = parsed.reflections.map(r => String(r || ''));
           if (typeof parsed.promise === 'string') state.promise = parsed.promise;
         } catch (_) {}
       }
 
       function saveLocal() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            sliders: state.sliders,
-            reflections: state.reflections,
-            promise: state.promise
-          }));
-        } catch (_) {}
+        safeStore.set(STORAGE_KEY, JSON.stringify({
+          sliders: state.sliders,
+          reflections: state.reflections,
+          promise: state.promise
+        }));
       }
 
       function computeRpm() {
@@ -1138,6 +1262,16 @@
         if (rpm <= 42) return 'cruising';
         if (rpm <= 72) return 'overheating';
         return 'redline';
+      }
+
+      function getLocalSaboteurKey() {
+        // Map slider groups to the 3 archetypes from Salah's manifesto
+        const overachiever = state.sliders[0] + state.sliders[1] + state.sliders[7];
+        const perfectionist = state.sliders[4] + state.sliders[5] + state.sliders[6];
+        const pleaser = state.sliders[2] + state.sliders[3] + state.sliders[5];
+        if (perfectionist >= overachiever && perfectionist >= pleaser) return 'perfectionist';
+        if (pleaser >= overachiever && pleaser >= perfectionist) return 'pleaser';
+        return 'overachiever';
       }
 
       function getTopBrakes() {
@@ -1161,29 +1295,32 @@
           const hasNote = Boolean((state.reflections[idx] || '').trim());
 
           sec.innerHTML = `
-            <div class="ch-num">${ch.num}</div>
-            <h2 class="ch-heading">${ch.title}</h2>
+            <div class="ch-num">${escapeHtml(ch.num)}</div>
+            <h2 class="ch-heading">${escapeHtml(ch.title)}</h2>
             <div class="ch-body">
-              ${ch.paragraphs.map(p => `<p>${p}</p>`).join('')}
-              <blockquote class="pull-quote">${ch.quote}</blockquote>
+              ${ch.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+              <blockquote class="pull-quote">${escapeHtml(ch.quote)}</blockquote>
             </div>
             <div class="reflect-box${hasNote ? ' open' : ''}">
-              <button type="button" class="reflect-toggle">
-                <span>✍️ ${c.pauseReflectBtn}</span>
-                <span class="saved-badge" data-badge="${idx}">${hasNote ? c.savedLocal : '▾'}</span>
+              <button type="button" class="reflect-toggle" aria-expanded="${hasNote ? 'true' : 'false'}">
+                <span>✍️ ${escapeHtml(c.pauseReflectBtn)}</span>
+                <span class="saved-badge" data-badge="${idx}">${escapeHtml(hasNote ? c.savedLocal : '▾')}</span>
               </button>
               <div class="reflect-content">
-                <p class="reflect-prompt">${ch.prompt}</p>
-                <textarea class="reflect-textarea" data-idx="${idx}" placeholder="...">${escapeHtml(state.reflections[idx] || '')}</textarea>
+                <p class="reflect-prompt">${escapeHtml(ch.prompt)}</p>
+                <textarea class="reflect-textarea" data-idx="${idx}" placeholder="..."></textarea>
               </div>
             </div>
           `;
 
           const box = sec.querySelector('.reflect-box');
-          sec.querySelector('.reflect-toggle').addEventListener('click', () => {
-            box.classList.toggle('open');
+          const toggleBtn = sec.querySelector('.reflect-toggle');
+          toggleBtn.addEventListener('click', () => {
+            const isOpen = box.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
           });
           const ta = sec.querySelector('.reflect-textarea');
+          ta.value = state.reflections[idx] || '';
           ta.addEventListener('input', () => {
             state.reflections[idx] = ta.value;
             saveLocal();
@@ -1205,11 +1342,11 @@
           row.className = 'slider-row';
           row.innerHTML = `
             <div class="slider-poles">
-              <span class="pole-left">${sl.left}</span>
-              <span class="pole-right">${sl.right}</span>
+              <span class="pole-left">${escapeHtml(sl.left)}</span>
+              <span class="pole-right">${escapeHtml(sl.right)}</span>
             </div>
             <div class="slider-control">
-              <input type="range" min="1" max="5" step="1" value="${state.sliders[idx]}" data-sidx="${idx}" />
+              <input type="range" min="1" max="5" step="1" value="${state.sliders[idx]}" data-sidx="${idx}" aria-label="${escapeHtml(sl.left)} vs ${escapeHtml(sl.right)}" />
               <span class="slider-num" id="snum_${idx}">${state.sliders[idx]}/5</span>
             </div>
           `;
@@ -1231,6 +1368,7 @@
         const zoneKey = getZoneKey(rpm);
         const zone = c.zones[zoneKey];
         const brakes = getTopBrakes();
+        const sab = c.saboteurs[getLocalSaboteurKey()];
 
         // Update rail
         $('railRpm').textContent = `${rpm} RPM`;
@@ -1245,20 +1383,25 @@
         resPill.className = `zone-pill ${zone.cls}`;
         $('resultDiagnosis').textContent = zone.diag;
 
+        const stamp = $('localSaboteurStamp');
+        if (stamp && sab) {
+          stamp.innerHTML = `<strong>[${escapeHtml(c.saboteurLabel)}] ${escapeHtml(sab.name)}</strong><br/>${escapeHtml(sab.note)}`;
+        }
+
         const bList = $('brakesList');
         bList.innerHTML = '';
         brakes.forEach(b => {
           const card = document.createElement('div');
           card.className = 'brake-card';
-          card.innerHTML = `<strong>${b.brakeTitle}</strong><span>${b.brakeDesc}</span>`;
+          card.innerHTML = `<strong>${escapeHtml(b.brakeTitle)}</strong><span>${escapeHtml(b.brakeDesc)}</span>`;
           bList.appendChild(card);
         });
 
         // Update Reflection Card Preview
         const todayStr = new Date().toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         $('previewDate').textContent = todayStr;
-        $('previewHeadline').textContent = `${zone.label} (${rpm} RPM)`;
-        $('previewBrakes').innerHTML = brakes.map(b => `<li><strong>${b.brakeTitle}:</strong> ${b.brakeDesc}</li>`).join('');
+        $('previewHeadline').textContent = `${zone.label} (${rpm} RPM) · ${sab.name}`;
+        $('previewBrakes').innerHTML = brakes.map(b => `<li><strong>${escapeHtml(b.brakeTitle)}:</strong> ${escapeHtml(b.brakeDesc)}</li>`).join('');
         const promiseText = state.promise.trim() || c.promisePlaceholder;
         $('previewPromise').textContent = `“${promiseText}”`;
       }
@@ -1323,6 +1466,7 @@
         const c = CONTENT[state.lang];
         const rpm = computeRpm();
         const zone = c.zones[getZoneKey(rpm)];
+        const sab = c.saboteurs[getLocalSaboteurKey()];
         const brakes = getTopBrakes();
         const promiseText = state.promise.trim() || c.promisePlaceholder;
         const todayStr = new Date().toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -1332,64 +1476,106 @@
         canvas.height = 760;
         const ctx = canvas.getContext('2d');
 
-        // Background
-        ctx.fillStyle = '#1D1815';
+        // Stark zine black background
+        ctx.fillStyle = '#0D0D0D';
         ctx.fillRect(0, 0, 1200, 760);
 
-        // Warm peach border frame
-        ctx.strokeStyle = '#FFB894';
-        ctx.lineWidth = 8;
-        ctx.strokeRect(28, 28, 1144, 704);
+        // Hazard red border frame
+        ctx.strokeStyle = '#D92626';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(26, 26, 1148, 708);
 
         // Header metadata
-        ctx.fillStyle = '#FFB894';
-        ctx.font = '600 20px monospace';
-        ctx.fillText('BURNOUT · LE HAMSTER SOUS STÉROÏDES · STAGE I', 72, 92);
+        ctx.fillStyle = '#FCA5A5';
+        ctx.font = '700 19px monospace';
+        ctx.fillText('BURNOUT · LE HAMSTER SOUS STÉROÏDES · STAGE I ZINE', 72, 88);
         ctx.textAlign = 'right';
-        ctx.fillText(todayStr, 1128, 92);
+        ctx.fillText(todayStr, 1128, 88);
         ctx.textAlign = 'left';
 
-        // Main zone headline
-        ctx.fillStyle = '#FAF5EC';
-        ctx.font = '600 50px Georgia, serif';
-        ctx.fillText(`${zone.label} — ${rpm} RPM`, 72, 168);
+        // Main zone headline + saboteur stamp
+        ctx.fillStyle = '#F6F4EF';
+        ctx.font = '700 46px Georgia, serif';
+        ctx.fillText(`${zone.label} — ${rpm} RPM`, 72, 156);
+        ctx.fillStyle = '#D92626';
+        ctx.font = '700 20px monospace';
+        ctx.fillText(`[${sab.name.toUpperCase()}]`, 72, 192);
 
         // Divider
-        ctx.fillStyle = 'rgba(255, 184, 148, 0.35)';
-        ctx.fillRect(72, 198, 1056, 2);
+        ctx.fillStyle = '#F6F4EF';
+        ctx.fillRect(72, 214, 1056, 2);
 
         // Brakes section
-        ctx.fillStyle = '#FFB894';
-        ctx.font = '700 20px sans-serif';
-        ctx.fillText(c.brakesHeading.toUpperCase(), 72, 248);
+        ctx.fillStyle = '#FCA5A5';
+        ctx.font = '700 19px monospace';
+        ctx.fillText(c.brakesHeading.toUpperCase(), 72, 256);
 
-        let y = 294;
+        let y = 298;
         brakes.forEach((b, i) => {
-          ctx.fillStyle = '#FAF5EC';
+          ctx.fillStyle = '#F6F4EF';
           ctx.font = '700 24px sans-serif';
           ctx.fillText(`${i + 1}. ${b.brakeTitle}`, 72, y);
           y += 32;
-          ctx.fillStyle = '#D7CCC0';
-          ctx.font = '400 21px sans-serif';
-          y = wrapText(ctx, b.brakeDesc, 98, y, 1010, 29) + 14;
+          ctx.fillStyle = '#D4CFC7';
+          ctx.font = '400 20px sans-serif';
+          y = wrapText(ctx, b.brakeDesc, 98, y, 1010, 28) + 12;
         });
 
         // Personal promise box
-        ctx.fillStyle = 'rgba(255, 184, 148, 0.12)';
+        ctx.fillStyle = 'rgba(217, 38, 38, 0.16)';
         ctx.fillRect(72, 578, 1056, 102);
-        ctx.fillStyle = '#FFB894';
-        ctx.font = 'italic 26px Georgia, serif';
+        ctx.strokeStyle = '#D92626';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(72, 578, 1056, 102);
+        ctx.fillStyle = '#F6F4EF';
+        ctx.font = 'italic 25px Georgia, serif';
         wrapText(ctx, `“${promiseText}”`, 96, 622, 1008, 34);
 
         // Footer
-        ctx.fillStyle = '#9C9086';
-        ctx.font = '500 16px monospace';
+        ctx.fillStyle = '#A8A29E';
+        ctx.font = '600 16px monospace';
         ctx.fillText('the-unfinished-30.vercel.app · Day 18/30 · 100% private local card', 72, 712);
 
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
         a.download = 'burnout-reflection-card.png';
         a.click();
+        showToast(c.cardDoneToast);
+      });
+
+      // ---------- Export Private Notes (.md) ----------
+      $('exportMdBtn').addEventListener('click', () => {
+        const c = CONTENT[state.lang];
+        const rpm = computeRpm();
+        const zone = c.zones[getZoneKey(rpm)];
+        const sab = c.saboteurs[getLocalSaboteurKey()];
+        const brakes = getTopBrakes();
+        const lines = [
+          `# Burnout: Stage I Self-Check (${new Date().toISOString().slice(0, 10)})`,
+          '',
+          `- **Wheel Speed**: ${rpm} RPM (${zone.label})`,
+          `- **Dominant Inner Saboteur**: ${sab.name} — ${sab.note}`,
+          `- **Weekly Promise**: ${state.promise.trim() || c.promisePlaceholder}`,
+          '',
+          '## 3 Micro-Brakes',
+          ...brakes.map((b, i) => `${i + 1}. **${b.brakeTitle}** — ${b.brakeDesc}`),
+          '',
+          '## Private Chapter Reflections',
+          ...c.chapters.flatMap((ch, idx) => [
+            `### ${ch.num}: ${ch.title}`,
+            `> ${ch.prompt}`,
+            '',
+            (state.reflections[idx] || '').trim() || '_No note written yet._',
+            ''
+          ])
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'burnout-stage1-notes.md';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(c.mdDoneToast);
       });
 
       // ---------- Promise & Reset ----------
@@ -1399,8 +1585,20 @@
         updateScoreUI();
       });
 
-      $('resetAllBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
+      const resetAllBtn = $('resetAllBtn');
+      resetAllBtn.addEventListener('click', () => {
+        if (resetAllBtn.dataset.armed !== '1') {
+          resetAllBtn.dataset.armed = '1';
+          resetAllBtn.textContent = CONTENT[state.lang].confirmReset;
+          setTimeout(() => {
+            resetAllBtn.dataset.armed = '0';
+            resetAllBtn.textContent = CONTENT[state.lang].resetPrivate;
+          }, 3000);
+          return;
+        }
+        resetAllBtn.dataset.armed = '0';
+        resetAllBtn.textContent = CONTENT[state.lang].resetPrivate;
+        safeStore.remove(STORAGE_KEY);
         state.sliders = [3, 3, 3, 3, 3, 3, 3, 3];
         state.reflections = ['', '', '', ''];
         state.promise = '';
@@ -1408,6 +1606,7 @@
         renderChapters();
         renderSliders();
         updateScoreUI();
+        showToast(CONTENT[state.lang].resetDoneToast);
       });
 
       // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
@@ -1432,7 +1631,7 @@
 
         loadConfig() {
           try {
-            const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
+            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
             if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
             this.model = cfg.model || U30_PROVS[this.prov].model;
             this.endpoint = cfg.endpoint || '';
@@ -1441,14 +1640,12 @@
         },
 
         saveConfig() {
-          try {
-            localStorage.setItem(STORAGE_BYOK, JSON.stringify({
-              provider: this.prov,
-              model: this.model,
-              endpoint: this.endpoint,
-              key: this.key
-            }));
-          } catch (_) {}
+          safeStore.set(STORAGE_BYOK, JSON.stringify({
+            provider: this.prov,
+            model: this.model,
+            endpoint: this.endpoint,
+            key: this.key
+          }));
         },
 
         async fetchLives() {
@@ -1483,10 +1680,21 @@
             bar.innerHTML = `
               <span class="lives-lbl">AI CREDITS</span>
               <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${U30_PROVS[this.prov].name} · ${this.model}</span>
+              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
               <button type="button" class="btn btn-secondary" id="livesChangeKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
             `;
             $('livesChangeKeyBtn').addEventListener('click', openByokModal);
+            return;
+          }
+
+          if (this.offline) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">${isFr ? 'ZINE HORS-LIGNE' : 'OFFLINE ZINE'}</span>
+              <span class="lives-msg">${isFr ? 'Chapitre, diagnostic saboteur et carte PNG fonctionnent en local. Ajoutez votre clé pour le Coach IA.' : 'Chapter, saboteur diagnosis & PNG card work locally. Plug in your key for the AI Coach.'}</span>
+              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
             return;
           }
 
@@ -1507,7 +1715,7 @@
               <span class="lives-lbl">GAME OVER</span>
               <div class="lives-hearts">${hearts}</div>
               <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Game over. Branchez votre propre clé pour continuer sans limite.' : 'Game over. Plug in your own key to keep playing, no limit.'}</span>
+              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Le test local reste actif, ou ajoutez votre clé.' : 'Out of free AI lives. Local self-check still works, or plug in your own key.'}</span>
               <button type="button" class="btn btn-primary" id="livesUseKeyBtn" style="padding:6px 14px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
             `;
             $('livesUseKeyBtn').addEventListener('click', openByokModal);
@@ -1544,9 +1752,14 @@
               if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
               return j.content?.map(c => c.text || '').join('') || '';
             }
-            const url = p === 'grok'
-              ? 'https://api.x.ai/v1/chat/completions'
-              : (p === 'custom' && this.endpoint ? this.endpoint : 'https://api.openai.com/v1/chat/completions');
+            let url = 'https://api.openai.com/v1/chat/completions';
+            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
+            else if (p === 'custom' && this.endpoint) {
+              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
+                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
+              }
+              url = this.endpoint;
+            }
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
@@ -1559,7 +1772,7 @@
 
           if (this.left <= 0) {
             openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Game over : ajoutez votre propre clé API.' : 'Game over: plug in your own API key.');
+            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour lancer le Coach IA.' : 'Plug in your own API key to run the AI Coach.');
           }
 
           const r = await fetch('/api/ai', {
@@ -1591,8 +1804,8 @@
         $('aiKeyInput').placeholder = info.placeholder;
         $('aiEndpointInput').value = U30AI.endpoint || '';
         const linkHtml = info.url
-          ? `<a class="key-link" href="${info.url}" target="_blank" rel="noopener">${isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →'}</a>`
-          : (isFr ? 'Utilisez n’importe quel endpoint compatible OpenAI' : 'Use any OpenAI-compatible endpoint');
+          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
+          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
         $('keyStepsBox').innerHTML = `
           <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
           <ol>
@@ -1630,13 +1843,29 @@
         U30AI.saveConfig();
         U30AI.renderLives();
         $('byokModal').classList.remove('open');
+        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
       });
 
       $('clearAiKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_BYOK);
+        safeStore.remove(STORAGE_BYOK);
         U30AI.key = '';
         $('aiKeyInput').value = '';
         U30AI.renderLives();
+        showToast(state.lang === 'fr' ? 'Clé API supprimée' : 'API key cleared');
+      });
+
+      // ---------- Keyboard Shortcuts ----------
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === 'Escape') {
+          if ($('byokModal').classList.contains('open')) $('byokModal').classList.remove('open');
+          return;
+        }
+        if (typing) return;
+        if (e.key.toLowerCase() === 'p') {
+          $('toggleMotionBtn').click();
+        }
       });
 
       async function runAiSaboteurCoach() {

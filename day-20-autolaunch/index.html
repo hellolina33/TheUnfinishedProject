@@ -6,53 +6,58 @@
   <title>AutoLaunch — Day 20 · The Unfinished 30</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bar-bg: #0E1638;
-      --paper: #FCFBF5;
+      --bar-bg: #0A0A0A;
+      --paper: #FFFFFF;
+      --surface: #F7F7F5;
       --card: #FFFFFF;
-      --ink: #14151C;
-      --muted: #5A5F72;
-      --lemon: #FFE36E;
-      --lemon-deep: #F5C92A;
-      --cobalt: #2563EB;
-      --mint: #16A34A;
-      --border: #14151C;
-      --soft-border: #E4E1D5;
-      --shadow-hard: 4px 4px 0 #14151C;
-      --shadow-soft: 0 12px 30px rgba(20, 21, 28, 0.06);
-      --serif: 'Instrument Serif', Georgia, serif;
-      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --ink: #0A0A0A;
+      --muted: #4A4F5E;
+      --klein: #0044FF;
+      --klein-dark: #0033CC;
+      --klein-soft: #EEF3FF;
+      --mint: #0F8A43;
+      --border: #0A0A0A;
+      --soft-border: #D4D4D8;
+      --shadow-hard: 4px 4px 0 #0A0A0A;
+      --sans: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible {
+      outline: 2.5px solid var(--klein);
+      outline-offset: 2px;
+    }
 
     body {
       font-family: var(--sans);
-      background:
-        radial-gradient(circle at 85% 8%, rgba(255, 227, 110, 0.38), transparent 36%),
-        radial-gradient(circle at 10% 85%, rgba(37, 99, 235, 0.08), transparent 38%),
-        var(--paper);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     /* Challenge Top Bar */
     .challenge-bar {
       background: var(--bar-bg);
-      color: #E8ECF8;
+      color: #F4F4F5;
       padding: 10px 18px;
       font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 2px solid var(--klein);
       position: sticky;
       top: 0;
       z-index: 40;
     }
     .challenge-bar-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -66,29 +71,30 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .challenge-brand a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .challenge-brand a:hover { color: var(--lemon); }
-    .challenge-brand .sep { opacity: 0.4; }
-    .challenge-brand .author { color: #B6C2E2; font-weight: 500; }
+    .challenge-brand a { color: #FFFFFF; text-decoration: none; font-weight: 700; }
+    .challenge-brand a:hover { color: #7AA2FF; }
+    .challenge-brand .sep { opacity: 0.45; }
+    .challenge-brand .author { color: #C7D2FE; font-weight: 500; }
     .challenge-actions { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #F4F7FF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-family: var(--sans);
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .bar-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .lang-pill span.active { color: var(--lemon); }
+    .bar-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .lang-pill span.active { color: #7AA2FF; }
 
     /* Layout */
     .shell {
-      max-width: 1180px;
-      margin: 26px auto 60px;
+      max-width: 1200px;
+      margin: 28px auto 64px;
       padding: 0 18px;
     }
 
@@ -98,40 +104,46 @@
       justify-content: space-between;
       gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      padding-bottom: 22px;
+      margin-bottom: 20px;
+      border-bottom: 3px solid var(--border);
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--lemon);
-      border: 1.5px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
+      gap: 8px;
+      background: var(--klein);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
     h1 {
-      font-family: var(--serif);
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.01em;
+      font-family: var(--sans);
+      font-size: clamp(38px, 5.8vw, 64px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
     }
     .lead {
       color: var(--muted);
       font-size: 15px;
       max-width: 580px;
-      margin-top: 6px;
+      margin-top: 10px;
     }
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    /* Buttons */
+    /* Buttons (Swiss Brutalist) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -140,33 +152,42 @@
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 700;
-      border-radius: 12px;
-      padding: 10px 16px;
+      border-radius: 2px;
+      padding: 10px 15px;
+      min-height: 44px;
       border: 2px solid var(--border);
       cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s, background 0.14s;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.12s, color 0.12s;
       background: #FFFFFF;
       color: var(--ink);
     }
-    .btn:hover { background: #F7F5EC; }
-    .btn:active { transform: translateY(1px); }
+    .btn:hover:not(:disabled) { background: var(--surface); }
+    .btn:active:not(:disabled) { transform: translate(1px, 1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
-      background: var(--lemon);
+      background: var(--klein);
+      color: #FFFFFF;
+      border-color: var(--border);
       box-shadow: 3px 3px 0 var(--border);
     }
-    .btn-primary:hover { background: #FFEA8C; }
-    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
+    .btn-primary:hover:not(:disabled) { background: var(--klein-dark); }
+    .btn-primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
     .btn-dark {
       background: var(--ink);
       color: #FFFFFF;
-      box-shadow: 3px 3px 0 #7C839B;
+      box-shadow: 3px 3px 0 var(--klein);
     }
-    .btn-dark:hover { background: #262938; }
+    .btn-dark:hover:not(:disabled) { background: #1E1E24; }
+    .btn-danger-arm {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #991B1B;
+    }
     .btn-sm {
-      padding: 6px 11px;
+      padding: 7px 11px;
+      min-height: 38px;
       font-size: 12px;
       border-width: 1.5px;
-      border-radius: 9px;
     }
 
     /* Main Workspace Grid */
@@ -181,18 +202,19 @@
     .brief-card {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 20px;
+      border-radius: 2px;
       padding: 20px;
       box-shadow: var(--shadow-hard);
       position: sticky;
       top: 66px;
     }
     .section-kicker {
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
+      color: var(--klein);
       margin-bottom: 10px;
     }
     .preset-pills {
@@ -202,25 +224,42 @@
       margin-bottom: 16px;
     }
     .preset-btn {
-      font-family: var(--sans);
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 8px;
-      border-radius: 10px;
-      border: 1.5px solid var(--soft-border);
-      background: #FAF9F3;
+      padding: 8px 6px;
+      min-height: 40px;
+      border-radius: 2px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.14s;
+      transition: all 0.12s;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .preset-btn:hover { border-color: var(--ink); }
+    .preset-btn:hover { background: var(--klein-soft); }
     .preset-btn.active {
-      background: var(--lemon);
-      border-color: var(--ink);
+      background: var(--klein);
+      color: #FFFFFF;
+      border-color: var(--border);
     }
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .field-head label { margin-bottom: 0; }
+    .char-meter {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .char-meter.good { color: var(--mint); font-weight: 700; }
+    .char-meter.long { color: #B45309; font-weight: 700; }
 
     .field {
       margin-bottom: 13px;
@@ -275,8 +314,8 @@
     .output-card {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow-soft);
+      border-radius: 2px;
+      box-shadow: var(--shadow-hard);
       overflow: hidden;
     }
     .tab-bar {
@@ -286,7 +325,7 @@
       gap: 8px;
       flex-wrap: wrap;
       padding: 12px 16px;
-      background: #F7F5EC;
+      background: var(--surface);
       border-bottom: 2px solid var(--border);
     }
     .tabs {
@@ -295,23 +334,23 @@
       flex-wrap: wrap;
     }
     .tab-btn {
-      font-family: var(--sans);
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 2px;
       border: 1.5px solid transparent;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.14s;
+      transition: all 0.12s;
     }
-    .tab-btn:hover { color: var(--ink); background: rgba(255,255,255,0.6); }
+    .tab-btn:hover { color: var(--ink); background: #FFFFFF; }
     .tab-btn.active {
-      background: #FFFFFF;
-      color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
       border-color: var(--border);
-      box-shadow: 2px 2px 0 var(--border);
     }
     .tab-pane {
       padding: 22px;
@@ -329,35 +368,38 @@
       margin-bottom: 16px;
     }
     .pane-toolbar h2 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
     .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .lp-browser {
       border: 2px solid var(--border);
-      border-radius: 16px;
+      border-radius: 2px;
       overflow: hidden;
       background: #FFFFFF;
     }
     .lp-chrome {
-      background: #F3F2EC;
-      border-bottom: 1.5px solid var(--border);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--border);
       padding: 9px 14px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .chrome-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--border); }
+    .chrome-dot { width: 10px; height: 10px; border-radius: 0; border: 1.5px solid #FFFFFF; }
     .chrome-url {
       margin-left: 8px;
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      background: #FFFFFF;
-      border: 1px solid #DCD9CC;
-      border-radius: 999px;
-      padding: 2px 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 10px;
     }
     .lp-body {
       padding: 28px 24px;
@@ -369,19 +411,22 @@
     }
     .lp-pill {
       display: inline-block;
-      background: var(--lemon);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 11.5px;
+      background: var(--klein-soft);
+      color: var(--klein);
+      border: 1.5px solid var(--klein);
+      padding: 3px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
       margin-bottom: 12px;
     }
     .lp-hero h3 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 4vw, 42px);
-      font-weight: 400;
+      font-family: var(--sans);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800;
       line-height: 1.06;
+      letter-spacing: -0.03em;
       margin-bottom: 10px;
     }
     .lp-hero p {
@@ -396,36 +441,39 @@
       gap: 7px;
     }
     .lp-cta-btn {
-      background: var(--ink);
+      background: var(--klein);
       color: #FFFFFF;
       padding: 11px 24px;
-      border-radius: 12px;
+      border: 2px solid var(--border);
       font-weight: 700;
       font-size: 14px;
       display: inline-block;
     }
     .lp-trust {
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
       color: var(--muted);
     }
 
     .lp-props {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 0;
+      border: 2px solid var(--border);
       margin-bottom: 26px;
     }
     .lp-prop-card {
-      background: #FAF9F3;
-      border: 1.5px solid #E3DFD1;
-      border-radius: 14px;
-      padding: 15px;
+      background: #FFFFFF;
+      border-right: 2px solid var(--border);
+      padding: 16px;
     }
+    .lp-prop-card:last-child { border-right: none; }
     .lp-prop-num {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--cobalt);
-      margin-bottom: 5px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--klein);
+      margin-bottom: 6px;
     }
     .lp-prop-card h4 {
       font-size: 14px;
@@ -438,16 +486,17 @@
     }
 
     .lp-faq {
-      border-top: 1.5px solid #ECE9DF;
+      border-top: 2px solid var(--border);
       padding-top: 20px;
       margin-bottom: 22px;
     }
     .lp-faq-title {
-      font-size: 13px;
-      font-weight: 800;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      letter-spacing: 0.08em;
+      color: var(--klein);
       margin-bottom: 12px;
     }
     .faq-grid {
@@ -455,18 +504,17 @@
       gap: 10px;
     }
     .faq-item {
-      background: #FFFFFF;
-      border: 1.5px solid #E5E2D7;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       padding: 12px 14px;
     }
     .faq-item strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
     .faq-item span { font-size: 13px; color: var(--muted); }
 
     .lp-bottom-cta {
-      background: var(--lemon);
+      background: var(--ink);
+      color: #FFFFFF;
       border: 2px solid var(--border);
-      border-radius: 14px;
       padding: 18px 20px;
       display: flex;
       align-items: center;
@@ -475,7 +523,7 @@
       flex-wrap: wrap;
     }
     .lp-bottom-cta strong { font-size: 16px; display: block; }
-    .lp-bottom-cta span { font-size: 13px; color: #363945; }
+    .lp-bottom-cta span { font-size: 13px; color: #D4D4D8; }
 
     /* 14-Day Launch Calendar */
     .cal-controls {
@@ -728,14 +776,24 @@
       .workspace { grid-template-columns: 1fr; }
       .brief-card { position: static; }
       .lp-props { grid-template-columns: 1fr; }
+      .lp-prop-card { border-right: none; border-bottom: 2px solid var(--border); }
+      .lp-prop-card:last-child { border-bottom: none; }
     }
     @media (max-width: 520px) {
+      .shell { padding: 0 12px; }
       .preset-pills { grid-template-columns: 1fr; }
-      .tab-pane { padding: 15px; }
-      .lp-body { padding: 18px 14px; }
+      .tab-pane { padding: 14px; }
+      .lp-body { padding: 16px 12px; }
+      .header-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
 
-    /* U30AI Free Lives Bar & BYOK Modal */
+    /* U30AI Free Lives Bar & BYOK Modal (Optional Enhancer) */
     .u30-lives-wrap {
       margin-bottom: 18px;
       display: flex;
@@ -750,63 +808,74 @@
       align-items: center;
       gap: 8px 12px;
       padding: 10px 14px;
-      background: #14192E;
-      color: #FAF6EE;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #FF5C35;
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border: 2px solid #0A0A0A;
+      box-shadow: 3px 3px 0 var(--klein);
     }
     .u30-lv-lbl {
-      font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.12em;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #FFB08F;
+      color: #7AA2FF;
     }
     .u30-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
+    .u30-heart { width: 20px; height: 18px; display: block; }
     .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF5C35; }
-    .u30-heart.lost rect { fill: #4A4640; }
-    .u30-lv-msg { font-size: 12px; color: #D7DDF0; }
+    .u30-heart.full rect { fill: #0044FF; }
+    .u30-heart.lost rect { fill: #3F3F46; }
+    .u30-lv-msg { font-size: 12px; color: #E4E4E7; }
     .u30-lv-btn {
-      background: #FF5C35;
+      background: var(--klein);
       color: #FFFFFF;
       border: none;
-      border-radius: 8px;
+      border-radius: 2px;
       padding: 6px 10px;
-      font-size: 12px;
+      min-height: 34px;
+      font-family: var(--mono);
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .u30-lv-btn:hover { background: #FF7552; }
+    .u30-lv-btn:hover { background: var(--klein-dark); }
     .u30-own-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--mono);
       font-size: 12px;
-      color: #3FD0A0;
+      color: #7AA2FF;
       font-weight: 700;
     }
     .ai-post-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: #14192E;
-      color: #F4F6FC;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.55;
-      white-space: pre-wrap;
+      margin-top: 16px;
+      padding: 16px;
+      background: #0A0A0A;
+      color: #F4F4F5;
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 var(--klein);
+      font-size: 13.5px;
+      line-height: 1.6;
       display: none;
     }
     .ai-post-box.visible { display: block; }
+    .ai-post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
     .ai-post-kicker {
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #FFB08F;
-      margin-bottom: 6px;
+      color: #7AA2FF;
     }
+    .ai-post-body { white-space: pre-wrap; }
     .u30-steps {
-      background: #F4F1EA;
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       padding: 10px 14px;
       margin: 10px 0 14px;
       font-size: 12.5px;
@@ -820,16 +889,23 @@
       margin-top: 6px;
     }
     .u30-key-links a {
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
-      color: #0E1638;
+      color: var(--ink);
       background: #FFFFFF;
-      border: 1px solid #D9D5CA;
-      border-radius: 999px;
-      padding: 3px 9px;
+      border: 1.5px solid var(--border);
+      padding: 3px 8px;
       text-decoration: none;
     }
-    .u30-key-links a:hover { border-color: #FF5C35; color: #FF5C35; }
+    .u30-key-links a:hover { background: var(--klein); color: #FFFFFF; border-color: var(--klein); }
+    .backup-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .backup-row .btn { flex: 1; min-height: 38px; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -870,29 +946,32 @@
     <section class="workspace">
       <!-- Left Brief Form -->
       <aside class="brief-card">
-        <div class="section-kicker" data-i18n="presetsKicker">Try a realistic preset</div>
+        <div class="section-kicker" data-i18n="presetsKicker">01 / Realistic Presets</div>
         <div class="preset-pills" id="presetPills">
           <button class="preset-btn active" type="button" data-preset="0">PulseClip</button>
           <button class="preset-btn" type="button" data-preset="1">InvoiceNudge</button>
           <button class="preset-btn" type="button" data-preset="2">ShelfNote</button>
         </div>
 
-        <div class="section-kicker" data-i18n="briefKicker">Project Brief</div>
+        <div class="section-kicker" data-i18n="briefKicker">02 / Project Brief</div>
         <div class="field">
           <label for="projectName" data-i18n="lblName">Project Name</label>
-          <input id="projectName" type="text" placeholder="e.g. PulseClip" />
+          <input id="projectName" type="text" maxlength="80" placeholder="e.g. PulseClip" />
         </div>
         <div class="field">
-          <label for="projectPitch" data-i18n="lblPitch">1-Line Pitch</label>
-          <textarea id="projectPitch" placeholder="What it does and the concrete outcome..."></textarea>
+          <div class="field-head">
+            <label for="projectPitch" data-i18n="lblPitch">1-Line Pitch</label>
+            <span id="pitchMeter" class="char-meter">0 chars</span>
+          </div>
+          <textarea id="projectPitch" maxlength="260" placeholder="What it does and the concrete outcome..."></textarea>
         </div>
         <div class="field">
           <label for="projectAudience" data-i18n="lblAudience">Target Audience</label>
-          <input id="projectAudience" type="text" placeholder="e.g. Solo B2B founders & podcasters" />
+          <input id="projectAudience" type="text" maxlength="100" placeholder="e.g. Solo B2B founders & podcasters" />
         </div>
         <div class="field">
           <label for="projectPricing" data-i18n="lblPricing">Pricing Model</label>
-          <input id="projectPricing" type="text" placeholder="e.g. $19/mo or $29 one-time" />
+          <input id="projectPricing" type="text" maxlength="80" placeholder="e.g. $19/mo or $29 one-time" />
         </div>
         <div class="field">
           <label for="projectTone" data-i18n="lblTone">Voice & Angle</label>
@@ -904,21 +983,28 @@
         </div>
 
         <div class="brief-foot">
-          <button id="regenerateBtn" class="btn btn-dark" type="button" data-i18n="refreshKit">Refresh Launch Kit</button>
+          <button id="regenerateBtn" class="btn btn-dark" type="button" data-i18n="refreshKit">Refresh Kit</button>
           <button id="resetBtn" class="btn" type="button" data-i18n="resetBtn">Reset</button>
         </div>
-        <div id="aiStatus" class="ai-status" data-i18n="offlineNote">Running 100% offline with structured launch frameworks. Progress auto-saves locally.</div>
+        <div class="backup-row">
+          <button id="exportJsonBtn" class="btn btn-sm" type="button" data-i18n="backupJson">Backup JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            <span data-i18n="restoreJson">Restore JSON</span>
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <div id="aiStatus" class="ai-status" data-i18n="offlineNote">80% offline-first with structured launch frameworks. AI polish is optional. Auto-saved locally.</div>
       </aside>
 
       <!-- Right Tabs Output -->
       <section class="output-card">
         <div class="tab-bar">
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" type="button" data-tab="landing" data-i18n="tabLanding">1. Landing Blueprint</button>
-            <button class="tab-btn" type="button" data-tab="calendar" data-i18n="tabCalendar">2. 14-Day Calendar</button>
-            <button class="tab-btn" type="button" data-tab="checklist" data-i18n="tabChecklist">3. Ship Checklist</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="pane-landing" data-tab="landing" data-i18n="tabLanding">01. Blueprint [1]</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-calendar" data-tab="calendar" data-i18n="tabCalendar">02. 14-Day Plan [2]</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-checklist" data-tab="checklist" data-i18n="tabChecklist">03. Checklist [3]</button>
           </div>
-          <span id="overallBadge" style="font-size:12px;font-weight:800;color:var(--muted);">0% shipped</span>
+          <span id="overallBadge" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--klein);">0% shipped</span>
         </div>
 
         <!-- Tab 1: Landing Page Blueprint -->
@@ -1096,14 +1182,14 @@
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          badge: 'One-Click SaaS & Side-Project Launchpad',
+          badge: 'SWISS LAUNCH SHEET · OFFLINE-FIRST + OPTIONAL AI',
           title: 'AutoLaunch',
-          lead: 'Turn a rough project idea into a ready-to-paste landing page blueprint, a 14-day multi-channel launch calendar, and a ship-ready checklist in seconds.',
-          byokBtn: '✨ AI Polish Copy & Post',
-          connectAiBtn: 'Connect your AI',
-          exportMd: 'Export Launch Kit (.md)',
-          presetsKicker: 'Try a realistic preset',
-          briefKicker: 'Project Brief',
+          lead: 'Turn a rough project idea into a paste-ready landing page blueprint, a 14-day launch plan, and a ship checklist — 80% instant offline, with optional AI polish.',
+          byokBtn: 'AI Polish Copy & Post',
+          connectAiBtn: 'Connect AI Key',
+          exportMd: 'Export Kit (.md)',
+          presetsKicker: '01 / Realistic Presets',
+          briefKicker: '02 / Project Brief',
           lblName: 'Project Name',
           lblPitch: '1-Line Pitch',
           lblAudience: 'Target Audience',
@@ -1112,29 +1198,33 @@
           toneDirect: 'Direct & Punchy',
           toneCraft: 'Calm & Craft-Focused',
           toneIndie: 'Build-in-Public Indie',
-          refreshKit: 'Refresh Launch Kit',
+          refreshKit: 'Refresh Kit',
           resetBtn: 'Reset',
-          offlineNote: 'Running 100% offline with structured launch frameworks. Progress auto-saves locally.',
-          aiActiveNote: 'AI-polished landing blueprint active! Edit the brief or click Refresh to regenerate locally.',
-          tabLanding: '1. Landing Blueprint',
-          tabCalendar: '2. 14-Day Calendar',
-          tabChecklist: '3. Ship Checklist',
-          lpHeading: 'Live Landing Page Preview',
+          resetConfirm: 'Confirm Reset?',
+          backupJson: 'Backup JSON',
+          restoreJson: 'Restore JSON',
+          offlineNote: '80% offline-first with structured launch frameworks. AI polish is optional. Auto-saved locally.',
+          aiActiveNote: 'AI-polished landing blueprint active. Edit the brief or click Refresh Kit to regenerate locally.',
+          tabLanding: '01. Blueprint [1]',
+          tabCalendar: '02. 14-Day Plan [2]',
+          tabChecklist: '03. Checklist [3]',
+          lpHeading: 'Live Landing Page Blueprint',
           copyHtml: 'Copy HTML',
           copyCopy: 'Copy Copywriting',
+          copyPost: 'Copy Post',
           calHeading: '14-Day Launch Calendar',
           chAll: 'All (14)',
           checkHeading: 'Ship-Ready Checklist',
           copyDraft: 'Copy Draft',
-          unfinishedTitle: "What's unfinished",
-          u1: 'Offline generation relies on structured copywriting templates rather than real competitor research or live keyword data — always tweak the drafts so they sound like your own voice.',
-          u2: 'Direct browser calls to OpenAI / Anthropic / Gemini / Grok in BYOK mode depend on provider CORS policies (Anthropic requires their direct-browser header).',
-          u3: 'No direct social scheduling, OG image canvas exporter, or Stripe checkout generator yet.',
-          modalTitle: 'Connect your AI',
+          unfinishedTitle: "What's still unfinished",
+          u1: 'Offline generation uses structured copywriting frameworks rather than live competitor research — always edit the drafts so they sound like your own voice.',
+          u2: 'Direct browser BYOK calls depend on provider CORS policies (Anthropic requires their direct-browser header; custom endpoints must use HTTPS).',
+          u3: 'No direct social scheduling, OG image canvas exporter, or Stripe checkout link creator yet.',
+          modalTitle: 'Connect your AI (Optional)',
           byokStep1: 'Pick a provider below and grab a free/personal API key:',
           byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
-          byokStep3: 'Enjoy unlimited AI copy & launch post polishing directly from your browser.',
-          byokCustomUrl: 'Custom Endpoint URL',
+          byokStep3: 'Enjoy unlimited AI copy & Day-1 launch post polishing directly from your browser.',
+          byokCustomUrl: 'Custom Endpoint URL (https://)',
           byokCustomModel: 'Model ID',
           lblProvider: 'Provider',
           lblApiKey: 'API Key (stored locally only)',
@@ -1143,35 +1233,41 @@
           saveKey: 'Save Key',
           runPolish: 'Polish Copy & Post',
           polishing: 'Polishing...',
-          livesLbl: 'Free lives',
+          livesLbl: 'Free AI lives',
           livesLeft: '{n}/{m} left',
-          livesOver: 'Game over. Plug in your own key to keep playing, no limit.',
-          livesOwn: '∞ Your own key, no limit',
+          livesOver: 'Free lives used (or offline). Core kit works 100% locally — plug in your own key for AI polish.',
+          livesOwn: '∞ Your own key active',
           livesBtn: 'Use my own key',
-          aiPostTitle: '✨ AI-Polished Copy & Day-1 Launch Post',
-          toastHtmlCopied: 'Landing Page HTML copied!',
-          toastMdCopied: 'Copywriting copied!',
-          toastDraftCopied: 'Post draft copied!',
-          toastExported: 'Launch Kit Markdown downloaded!',
+          aiPostTitle: 'AI-Polished Day-1 Launch Post',
+          toastHtmlCopied: 'Landing Page HTML copied.',
+          toastMdCopied: 'Copywriting copied.',
+          toastDraftCopied: 'Post draft copied.',
+          toastPostCopied: 'Day-1 launch post copied.',
+          toastExported: 'Launch Kit Markdown downloaded.',
+          toastJsonBacked: 'JSON backup downloaded.',
+          toastJsonRestored: 'Launch Kit restored from JSON.',
+          toastJsonErr: 'Invalid or oversized JSON backup (max 512 KB).',
+          toastResetArm: 'Click Reset again within 4s to confirm.',
           toastReset: 'Progress & brief reset.',
-          toastAiOk: 'Copy & Day-1 Launch Post polished with AI!',
-          toastAiErr: 'AI call failed. Check key/CORS or continue offline.',
-          toastNoKey: 'Free lives over or offline. Connect your own AI key to continue.',
-          toastKeySaved: 'API key saved locally!',
+          toastAiOk: 'Copy & Day-1 Launch Post polished.',
+          toastAiErr: 'AI call failed. Check key/CORS or keep working offline.',
+          toastBadUrl: 'Custom endpoint must start with https://',
+          toastNoKey: 'Free lives over or offline. Connect your own AI key or keep using the offline kit.',
+          toastKeySaved: 'API key saved locally.',
           toastKeyCleared: 'API key removed from localStorage.',
-          toastHtmlDown: 'Standalone HTML downloaded!',
+          toastHtmlDown: 'Standalone HTML downloaded.',
           shippedSuffix: 'shipped'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          badge: 'Rampe de lancement SaaS & Side-Project',
+          badge: 'FICHE DE LANCEMENT SUISSE · HORS-LIGNE + IA OPTIONNELLE',
           title: 'AutoLaunch',
-          lead: 'Transformez une idée de projet en plan de landing page prêt à coller, calendrier de lancement sur 14 jours et checklist pré-décollage en quelques secondes.',
-          byokBtn: '✨ Polish IA Copy & Post',
-          connectAiBtn: 'Connecter votre IA',
-          exportMd: 'Exporter le Kit (.md)',
-          presetsKicker: 'Tester un exemple réaliste',
-          briefKicker: 'Brief du projet',
+          lead: 'Transformez une idée en blueprint de landing page prêt à coller, plan de lancement 14 jours et checklist ship — 80% instantané hors-ligne, avec polish IA en option.',
+          byokBtn: 'Polish IA Copy & Post',
+          connectAiBtn: 'Clé IA',
+          exportMd: 'Exporter Kit (.md)',
+          presetsKicker: '01 / Exemples réalistes',
+          briefKicker: '02 / Brief du projet',
           lblName: 'Nom du projet',
           lblPitch: 'Pitch en 1 phrase',
           lblAudience: 'Audience cible',
@@ -1180,29 +1276,33 @@
           toneDirect: 'Direct & Percutant',
           toneCraft: 'Calme & Artisanal',
           toneIndie: 'Build-in-Public Indie',
-          refreshKit: 'Actualiser le Kit',
+          refreshKit: 'Actualiser',
           resetBtn: 'Réinitialiser',
-          offlineNote: 'Fonctionne 100% hors-ligne via des frameworks structurés. Sauvegarde locale automatique.',
-          aiActiveNote: 'Blueprint amélioré par IA actif ! Modifiez le brief ou cliquez sur Actualiser pour revenir au mode local.',
-          tabLanding: '1. Blueprint Landing',
-          tabCalendar: '2. Calendrier 14j',
-          tabChecklist: '3. Checklist Ship',
-          lpHeading: 'Aperçu Landing Page',
+          resetConfirm: 'Confirmer ?',
+          backupJson: 'Sauvegarde JSON',
+          restoreJson: 'Restaurer JSON',
+          offlineNote: '80% hors-ligne via des frameworks structurés. Polish IA optionnel. Sauvegarde locale auto.',
+          aiActiveNote: 'Blueprint affiné par IA actif. Modifiez le brief ou cliquez sur Actualiser pour revenir au mode local.',
+          tabLanding: '01. Blueprint [1]',
+          tabCalendar: '02. Plan 14j [2]',
+          tabChecklist: '03. Checklist [3]',
+          lpHeading: 'Aperçu Blueprint Landing Page',
           copyHtml: 'Copier HTML',
           copyCopy: 'Copier le texte',
+          copyPost: 'Copier le post',
           calHeading: 'Calendrier de lancement (14 jours)',
           chAll: 'Tous (14)',
           checkHeading: 'Checklist pré-lancement',
           copyDraft: 'Copier brouillon',
           unfinishedTitle: 'Ce qui reste inachevé',
-          u1: 'La génération hors-ligne repose sur des frameworks éditoriaux structurés et non sur une étude concurrentielle en direct — ajustez toujours les brouillons à votre voix.',
-          u2: 'Les appels navigateur directs en mode BYOK dépendent des règles CORS des fournisseurs (Anthropic requiert son en-tête navigateur).',
+          u1: 'La génération hors-ligne repose sur des frameworks éditoriaux structurés et non sur une veille concurrentielle en direct — adaptez toujours les brouillons à votre voix.',
+          u2: 'Les appels navigateur BYOK dépendent des règles CORS des fournisseurs (Anthropic requiert son en-tête navigateur ; les endpoints personnalisés exigent HTTPS).',
           u3: 'Pas encore de planification sociale automatique, de générateur d’image OG ni de lien Stripe intégré.',
-          modalTitle: 'Connecter votre IA',
+          modalTitle: 'Connecter votre IA (Optionnel)',
           byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
           byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
           byokStep3: 'Profitez d’appels IA illimités directement depuis votre navigateur.',
-          byokCustomUrl: 'URL de l’endpoint personnalisé',
+          byokCustomUrl: 'URL endpoint personnalisé (https://)',
           byokCustomModel: 'ID du modèle',
           lblProvider: 'Fournisseur',
           lblApiKey: 'Clé API (stockée localement uniquement)',
@@ -1211,23 +1311,29 @@
           saveKey: 'Enregistrer la clé',
           runPolish: 'Améliorer Copy & Post',
           polishing: 'Amélioration...',
-          livesLbl: 'Vies gratuites',
+          livesLbl: 'Vies IA gratuites',
           livesLeft: '{n}/{m} restantes',
-          livesOver: 'Game over. Branchez votre propre clé pour continuer, sans limite.',
-          livesOwn: '∞ Votre propre clé, sans limite',
+          livesOver: 'Vies épuisées (ou hors-ligne). Le kit local reste 100% utilisable — ajoutez votre clé pour le polish IA.',
+          livesOwn: '∞ Votre propre clé active',
           livesBtn: 'Utiliser ma clé',
-          aiPostTitle: '✨ Copywriting & Post Jour 1 affinés par IA',
-          toastHtmlCopied: 'HTML de la landing page copié !',
-          toastMdCopied: 'Copywriting copié !',
-          toastDraftCopied: 'Brouillon copié !',
-          toastExported: 'Kit de lancement (.md) téléchargé !',
+          aiPostTitle: 'Post Jour 1 affiné par IA',
+          toastHtmlCopied: 'HTML de la landing page copié.',
+          toastMdCopied: 'Copywriting copié.',
+          toastDraftCopied: 'Brouillon copié.',
+          toastPostCopied: 'Post Jour 1 copié.',
+          toastExported: 'Kit de lancement (.md) téléchargé.',
+          toastJsonBacked: 'Sauvegarde JSON téléchargée.',
+          toastJsonRestored: 'Kit restauré depuis le fichier JSON.',
+          toastJsonErr: 'Fichier JSON invalide ou trop lourd (max 512 Ko).',
+          toastResetArm: 'Cliquez encore sur Réinitialiser (4s) pour confirmer.',
           toastReset: 'Progression et brief réinitialisés.',
-          toastAiOk: 'Copywriting et Post Jour 1 affinés par l’IA !',
-          toastAiErr: 'Appel IA échoué. Vérifiez la clé/CORS ou restez hors-ligne.',
-          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre propre clé IA.',
-          toastKeySaved: 'Clé API enregistrée localement !',
+          toastAiOk: 'Copywriting et Post Jour 1 affinés.',
+          toastAiErr: 'Appel IA échoué. Vérifiez la clé/CORS ou continuez hors-ligne.',
+          toastBadUrl: 'L’endpoint personnalisé doit commencer par https://',
+          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre clé IA ou continuez hors-ligne.',
+          toastKeySaved: 'Clé API enregistrée localement.',
           toastKeyCleared: 'Clé API supprimée de localStorage.',
-          toastHtmlDown: 'HTML autonome téléchargé !',
+          toastHtmlDown: 'HTML autonome téléchargé.',
           shippedSuffix: 'prêt'
         }
       };
@@ -1235,12 +1341,17 @@
       let lang = 'en';
       let activeTab = 'landing';
       let activeChannel = 'all';
+      let resetArmed = false;
+      let resetArmTimer = null;
       let state = {
+        lang: 'en',
+        activeTab: 'landing',
         presetIdx: 0,
         brief: { ...PRESETS.en[0] },
         doneDays: {},
         doneChecks: {},
-        aiOverride: null
+        aiOverride: null,
+        aiDay1Post: ''
       };
 
       const els = {
@@ -1250,9 +1361,12 @@
         downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
         aiModalBtn: document.getElementById('aiModalBtn'),
         exportMdBtn: document.getElementById('exportMdBtn'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        importJsonInput: document.getElementById('importJsonInput'),
         presetPills: document.getElementById('presetPills'),
         projectName: document.getElementById('projectName'),
         projectPitch: document.getElementById('projectPitch'),
+        pitchMeter: document.getElementById('pitchMeter'),
         projectAudience: document.getElementById('projectAudience'),
         projectPricing: document.getElementById('projectPricing'),
         projectTone: document.getElementById('projectTone'),
@@ -1262,6 +1376,7 @@
         overallBadge: document.getElementById('overallBadge'),
         lpUrl: document.getElementById('lpUrl'),
         lpPreviewBody: document.getElementById('lpPreviewBody'),
+        aiPostBox: document.getElementById('aiPostBox'),
         copyLpHtmlBtn: document.getElementById('copyLpHtmlBtn'),
         copyLpMdBtn: document.getElementById('copyLpMdBtn'),
         channelFilters: document.getElementById('channelFilters'),
@@ -1288,7 +1403,8 @@
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function showToast(msg) {
@@ -1299,6 +1415,8 @@
       }
 
       function saveState() {
+        state.lang = lang;
+        state.activeTab = activeTab;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
 
@@ -1307,7 +1425,11 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.brief) state = { ...state, ...parsed };
+            if (parsed && typeof parsed === 'object' && parsed.brief && typeof parsed.brief === 'object') {
+              state = { ...state, ...parsed };
+              if (state.lang === 'fr' || state.lang === 'en') lang = state.lang;
+              if (['landing', 'calendar', 'checklist'].includes(state.activeTab)) activeTab = state.activeTab;
+            }
           }
         } catch (_) {}
       }
@@ -1940,6 +2062,7 @@
             const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
             const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
             if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
+            if (prov === 'custom' && !/^https:\/\//i.test(url)) throw new Error('Custom endpoint must use https://');
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -1981,10 +2104,58 @@
         return { ask, renderLives, openModal, saveConfig, loadConfig, hasOwnKey };
       })();
 
+      function renderAiPostBox() {
+        if (!els.aiPostBox) return;
+        if (!state.aiDay1Post) {
+          els.aiPostBox.classList.remove('visible');
+          els.aiPostBox.innerHTML = '';
+          return;
+        }
+        els.aiPostBox.classList.add('visible');
+        els.aiPostBox.innerHTML =
+          `<div class="ai-post-head">` +
+            `<div class="ai-post-kicker">${esc(t('aiPostTitle'))}</div>` +
+            `<button id="copyAiPostBtn" class="btn btn-sm btn-primary" type="button">${esc(t('copyPost'))}</button>` +
+          `</div>` +
+          `<div class="ai-post-body">${esc(state.aiDay1Post)}</div>`;
+        const copyBtn = document.getElementById('copyAiPostBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => copyText(state.aiDay1Post, t('toastPostCopied')));
+        }
+      }
+
+      function updatePitchMeter() {
+        if (!els.pitchMeter) return;
+        const len = (els.projectPitch.value || '').trim().length;
+        els.pitchMeter.classList.remove('good', 'long');
+        if (len >= 60 && len <= 140) {
+          els.pitchMeter.classList.add('good');
+          els.pitchMeter.textContent = `${len} chars · crisp`;
+        } else if (len > 140) {
+          els.pitchMeter.classList.add('long');
+          els.pitchMeter.textContent = `${len} chars · trim`;
+        } else {
+          els.pitchMeter.textContent = `${len} chars`;
+        }
+      }
+
+      function switchTab(tabName) {
+        if (!['landing', 'calendar', 'checklist'].includes(tabName)) return;
+        activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const isAct = b.dataset.tab === activeTab;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        document.querySelectorAll('.tab-pane').forEach((p) => {
+          p.classList.toggle('active', p.id === `pane-${activeTab}`);
+        });
+        saveState();
+      }
+
       // AI Copy & Launch Post Polisher
       async function runAiPolish() {
         const topBtn = document.getElementById('runAiBtnTop');
-        const aiPostBox = document.getElementById('aiPostBox');
         els.runAiBtn.disabled = true;
         if (topBtn) topBtn.disabled = true;
         els.runAiBtn.textContent = t('polishing');
@@ -2019,21 +2190,23 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
           if (parsed && parsed.headline && Array.isArray(parsed.props)) {
             state.aiOverride = {
               ...buildBlueprint(),
-              headline: parsed.headline,
-              subhead: parsed.subhead || buildBlueprint().subhead,
-              cta: parsed.cta || buildBlueprint().cta,
-              trust: parsed.trust || buildBlueprint().trust,
-              props: parsed.props.slice(0, 3)
+              headline: String(parsed.headline),
+              subhead: String(parsed.subhead || buildBlueprint().subhead),
+              cta: String(parsed.cta || buildBlueprint().cta),
+              trust: String(parsed.trust || buildBlueprint().trust),
+              props: parsed.props.slice(0, 3).map((p) => ({
+                title: String((p && p.title) || ''),
+                desc: String((p && p.desc) || '')
+              }))
             };
+            state.aiDay1Post = parsed.day1Post ? String(parsed.day1Post) : '';
             saveState();
             renderAll();
-            if (parsed.day1Post && aiPostBox) {
-              aiPostBox.classList.add('visible');
-              aiPostBox.innerHTML = `<div class="ai-post-kicker">${t('aiPostTitle')}</div>` + esc(parsed.day1Post);
-            }
-          } else if (aiPostBox) {
-            aiPostBox.classList.add('visible');
-            aiPostBox.innerHTML = `<div class="ai-post-kicker">${t('aiPostTitle')}</div>` + esc(rawText);
+            renderAiPostBox();
+          } else {
+            state.aiDay1Post = String(rawText || '');
+            saveState();
+            renderAiPostBox();
           }
           els.aiModal.classList.remove('open');
           showToast(t('toastAiOk'));
@@ -2061,6 +2234,7 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
         state.aiOverride = null;
         saveState();
         renderAll();
+        updatePitchMeter();
       }
 
       [els.projectName, els.projectPitch, els.projectAudience, els.projectPricing, els.projectTone].forEach((input) => {
@@ -2074,8 +2248,11 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
         state.presetIdx = idx;
         state.brief = { ...PRESETS[lang][idx] };
         state.aiOverride = null;
+        state.aiDay1Post = '';
         saveState();
         renderAll();
+        renderAiPostBox();
+        updatePitchMeter();
       });
 
       els.regenerateBtn.addEventListener('click', () => {
@@ -2084,25 +2261,99 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
         renderAll();
       });
 
+      // Two-step Reset Confirmation Guard
       els.resetBtn.addEventListener('click', () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          els.resetBtn.classList.add('btn-danger-arm');
+          els.resetBtn.textContent = t('resetConfirm');
+          showToast(t('toastResetArm'));
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(() => {
+            resetArmed = false;
+            els.resetBtn.classList.remove('btn-danger-arm');
+            els.resetBtn.textContent = t('resetBtn');
+          }, 4000);
+          return;
+        }
+        resetArmed = false;
+        clearTimeout(resetArmTimer);
+        els.resetBtn.classList.remove('btn-danger-arm');
+        els.resetBtn.textContent = t('resetBtn');
         state = {
+          lang,
+          activeTab,
           presetIdx: 0,
           brief: { ...PRESETS[lang][0] },
           doneDays: {},
           doneChecks: {},
-          aiOverride: null
+          aiOverride: null,
+          aiDay1Post: ''
         };
         saveState();
         renderAll();
+        renderAiPostBox();
+        updatePitchMeter();
         showToast(t('toastReset'));
       });
 
+      // JSON Backup & Safe Restore
+      els.exportJsonBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slugify(state.brief.name)}-autolaunch-backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(t('toastJsonBacked'));
+      });
+
+      els.importJsonInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (file.size > 512 * 1024) {
+          showToast(t('toastJsonErr'));
+          return;
+        }
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!parsed || typeof parsed !== 'object' || !parsed.brief || typeof parsed.brief.name !== 'string') {
+            throw new Error('Invalid schema');
+          }
+          state = {
+            lang: parsed.lang === 'fr' ? 'fr' : 'en',
+            activeTab: ['landing', 'calendar', 'checklist'].includes(parsed.activeTab) ? parsed.activeTab : 'landing',
+            presetIdx: typeof parsed.presetIdx === 'number' ? parsed.presetIdx : -1,
+            brief: {
+              name: String(parsed.brief.name || '').slice(0, 80),
+              pitch: String(parsed.brief.pitch || '').slice(0, 260),
+              audience: String(parsed.brief.audience || '').slice(0, 100),
+              pricing: String(parsed.brief.pricing || '').slice(0, 80),
+              tone: ['direct', 'craft', 'indie'].includes(parsed.brief.tone) ? parsed.brief.tone : 'direct'
+            },
+            doneDays: parsed.doneDays && typeof parsed.doneDays === 'object' ? parsed.doneDays : {},
+            doneChecks: parsed.doneChecks && typeof parsed.doneChecks === 'object' ? parsed.doneChecks : {},
+            aiOverride: null,
+            aiDay1Post: typeof parsed.aiDay1Post === 'string' ? parsed.aiDay1Post.slice(0, 3000) : ''
+          };
+          lang = state.lang;
+          saveState();
+          applyI18n();
+          switchTab(state.activeTab);
+          renderAiPostBox();
+          updatePitchMeter();
+          showToast(t('toastJsonRestored'));
+        } catch (_) {
+          showToast(t('toastJsonErr'));
+        }
+      });
+
       document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${activeTab}`));
-        });
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       els.channelFilters.addEventListener('click', (e) => {
@@ -2168,10 +2419,16 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
         if (e.target === els.aiModal) els.aiModal.classList.remove('open');
       });
       document.getElementById('saveKeyBtn').addEventListener('click', () => {
+        const prov = els.aiProvider.value;
+        const customUrl = document.getElementById('u30CustomUrl').value.trim();
+        if (prov === 'custom' && customUrl && !/^https:\/\//i.test(customUrl)) {
+          showToast(t('toastBadUrl'));
+          return;
+        }
         U30AI.saveConfig({
-          provider: els.aiProvider.value,
+          provider: prov,
           key: els.aiKeyInput.value.trim(),
-          customUrl: document.getElementById('u30CustomUrl').value.trim(),
+          customUrl,
           customModel: document.getElementById('u30CustomModel').value.trim()
         });
         U30AI.renderLives();
@@ -2188,6 +2445,19 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
       const runAiBtnTop = document.getElementById('runAiBtnTop');
       if (runAiBtnTop) runAiBtnTop.addEventListener('click', runAiPolish);
 
+      // Keyboard shortcuts: 1/2/3 tabs, Escape closes modal
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.aiModal.classList.contains('open')) {
+          els.aiModal.classList.remove('open');
+          return;
+        }
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+        if (e.key === '1') switchTab('landing');
+        else if (e.key === '2') switchTab('calendar');
+        else if (e.key === '3') switchTab('checklist');
+      });
+
       // Top bar: EN/FR & Download HTML
       els.langToggle.addEventListener('click', () => {
         lang = lang === 'en' ? 'fr' : 'en';
@@ -2195,8 +2465,11 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
           state.brief = { ...PRESETS[lang][state.presetIdx] };
           state.aiOverride = null;
         }
+        saveState();
         applyI18n();
         U30AI.renderLives();
+        renderAiPostBox();
+        updatePitchMeter();
       });
 
       els.downloadHtmlBtn.addEventListener('click', () => {
@@ -2215,6 +2488,9 @@ headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punch
 
       loadState();
       applyI18n();
+      switchTab(activeTab);
+      renderAiPostBox();
+      updatePitchMeter();
     })();
   </script>
 </body>

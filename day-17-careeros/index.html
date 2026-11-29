@@ -7,28 +7,29 @@
   <meta name="description" content="A local-first job search and freelance pipeline OS with Kanban board, follow-up badges, per-role interview prep checklist, outreach template generator, and optional BYOK AI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4FB;
-      --surface: #FFFFFF;
-      --surface-soft: #F1EEFA;
-      --ink: #171426;
-      --ink-muted: #5F5A78;
-      --border: #E4DFF2;
-      --accent: #6D4AFF;
-      --accent-soft: #EDE7FF;
-      --lilac: #D8C6FA;
-      --mint: #12946A;
-      --mint-soft: #E5F8F1;
-      --amber: #C9760A;
-      --amber-soft: #FFF4E0;
-      --red: #D13B52;
-      --red-soft: #FFEBEF;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --bg: #FDF7F2;
+      --surface: #FFFDFB;
+      --surface-soft: #F6ECE3;
+      --ink: #18181B;
+      --ink-muted: #52525B;
+      --border: #DDD2C6;
+      --border-strong: #18181B;
+      --accent: #991B1B;
+      --accent-soft: #FCECE8;
+      --lilac: #E7D8C9;
+      --mint: #166534;
+      --mint-soft: #E6F4EA;
+      --amber: #9A5B08;
+      --amber-soft: #FEF3DC;
+      --red: #B91C1C;
+      --red-soft: #FDECEC;
+      --radius-lg: 4px;
+      --radius-md: 4px;
+      --radius-sm: 3px;
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
@@ -41,16 +42,24 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .opp-card:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .u30-heart.pop { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 
     /* Challenge Top Bar */
     .challenge-bar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #0E1638;
-      color: #F7F6FC;
+      background: #18181B;
+      color: #FDF7F2;
       padding: 10px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid #2E2E33;
     }
     .challenge-bar-inner {
       max-width: 1320px;
@@ -63,24 +72,25 @@
       font-size: 13px;
     }
     .challenge-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-left a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .challenge-left a:hover { color: var(--lilac); }
+    .challenge-left a { color: #FDF7F2; text-decoration: none; font-weight: 600; }
+    .challenge-left a:hover { text-decoration: underline; }
     .challenge-sep { opacity: 0.4; }
     .challenge-right { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
+      border: 1px solid rgba(253, 247, 242, 0.28);
+      background: transparent;
+      color: #FDF7F2;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 3px;
       cursor: pointer;
       transition: all 0.16s;
     }
-    .bar-btn:hover { background: rgba(216, 198, 250, 0.22); border-color: var(--lilac); }
+    .bar-btn:hover { background: rgba(253, 247, 242, 0.12); border-color: #FDF7F2; }
 
     /* Shell */
     .shell {
@@ -89,38 +99,41 @@
       padding: 24px 18px 64px;
     }
 
-    /* Header */
+    /* Editorial Masthead Header */
     .top-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
     }
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
     }
     .subtitle {
       color: var(--ink-muted);
       font-size: 14.5px;
       margin-top: 6px;
-      max-width: 560px;
+      max-width: 580px;
     }
     .header-actions {
       display: flex;
@@ -136,65 +149,73 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
+      min-height: 40px;
       padding: 9px 15px;
-      border-radius: 11px;
+      border-radius: 3px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      transition: all 0.16s;
+      transition: all 0.15s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: var(--ink);
-      color: #FFFFFF;
+      color: #FDF7F2;
     }
-    .btn-primary:hover { background: var(--accent); }
+    .btn-primary:hover { background: var(--mint); }
     .btn-secondary {
       background: var(--surface);
       border-color: var(--border);
       color: var(--ink);
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-secondary:hover { border-color: var(--ink); }
     .btn-soft {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--ink);
     }
-    .btn-soft:hover { background: var(--lilac); color: var(--ink); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .btn-danger { background: var(--red-soft); color: var(--red); }
+    .btn-soft:hover { background: var(--ink); color: #FDF7F2; }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+    .btn-danger { background: var(--red-soft); border-color: #F5C2C2; color: var(--red); }
     .btn-danger:hover { background: var(--red); color: #fff; }
 
-    /* Stats Bar */
+    /* Editorial Stats Ledger */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 18px;
+      background: var(--surface);
     }
     @media (max-width: 820px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
       padding: 14px 16px;
-      box-shadow: 0 2px 10px rgba(23, 20, 38, 0.03);
+      border-right: 1px solid var(--border);
+    }
+    .stat-card:last-child { border-right: none; }
+    @media (max-width: 820px) {
+      .stat-card { border-bottom: 1px solid var(--border); }
+      .stat-card:nth-child(2n) { border-right: none; }
     }
     .stat-label {
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--ink-muted);
       margin-bottom: 4px;
     }
     .stat-value {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.1;
     }
     .stat-sub {
       font-size: 12px;
@@ -224,16 +245,20 @@
     .search-input {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 3px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: 13.5px;
       min-width: 210px;
+      min-height: 40px;
       color: var(--ink);
       outline: none;
     }
-    .search-input:focus { border-color: var(--accent); }
-    .filter-pills { display: flex; gap: 6px; }
+    @media (max-width: 520px) {
+      .search-input { width: 100%; min-width: 0; }
+    }
+    .search-input:focus { border-color: var(--ink); }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -241,36 +266,53 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
+      min-height: 38px;
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: 3px;
       cursor: pointer;
     }
     .pill.active {
       background: var(--ink);
       border-color: var(--ink);
-      color: #FFFFFF;
+      color: #FDF7F2;
+    }
+    .pill-overdue.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
     }
 
-    /* Kanban Board */
+    /* Editorial Column-Rule Kanban Board */
     .kanban-board {
       display: grid;
       grid-template-columns: repeat(5, minmax(225px, 1fr));
-      gap: 12px;
+      gap: 0;
       overflow-x: auto;
-      padding-bottom: 10px;
+      scroll-snap-type: x proximity;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
       align-items: start;
     }
     .kanban-col {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: transparent;
+      border-right: 1px solid var(--border);
       padding: 12px;
-      min-height: 300px;
-      transition: background 0.16s, border-color 0.16s;
+      min-height: 310px;
+      scroll-snap-align: start;
+      transition: background 0.16s;
     }
+    .kanban-col:last-child { border-right: none; }
     .kanban-col.drag-over {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .col-empty {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 18px 8px;
+      text-align: center;
+      border-top: 1px dashed var(--border);
     }
     .col-head {
       display: flex;
@@ -310,18 +352,20 @@
 
     /* Opportunity Card */
     .opp-card {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
+      border-left: 3px solid var(--ink);
+      border-radius: 2px;
+      padding: 11px 12px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(23, 20, 38, 0.04);
-      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      transition: border-color 0.14s, background 0.14s;
     }
+    .opp-card[data-stage="offer"] { border-left-color: var(--mint); }
+    .opp-card[data-stage="interview"] { border-left-color: var(--amber); }
+    .opp-card[data-stage="closed"] { border-left-color: #9CA3AF; opacity: 0.85; }
     .opp-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(109, 74, 255, 0.09);
+      border-color: var(--ink);
+      background: #FFFDFB;
     }
     .opp-top {
       display: flex;
@@ -331,26 +375,27 @@
       margin-bottom: 4px;
     }
     .opp-company {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
     .opp-type {
       font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-soft);
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--ink-muted);
       flex-shrink: 0;
     }
     .opp-role {
       font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.25;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.24;
       margin-bottom: 7px;
     }
     .opp-meta {
@@ -363,9 +408,9 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #F4F3F8;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--surface-soft);
       color: var(--ink-muted);
     }
     .badge-comp { background: var(--mint-soft); color: var(--mint); }
@@ -377,10 +422,11 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 8px;
-      border-top: 1px solid #F0EDF8;
+      border-top: 1px solid var(--border);
       gap: 6px;
     }
     .prep-mini {
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
       font-weight: 600;
@@ -388,20 +434,20 @@
     .move-btns { display: flex; gap: 4px; }
     .move-btn {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--ink);
-      width: 26px;
-      height: 24px;
-      border-radius: 6px;
+      width: 32px;
+      height: 30px;
+      border-radius: 3px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .move-btn:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .move-btn:disabled { opacity: 0.3; cursor: default; }
+    .move-btn:hover:not(:disabled) { background: var(--ink); color: #FDF7F2; border-color: var(--ink); }
+    .move-btn:disabled { opacity: 0.28; cursor: default; }
 
     /* Outreach Studio Section */
     .studio-panel {
@@ -497,9 +543,10 @@
     }
     .modal-head h3 { font-family: var(--font-display); font-size: 1.25rem; }
     .close-btn {
-      width: 32px; height: 32px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 3px;
       border: 1px solid var(--border); background: var(--surface-soft);
       cursor: pointer; font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .form-2col {
       display: grid;
@@ -515,15 +562,14 @@
       border-top: 1px solid var(--border);
     }
     .progress-track {
-      height: 7px;
+      height: 6px;
       background: var(--surface-soft);
-      border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 12px;
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--mint));
+      background: var(--mint);
       transition: width 0.25s;
     }
     .check-item {
@@ -531,24 +577,24 @@
       align-items: center;
       gap: 9px;
       padding: 7px 8px;
-      border-radius: 8px;
+      border-radius: 3px;
       font-size: 13.5px;
     }
     .check-item:hover { background: var(--surface-soft); }
-    .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--mint); cursor: pointer; }
     .check-item.done span { text-decoration: line-through; color: var(--ink-muted); }
 
     /* Unfinished Section */
     .unfinished {
       margin-top: 34px;
       background: var(--surface);
-      border: 1px dashed #C7B8EE;
-      border-radius: var(--radius-lg);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--border);
       padding: 20px 22px;
     }
     .unfinished h3 {
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       margin-bottom: 8px;
     }
     .unfinished p, .unfinished li {
@@ -563,9 +609,9 @@
       right: 20px;
       z-index: 120;
       background: var(--ink);
-      color: #fff;
+      color: #FDF7F2;
       padding: 10px 16px;
-      border-radius: 10px;
+      border-radius: 3px;
       font-size: 13px;
       font-weight: 600;
       opacity: 0;
@@ -583,67 +629,69 @@
       gap: 8px 14px;
       margin: 0 0 18px;
       padding: 11px 16px;
-      background: #0E1638;
-      color: #F8FAFC;
-      border-radius: var(--radius-md);
-      box-shadow: 0 6px 20px rgba(14, 22, 56, 0.14);
+      background: #18181B;
+      color: #FDF7F2;
+      border-radius: 3px;
     }
     .lives-lbl {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #A5B4FC;
+      color: #F4C97A;
     }
     .lives-hearts { display: flex; gap: 5px; align-items: center; }
     .u30-heart { width: 22px; height: 20px; display: block; }
     .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF6B6B; }
-    .u30-heart.lost rect { fill: rgba(255,255,255,0.18); }
+    .u30-heart.full rect { fill: #EF4444; }
+    .u30-heart.lost rect { fill: rgba(255,255,255,0.2); }
     .u30-heart.pop { animation: u30pop 0.65s ease-out; }
     @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
     .lives-count { font-weight: 800; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
-    .lives-msg { font-size: 13px; color: #CBD5E1; flex: 1; min-width: 180px; }
-    .lives-bar.over { border: 2px solid #FB7185; }
-    .lives-bar.over .lives-msg { color: #FECDD3; font-weight: 600; }
-    .lives-own { font-size: 13.5px; font-weight: 700; color: #6EE7B7; }
+    .lives-msg { font-size: 13px; color: #D4D4D8; flex: 1; min-width: 180px; }
+    .lives-bar.over { border: 2px solid #EF4444; }
+    .lives-bar.over .lives-msg { color: #FECACA; font-weight: 600; }
+    .lives-own { font-size: 13.5px; font-weight: 700; color: #86EFAC; }
 
     /* Provider Pills & 3-Step Guide */
     .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .prov-pill {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
       color: var(--ink-muted);
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
+      min-height: 36px;
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: 3px;
       cursor: pointer;
       transition: all 0.16s;
     }
     .prov-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FDF7F2;
     }
     .key-steps {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 3px;
       padding: 10px 14px;
       margin-bottom: 12px;
       font-size: 12.5px;
       color: var(--ink-muted);
     }
     .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
-    .key-link { color: var(--accent); font-weight: 700; text-decoration: underline; }
+    .key-link { color: var(--mint); font-weight: 700; text-decoration: underline; }
     .ai-prep-box {
       margin-top: 12px;
-      background: #F6F3FF;
-      border: 1px solid #DDD6FE;
-      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--mint);
+      border-radius: 3px;
       padding: 12px 14px;
       font-size: 13px;
       white-space: pre-wrap;
@@ -659,7 +707,7 @@
       <div class="challenge-left">
         <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 17/30</a>
         <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener" data-i18n="barAuthor">by Salah Khenissi</a>
+        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
       </div>
       <div class="challenge-right">
         <button class="bar-btn" id="langToggle" type="button">FR</button>
@@ -718,14 +766,15 @@
     <!-- Filter Toolbar -->
     <section class="toolbar">
       <div class="toolbar-left">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search company, role, contact..." />
+        <input type="search" id="searchInput" class="search-input" placeholder="Search company, role, contact... (press /)" aria-label="Search opportunities" />
         <div class="filter-pills" id="typeFilters">
           <button type="button" class="pill active" data-type="all" data-i18n="filterAll">All</button>
           <button type="button" class="pill" data-type="fulltime" data-i18n="filterFulltime">Full-time</button>
           <button type="button" class="pill" data-type="freelance" data-i18n="filterFreelance">Freelance</button>
+          <button type="button" class="pill pill-overdue" data-type="overdue" id="overdueFilterPill"><span data-i18n="filterOverdue">Overdue</span> (<span id="overdueCountBadge">0</span>)</button>
         </div>
       </div>
-      <span style="font-size:12px; color:var(--ink-muted);" data-i18n="boardHint">Click any card for Interview Prep Checklist &amp; details · Use ← / → to move stages</span>
+      <span style="font-size:12px; color:var(--ink-muted);" data-i18n="boardHint">Click any card for Interview Prep · N = New · / = Search</span>
     </section>
 
     <!-- Kanban Board -->
@@ -930,7 +979,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     (function () {
@@ -938,24 +987,27 @@
 
       const STORAGE_KEY = 'careeros_pipeline_v1';
       const STORAGE_BYOK = 'careeros_byok_v1';
+      const STORAGE_PROFILE = 'careeros_profile_v1';
 
       const STAGES = [
-        { id: 'wishlist', color: '#8B7AE8' },
-        { id: 'applied', color: '#3B82F6' },
-        { id: 'interview', color: '#D97706' },
-        { id: 'offer', color: '#12946A' },
-        { id: 'closed', color: '#94A3B8' }
+        { id: 'wishlist', color: '#71717A' },
+        { id: 'applied', color: '#1D4ED8' },
+        { id: 'interview', color: '#9A5B08' },
+        { id: 'offer', color: '#166534' },
+        { id: 'closed', color: '#9CA3AF' }
       ];
+      const VALID_STAGE_IDS = new Set(STAGES.map(s => s.id));
 
       const I18N = {
         en: {
           barTitle: 'The Unfinished 30 · Day 17/30',
           barAuthor: 'by Salah Khenissi',
           downloadHtml: '⬇ Download HTML',
-          eyebrow: 'Local-First Job & Freelance CRM · Zero Account',
-          subtitle: 'Track roles and freelance leads on a calm Kanban board, never miss a follow-up, prep interviews per role, and generate crisp outreach in one click.',
+          eyebrow: 'Editorial Job & Freelance Desk · Local-First · Zero Account',
+          subtitle: 'Track roles and freelance leads on a calm editorial board, catch overdue follow-ups, prep interviews per role, and draft clean outreach in one click.',
           addRole: 'Add Opportunity',
           resetDemo: '↺ Demo',
+          confirmReset: 'Confirm Reset?',
           statActive: 'Active Pipeline',
           statResponse: 'Response Rate',
           statResponseSub: 'Interview / Offer vs Applied+',
@@ -964,32 +1016,35 @@
           filterAll: 'All',
           filterFulltime: 'Full-time',
           filterFreelance: 'Freelance',
-          boardHint: 'Click any card for Interview Prep Checklist & details · Use ← / → to move stages',
-          outreachTitle: 'Outreach & Follow-Up Generator',
-          outreachSub: 'Pick a role from your board to draft a clean message in 1 click—or connect your own AI key for a bespoke pitch.',
-          byokAiPitch: 'BYOK AI Pitch',
+          filterOverdue: 'Overdue',
+          searchPlaceholder: 'Search company, role, contact... (press /)',
+          addTaskPlaceholder: 'Add custom prep task...',
+          emptyCol: 'No leads in this column',
+          boardHint: 'Click any card for Interview Prep · N = New · / = Search',
+          outreachTitle: 'Outreach & Follow-Up Desk',
+          outreachSub: 'Pick a role from your board to draft a clean message in 1 click—or use optional AI for a tailored pitch and 3 prep questions.',
+          byokAiPitch: 'Connect AI',
+          aiQuickBtn: 'AI Outreach + 3 Prep Qs',
+          aiRolePrepBtn: 'AI Prep Qs',
           selectOppLabel: 'Opportunity',
           templateTypeLabel: 'Template',
           tplCold: 'Cold DM',
           tplThankYou: 'Post-Interview',
           tplNudge: 'Gentle Nudge',
+          tplNegotiate: 'Negotiate',
           yourNameLabel: 'Your Name',
-          yourAngleLabel: 'Your 1-Line Superpower / Proof Point',
+          yourAngleLabel: 'Your 1-Line Proof Point',
           generatedDraftLabel: 'Ready-to-Send Draft',
           copyDraft: 'Copy Message',
           resetTemplate: 'Reset Template',
-          byokAiPitch: 'Connect AI',
-          aiQuickBtn: 'AI Outreach + 3 Prep Qs',
-          aiRolePrepBtn: 'AI Prep Qs',
-          tplNegotiate: 'Negotiate',
           endpointLabel: 'API Endpoint URL',
           modelLabel: 'Model',
           saveKeyOnly: 'Save Key',
           unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: 'CareerOS is a day-17 single-file prototype. It stores everything cleanly in your browser, with a few real limitations to keep in mind:',
-          unfin1: 'No email/calendar sync or browser push reminders—follow-up badges only alert you when you open the page.',
-          unfin2: 'Everything lives in browser localStorage: clearing site data wipes your board unless you hit "⬇ JSON" to back it up.',
-          unfin3: 'No automatic LinkedIn/ATS job-posting scraper; adding a new opportunity takes ~15 seconds of manual entry.',
+          unfinishedIntro: 'CareerOS is a Day-17 single-file prototype. Your board, overdue filter, checklists, CSV-safe export, and JSON backups all run locally—here is what is still missing:',
+          unfin1: 'No email/calendar sync or push reminders—follow-up badges only alert you when you open the desk.',
+          unfin2: 'Data lives strictly in browser localStorage: hit "⬇ JSON" regularly if you clear site data or switch machines.',
+          unfin3: 'No LinkedIn/ATS job-posting scraper yet; adding a new lead takes ~15 seconds of manual entry.',
           fCompany: 'Company / Client *',
           fRole: 'Role / Project *',
           fType: 'Type',
@@ -1001,6 +1056,7 @@
           fNotes: 'Notes',
           prepTitle: 'Interview Prep Checklist',
           deleteRole: 'Delete',
+          confirmDelete: 'Confirm Delete?',
           cancel: 'Cancel',
           saveRole: 'Save Opportunity',
           byokModalTitle: 'Connect your AI',
@@ -1016,16 +1072,18 @@
           dueToday: 'Today',
           copiedToast: 'Message copied to clipboard ✓',
           demoResetToast: 'Demo pipeline restored',
-          savedToast: 'Opportunity saved ✓'
+          savedToast: 'Opportunity saved ✓',
+          storageWarn: 'Could not save to browser storage (private mode or full).'
         },
         fr: {
           barTitle: 'The Unfinished 30 · Jour 17/30',
           barAuthor: 'par Salah Khenissi',
           downloadHtml: '⬇ Télécharger HTML',
-          eyebrow: 'CRM Emploi & Freelance Local-First · Sans Compte',
-          subtitle: 'Suivez vos candidatures et missions freelance sur un Kanban clair, ne ratez aucune relance, préparez chaque entretien et générez vos messages en un clic.',
+          eyebrow: 'Bureau Emploi & Freelance · Local-First · Sans Compte',
+          subtitle: 'Suivez vos candidatures et missions freelance sur un tableau clair, repérez les relances en retard, préparez chaque entretien et rédigez vos messages en un clic.',
           addRole: 'Ajouter une opportunité',
           resetDemo: '↺ Démo',
+          confirmReset: 'Confirmer ?',
           statActive: 'Pipeline Actif',
           statResponse: 'Taux de Réponse',
           statResponseSub: 'Entretiens / Offres vs Postulés+',
@@ -1034,9 +1092,13 @@
           filterAll: 'Tous',
           filterFulltime: 'CDI / Salarié',
           filterFreelance: 'Freelance',
-          boardHint: 'Cliquez une carte pour la checklist d’entretien · Utilisez ← / → pour déplacer',
-          outreachTitle: 'Générateur de Messages & Relances',
-          outreachSub: 'Choisissez une opportunité du tableau pour rédiger un message en 1 clic — ou utilisez l’IA intégrée.',
+          filterOverdue: 'En retard',
+          searchPlaceholder: 'Chercher entreprise, poste, contact... (touche /)',
+          addTaskPlaceholder: 'Ajouter une tâche de préparation...',
+          emptyCol: 'Aucune piste dans cette colonne',
+          boardHint: 'Cliquez une carte pour la checklist · N = Nouveau · / = Recherche',
+          outreachTitle: 'Studio Messages & Relances',
+          outreachSub: 'Choisissez une opportunité du tableau pour rédiger un message en 1 clic — ou utilisez l’IA optionnelle pour un pitch sur-mesure.',
           byokAiPitch: 'Connecter mon IA',
           aiQuickBtn: 'Message IA + 3 Questions',
           aiRolePrepBtn: 'Questions IA',
@@ -1050,15 +1112,15 @@
           modelLabel: 'Modèle',
           saveKeyOnly: 'Enregistrer la clé',
           yourNameLabel: 'Votre prénom',
-          yourAngleLabel: 'Votre preuve / super-pouvoir en 1 ligne',
+          yourAngleLabel: 'Votre preuve concrète en 1 ligne',
           generatedDraftLabel: 'Message prêt à envoyer',
           copyDraft: 'Copier le message',
           resetTemplate: 'Réinitialiser le modèle',
           unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'CareerOS est un prototype mono-fichier du jour 17. Tout reste privé dans votre navigateur, avec quelques limites réelles :',
-          unfin1: 'Pas de synchro email/calendrier ni de notifications push : les badges de relance apparaissent uniquement lorsque la page est ouverte.',
-          unfin2: 'Tout est stocké dans le localStorage : vider les données du navigateur efface le tableau sauf si vous cliquez sur « ⬇ JSON ».',
-          unfin3: 'Pas d’import automatique depuis LinkedIn : ajouter une opportunité demande ~15 secondes de saisie manuelle.',
+          unfinishedIntro: 'CareerOS est un prototype mono-fichier du Jour 17. Tableau, filtre retard, checklists, export CSV sécurisé et sauvegarde JSON tournent en local — voici les limites :',
+          unfin1: 'Pas de synchro email/calendrier ni de notifications push : les alertes de relance apparaissent uniquement à l’ouverture de la page.',
+          unfin2: 'Tout reste dans le localStorage : utilisez « ⬇ JSON » régulièrement avant de vider vos données ou changer d’appareil.',
+          unfin3: 'Pas d’import automatique LinkedIn : ajouter une piste demande ~15 secondes de saisie manuelle.',
           fCompany: 'Entreprise / Client *',
           fRole: 'Poste / Mission *',
           fType: 'Type',
@@ -1070,6 +1132,7 @@
           fNotes: 'Notes',
           prepTitle: 'Checklist Préparation Entretien',
           deleteRole: 'Supprimer',
+          confirmDelete: 'Confirmer ?',
           cancel: 'Annuler',
           saveRole: 'Enregistrer',
           byokModalTitle: 'Connecter votre IA',
@@ -1085,7 +1148,8 @@
           dueToday: 'Aujourd’hui',
           copiedToast: 'Message copié dans le presse-papiers ✓',
           demoResetToast: 'Pipeline de démonstration restauré',
-          savedToast: 'Opportunité enregistrée ✓'
+          savedToast: 'Opportunité enregistrée ✓',
+          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).'
         }
       };
 
@@ -1212,9 +1276,23 @@
 
       const $ = (id) => document.getElementById(id);
 
+      const safeStore = {
+        get(key, fallback = null) {
+          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+          catch (_) { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, val); return true; }
+          catch (_) { showToast(I18N[state.lang].storageWarn); return false; }
+        },
+        remove(key) {
+          try { localStorage.removeItem(key); } catch (_) {}
+        }
+      };
+
       function loadItems() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeStore.get(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed) && parsed.length) return parsed;
@@ -1224,7 +1302,22 @@
       }
 
       function saveItems() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items)); } catch (_) {}
+        safeStore.set(STORAGE_KEY, JSON.stringify(state.items));
+      }
+
+      function loadProfile() {
+        try {
+          const p = JSON.parse(safeStore.get(STORAGE_PROFILE, '{}') || '{}');
+          if (p.name) $('senderNameInput').value = p.name;
+          if (p.angle) $('senderAngleInput').value = p.angle;
+        } catch (_) {}
+      }
+
+      function saveProfile() {
+        safeStore.set(STORAGE_PROFILE, JSON.stringify({
+          name: $('senderNameInput').value.trim(),
+          angle: $('senderAngleInput').value.trim()
+        }));
       }
 
       let toastTimer = null;
@@ -1270,6 +1363,14 @@
           .filter(i => i.followup)
           .sort((a, b) => a.followup.localeCompare(b.followup));
 
+        const overdueCount = active.filter(i => {
+          if (!i.followup) return false;
+          const d = daysFromToday(i.followup);
+          return d !== null && d < 0;
+        }).length;
+        const badge = $('overdueCountBadge');
+        if (badge) badge.textContent = String(overdueCount);
+
         if (withFollowup.length) {
           const next = withFollowup[0];
           const diff = daysFromToday(next.followup);
@@ -1294,7 +1395,13 @@
         const q = state.search.trim().toLowerCase();
 
         const filtered = state.items.filter(item => {
-          if (state.typeFilter !== 'all' && item.type !== state.typeFilter) return false;
+          if (state.typeFilter === 'overdue') {
+            if (item.stage === 'closed' || !item.followup) return false;
+            const d = daysFromToday(item.followup);
+            if (d === null || d >= 0) return false;
+          } else if (state.typeFilter !== 'all' && item.type !== state.typeFilter) {
+            return false;
+          }
           if (q) {
             const hay = `${item.company} ${item.role} ${item.contact} ${item.location} ${item.notes}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -1331,23 +1438,37 @@
           `;
 
           const list = col.querySelector('.col-cards');
+          if (!colItems.length) {
+            const empty = document.createElement('div');
+            empty.className = 'col-empty';
+            empty.textContent = t.emptyCol;
+            list.appendChild(empty);
+          }
           colItems.forEach(item => {
             const card = document.createElement('div');
             card.className = 'opp-card';
+            card.dataset.stage = item.stage;
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
             card.draggable = true;
             card.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', item.id));
             card.addEventListener('click', (e) => {
               if (e.target.closest('.move-btn')) return;
               openEditModal(item.id);
             });
+            card.addEventListener('keydown', (e) => {
+              if (e.target.closest('.move-btn')) return;
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEditModal(item.id); }
+            });
 
             let dueBadge = '';
             if (item.followup && item.stage !== 'closed') {
               const diff = daysFromToday(item.followup);
-              if (diff < 0) dueBadge = `<span class="badge badge-overdue">⏰ ${t.overdue}</span>`;
-              else if (diff === 0) dueBadge = `<span class="badge badge-due-soon">🔔 ${t.dueToday}</span>`;
-              else if (diff <= 3) dueBadge = `<span class="badge badge-due-soon">📅 ${item.followup.slice(5)}</span>`;
-              else dueBadge = `<span class="badge">📅 ${item.followup.slice(5)}</span>`;
+              const safeShort = escapeHtml(String(item.followup).slice(5));
+              if (diff < 0) dueBadge = `<span class="badge badge-overdue">⏰ ${escapeHtml(t.overdue)}</span>`;
+              else if (diff === 0) dueBadge = `<span class="badge badge-due-soon">🔔 ${escapeHtml(t.dueToday)}</span>`;
+              else if (diff <= 3) dueBadge = `<span class="badge badge-due-soon">📅 ${safeShort}</span>`;
+              else dueBadge = `<span class="badge">📅 ${safeShort}</span>`;
             }
 
             const checks = item.checklist || [];
@@ -1356,7 +1477,7 @@
             card.innerHTML = `
               <div class="opp-top">
                 <span class="opp-company">${escapeHtml(item.company)}</span>
-                <span class="opp-type">${item.type === 'freelance' ? t.filterFreelance : t.filterFulltime}</span>
+                <span class="opp-type">${escapeHtml(item.type === 'freelance' ? t.filterFreelance : t.filterFulltime)}</span>
               </div>
               <div class="opp-role">${escapeHtml(item.role)}</div>
               <div class="opp-meta">
@@ -1366,8 +1487,8 @@
               <div class="opp-footer">
                 <span class="prep-mini">☑ ${doneCount}/${checks.length}</span>
                 <div class="move-btns">
-                  <button type="button" class="move-btn" data-dir="-1" ${stageIdx === 0 ? 'disabled' : ''} title="Move left">←</button>
-                  <button type="button" class="move-btn" data-dir="1" ${stageIdx === STAGES.length - 1 ? 'disabled' : ''} title="Move right">→</button>
+                  <button type="button" class="move-btn" data-dir="-1" ${stageIdx === 0 ? 'disabled' : ''} aria-label="Move to previous stage" title="Move left">←</button>
+                  <button type="button" class="move-btn" data-dir="1" ${stageIdx === STAGES.length - 1 ? 'disabled' : ''} aria-label="Move to next stage" title="Move right">→</button>
                 </div>
               </div>
             `;
@@ -1544,8 +1665,20 @@
         showToast(I18N[state.lang].savedToast);
       });
 
-      $('deleteRoleBtn').addEventListener('click', () => {
+      const deleteRoleBtn = $('deleteRoleBtn');
+      deleteRoleBtn.addEventListener('click', () => {
         if (!state.editingId) return;
+        if (deleteRoleBtn.dataset.armed !== '1') {
+          deleteRoleBtn.dataset.armed = '1';
+          deleteRoleBtn.textContent = I18N[state.lang].confirmDelete;
+          setTimeout(() => {
+            deleteRoleBtn.dataset.armed = '0';
+            deleteRoleBtn.textContent = I18N[state.lang].deleteRole;
+          }, 3000);
+          return;
+        }
+        deleteRoleBtn.dataset.armed = '0';
+        deleteRoleBtn.textContent = I18N[state.lang].deleteRole;
         state.items = state.items.filter(x => x.id !== state.editingId);
         saveItems();
         closeRoleModal();
@@ -1573,7 +1706,7 @@
 
         loadConfig() {
           try {
-            const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
+            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
             if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
             this.model = cfg.model || U30_PROVS[this.prov].model;
             this.endpoint = cfg.endpoint || '';
@@ -1582,14 +1715,12 @@
         },
 
         saveConfig() {
-          try {
-            localStorage.setItem(STORAGE_BYOK, JSON.stringify({
-              provider: this.prov,
-              model: this.model,
-              endpoint: this.endpoint,
-              key: this.key
-            }));
-          } catch (_) {}
+          safeStore.set(STORAGE_BYOK, JSON.stringify({
+            provider: this.prov,
+            model: this.model,
+            endpoint: this.endpoint,
+            key: this.key
+          }));
         },
 
         async fetchLives() {
@@ -1624,10 +1755,21 @@
             bar.innerHTML = `
               <span class="lives-lbl">AI CREDITS</span>
               <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${U30_PROVS[this.prov].name} · ${this.model}</span>
+              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
               <button type="button" class="btn btn-secondary btn-sm" id="livesChangeKeyBtn">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
             `;
             $('livesChangeKeyBtn').addEventListener('click', openByokModal);
+            return;
+          }
+
+          if (this.offline) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">${isFr ? 'MODE LOCAL' : 'LOCAL DESK'}</span>
+              <span class="lives-msg">${isFr ? 'Kanban, alertes et modèles sont prêts hors-ligne. Branchez votre clé pour les pitchs IA.' : 'Kanban, alerts & templates work offline. Plug in your own key for tailored AI pitches.'}</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
             return;
           }
 
@@ -1648,7 +1790,7 @@
               <span class="lives-lbl">GAME OVER</span>
               <div class="lives-hearts">${hearts}</div>
               <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Game over. Branchez votre propre clé pour continuer sans limite.' : 'Game over. Plug in your own key to keep playing, no limit.'}</span>
+              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Les modèles locaux restent actifs, ou ajoutez votre clé.' : 'Out of free AI lives. Local templates still work, or plug in your own key.'}</span>
               <button type="button" class="btn btn-primary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
             `;
             $('livesUseKeyBtn').addEventListener('click', openByokModal);
@@ -1685,9 +1827,14 @@
               if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
               return j.content?.map(c => c.text || '').join('') || '';
             }
-            const url = p === 'grok'
-              ? 'https://api.x.ai/v1/chat/completions'
-              : (p === 'custom' && this.endpoint ? this.endpoint : 'https://api.openai.com/v1/chat/completions');
+            let url = 'https://api.openai.com/v1/chat/completions';
+            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
+            else if (p === 'custom' && this.endpoint) {
+              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
+                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
+              }
+              url = this.endpoint;
+            }
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
@@ -1700,7 +1847,7 @@
 
           if (this.left <= 0) {
             openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Game over : ajoutez votre propre clé API.' : 'Game over: plug in your own API key.');
+            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour utiliser l’IA.' : 'Plug in your own API key to use AI.');
           }
 
           const r = await fetch('/api/ai', {
@@ -1732,8 +1879,8 @@
         $('aiKeyInput').placeholder = info.placeholder;
         $('aiEndpointInput').value = U30AI.endpoint || '';
         const linkHtml = info.url
-          ? `<a class="key-link" href="${info.url}" target="_blank" rel="noopener">${isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →'}</a>`
-          : (isFr ? 'Utilisez n’importe quel endpoint compatible OpenAI' : 'Use any OpenAI-compatible endpoint');
+          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
+          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
         $('keyStepsBox').innerHTML = `
           <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
           <ol>
@@ -1775,7 +1922,7 @@
       });
 
       $('clearAiKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_BYOK);
+        safeStore.remove(STORAGE_BYOK);
         U30AI.key = '';
         $('aiKeyInput').value = '';
         U30AI.renderLives();
@@ -1858,17 +2005,41 @@
       $('importFileInput').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
+        if (file.size > 512 * 1024) {
+          showToast(state.lang === 'fr' ? 'Fichier trop lourd (max 512 Ko).' : 'File too large (max 512 KB).');
+          e.target.value = '';
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
+            const parsed = JSON.parse(String(reader.result || '[]'));
             if (!Array.isArray(parsed)) throw new Error('Invalid JSON');
-            state.items = parsed;
+            const sanitized = parsed
+              .filter(it => it && typeof it.company === 'string' && typeof it.role === 'string')
+              .slice(0, 200)
+              .map((it, idx) => ({
+                id: typeof it.id === 'string' && it.id ? it.id : `opp_imp_${Date.now()}_${idx}`,
+                company: String(it.company).trim().slice(0, 120),
+                role: String(it.role).trim().slice(0, 160),
+                type: it.type === 'freelance' ? 'freelance' : 'fulltime',
+                stage: VALID_STAGE_IDS.has(it.stage) ? it.stage : 'wishlist',
+                comp: String(it.comp || '').slice(0, 80),
+                followup: /^\d{4}-\d{2}-\d{2}$/.test(String(it.followup || '')) ? String(it.followup) : '',
+                contact: String(it.contact || '').slice(0, 120),
+                location: String(it.location || '').slice(0, 120),
+                notes: String(it.notes || '').slice(0, 2000),
+                checklist: Array.isArray(it.checklist)
+                  ? it.checklist.filter(c => c && typeof c.text === 'string').slice(0, 40).map(c => ({ text: String(c.text).slice(0, 240), done: Boolean(c.done) }))
+                  : defaultChecklist()
+              }));
+            if (!sanitized.length) throw new Error('No valid entries');
+            state.items = sanitized;
             saveItems();
             renderAll();
-            showToast('JSON imported ✓');
+            showToast(state.lang === 'fr' ? `${sanitized.length} piste(s) importée(s) ✓` : `Imported ${sanitized.length} opportunity(ies) ✓`);
           } catch (_) {
-            showToast('Could not parse JSON file');
+            showToast(state.lang === 'fr' ? 'JSON invalide ou incompatible.' : 'Invalid or incompatible JSON file.');
           }
         };
         reader.readAsText(file);
@@ -1877,7 +2048,11 @@
 
       $('exportCsvBtn').addEventListener('click', () => {
         const cols = ['company', 'role', 'type', 'stage', 'comp', 'followup', 'contact', 'location', 'notes'];
-        const csvEscape = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+        const csvEscape = (v) => {
+          let s = String(v || '');
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
         const rows = [cols.join(','), ...state.items.map(i => cols.map(c => csvEscape(i[c])).join(','))];
         const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
         const a = document.createElement('a');
@@ -1887,7 +2062,19 @@
         URL.revokeObjectURL(a.href);
       });
 
-      $('resetDemoBtn').addEventListener('click', () => {
+      const resetDemoBtn = $('resetDemoBtn');
+      resetDemoBtn.addEventListener('click', () => {
+        if (resetDemoBtn.dataset.armed !== '1') {
+          resetDemoBtn.dataset.armed = '1';
+          resetDemoBtn.textContent = I18N[state.lang].confirmReset;
+          setTimeout(() => {
+            resetDemoBtn.dataset.armed = '0';
+            resetDemoBtn.textContent = I18N[state.lang].resetDemo;
+          }, 3000);
+          return;
+        }
+        resetDemoBtn.dataset.armed = '0';
+        resetDemoBtn.textContent = I18N[state.lang].resetDemo;
         state.items = getDemoData();
         saveItems();
         renderAll();
@@ -1906,8 +2093,8 @@
       });
 
       $('outreachRoleSelect').addEventListener('change', generateTemplateDraft);
-      $('senderNameInput').addEventListener('input', generateTemplateDraft);
-      $('senderAngleInput').addEventListener('input', generateTemplateDraft);
+      $('senderNameInput').addEventListener('input', () => { saveProfile(); generateTemplateDraft(); });
+      $('senderAngleInput').addEventListener('input', () => { saveProfile(); generateTemplateDraft(); });
       $('regenerateDraftBtn').addEventListener('click', generateTemplateDraft);
       $('tplTabs').addEventListener('click', (e) => {
         const btn = e.target.closest('.tpl-tab');
@@ -1927,6 +2114,25 @@
         showToast(I18N[state.lang].copiedToast);
       });
 
+      // ---------- Keyboard Shortcuts ----------
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === 'Escape') {
+          if ($('roleModal').classList.contains('open')) closeRoleModal();
+          if ($('byokModal').classList.contains('open')) $('byokModal').classList.remove('open');
+          return;
+        }
+        if (typing) return;
+        if (e.key === '/') {
+          e.preventDefault();
+          $('searchInput').focus();
+        } else if (e.key.toLowerCase() === 'n') {
+          e.preventDefault();
+          openAddModal();
+        }
+      });
+
       // ---------- Language & Download HTML ----------
       function applyLanguage() {
         const t = I18N[state.lang];
@@ -1936,6 +2142,8 @@
           const k = el.dataset.i18n;
           if (t[k]) el.textContent = t[k];
         });
+        if ($('searchInput')) $('searchInput').placeholder = t.searchPlaceholder;
+        if ($('newCheckItemInput')) $('newCheckItemInput').placeholder = t.addTaskPlaceholder;
         renderAll();
       }
 
@@ -1961,6 +2169,7 @@
         U30AI.renderLives();
       }
 
+      loadProfile();
       state.items = loadItems();
       U30AI.loadConfig();
       U30AI.fetchLives();

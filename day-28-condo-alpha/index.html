@@ -9,24 +9,26 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F4F2EE;
       --surface: #FFFFFF;
-      --surface-soft: #F4EFE6;
-      --ink: #12232E;
-      --ink-muted: #556673;
-      --border: #E5DDD0;
-      --peach: #FFB894;
-      --terracotta: #E25D34;
-      --terracotta-dark: #C24924;
-      --emerald: #13855E;
-      --emerald-soft: #E6F6F0;
-      --amber: #C98212;
-      --amber-soft: #FEF5E3;
-      --rose: #C83E4D;
-      --rose-soft: #FDECEF;
-      --topbar: #0E1638;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(18, 35, 46, 0.06);
+      --surface-soft: #ECE8E1;
+      --ink: #1E1B18;
+      --ink-muted: #524C44;
+      --border: #D6CFC4;
+      --brass: #B8860B;
+      --brass-soft: #FBF4E2;
+      --terracotta: #2D6A4F;
+      --terracotta-dark: #1F4E3A;
+      --peach: #D9B45C;
+      --emerald: #2D6A4F;
+      --emerald-soft: #E5F1EB;
+      --amber: #9A6B00;
+      --amber-soft: #FBF4E2;
+      --rose: #9E2A2B;
+      --rose-soft: #FBEAEA;
+      --topbar: #1E1B18;
+      --radius: 4px;
+      --shadow: 0 2px 0 rgba(30, 27, 24, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,6 +40,7 @@
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Challenge Top Bar */
@@ -75,9 +78,10 @@
     .bar-btn {
       background: rgba(255,255,255,0.1);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.22);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -90,6 +94,14 @@
       background: var(--peach);
       color: #12232E;
       border-color: var(--peach);
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2.5px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+    .challenge-bar a:focus-visible, .bar-btn:focus-visible {
+      outline-color: var(--peach);
     }
 
     /* Main Container */
@@ -107,26 +119,30 @@
       gap: 20px;
       flex-wrap: wrap;
       margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
     }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #FFE5D6;
-      color: #8D3215;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      background: transparent;
+      color: var(--brass);
+      border: 1px solid var(--brass);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: 2px;
       margin-bottom: 10px;
     }
     h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(28px, 4.2vw, 44px);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
     .hero-sub {
@@ -138,11 +154,10 @@
     .currency-group {
       display: inline-flex;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-      box-shadow: var(--shadow);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 3px;
+      gap: 3px;
     }
     .curr-btn {
       border: none;
@@ -151,44 +166,63 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 2px;
       cursor: pointer;
       transition: all 0.16s;
     }
     .curr-btn.active {
       background: var(--ink);
-      color: #FFFFFF;
+      color: #F4F2EE;
     }
+    .fx-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .fx-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .fx-toggle input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
 
     /* Preset Strip */
     .preset-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .preset-card {
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+      border-radius: var(--radius);
       padding: 14px 16px;
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.18s, transform 0.15s, box-shadow 0.18s;
+      transition: border-color 0.18s, transform 0.15s;
       display: flex;
       flex-direction: column;
       gap: 4px;
       font-family: inherit;
     }
     .preset-card:hover {
-      border-color: var(--terracotta);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
+      border-color: var(--ink);
+      border-top-color: var(--brass);
+      transform: translateY(-1px);
     }
     .preset-card.active {
-      border-color: var(--terracotta);
-      background: #FFF9F5;
+      border-color: var(--ink);
+      border-top-color: var(--emerald);
+      background: #FAF9F6;
     }
     .preset-top {
       display: flex;
@@ -202,12 +236,13 @@
       color: var(--ink);
     }
     .preset-tag {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       background: var(--surface-soft);
-      color: var(--ink-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 2px;
     }
     .preset-meta {
       font-size: 12px;
@@ -229,6 +264,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--ink);
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
@@ -553,11 +589,11 @@
       display: flex;
       background: var(--surface-soft);
     }
-    .seg-net { background: #13855E; }
-    .seg-mortgage { background: #E25D34; }
-    .seg-cam { background: #FFB894; }
-    .seg-mgmt { background: #3E6B89; }
-    .seg-vac { background: #CBD3DA; }
+    .seg-net { background: #2D6A4F; }
+    .seg-mortgage { background: #B8860B; }
+    .seg-cam { background: #C9A96E; }
+    .seg-mgmt { background: #524C44; }
+    .seg-vac { background: #CFC8BC; }
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -574,7 +610,7 @@
     .dot {
       width: 9px;
       height: 9px;
-      border-radius: 50%;
+      border-radius: 2px;
       display: inline-block;
     }
 
@@ -585,11 +621,11 @@
       flex-wrap: wrap;
     }
     .btn {
-      border: none;
-      border-radius: 11px;
+      border: 1px solid transparent;
+      border-radius: 4px;
       padding: 11px 16px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s, background 0.16s, border-color 0.16s;
@@ -600,7 +636,7 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
-      background: var(--terracotta);
+      background: var(--emerald);
       color: #FFFFFF;
       flex: 1;
     }
@@ -610,11 +646,16 @@
       color: var(--ink);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { background: #EAE2D5; }
+    .btn-secondary:hover { background: #E3DDD2; border-color: var(--ink); }
+    .btn-danger-arm {
+      background: var(--rose);
+      color: #FFFFFF;
+      border-color: var(--rose);
+    }
     .btn-sm {
       padding: 7px 12px;
       font-size: 12px;
-      border-radius: 9px;
+      border-radius: 4px;
     }
 
     /* Comparison Section */
@@ -735,8 +776,8 @@
       gap: 5px;
     }
 
-    /* U30AI Free Lives + BYOK Modal + AI Stress-Test Card */
-    .ai-card {
+    /* Due-Diligence & Risk Flag Engine */
+    .dd-card {
       margin-top: 24px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -744,54 +785,113 @@
       padding: 22px;
       box-shadow: var(--shadow);
     }
-    .ai-card-head {
+    .dd-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .u30-lives {
-      display: flex;
-      flex-wrap: wrap;
+    .dd-summary-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 8px 12px;
-      padding: 10px 14px;
-      background: #0E1638;
-      color: #FAF6EE;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 var(--terracotta);
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
+      font-weight: 700;
     }
-    .u30-lives .lv-lbl {
-      font: 800 10px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.12em;
+    .dd-flags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .flag-item {
+      border-radius: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .flag-item.crit { background: var(--rose-soft); border-color: #F2B8C0; }
+    .flag-item.warn { background: var(--amber-soft); border-color: #F2D399; }
+    .flag-item.ok { background: var(--emerald-soft); border-color: #B4E4D3; }
+    .flag-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .flag-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .flag-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
       text-transform: uppercase;
-      color: #FFB08F;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
-    .u30-lives .hearts { display: flex; gap: 4px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: var(--terracotta); }
-    .u30-heart.lost rect { fill: #434B6E; }
-    .u30-lives .lv-count { font: 800 15px/1 'JetBrains Mono', monospace; }
-    .u30-lives .lv-count small { font-size: 11px; color: #B9C0DB; font-weight: 600; }
-    .u30-lives .lv-own { font: 700 13px/1.2 'JetBrains Mono', monospace; color: #6EE7B7; }
-    .u30-lives .lv-msg { flex-basis: 100%; font-size: 12px; color: #E2E8F0; margin: 2px 0 0; }
-    .u30-lives.over .lv-lbl { color: #FF8F7A; }
-    .ai-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .ai-output {
+    .flag-item.crit .flag-badge { background: var(--rose); color: #FFFFFF; }
+    .flag-item.warn .flag-badge { background: var(--amber); color: #FFFFFF; }
+    .flag-item.ok .flag-badge { background: var(--emerald); color: #FFFFFF; }
+    .flag-detail { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+    .dd-questions {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--ink);
-      white-space: pre-wrap;
     }
-    .ai-output.empty { color: var(--ink-muted); font-style: italic; }
+    .dd-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dd-q-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .dd-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+    .dd-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .dd-q-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .dd-q-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
     .bkk-directory {
       margin-bottom: 16px;
       display: flex;
@@ -811,7 +911,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 7px 12px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
@@ -819,73 +920,45 @@
       transition: all 0.15s;
     }
     .bkk-chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .bkk-chip.active { background: #FFF4EE; border-color: var(--terracotta); color: var(--terracotta-dark); }
     .bkk-chip small { color: var(--ink-muted); font-weight: 500; margin-left: 4px; }
 
-    /* BYOK Modal */
-    .u30-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 120;
-    }
-    .u30-backdrop.open { display: flex; }
-    .u30-modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-    }
-    .u30-modal-head {
+    .compare-actions {
       display: flex;
-      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 14px;
     }
-    .u30-modal-head h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 20px;
-    }
-    .u30-prov-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .u30-prov-btn {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .u30-prov-btn.active {
-      background: #0E1638;
-      color: #FFFFFF;
-      border-color: #0E1638;
-    }
-    .u30-steps {
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 12.5px;
+    .kbd-hint {
+      font-size: 11px;
       color: var(--ink-muted);
-      margin: 12px 0;
+      margin-top: 10px;
+      text-align: center;
     }
-    .u30-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-    .u30-steps a { color: var(--terracotta); font-weight: 600; }
+    .kbd-hint kbd {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 18px 14px 48px; }
+      .card, .dd-card { padding: 16px; }
+      .bar-btn, .curr-btn, .btn, .icon-btn, .bkk-chip { min-height: 44px; }
+      .fx-wrap { align-items: flex-start; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -894,7 +967,7 @@
     <div class="bar-left">
       <a href="/">The Unfinished 30 · Day 28/30</a>
       <span class="bar-dot">•</span>
-      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="bar-actions">
       <button class="bar-btn active" id="langEn" type="button">EN</button>
@@ -909,13 +982,19 @@
         <div class="hero-eyebrow" data-i18n="eyebrow">Real Estate Yield × Lifestyle</div>
         <h1>BKK Yield Alpha</h1>
         <p class="hero-sub" data-i18n="subtitle">
-          Evaluate Bangkok condos — or any property worldwide — by combining hard rental math with real daily livability into a single Alpha Score.
+          Price Bangkok condos — or any apartment anywhere — with hard net-yield math, daily livability, and instant due-diligence risk flags.
         </p>
       </div>
-      <div class="currency-group" role="group" aria-label="Currency">
-        <button class="curr-btn active" data-curr="THB" type="button">THB ฿</button>
-        <button class="curr-btn" data-curr="EUR" type="button">EUR €</button>
-        <button class="curr-btn" data-curr="USD" type="button">USD $</button>
+      <div class="fx-wrap">
+        <div class="currency-group" role="group" aria-label="Currency">
+          <button class="curr-btn active" data-curr="THB" type="button">THB ฿</button>
+          <button class="curr-btn" data-curr="EUR" type="button">EUR €</button>
+          <button class="curr-btn" data-curr="USD" type="button">USD $</button>
+        </div>
+        <label class="fx-toggle">
+          <input type="checkbox" id="fxScaleToggle" checked />
+          <span data-i18n="fxScaleLbl">Auto-scale figures on switch (approx. FX)</span>
+        </label>
       </div>
     </section>
 
@@ -1108,6 +1187,7 @@
             + Custom
           </button>
         </div>
+        <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: <kbd>Ctrl/⌘+S</kbd> save · <kbd>Ctrl/⌘+E</kbd> CSV</div>
       </div>
     </section>
 
@@ -1117,10 +1197,17 @@
         <div>
           <h2 class="card-title" style="margin-bottom:2px;" data-i18n="compareTitle">Side-by-Side Comparison (up to 5)</h2>
           <p style="font-size:13px;color:var(--ink-muted);" data-i18n="compareSub">
-            Click any saved property to load it back into the calculator. Best metric per column is highlighted in green.
+            Load any saved unit back into the ledger. Best metric per column is highlighted in celadon green.
           </p>
         </div>
-        <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button" data-i18n="exportCsv">Export CSV</button>
+        <div class="compare-actions">
+          <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn btn-secondary btn-sm" id="exportJsonBtn" type="button" data-i18n="exportJson">Backup JSON</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            <span data-i18n="importJson">Restore JSON</span>
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -1142,26 +1229,29 @@
       </div>
     </section>
 
-    <!-- AI Deal Stress-Test & Due Diligence -->
-    <section class="ai-card" id="aiStressCard">
-      <div class="ai-card-head">
+    <!-- Live Deterministic Due-Diligence & Risk Flag Engine -->
+    <section class="dd-card" id="ddEngineCard" aria-live="polite">
+      <div class="dd-head">
         <div>
-          <h2 class="card-title" style="margin-bottom:4px;" data-i18n="aiTitle">AI Deal Stress-Test &amp; Due Diligence</h2>
-          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="aiSub">
-            Stress-test your yield, CAM fees, vacancy buffer, and transit/lifestyle trade-offs before wiring a deposit.
+          <h2 class="card-title" style="margin-bottom:4px;" data-i18n="ddTitle">Due-Diligence &amp; Risk Flag Engine</h2>
+          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="ddSub">
+            Updates live on every input — zero API wait. Flags CAM drag, negative cashflow, transit liquidity, leverage risk, and a -15% rent / +6% vacancy shock.
           </p>
         </div>
-        <div class="u30-lives" id="u30LivesBar"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="dd-summary-pill verdict-strong" id="ddSummaryPill">0 Risk Flags</span>
+          <button class="btn btn-secondary btn-sm" id="copyReportBtn" type="button" data-i18n="copyReport">Copy Report</button>
+        </div>
       </div>
 
-      <div class="ai-actions">
-        <button class="btn btn-primary" id="runAiStressBtn" type="button" data-i18n="aiBtn">Stress-Test Deal with AI</button>
-        <button class="btn btn-secondary" id="runLocalStressBtn" type="button" data-i18n="aiLocalBtn">Instant Local Stress-Test</button>
-        <button class="btn btn-secondary btn-sm" id="openByokBtn" type="button" data-i18n="openByok">Connect your AI</button>
-      </div>
+      <div class="dd-flags-grid" id="ddFlagsGrid"></div>
 
-      <div class="ai-output empty" id="aiStressOutput" data-i18n="aiPlaceholder">
-        Select or configure a property above, then run an AI Deal Stress-Test (uses Free Lives or your own API key) or an Instant Local Stress-Test.
+      <div class="dd-questions">
+        <div class="dd-q-head">
+          <span class="dd-q-title" data-i18n="ddQuestionsTitle">5 Due-Diligence Checks Before Wiring a Deposit</span>
+          <span class="mono" style="font-size:12px;color:var(--ink-muted);" id="ddCheckedCount">0 / 5</span>
+        </div>
+        <ul class="dd-q-list" id="ddQuestionsList"></ul>
       </div>
     </section>
 
@@ -1169,66 +1259,23 @@
     <section class="unfinished">
       <h2 data-i18n="unfTitle">What's still unfinished</h2>
       <ul>
-        <li data-i18n="unf1">Does not model country-specific income taxes, Thai transfer/stamp duties, or capital gains on exit.</li>
-        <li data-i18n="unf2">Currency switching updates the display symbol and default scale, not live FX exchange rates.</li>
-        <li data-i18n="unf3">Lifestyle scores are subjective self-ratings rather than live Google Maps / BTS walking-time lookups.</li>
+        <li data-i18n="unf1">Does not model country-specific income taxes, Thai transfer/stamp duties (2% transfer, 3.3% SBT), or exit capital gains.</li>
+        <li data-i18n="unf2">Currency auto-scaling uses static reference FX rates (1 EUR ≈ 38 THB, 1 USD ≈ 35 THB) rather than live market feeds.</li>
+        <li data-i18n="unf3">Lifestyle scores are manual inputs rather than live Google Maps / BTS walking-time lookups.</li>
       </ul>
     </section>
   </main>
 
-  <!-- Connect your AI (BYOK) Modal -->
-  <div class="u30-backdrop" id="u30ByokModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
-    <div class="u30-modal">
-      <div class="u30-modal-head">
-        <h3 id="u30ModalTitle" data-i18n="byokModalTitle">Connect your AI</h3>
-        <button class="icon-btn" id="closeByokBtn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="u30-prov-grid" id="u30ProvGrid">
-        <button class="u30-prov-btn active" data-prov="gemini" type="button">Gemini</button>
-        <button class="u30-prov-btn" data-prov="anthropic" type="button">Anthropic</button>
-        <button class="u30-prov-btn" data-prov="openai" type="button">OpenAI</button>
-        <button class="u30-prov-btn" data-prov="grok" type="button">Grok</button>
-        <button class="u30-prov-btn" data-prov="custom" type="button">Custom</button>
-      </div>
-      <div class="form-grid" style="margin-bottom:10px;">
-        <div class="field">
-          <label for="u30Model" data-i18n="lblModel">Model</label>
-          <input type="text" id="u30Model" />
-        </div>
-        <div class="field" id="u30EndpointWrap" style="display:none;">
-          <label for="u30Endpoint" data-i18n="lblEndpoint">Endpoint URL</label>
-          <input type="text" id="u30Endpoint" placeholder="https://api.example.com/v1/chat/completions" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="u30ApiKey" data-i18n="lblApiKey">Your API Key</label>
-        <input type="password" id="u30ApiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key here..." />
-      </div>
-      <div class="u30-steps">
-        <strong data-i18n="byokStepsTitle">3-step setup (stored locally in your browser):</strong>
-        <ol>
-          <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></li>
-          <li data-i18n="byokStep2">Paste your API key above and click Save Key.</li>
-          <li data-i18n="byokStep3">Your key is saved in localStorage and sent only from your browser to the chosen provider.</li>
-        </ol>
-      </div>
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-primary" id="saveByokBtn" type="button" data-i18n="saveKey">Save Key</button>
-        <button class="btn btn-secondary" id="clearByokBtn" type="button" data-i18n="clearKey">Clear Key</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day28_bkk_alpha_v1';
 
       const CURRENCY_META = {
-        THB: { symbol: '฿', code: 'THB', locale: 'en-US' },
-        EUR: { symbol: '€', code: 'EUR', locale: 'fr-FR' },
-        USD: { symbol: '$', code: 'USD', locale: 'en-US' }
+        THB: { symbol: '฿', code: 'THB', locale: 'en-US', toThb: 1, steps: { purchasePrice: 50000, closingCosts: 10000, monthlyRent: 500, camFee: 100 } },
+        EUR: { symbol: '€', code: 'EUR', locale: 'fr-FR', toThb: 38, steps: { purchasePrice: 5000, closingCosts: 1000, monthlyRent: 50, camFee: 10 } },
+        USD: { symbol: '$', code: 'USD', locale: 'en-US', toThb: 35, steps: { purchasePrice: 5000, closingCosts: 1000, monthlyRent: 50, camFee: 10 } }
       };
 
       const DEMO_PROPERTIES = [
@@ -1383,9 +1430,11 @@
         en: {
           downloadHtml: 'Download HTML',
           eyebrow: 'Real Estate Yield × Lifestyle',
-          subtitle: 'Evaluate Bangkok condos — or any property worldwide — by combining hard rental math with real daily livability into a single Alpha Score.',
+          subtitle: 'Price Bangkok condos — or any apartment anywhere — with hard net-yield math, daily livability, and instant due-diligence risk flags.',
+          fxScaleLbl: 'Auto-scale figures on switch (approx. FX)',
           inputsTitle: 'Property & Deal Assumptions',
           resetDemo: 'Reset Demo',
+          resetConfirm: 'Click again to reset',
           secIdentity: 'Identity',
           lblName: 'Property Name',
           lblArea: 'Neighborhood / City',
@@ -1419,10 +1468,14 @@
           kpiCashflow: 'Monthly Net Cashflow',
           barTitle: 'Monthly Rent Allocation',
           saveCompare: 'Save to Comparison',
+          updateCompare: 'Update Saved Unit',
           newProp: '+ Custom',
+          kbdHint: 'Shortcuts: Ctrl/⌘+S save · Ctrl/⌘+E CSV',
           compareTitle: 'Side-by-Side Comparison (up to 5)',
-          compareSub: 'Click any saved property to load it back into the calculator. Best metric per column is highlighted in green.',
+          compareSub: 'Load any saved unit back into the ledger. Best metric per column is highlighted in celadon green.',
           exportCsv: 'Export CSV',
+          exportJson: 'Backup JSON',
+          importJson: 'Restore JSON',
           thProp: 'Property',
           thPrice: 'Price',
           thGross: 'Gross',
@@ -1432,10 +1485,14 @@
           thLife: 'Lifestyle',
           thAlpha: 'Alpha',
           thActions: 'Actions',
+          ddTitle: 'Due-Diligence & Risk Flag Engine',
+          ddSub: 'Updates live on every input — zero API wait. Flags CAM drag, negative cashflow, transit liquidity, leverage risk, and a -15% rent / +6% vacancy shock.',
+          copyReport: 'Copy Report',
+          ddQuestionsTitle: '5 Due-Diligence Checks Before Wiring a Deposit',
           unfTitle: "What's still unfinished",
-          unf1: 'Does not model country-specific income taxes, Thai transfer/stamp duties, or capital gains on exit.',
-          unf2: 'Currency switching updates the display symbol and formatting, not live FX exchange rates.',
-          unf3: 'Lifestyle scores are subjective self-ratings rather than live Google Maps / BTS walking-time lookups.',
+          unf1: 'Does not model country-specific income taxes, Thai transfer/stamp duties (2% transfer, 3.3% SBT), or exit capital gains.',
+          unf2: 'Currency auto-scaling uses static reference FX rates (1 EUR ≈ 38 THB, 1 USD ≈ 35 THB) rather than live market feeds.',
+          unf3: 'Lifestyle scores are manual inputs rather than live Google Maps / BTS walking-time lookups.',
           allCash: 'All-cash acquisition (no debt)',
           mortgagePayment: 'Mortgage: {amt}/mo',
           cashIn: 'Cash in: {amt}',
@@ -1449,19 +1506,25 @@
           legMgmt: 'Mgmt',
           legVac: 'Vacancy',
           btnLoad: 'Load',
-          toastSaved: 'Saved to comparison table',
+          toastSaved: 'Saved to comparison ledger',
           toastMax: 'Max 5 properties reached — remove one first',
           toastReset: 'Demo Bangkok condos restored',
-          toastCsv: 'Comparison exported as CSV',
+          toastCsv: 'Comparison exported as CSV (formula-safe)',
+          toastJsonOut: 'Backup saved as JSON',
+          toastJsonIn: 'Restored {n} saved units from JSON',
+          toastJsonErr: 'Invalid or oversized JSON backup (max 256 KB)',
+          toastCopied: 'Due-diligence report copied',
           toastCustom: 'Started a fresh custom property',
           emptyCompare: 'No saved properties yet. Click "Save to Comparison" above.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
           eyebrow: 'Rendement Immobilier × Qualité de Vie',
-          subtitle: 'Évaluez des condos à Bangkok — ou n’importe quel bien dans le monde — en combinant rendement locatif net et confort quotidien dans un seul Score Alpha.',
+          subtitle: 'Évaluez un condo à Bangkok — ou n’importe quel appartement — avec un calcul net rigoureux, le confort quotidien et des alertes de risque instantanées.',
+          fxScaleLbl: 'Convertir les montants au changement (taux indicatif)',
           inputsTitle: 'Hypothèses du bien & financement',
           resetDemo: 'Réinitialiser',
+          resetConfirm: 'Cliquer encore pour confirmer',
           secIdentity: 'Identité',
           lblName: 'Nom du bien',
           lblArea: 'Quartier / Ville',
@@ -1495,10 +1558,14 @@
           kpiCashflow: 'Cashflow Net Mensuel',
           barTitle: 'Répartition du loyer mensuel',
           saveCompare: 'Enregistrer dans le comparateur',
+          updateCompare: 'Mettre à jour le bien',
           newProp: '+ Nouveau',
+          kbdHint: 'Raccourcis : Ctrl/⌘+S enregistrer · Ctrl/⌘+E CSV',
           compareTitle: 'Comparaison côte à côte (max 5)',
-          compareSub: 'Cliquez sur un bien pour le recharger dans le calculateur. La meilleure valeur par colonne apparaît en vert.',
+          compareSub: 'Rechargez un bien enregistré dans le registre. La meilleure valeur par colonne apparaît en vert céladon.',
           exportCsv: 'Exporter CSV',
+          exportJson: 'Sauvegarde JSON',
+          importJson: 'Importer JSON',
           thProp: 'Bien',
           thPrice: 'Prix',
           thGross: 'Brut',
@@ -1508,10 +1575,14 @@
           thLife: 'Lifestyle',
           thAlpha: 'Alpha',
           thActions: 'Actions',
+          ddTitle: 'Moteur de Due-Diligence & Alertes Risques',
+          ddSub: 'Recalculé en direct à chaque saisie — zéro attente API. Détecte charges CAM lourdes, cashflow négatif, liquidité transport, effet de levier et choc -15% loyer / +6% vacance.',
+          copyReport: 'Copier le rapport',
+          ddQuestionsTitle: '5 vérifications clés avant de verser un acompte',
           unfTitle: 'Ce qui reste inachevé',
-          unf1: 'Ne modélise pas encore la fiscalité locale (LMNP, impôt sur le revenu, frais de transfert thaïlandais ou plus-value).',
-          unf2: 'Le sélecteur de devise change le symbole et le formatage, sans conversion de taux de change en direct.',
-          unf3: 'Les notes lifestyle sont déclaratives et ne requêtent pas encore le temps de marche réel vers le BTS.',
+          unf1: 'Ne modélise pas encore la fiscalité locale (LMNP, impôt sur le revenu, frais de transfert thaïlandais 2% / SBT 3,3% ou plus-value).',
+          unf2: 'La conversion automatique utilise des taux de référence fixes (1 EUR ≈ 38 THB, 1 USD ≈ 35 THB) et non un flux de marché en direct.',
+          unf3: 'Les notes lifestyle restent déclaratives sans appel API temps de marche vers le BTS.',
           allCash: 'Achat comptant (sans crédit)',
           mortgagePayment: 'Mensualité crédit : {amt}/m',
           cashIn: 'Apport total : {amt}',
@@ -1525,23 +1596,72 @@
           legMgmt: 'Gestion',
           legVac: 'Vacance',
           btnLoad: 'Charger',
-          toastSaved: 'Ajouté au tableau comparatif',
+          toastSaved: 'Enregistré dans le tableau comparatif',
           toastMax: 'Maximum 5 biens atteint — supprimez-en un d’abord',
           toastReset: 'Condos de démo Bangkok restaurés',
-          toastCsv: 'Tableau exporté en CSV',
+          toastCsv: 'Tableau exporté en CSV (sécurisé)',
+          toastJsonOut: 'Sauvegarde JSON téléchargée',
+          toastJsonIn: '{n} bien(s) restauré(s) depuis JSON',
+          toastJsonErr: 'Fichier JSON invalide ou trop lourd (max 256 Ko)',
+          toastCopied: 'Rapport de due-diligence copié',
           toastCustom: 'Nouveau bien personnalisé prêt',
           emptyCompare: 'Aucun bien enregistré. Cliquez sur « Enregistrer dans le comparateur ».'
         }
       };
 
       let lang = 'en';
+      let resetArmed = false;
+      let resetTimer = null;
       let state = {
         current: clone(DEMO_PROPERTIES[0]),
-        saved: DEMO_PROPERTIES.map(clone)
+        saved: DEMO_PROPERTIES.map(clone),
+        ddChecked: {}
       };
 
       function clone(obj) {
         return JSON.parse(JSON.stringify(obj));
+      }
+
+      function clampNum(v, min, max, fallback) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function sanitizeProperty(raw) {
+        if (!raw || typeof raw !== 'object') return clone(DEMO_PROPERTIES[0]);
+        const curr = CURRENCY_META[raw.currency] ? raw.currency : 'THB';
+        const ls = raw.lifestyle && typeof raw.lifestyle === 'object' ? raw.lifestyle : {};
+        return {
+          id: String(raw.id || ('prop-' + Date.now())).slice(0, 64),
+          name: String(raw.name || 'Untitled Property').slice(0, 100),
+          area: String(raw.area || '').slice(0, 120),
+          currency: curr,
+          purchasePrice: clampNum(raw.purchasePrice, 0, 1e10, 4500000),
+          closingCosts: clampNum(raw.closingCosts, 0, 1e9, 150000),
+          monthlyRent: clampNum(raw.monthlyRent, 0, 1e8, 20000),
+          camFee: clampNum(raw.camFee, 0, 1e7, 2000),
+          vacancyPct: clampNum(raw.vacancyPct, 0, 60, 5),
+          mgmtPct: clampNum(raw.mgmtPct, 0, 40, 8),
+          useMortgage: Boolean(raw.useMortgage),
+          downPct: clampNum(raw.downPct, 5, 95, 30),
+          interestRate: clampNum(raw.interestRate, 0, 25, 5.2),
+          loanYears: clampNum(raw.loanYears, 1, 40, 20),
+          lifestyle: {
+            transit: Math.round(clampNum(ls.transit, 1, 10, 7)),
+            light: Math.round(clampNum(ls.light, 1, 10, 7)),
+            quiet: Math.round(clampNum(ls.quiet, 1, 10, 7)),
+            walk: Math.round(clampNum(ls.walk, 1, 10, 7)),
+            amenities: Math.round(clampNum(ls.amenities, 1, 10, 7))
+          }
+        };
+      }
+
+      function safeStoreGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeStoreSet(key, val) {
+        try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
       }
 
       function t(key, vars) {
@@ -1556,20 +1676,22 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeStoreGet(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.current && Array.isArray(parsed.saved)) {
-              state = parsed;
+              state = {
+                current: sanitizeProperty(parsed.current),
+                saved: parsed.saved.slice(0, 5).map(sanitizeProperty),
+                ddChecked: (parsed.ddChecked && typeof parsed.ddChecked === 'object') ? parsed.ddChecked : {}
+              };
             }
           }
         } catch (e) {}
       }
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        safeStoreSet(STORAGE_KEY, JSON.stringify(state));
       }
 
       function fmtMoney(amount, currency, showSign) {
@@ -1678,12 +1800,18 @@
 
       function syncInputsFromState() {
         const p = state.current;
+        const meta = CURRENCY_META[p.currency] || CURRENCY_META.THB;
         document.getElementById('propName').value = p.name;
         document.getElementById('propArea').value = p.area;
         document.getElementById('purchasePrice').value = p.purchasePrice;
         document.getElementById('closingCosts').value = p.closingCosts;
         document.getElementById('monthlyRent').value = p.monthlyRent;
         document.getElementById('camFee').value = p.camFee;
+        document.getElementById('purchasePrice').step = meta.steps.purchasePrice;
+        document.getElementById('closingCosts').step = meta.steps.closingCosts;
+        document.getElementById('monthlyRent').step = meta.steps.monthlyRent;
+        document.getElementById('camFee').step = meta.steps.camFee;
+
         document.getElementById('vacancyPct').value = p.vacancyPct;
         document.getElementById('mgmtPct').value = p.mgmtPct;
         document.getElementById('useMortgage').checked = !!p.useMortgage;
@@ -1712,7 +1840,7 @@
           const m = computeMetrics(p);
           const active = state.current.id === p.id ? ' active' : '';
           return `
-            <button type="button" class="preset-card${active}" data-preset="${p.id}">
+            <button type="button" class="preset-card${active}" data-preset="${escapeHtml(p.id)}">
               <div class="preset-top">
                 <span class="preset-name">${escapeHtml(p.name)}</span>
                 <span class="preset-tag">Alpha ${m.alphaScore}</span>
@@ -1735,6 +1863,265 @@
         });
       }
 
+      function evaluateDueDiligence(p, m) {
+        const isFr = lang === 'fr';
+        const camRatio = p.monthlyRent > 0 ? (p.camFee / p.monthlyRent) * 100 : 0;
+        const rentShock = p.monthlyRent * 0.85;
+        const vacShockRate = Math.min(95, (Number(p.vacancyPct) || 0) + 6) / 100;
+        const effShockAnnual = rentShock * 12 * (1 - vacShockRate);
+        const mgmtShockAnnual = effShockAnnual * ((Number(p.mgmtPct) || 0) / 100);
+        const shockedAnnualNOI = effShockAnnual - mgmtShockAnnual - (p.camFee * 12);
+        const shockedNetYield = m.totalCost > 0 ? (shockedAnnualNOI / m.totalCost) * 100 : 0;
+        const shockedMonthlyCF = (shockedAnnualNOI - m.monthlyMortgage * 12) / 12;
+
+        const flags = [];
+
+        // 1. CAM / Rent ratio
+        if (camRatio > 18) {
+          flags.push({
+            level: 'crit',
+            title: isFr ? 'Charges CAM excessives' : 'Heavy CAM / Rent Drag',
+            badge: isFr ? 'Critique' : 'Critical',
+            detail: isFr
+              ? `${camRatio.toFixed(1)}% du loyer brut part en charges (>18%). Vérifiez le budget de copropriété.`
+              : `${camRatio.toFixed(1)}% of gross rent goes to CAM fees (>18%). Inspect building sinking-fund & maintenance.`
+          });
+        } else if (camRatio > 12) {
+          flags.push({
+            level: 'warn',
+            title: isFr ? 'Charges CAM élevées' : 'Elevated CAM Ratio',
+            badge: isFr ? 'Vigilance' : 'Watch',
+            detail: isFr
+              ? `${camRatio.toFixed(1)}% du loyer brut (seuil sain <12%). Pensez aux hausses votées en AG.`
+              : `${camRatio.toFixed(1)}% of gross rent (healthy <12%). Factor in annual Juristic fee hikes.`
+          });
+        } else {
+          flags.push({
+            level: 'ok',
+            title: isFr ? 'Charges CAM maîtrisées' : 'Healthy CAM Ratio',
+            badge: 'OK',
+            detail: isFr
+              ? `${camRatio.toFixed(1)}% du loyer brut (<12%). Structure de charges propre.`
+              : `${camRatio.toFixed(1)}% of gross rent (<12%). Clean operating-cost drag.`
+          });
+        }
+
+        // 2. Monthly Cashflow
+        if (m.monthlyCashflow < 0) {
+          flags.push({
+            level: 'crit',
+            title: isFr ? 'Cashflow mensuel négatif' : 'Negative Monthly Cashflow',
+            badge: isFr ? 'Critique' : 'Critical',
+            detail: isFr
+              ? `Effort d’épargne de ${fmtMoney(Math.abs(m.monthlyCashflow), p.currency)}/mois. Vous subventionnez le bien chaque mois.`
+              : `Out-of-pocket drain of ${fmtMoney(Math.abs(m.monthlyCashflow), p.currency)}/mo. You are subsidizing the unit.`
+          });
+        } else if (p.monthlyRent > 0 && m.monthlyCashflow < p.monthlyRent * 0.12) {
+          flags.push({
+            level: 'warn',
+            title: isFr ? 'Marge de cashflow fine' : 'Thin Cashflow Buffer',
+            badge: isFr ? 'Vigilance' : 'Watch',
+            detail: isFr
+              ? `Seulement ${fmtMoney(m.monthlyCashflow, p.currency)}/mois de surplus (<12% du loyer). Un mois vide absorbe l’année.`
+              : `Only ${fmtMoney(m.monthlyCashflow, p.currency)}/mo cushion (<12% of rent). One vacant month wipes out buffer.`
+          });
+        } else {
+          flags.push({
+            level: 'ok',
+            title: isFr ? 'Cashflow positif sain' : 'Positive Cashflow Cushion',
+            badge: 'OK',
+            detail: isFr
+              ? `${fmtMoney(m.monthlyCashflow, p.currency, true)}/mois net après charges${p.useMortgage ? ' et crédit' : ''}.`
+              : `${fmtMoney(m.monthlyCashflow, p.currency, true)}/mo net after expenses${p.useMortgage ? ' & debt' : ''}.`
+          });
+        }
+
+        // 3. Transit & Resale Liquidity
+        const transit = p.lifestyle ? p.lifestyle.transit : 7;
+        if (transit <= 4) {
+          flags.push({
+            level: 'crit',
+            title: isFr ? 'Liquidité transport faible' : 'Low Transit Liquidity',
+            badge: isFr ? 'Critique' : 'Critical',
+            detail: isFr
+              ? `Note transit ${transit}/10. À Bangkok comme ailleurs, loin du BTS/métro = vacance plus longue et revente lente.`
+              : `Transit rated ${transit}/10. Far from BTS/rail means longer vacancies and slower resale liquidity.`
+          });
+        } else if (transit <= 6) {
+          flags.push({
+            level: 'warn',
+            title: isFr ? 'Accès transport moyen' : 'Moderate Transit Access',
+            badge: isFr ? 'Vigilance' : 'Watch',
+            detail: isFr
+              ? `Note transit ${transit}/10. Vérifiez la navette de l’immeuble ou le temps réel à pied sous la pluie.`
+              : `Transit rated ${transit}/10. Verify shuttle schedule and real walking time in rain or heat.`
+          });
+        } else {
+          flags.push({
+            level: 'ok',
+            title: isFr ? 'Forte liquidité transit' : 'Strong Transit Liquidity',
+            badge: 'OK',
+            detail: isFr
+              ? `Note transit ${transit}/10. Atout majeur pour la demande locative expat et locale.`
+              : `Transit rated ${transit}/10. Strong anchor for both expat and local rental demand.`
+          });
+        }
+
+        // 4. Vacancy & Rent Shock (-15% rent, +6% vacancy)
+        if (shockedMonthlyCF < 0 || shockedNetYield < 2.2) {
+          flags.push({
+            level: shockedMonthlyCF < 0 ? 'crit' : 'warn',
+            title: isFr ? 'Sensible au choc locatif' : 'Shock-Sensitive Yield',
+            badge: shockedMonthlyCF < 0 ? (isFr ? 'Critique' : 'Critical') : (isFr ? 'Vigilance' : 'Watch'),
+            detail: isFr
+              ? `À -15% loyer & +6% vacance : net ${shockedNetYield.toFixed(2)}%, cashflow ${fmtMoney(shockedMonthlyCF, p.currency, true)}/m.`
+              : `At -15% rent & +6% vacancy: net drops to ${shockedNetYield.toFixed(2)}%, cashflow ${fmtMoney(shockedMonthlyCF, p.currency, true)}/mo.`
+          });
+        } else {
+          flags.push({
+            level: 'ok',
+            title: isFr ? 'Résilient sous choc' : 'Shock-Resilient Cashflow',
+            badge: 'OK',
+            detail: isFr
+              ? `Même à -15% loyer & +6% vacance : net ${shockedNetYield.toFixed(2)}%, cashflow ${fmtMoney(shockedMonthlyCF, p.currency, true)}/m.`
+              : `Even at -15% rent & +6% vacancy: net holds at ${shockedNetYield.toFixed(2)}%, cashflow ${fmtMoney(shockedMonthlyCF, p.currency, true)}/mo.`
+          });
+        }
+
+        // 5. Leverage & Break-Even Occupancy
+        const negLev = p.useMortgage && (Number(p.interestRate) || 0) > m.netYield;
+        if (m.breakEvenOcc > 75 || negLev) {
+          flags.push({
+            level: m.breakEvenOcc > 85 ? 'crit' : 'warn',
+            title: negLev ? (isFr ? 'Effet de levier négatif' : 'Negative Leverage') : (isFr ? 'Seuil d’occupation tendu' : 'Tight Break-Even Occupancy'),
+            badge: m.breakEvenOcc > 85 ? (isFr ? 'Critique' : 'Critical') : (isFr ? 'Vigilance' : 'Watch'),
+            detail: negLev
+              ? (isFr
+                  ? `Taux crédit (${p.interestRate}%) > rendement net (${m.netYield.toFixed(2)}%). Seuil d’occupation : ${Math.min(999, m.breakEvenOcc).toFixed(1)}%.`
+                  : `Loan rate (${p.interestRate}%) exceeds net yield (${m.netYield.toFixed(2)}%). Break-even occ: ${Math.min(999, m.breakEvenOcc).toFixed(1)}%.`)
+              : (isFr
+                  ? `Seuil d’occupation à ${Math.min(999, m.breakEvenOcc).toFixed(1)}% pour couvrir charges et dette.`
+                  : `Needs ${Math.min(999, m.breakEvenOcc).toFixed(1)}% occupancy just to break even on fixed costs.`)
+          });
+        } else {
+          flags.push({
+            level: 'ok',
+            title: isFr ? 'Seuil d’équilibre confortable' : 'Safe Break-Even Buffer',
+            badge: 'OK',
+            detail: isFr
+              ? `Seuil d’occupation à ${Math.min(999, m.breakEvenOcc).toFixed(1)}% seulement — marge de sécurité large.`
+              : `Break-even occupancy sits at just ${Math.min(999, m.breakEvenOcc).toFixed(1)}% — wide downside margin.`
+          });
+        }
+
+        // 5 Tailored Due-Diligence Questions
+        const isThb = p.currency === 'THB';
+        const questions = isFr ? [
+          isThb
+            ? 'Quota étranger (49%) & titre Chanote : le quota Freehold étranger est-il disponible pour ce lot ?'
+            : 'Statut de propriété & règlement : aucune restriction de location longue ou courte durée dans le règlement ?',
+          'Preuves de vente réelles : à quel prix/m² se sont signés les 3 derniers lots comparables (pas les prix affichés) ?',
+          'Santé financière de la copropriété : le fonds de travaux (sinking fund) est-il financé sans hausse de CAM prévue ?',
+          'Taux d’occupation réel hors saison : combien d’unités similaires sont vacantes en ce moment dans l’immeuble ?',
+          p.useMortgage
+            ? `Stress-test crédit : si le taux passe à ${(Number(p.interestRate) + 1.5).toFixed(1)}% ou après 2 mois de vacance, votre trésorerie tient-elle ?`
+            : 'Frais cachés d’acquisition : transfert, timbre fiscal, mobilier et remise en état sont-ils inclus dans vos frais ?'
+        ] : [
+          isThb
+            ? 'Foreign Quota (49%) & Chanote Title: is foreign freehold quota confirmed open for this specific unit?'
+            : 'Title & Bylaws: are there any HOA/building restrictions on leasing or minimum rental terms?',
+          'Closed Comps (Not Asking Prices): what did the last 3 comparable units in this building actually close at per sqm?',
+          'Juristic / HOA Financial Health: is the sinking fund solvent, and are any CAM fee hikes or special assessments scheduled?',
+          'Real Off-Peak Occupancy: how many identical layouts are currently sitting vacant on rental portals right now?',
+          p.useMortgage
+            ? `Debt Stress-Test: can your cash reserve absorb a ${(Number(p.interestRate) + 1.5).toFixed(1)}% refinance rate plus 2 vacant months?`
+            : 'True All-In Closing: have you priced in transfer fees, stamp duty, furniture refresh, and agency commission?'
+        ];
+
+        return { flags, questions, shockedNetYield, shockedMonthlyCF, camRatio };
+      }
+
+      function renderDueDiligence() {
+        const p = state.current;
+        const m = computeMetrics(p);
+        const dd = evaluateDueDiligence(p, m);
+        const isFr = lang === 'fr';
+
+        const critCount = dd.flags.filter(f => f.level === 'crit').length;
+        const warnCount = dd.flags.filter(f => f.level === 'warn').length;
+        const pill = document.getElementById('ddSummaryPill');
+        if (critCount > 0) {
+          pill.className = 'dd-summary-pill verdict-weak';
+          pill.textContent = isFr ? `${critCount} Critique(s) · ${warnCount} Vigilance` : `${critCount} Critical · ${warnCount} Watch`;
+        } else if (warnCount > 0) {
+          pill.className = 'dd-summary-pill verdict-balanced';
+          pill.textContent = isFr ? `0 Critique · ${warnCount} Vigilance` : `0 Critical · ${warnCount} Watch`;
+        } else {
+          pill.className = 'dd-summary-pill verdict-strong';
+          pill.textContent = isFr ? '0 Alerte · Dossier Sain' : '0 Risk Flags · Clean Deal';
+        }
+
+        document.getElementById('ddFlagsGrid').innerHTML = dd.flags.map(f => `
+          <div class="flag-item ${f.level}">
+            <div class="flag-top">
+              <span class="flag-title">${escapeHtml(f.title)}</span>
+              <span class="flag-badge">${escapeHtml(f.badge)}</span>
+            </div>
+            <div class="flag-detail">${escapeHtml(f.detail)}</div>
+          </div>
+        `).join('');
+
+        const propKey = p.id || 'default';
+        const checkedMap = (state.ddChecked && state.ddChecked[propKey]) || {};
+        let checkedCount = 0;
+        const qList = document.getElementById('ddQuestionsList');
+        qList.innerHTML = dd.questions.map((q, idx) => {
+          const isChecked = !!checkedMap[idx];
+          if (isChecked) checkedCount++;
+          return `
+            <li>
+              <label class="dd-q-item${isChecked ? ' checked' : ''}">
+                <input type="checkbox" data-dd-idx="${idx}" ${isChecked ? 'checked' : ''} />
+                <span>${escapeHtml(q)}</span>
+              </label>
+            </li>
+          `;
+        }).join('');
+        document.getElementById('ddCheckedCount').textContent = `${checkedCount} / ${dd.questions.length}`;
+
+        qList.querySelectorAll('input[data-dd-idx]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.dataset.ddIdx);
+            if (!state.ddChecked || typeof state.ddChecked !== 'object') state.ddChecked = {};
+            if (!state.ddChecked[propKey]) state.ddChecked[propKey] = {};
+            state.ddChecked[propKey][idx] = cb.checked;
+            saveState();
+            renderDueDiligence();
+          });
+        });
+      }
+
+      function buildPlainTextReport() {
+        const p = state.current;
+        const m = computeMetrics(p);
+        const dd = evaluateDueDiligence(p, m);
+        const isFr = lang === 'fr';
+        const lines = [
+          `BKK YIELD ALPHA — ${p.name} (${p.area || 'N/A'})`,
+          `Alpha: ${m.alphaScore}/100 (Fin ${m.financialScore}, Life ${m.lifestyleScore}) | ${t(m.verdictKey)}`,
+          `${isFr ? 'Prix' : 'Price'}: ${fmtMoney(p.purchasePrice, p.currency)} | ${isFr ? 'Loyer' : 'Rent'}: ${fmtMoney(p.monthlyRent, p.currency)}/mo`,
+          `Gross: ${m.grossYield.toFixed(2)}% | Net: ${m.netYield.toFixed(2)}% | CoC: ${m.cashOnCash.toFixed(2)}% | Cashflow: ${fmtMoney(m.monthlyCashflow, p.currency, true)}/mo`,
+          `Shock (-15% rent, +6% vac): Net ${dd.shockedNetYield.toFixed(2)}% | Cashflow ${fmtMoney(dd.shockedMonthlyCF, p.currency, true)}/mo`,
+          ``,
+          isFr ? 'ALERTES RISQUES :' : 'RISK FLAGS:',
+          ...dd.flags.map(f => `[${f.badge.toUpperCase()}] ${f.title} — ${f.detail}`),
+          ``,
+          isFr ? 'CHECKLIST DUE-DILIGENCE :' : 'DUE-DILIGENCE CHECKS:',
+          ...dd.questions.map((q, i) => `${i + 1}. ${q}`)
+        ];
+        return lines.join('\n');
+      }
+
       function renderKPIs() {
         const p = state.current;
         const m = computeMetrics(p);
@@ -1753,7 +2140,7 @@
         const ring = document.getElementById('alphaRing');
         const circ = 2 * Math.PI * 50;
         ring.style.strokeDashoffset = (circ * (1 - m.alphaScore / 100)).toFixed(2);
-        ring.style.stroke = m.alphaScore >= 72 ? '#13855E' : (m.alphaScore >= 56 ? '#C98212' : '#C83E4D');
+        ring.style.stroke = m.alphaScore >= 72 ? '#2D6A4F' : (m.alphaScore >= 56 ? '#9A6B00' : '#9E2A2B');
 
         const badge = document.getElementById('verdictBadge');
         badge.textContent = t(m.verdictKey);
@@ -1776,33 +2163,39 @@
           ? t('mortgagePayment', { amt: fmtMoney(m.monthlyMortgage, p.currency) })
           : t('allCash');
 
+        // Save button contextual label
+        const isSaved = state.saved.some(x => x.id === p.id);
+        document.getElementById('saveCompareBtn').textContent = isSaved ? t('updateCompare') : t('saveCompare');
+
         // Stacked Bar
         const rent = Math.max(1, Number(p.monthlyRent) || 1);
         document.getElementById('barRentTotal').textContent = fmtMoney(p.monthlyRent, p.currency);
         const segs = [
-          { key: 'legNet', cls: 'seg-net', color: '#13855E', val: Math.max(0, m.monthlyCashflow) },
-          { key: 'legMort', cls: 'seg-mortgage', color: '#E25D34', val: m.monthlyMortgage },
-          { key: 'legCam', cls: 'seg-cam', color: '#FFB894', val: m.monthlyCam },
-          { key: 'legMgmt', cls: 'seg-mgmt', color: '#3E6B89', val: m.monthlyMgmt },
-          { key: 'legVac', cls: 'seg-vac', color: '#CBD3DA', val: m.monthlyVacancyReserve }
+          { key: 'legNet', cls: 'seg-net', color: '#2D6A4F', val: Math.max(0, m.monthlyCashflow) },
+          { key: 'legMort', cls: 'seg-mortgage', color: '#B8860B', val: m.monthlyMortgage },
+          { key: 'legCam', cls: 'seg-cam', color: '#C9A96E', val: m.monthlyCam },
+          { key: 'legMgmt', cls: 'seg-mgmt', color: '#524C44', val: m.monthlyMgmt },
+          { key: 'legVac', cls: 'seg-vac', color: '#CFC8BC', val: m.monthlyVacancyReserve }
         ];
         const totalSeg = Math.max(rent, segs.reduce((a, s) => a + s.val, 0));
 
         document.getElementById('stackedBar').innerHTML = segs
           .filter(s => s.val > 0)
-          .map(s => `<div class="${s.cls}" style="width:${(s.val / totalSeg * 100).toFixed(2)}%" title="${t(s.key)}: ${fmtMoney(s.val, p.currency)}"></div>`)
+          .map(s => `<div class="${s.cls}" style="width:${(s.val / totalSeg * 100).toFixed(2)}%" title="${escapeHtml(t(s.key))}: ${escapeHtml(fmtMoney(s.val, p.currency))}"></div>`)
           .join('');
 
         document.getElementById('barLegend').innerHTML = segs
           .filter(s => s.val > 0 || s.key === 'legNet')
-          .map(s => `<span class="legend-item"><span class="dot" style="background:${s.color}"></span>${t(s.key)}: <strong>${fmtMoney(s.val, p.currency)}</strong></span>`)
+          .map(s => `<span class="legend-item"><span class="dot" style="background:${s.color}"></span>${escapeHtml(t(s.key))}: <strong>${escapeHtml(fmtMoney(s.val, p.currency))}</strong></span>`)
           .join('');
+
+        renderDueDiligence();
       }
 
       function renderCompareTable() {
         const tbody = document.getElementById('compareBody');
         if (!state.saved.length) {
-          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--ink-muted);padding:26px;">${t('emptyCompare')}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--ink-muted);padding:26px;">${escapeHtml(t('emptyCompare'))}</td></tr>`;
           return;
         }
         const rows = state.saved.map(p => ({ p, m: computeMetrics(p) }));
@@ -1818,19 +2211,19 @@
               <div style="font-weight:700;">${escapeHtml(p.name)}</div>
               <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(p.area)}</div>
             </td>
-            <td class="mono">${fmtMoney(p.purchasePrice, p.currency)}</td>
+            <td class="mono">${escapeHtml(fmtMoney(p.purchasePrice, p.currency))}</td>
             <td class="mono ${m.grossYield === maxGross ? 'best-cell' : ''}">${m.grossYield.toFixed(2)}%</td>
             <td class="mono ${m.netYield === maxNet ? 'best-cell' : ''}">${m.netYield.toFixed(2)}%</td>
             <td class="mono ${m.cashOnCash === maxCoc ? 'best-cell' : ''}">${m.cashOnCash.toFixed(2)}%</td>
-            <td class="mono" style="color:${m.monthlyCashflow >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmtMoney(m.monthlyCashflow, p.currency, true)}</td>
+            <td class="mono" style="color:${m.monthlyCashflow >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${escapeHtml(fmtMoney(m.monthlyCashflow, p.currency, true))}</td>
             <td class="mono ${m.lifestyleScore === maxLife ? 'best-cell' : ''}">${m.lifestyleScore}/100</td>
             <td>
               <span class="alpha-badge ${m.verdictClass}" ${m.alphaScore === maxAlpha ? 'style="outline:2px solid var(--emerald);"' : ''}>${m.alphaScore}</span>
             </td>
             <td>
               <div class="row-actions">
-                <button class="icon-btn load-row" data-id="${p.id}" type="button">${t('btnLoad')}</button>
-                <button class="icon-btn del del-row" data-id="${p.id}" type="button" aria-label="Remove">×</button>
+                <button class="icon-btn load-row" data-id="${escapeHtml(p.id)}" type="button">${escapeHtml(t('btnLoad'))}</button>
+                <button class="icon-btn del del-row" data-id="${escapeHtml(p.id)}" type="button" aria-label="Remove">×</button>
               </div>
             </td>
           </tr>
@@ -1854,6 +2247,7 @@
             state.saved = state.saved.filter(x => x.id !== btn.dataset.id);
             saveState();
             renderCompareTable();
+            renderKPIs();
           });
         });
       }
@@ -1862,6 +2256,35 @@
         return String(str || '').replace(/[&<>"']/g, c => ({
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[c]));
+      }
+
+      function csvSafeCell(val) {
+        let s = String(val == null ? '' : val);
+        if (/^[=+\-@\t\r]/.test(s)) {
+          s = "'" + s;
+        }
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      function renderBkkDirectory() {
+        const dir = document.getElementById('bkkDirectory');
+        if (!dir) return;
+        const lbl = lang === 'fr' ? 'Annuaire Bangkok (Hipflat) :' : 'Bangkok Hipflat Quick-Load:';
+        dir.innerHTML = `<span class="bkk-dir-label">${escapeHtml(lbl)}</span>` + HIPFLAT_BKK.map(p => {
+          const active = state.current.id === p.id ? ' active' : '';
+          return `<button class="bkk-chip${active}" type="button" data-hf="${escapeHtml(p.id)}" title="${escapeHtml(p.meta)}">${escapeHtml(p.name)}<small>฿${(p.purchasePrice / 1e6).toFixed(1)}M</small></button>`;
+        }).join('');
+        dir.querySelectorAll('.bkk-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = HIPFLAT_BKK.find(x => x.id === btn.dataset.hf);
+            if (!found) return;
+            state.current = clone(found);
+            saveState();
+            syncInputsFromState();
+            renderAll();
+            showToast(found.name);
+          });
+        });
       }
 
       function applyLanguage() {
@@ -1877,27 +2300,81 @@
 
       function renderAll() {
         renderPresets();
+        renderBkkDirectory();
         renderKPIs();
         renderCompareTable();
+      }
+
+      function saveCurrentToCompare() {
+        const idx = state.saved.findIndex(x => x.id === state.current.id);
+        if (idx >= 0) {
+          state.saved[idx] = clone(state.current);
+        } else {
+          if (state.saved.length >= 5) {
+            showToast(t('toastMax'));
+            return;
+          }
+          const copy = clone(state.current);
+          copy.id = 'prop-' + Date.now();
+          state.current.id = copy.id;
+          state.saved.push(copy);
+        }
+        saveState();
+        renderCompareTable();
+        renderKPIs();
+        showToast(t('toastSaved'));
+      }
+
+      function exportCsv() {
+        const headers = ['Property', 'Area', 'Currency', 'Price', 'Closing', 'MonthlyRent', 'CAM', 'VacancyPct', 'MgmtPct', 'Mortgage', 'GrossYieldPct', 'NetYieldPct', 'CashOnCashPct', 'MonthlyCashflow', 'BreakEvenOccPct', 'LifestyleScore', 'AlphaScore'];
+        const lines = [headers.join(',')];
+        state.saved.forEach(p => {
+          const m = computeMetrics(p);
+          const row = [
+            p.name, p.area, p.currency, p.purchasePrice, p.closingCosts,
+            p.monthlyRent, p.camFee, p.vacancyPct, p.mgmtPct, p.useMortgage ? 'Yes' : 'No',
+            m.grossYield.toFixed(2), m.netYield.toFixed(2), m.cashOnCash.toFixed(2),
+            Math.round(m.monthlyCashflow), m.breakEvenOcc.toFixed(1), m.lifestyleScore, m.alphaScore
+          ].map(csvSafeCell);
+          lines.push(row.join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'bkk-yield-alpha-comparison.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(t('toastCsv'));
+      }
+
+      function disarmReset() {
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        const btn = document.getElementById('resetDemoBtn');
+        if (btn) {
+          btn.classList.remove('btn-danger-arm');
+          btn.textContent = t('resetDemo');
+        }
       }
 
       function bindEvents() {
         const numFields = ['purchasePrice', 'closingCosts', 'monthlyRent', 'camFee', 'vacancyPct', 'mgmtPct', 'downPct', 'interestRate', 'loanYears'];
         numFields.forEach(id => {
           document.getElementById(id).addEventListener('input', e => {
-            state.current[id] = Number(e.target.value) || 0;
+            state.current[id] = Math.max(0, Number(e.target.value) || 0);
             saveState();
             renderKPIs();
           });
         });
 
         document.getElementById('propName').addEventListener('input', e => {
-          state.current.name = e.target.value;
+          state.current.name = e.target.value.slice(0, 100);
           saveState();
           renderKPIs();
         });
         document.getElementById('propArea').addEventListener('input', e => {
-          state.current.area = e.target.value;
+          state.current.area = e.target.value.slice(0, 120);
           saveState();
         });
 
@@ -1916,7 +2393,7 @@
           ['lsAmenities', 'amenities']
         ].forEach(([id, key]) => {
           document.getElementById(id).addEventListener('input', e => {
-            state.current.lifestyle[key] = Number(e.target.value) || 5;
+            state.current.lifestyle[key] = clampNum(e.target.value, 1, 10, 5);
             saveState();
             renderKPIs();
           });
@@ -1924,31 +2401,27 @@
 
         document.querySelectorAll('.curr-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.current.currency = btn.dataset.curr;
+            const nextCurr = btn.dataset.curr;
+            const prevCurr = state.current.currency;
+            if (!CURRENCY_META[nextCurr] || nextCurr === prevCurr) return;
+            const autoScale = document.getElementById('fxScaleToggle').checked;
+            if (autoScale && CURRENCY_META[prevCurr]) {
+              const ratio = CURRENCY_META[prevCurr].toThb / CURRENCY_META[nextCurr].toThb;
+              const roundTo = nextCurr === 'THB' ? 1000 : 10;
+              const roundSmall = nextCurr === 'THB' ? 100 : 5;
+              state.current.purchasePrice = Math.round((state.current.purchasePrice * ratio) / roundTo) * roundTo;
+              state.current.closingCosts = Math.round((state.current.closingCosts * ratio) / roundTo) * roundTo;
+              state.current.monthlyRent = Math.round((state.current.monthlyRent * ratio) / roundSmall) * roundSmall;
+              state.current.camFee = Math.round((state.current.camFee * ratio) / roundSmall) * roundSmall;
+            }
+            state.current.currency = nextCurr;
             saveState();
             syncInputsFromState();
             renderKPIs();
           });
         });
 
-        document.getElementById('saveCompareBtn').addEventListener('click', () => {
-          const idx = state.saved.findIndex(x => x.id === state.current.id);
-          if (idx >= 0) {
-            state.saved[idx] = clone(state.current);
-          } else {
-            if (state.saved.length >= 5) {
-              showToast(t('toastMax'));
-              return;
-            }
-            const copy = clone(state.current);
-            copy.id = 'prop-' + Date.now();
-            state.current.id = copy.id;
-            state.saved.push(copy);
-          }
-          saveState();
-          renderCompareTable();
-          showToast(t('toastSaved'));
-        });
+        document.getElementById('saveCompareBtn').addEventListener('click', saveCurrentToCompare);
 
         document.getElementById('newBlankBtn').addEventListener('click', () => {
           const curr = state.current.currency;
@@ -1977,9 +2450,19 @@
         });
 
         document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          const btn = document.getElementById('resetDemoBtn');
+          if (!resetArmed) {
+            resetArmed = true;
+            btn.classList.add('btn-danger-arm');
+            btn.textContent = t('resetConfirm');
+            resetTimer = setTimeout(disarmReset, 3200);
+            return;
+          }
+          disarmReset();
           state = {
             current: clone(DEMO_PROPERTIES[0]),
-            saved: DEMO_PROPERTIES.map(clone)
+            saved: DEMO_PROPERTIES.map(clone),
+            ddChecked: {}
           };
           saveState();
           syncInputsFromState();
@@ -1987,27 +2470,65 @@
           showToast(t('toastReset'));
         });
 
-        document.getElementById('exportCsvBtn').addEventListener('click', () => {
-          const headers = ['Property', 'Area', 'Currency', 'Price', 'Closing', 'MonthlyRent', 'CAM', 'VacancyPct', 'MgmtPct', 'Mortgage', 'GrossYieldPct', 'NetYieldPct', 'CashOnCashPct', 'MonthlyCashflow', 'BreakEvenOccPct', 'LifestyleScore', 'AlphaScore'];
-          const lines = [headers.join(',')];
-          state.saved.forEach(p => {
-            const m = computeMetrics(p);
-            const row = [
-              p.name, p.area, p.currency, p.purchasePrice, p.closingCosts,
-              p.monthlyRent, p.camFee, p.vacancyPct, p.mgmtPct, p.useMortgage ? 'Yes' : 'No',
-              m.grossYield.toFixed(2), m.netYield.toFixed(2), m.cashOnCash.toFixed(2),
-              Math.round(m.monthlyCashflow), m.breakEvenOcc.toFixed(1), m.lifestyleScore, m.alphaScore
-            ].map(v => '"' + String(v).replace(/"/g, '""') + '"');
-            lines.push(row.join(','));
-          });
-          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const payload = { version: 1, exportedAt: new Date().toISOString(), current: state.current, saved: state.saved };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'bkk-yield-alpha-comparison.csv';
+          a.download = 'bkk-yield-alpha-backup.json';
           a.click();
           URL.revokeObjectURL(url);
-          showToast(t('toastCsv'));
+          showToast(t('toastJsonOut'));
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (file.size > 262144 || (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json')) {
+            showToast(t('toastJsonErr'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              if (!parsed || !Array.isArray(parsed.saved) || !parsed.saved.length) throw new Error('Invalid');
+              state.saved = parsed.saved.slice(0, 5).map(sanitizeProperty);
+              state.current = parsed.current ? sanitizeProperty(parsed.current) : clone(state.saved[0]);
+              saveState();
+              syncInputsFromState();
+              renderAll();
+              showToast(t('toastJsonIn', { n: state.saved.length }));
+            } catch (err) {
+              showToast(t('toastJsonErr'));
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('copyReportBtn').addEventListener('click', () => {
+          const txt = buildPlainTextReport();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast(t('toastCopied'))).catch(() => showToast(t('toastCopied')));
+          } else {
+            showToast(t('toastCopied'));
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveCurrentToCompare();
+          } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+            e.preventDefault();
+            exportCsv();
+          } else if (e.key === 'Escape' && resetArmed) {
+            disarmReset();
+          }
         });
 
         document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
@@ -2024,336 +2545,9 @@
         });
       }
 
-      /* ================= HIPFLAT DIRECTORY CHIPS ================= */
-      function renderBkkDirectory() {
-        const dir = document.getElementById('bkkDirectory');
-        if (!dir) return;
-        const lbl = lang === 'fr' ? 'Annuaire Bangkok (Hipflat) :' : 'Bangkok Hipflat Quick-Load:';
-        dir.innerHTML = `<span class="bkk-dir-label">${lbl}</span>` + HIPFLAT_BKK.map(p =>
-          `<button class="bkk-chip" type="button" data-hf="${p.id}" title="${p.meta}">${p.name}<small>฿${(p.purchasePrice / 1e6).toFixed(1)}M</small></button>`
-        ).join('');
-        dir.querySelectorAll('.bkk-chip').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const found = HIPFLAT_BKK.find(x => x.id === btn.dataset.hf);
-            if (!found) return;
-            state.current = clone(found);
-            saveState();
-            syncInputsFromState();
-            renderAll();
-            showToast(found.name);
-          });
-        });
-      }
-
-      /* ================= U30AI MODULE (day-28-condo-alpha) ================= */
-      const U30AI = (function () {
-        const APP_SLUG = 'day-28-condo-alpha';
-        const KEY_STORE = 'u30_byok_v1';
-        const PROVIDERS = {
-          gemini: { name: 'Gemini', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey', linkLabel: 'Google AI Studio', fmt: 'gemini' },
-          anthropic: { name: 'Anthropic', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys', linkLabel: 'Anthropic Console', fmt: 'anthropic' },
-          openai: { name: 'OpenAI', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys', linkLabel: 'OpenAI Platform', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions' },
-          grok: { name: 'Grok', model: 'grok-3-mini', link: 'https://console.x.ai/', linkLabel: 'xAI Console', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions' },
-          custom: { name: 'Custom', model: 'gpt-4o-mini', link: 'https://openrouter.ai/keys', linkLabel: 'Custom / OpenRouter', fmt: 'openai', url: '' }
-        };
-
-        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
-        let free = { left: 5, total: 5, offline: false };
-
-        function loadCfg() {
-          try {
-            const raw = localStorage.getItem(KEY_STORE);
-            if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
-          } catch (e) {}
-        }
-        function saveCfg() {
-          try { localStorage.setItem(KEY_STORE, JSON.stringify(cfg)); } catch (e) {}
-        }
-        function heartSvg(cls) {
-          return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
-            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
-            '<rect x="0" y="1" width="4" height="2"/><rect x="5" y="1" width="4" height="2"/>' +
-            '<rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/>' +
-            '<rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/>' +
-            '<rect x="4" y="7" width="1" height="1"/></svg>';
-        }
-        function renderLives() {
-          const el = document.getElementById('u30LivesBar');
-          if (!el) return;
-          const isFr = lang === 'fr';
-          if (cfg.key) {
-            el.className = 'u30-lives own';
-            el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies IA' : 'Free Lives'}</span><span class="lv-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>`;
-            return;
-          }
-          const over = free.left <= 0 || free.offline;
-          el.className = 'u30-lives' + (over ? ' over' : '');
-          let hearts = '';
-          for (let i = 0; i < free.total; i++) hearts += heartSvg(i < free.left && !free.offline ? 'full' : 'lost');
-          el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies gratuites' : 'Free Lives'}</span>` +
-            `<span class="hearts">${hearts}</span>` +
-            `<span class="lv-count">${free.offline ? 0 : free.left}<small>/${free.total}</small></span>` +
-            (over ? `<p class="lv-msg"><b>${isFr ? 'Game over.' : 'Game over.'}</b> ${isFr ? 'Branchez votre propre clé pour jouer sans limite.' : 'Plug in your own key to keep playing, no limit.'}</p><button class="btn btn-primary btn-sm" id="u30InlineByokBtn" type="button">${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>` : '');
-          const inlineBtn = document.getElementById('u30InlineByokBtn');
-          if (inlineBtn) inlineBtn.addEventListener('click', openModal);
-        }
-        async function fetchLives() {
-          try {
-            const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
-            if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
-            if (!r.ok) return;
-            const j = await r.json();
-            if (typeof j.left === 'number') {
-              free = { left: j.left, total: j.total || 5, offline: false };
-              renderLives();
-            }
-          } catch (e) {
-            free.offline = true;
-            renderLives();
-          }
-        }
-        function openModal() {
-          const m = document.getElementById('u30ByokModal');
-          if (!m) return;
-          syncModalFields();
-          m.classList.add('open');
-        }
-        function closeModal() {
-          const m = document.getElementById('u30ByokModal');
-          if (m) m.classList.remove('open');
-        }
-        function syncModalFields() {
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => {
-            b.classList.toggle('active', b.dataset.prov === cfg.prov);
-          });
-          const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-          document.getElementById('u30Model').value = cfg.model || p.model;
-          document.getElementById('u30Endpoint').value = cfg.endpoint || '';
-          document.getElementById('u30EndpointWrap').style.display = cfg.prov === 'custom' ? 'flex' : 'none';
-          document.getElementById('u30ApiKey').value = cfg.key || '';
-          const linkStep = document.getElementById('u30KeyLinkStep');
-          if (linkStep) {
-            linkStep.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') +
-              `<a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>`;
-          }
-        }
-        async function ask(prompt, systemFallback) {
-          if (cfg.key) {
-            const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-            const model = cfg.model || p.model;
-            if (p.fmt === 'gemini') {
-              const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-              const r = await fetch(url, {
-                method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemFallback }] },
-                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                  generationConfig: { maxOutputTokens: 1200, temperature: 0.7 }
-                })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-            }
-            if (p.fmt === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'content-type': 'application/json',
-                  'x-api-key': cfg.key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({
-                  model: model,
-                  max_tokens: 1200,
-                  system: systemFallback,
-                  messages: [{ role: 'user', content: prompt }]
-                })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (j.content || []).map(c => c.text || '').join('');
-            }
-            const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
-            if (!url) throw new Error('Missing custom endpoint URL');
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
-              body: JSON.stringify({
-                model: model,
-                messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }]
-              })
-            });
-            const j = await r.json();
-            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-            return (((j.choices || [])[0] || {}).message || {}).content || '';
-          }
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ app: APP_SLUG, prompt: prompt })
-          });
-          const j = await r.json().catch(() => null);
-          if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
-          if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); throw new Error(lang === 'fr' ? 'Mode hors-ligne : branchez votre propre clé IA.' : 'Offline mode: plug in your own AI key.'); }
-          if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
-          return j.text;
-        }
-        function init() {
-          loadCfg();
-          renderLives();
-          fetchLives();
-          document.getElementById('openByokBtn').addEventListener('click', openModal);
-          document.getElementById('closeByokBtn').addEventListener('click', closeModal);
-          document.getElementById('u30ByokModal').addEventListener('click', (e) => {
-            if (e.target.id === 'u30ByokModal') closeModal();
-          });
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              cfg.prov = btn.dataset.prov;
-              cfg.model = PROVIDERS[cfg.prov].model;
-              syncModalFields();
-            });
-          });
-          document.getElementById('saveByokBtn').addEventListener('click', () => {
-            cfg.model = document.getElementById('u30Model').value.trim() || PROVIDERS[cfg.prov].model;
-            cfg.endpoint = document.getElementById('u30Endpoint').value.trim();
-            cfg.key = document.getElementById('u30ApiKey').value.trim();
-            saveCfg();
-            renderLives();
-            closeModal();
-            showToast(lang === 'fr' ? 'Clé IA enregistrée dans localStorage' : 'AI key saved in localStorage');
-          });
-          document.getElementById('clearByokBtn').addEventListener('click', () => {
-            cfg.key = '';
-            saveCfg();
-            syncModalFields();
-            renderLives();
-          });
-        }
-        return { init, ask, renderLives, openModal };
-      })();
-
-      function localStressTest(p, m) {
-        const isFr = lang === 'fr';
-        const rentShock = p.monthlyRent * 0.85;
-        const vacShockAnnual = rentShock * 12 * (1 - (p.vacancyPct + 6) / 100);
-        const opEx = (p.camFee * 12) + (rentShock * 12 * (1 - (p.vacancyPct + 6) / 100) * (p.mgmtPct / 100));
-        const shockedNetYield = ((vacShockAnnual - opEx) / (p.purchasePrice + p.closingCosts)) * 100;
-        const camRatio = p.monthlyRent > 0 ? (p.camFee / p.monthlyRent) * 100 : 0;
-        if (isFr) {
-          return [
-            `📊 STRESS-TEST LOCAL — ${p.name} (${p.area})`,
-            `• Rendement net actuel : ${m.netYield.toFixed(2)}% | Sous choc (-15% loyer, +6% vacance) : ${shockedNetYield.toFixed(2)}%`,
-            `• Poids des charges (CAM) : ${camRatio.toFixed(1)}% du loyer brut ${camRatio > 12 ? '(⚠️ élevé, >12%)' : '(✓ sain, <12%)'}`,
-            `• Score Lifestyle : ${m.lifestyleScore}/100 (Transit ${p.lifestyle.transit}/10, Calme ${p.lifestyle.quiet}/10)`,
-            ``,
-            `🔍 3 questions de due diligence avant d'acheter :`,
-            `1. Quel est le taux d'occupation locative réel de l'immeuble hors saison touristique ?`,
-            `2. Une assemblée de copropriété prévoit-elle des travaux majeurs ou une hausse des charges CAM ?`,
-            `3. À quel prix/m² se sont vendus les 3 derniers lots comparables (pas les prix affichés) ?`
-          ].join('\n');
-        }
-        return [
-          `📊 LOCAL STRESS-TEST — ${p.name} (${p.area})`,
-          `• Current Net Yield: ${m.netYield.toFixed(2)}% | Under shock (-15% rent, +6% vacancy): ${shockedNetYield.toFixed(2)}%`,
-          `• CAM Fee Drag: ${camRatio.toFixed(1)}% of gross rent ${camRatio > 12 ? '(⚠️ heavy, >12%)' : '(✓ healthy, <12%)'}`,
-          `• Lifestyle Score: ${m.lifestyleScore}/100 (Transit ${p.lifestyle.transit}/10, Quiet ${p.lifestyle.quiet}/10)`,
-          ``,
-          `🔍 3 Due-Diligence Questions Before Buying:`,
-          `1. What is the building's actual off-peak occupancy rate and foreign quota remaining?`,
-          `2. Are any sinking-fund assessments or CAM fee hikes scheduled by the Juristic Person?`,
-          `3. What did the last 3 comparable units actually close at (not asking price)?`
-        ].join('\n');
-      }
-
-      document.getElementById('runLocalStressBtn').addEventListener('click', () => {
-        const m = computeMetrics(state.current);
-        const out = document.getElementById('aiStressOutput');
-        out.classList.remove('empty');
-        out.textContent = localStressTest(state.current, m);
-      });
-
-      document.getElementById('runAiStressBtn').addEventListener('click', async () => {
-        const p = state.current;
-        const m = computeMetrics(p);
-        const out = document.getElementById('aiStressOutput');
-        const btn = document.getElementById('runAiStressBtn');
-        btn.disabled = true;
-        out.classList.remove('empty');
-        out.textContent = lang === 'fr' ? 'Analyse IA en cours...' : 'Running AI stress-test...';
-        const prompt = [
-          `Language: ${lang === 'fr' ? 'French' : 'English'}`,
-          `Property: ${p.name} (${p.area})`,
-          `Currency: ${p.currency}`,
-          `Purchase Price: ${p.purchasePrice}, Closing: ${p.closingCosts}`,
-          `Monthly Rent: ${p.monthlyRent}, CAM Fee: ${p.camFee}/mo`,
-          `Vacancy: ${p.vacancyPct}%, Management: ${p.mgmtPct}%, Mortgage: ${p.useMortgage ? 'Yes (' + p.downPct + '% down, ' + p.interestRate + '%)' : 'No (All-cash)'}`,
-          `Computed Gross Yield: ${m.grossYield.toFixed(2)}%, Net Yield: ${m.netYield.toFixed(2)}%, CoC: ${m.cashOnCash.toFixed(2)}%, Alpha Score: ${m.alphaScore}/100`,
-          `Lifestyle (1-10): Transit=${p.lifestyle.transit}, Light=${p.lifestyle.light}, Quiet=${p.lifestyle.quiet}, Walk=${p.lifestyle.walk}, Amenities=${p.lifestyle.amenities}`
-        ].join('\n');
-        try {
-          const text = await U30AI.ask(prompt, "You are a candid real-estate investment analyst. Stress-test the user's property numbers (yield, CAM fees, vacancy, transit/lifestyle) and highlight 3 due-diligence questions to ask before buying. Remind briefly it is not financial advice.");
-          out.textContent = text;
-        } catch (err) {
-          out.textContent = (lang === 'fr' ? 'Erreur IA : ' : 'AI Error: ') + (err.message || err) + '\n\n' + localStressTest(p, m);
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      // Extend applyLanguage to also refresh AI section & Hipflat bar
-      const origApplyLang = applyLanguage;
-      applyLanguage = function () {
-        origApplyLang();
-        const extra = {
-          en: {
-            aiTitle: 'AI Deal Stress-Test & Due Diligence',
-            aiSub: 'Stress-test your yield, CAM fees, vacancy buffer, and transit/lifestyle trade-offs before wiring a deposit.',
-            aiBtn: 'Stress-Test Deal with AI',
-            aiLocalBtn: 'Instant Local Stress-Test',
-            openByok: 'Connect your AI',
-            byokModalTitle: 'Connect your AI',
-            lblModel: 'Model',
-            lblEndpoint: 'Endpoint URL',
-            lblApiKey: 'Your API Key',
-            byokStepsTitle: '3-step setup (stored locally in your browser):',
-            byokStep2: 'Paste your API key above and click Save Key.',
-            byokStep3: 'Your key is saved in localStorage and sent only from your browser to the chosen provider.',
-            saveKey: 'Save Key',
-            clearKey: 'Clear Key'
-          },
-          fr: {
-            aiTitle: 'Stress-Test IA & Due Diligence',
-            aiSub: 'Testez votre rendement, les charges CAM, la vacance et les compromis quartier avant de signer.',
-            aiBtn: 'Stress-Tester avec l’IA',
-            aiLocalBtn: 'Stress-Test Local Instantané',
-            openByok: 'Connecter votre IA',
-            byokModalTitle: 'Connecter votre IA',
-            lblModel: 'Modèle',
-            lblEndpoint: 'URL Endpoint',
-            lblApiKey: 'Votre clé API',
-            byokStepsTitle: 'Configuration en 3 étapes (stockée dans votre navigateur) :',
-            byokStep2: 'Collez votre clé API ci-dessus et cliquez sur Enregistrer.',
-            byokStep3: 'Votre clé reste dans localStorage et part uniquement vers le fournisseur choisi.',
-            saveKey: 'Enregistrer',
-            clearKey: 'Effacer'
-          }
-        }[lang];
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (extra[k]) el.textContent = extra[k];
-        });
-        renderBkkDirectory();
-        U30AI.renderLives();
-      };
-
       loadState();
       syncInputsFromState();
       bindEvents();
-      U30AI.init();
       applyLanguage();
     })();
   </script>

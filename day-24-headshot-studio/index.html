@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Day 24 · Headshot Studio — The Unfinished 30</title>
-  <meta name="description" content="Browser headshot framer, circular LinkedIn cropper, studio color grader, 1024x1024 PNG exporter, and AI Retouch & Prompt Director." />
+  <meta name="description" content="Parisian gallery lightbox headshot framer, circular LinkedIn cropper, studio color grader, 1024x1024 PNG exporter, and optional AI 85mm Prompt Director." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-2: #efece4;
-      --ink: #171614;
-      --muted: #666159;
-      --border: rgba(23, 22, 20, 0.11);
-      --border-strong: rgba(23, 22, 20, 0.22);
-      --accent: #1d4ed8;
-      --gold: #c99738;
-      --mint: #0d9488;
-      --danger: #dc2626;
-      --radius: 18px;
+      --bg: #FAF9F7;
+      --surface: #FFFFFF;
+      --surface-2: #F3F1ED;
+      --ink: #111111;
+      --muted: #52504C;
+      --border: #E2E0DC;
+      --border-strong: #C9C6C0;
+      --leica: #E11D48;
+      --ok: #0F766E;
+      --warn: #B45309;
+      --danger: #BE123C;
+      --radius: 4px;
       --topbar-bg: #0E1638;
     }
 
@@ -29,10 +29,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(820px 440px at 90% -10%, rgba(29, 78, 216, 0.08), transparent 60%),
-        radial-gradient(700px 420px at 0% 100%, rgba(201, 151, 56, 0.1), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
@@ -43,30 +40,31 @@
     .challenge-bar {
       background: var(--topbar-bg);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 9px 18px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 13px;
       position: sticky;
       top: 0;
       z-index: 40;
-      color: #f7f3eb;
+      color: #FAF9F7;
     }
-    .challenge-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-bar a { color: #f6f4ef; text-decoration: none; font-weight: 600; }
+    .challenge-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .challenge-bar a { color: #FAF9F7; text-decoration: none; font-weight: 600; }
     .challenge-bar a:hover { opacity: 0.78; }
-    .challenge-bar .sep { color: rgba(255, 255, 255, 0.3); }
-    .challenge-bar .author { color: #b7c2e6; font-weight: 500; }
+    .challenge-bar .sep { color: rgba(255, 255, 255, 0.35); }
+    .challenge-bar .author { color: #c7d1f2; font-weight: 500; }
     .challenge-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .bar-btn {
       background: rgba(255, 255, 255, 0.1);
-      color: #f6f4ef;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FAF9F7;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 12px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -77,8 +75,13 @@
       transition: background 0.15s;
     }
     .bar-btn:hover { background: rgba(255, 255, 255, 0.2); }
-    .bar-btn:focus-visible, .btn:focus-visible, .preset-btn:focus-visible, .seg-btn:focus-visible, .ring-dot:focus-visible {
-      outline: 2px solid var(--accent);
+    .bar-btn:focus-visible,
+    .btn:focus-visible,
+    .preset-btn:focus-visible,
+    .seg-btn:focus-visible,
+    .ring-dot:focus-visible,
+    .prov-btn:focus-visible {
+      outline: 2px solid var(--leica);
       outline-offset: 2px;
     }
     .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; display: inline-block; }
@@ -87,41 +90,55 @@
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 26px 18px 64px;
     }
 
+    /* Parisian Gallery Header */
     .hero {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--muted);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .leica-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--leica);
+      display: inline-block;
     }
     h1 {
-      font-size: clamp(30px, 4.2vw, 44px);
-      line-height: 1.06;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.02;
       letter-spacing: -0.03em;
       font-weight: 800;
+      color: var(--ink);
     }
     h1 em {
       font-family: 'Instrument Serif', serif;
       font-style: italic;
       font-weight: 400;
-      color: var(--gold);
+      color: var(--ink);
     }
     .hero-sub {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
       max-width: 60ch;
       margin-top: 8px;
     }
@@ -129,20 +146,27 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(13, 148, 136, 0.1);
-      border: 1px solid rgba(13, 148, 136, 0.26);
-      color: #0f766e;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
       padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       font-weight: 600;
       white-space: nowrap;
+    }
+    .privacy-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
     }
 
     .studio-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.06fr) minmax(330px, 0.94fr);
+      gap: 24px;
       align-items: start;
     }
     @media (max-width: 920px) {
@@ -154,10 +178,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 18px 46px rgba(23, 22, 20, 0.06);
     }
 
-    /* Stage */
+    /* Lightbox Stage */
     .stage-card {
       display: flex;
       flex-direction: column;
@@ -175,22 +198,25 @@
       gap: 10px;
       flex-wrap: wrap;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .canvas-stage {
+      position: relative;
       background:
-        linear-gradient(45deg, #eae6dd 25%, transparent 25%),
-        linear-gradient(-45deg, #eae6dd 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #eae6dd 75%),
-        linear-gradient(-45deg, transparent 75%, #eae6dd 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-      background-color: #f4f1ea;
+        linear-gradient(45deg, #ECEAE5 25%, transparent 25%),
+        linear-gradient(-45deg, #ECEAE5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ECEAE5 75%),
+        linear-gradient(-45deg, transparent 75%, #ECEAE5 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      background-color: #F6F4F0;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 2px;
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -199,11 +225,27 @@
       touch-action: none;
     }
     .canvas-stage:active { cursor: grabbing; }
+    .compare-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 2px;
+      display: none;
+      pointer-events: none;
+    }
+    .compare-badge.show { display: inline-block; }
     #studioCanvas {
       width: 100%;
       max-width: 440px;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 2px;
       display: block;
     }
 
@@ -211,64 +253,97 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-tools {
+      display: flex;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .btn {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--ink);
-      border-radius: 11px;
-      padding: 9px 13px;
+      border-radius: 3px;
+      padding: 10px 13px;
+      min-height: 44px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s, background 0.15s;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
     }
-    .btn:hover:not(:disabled) { background: #e5e0d5; }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--ink); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 7px 10px; min-height: 36px; font-size: 12px; border-radius: 2px; }
     .btn-primary {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
     }
-    .btn-primary:hover:not(:disabled) { background: #2d2b28; }
+    .btn-primary:hover:not(:disabled) { background: #2A2A2A; border-color: #2A2A2A; }
     .btn-accent {
-      background: var(--accent);
+      background: var(--leica);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--leica);
     }
-    .btn-accent:hover:not(:disabled) { background: #1e40af; }
+    .btn-accent:hover:not(:disabled) { background: #BE123C; border-color: #BE123C; }
+    .btn-compare.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .shortcut-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    kbd {
+      padding: 1px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+    }
 
     .status-line {
-      font-size: 12.5px;
-      color: var(--mint);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ok);
       font-weight: 600;
-      min-height: 18px;
+      min-height: 20px;
     }
+    .status-line[data-tone="error"] { color: var(--danger); }
+    .status-line[data-tone="warn"] { color: var(--warn); }
 
     /* Controls Column */
     .controls-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     .section-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -276,24 +351,26 @@
     }
 
     .dropzone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 12px;
-      padding: 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 2px;
+      padding: 16px 14px;
       text-align: center;
-      background: #faf9f6;
+      background: var(--bg);
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .dropzone.dragover { border-color: var(--accent); background: rgba(29, 78, 216, 0.05); }
+    .dropzone.dragover { border-color: var(--leica); background: rgba(225, 29, 72, 0.04); }
     .dropzone p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .dropzone strong { color: var(--ink); }
 
     .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .seg-btn {
       border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 2px;
+      padding: 10px;
+      min-height: 44px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
@@ -301,34 +378,37 @@
     }
     .seg-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     @media (max-width: 480px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
     .preset-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 6px;
+      border-radius: 2px;
+      padding: 10px 6px;
+      min-height: 44px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
     }
-    .preset-btn.active { border-color: var(--accent); background: rgba(29, 78, 216, 0.1); color: var(--accent); }
+    .preset-btn:hover { border-color: var(--ink); }
+    .preset-btn.active { border-color: var(--ink); background: var(--ink); color: #fff; }
 
-    .ring-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .ring-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .ring-dot {
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 2px solid var(--border-strong); cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid var(--border-strong); cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700;
+      font-size: 12px; font-weight: 700;
     }
     .ring-dot.active { outline: 2px solid var(--ink); outline-offset: 2px; }
 
     .slider-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 14px;
+      gap: 12px 14px;
     }
     @media (max-width: 480px) { .slider-grid { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
@@ -336,23 +416,23 @@
       font-size: 12px; color: var(--muted); font-weight: 600;
       display: flex; justify-content: space-between;
     }
-    .field input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .field input[type="range"] { width: 100%; accent-color: var(--ink); }
     .field select, .field input[type="text"], .field input[type="password"] {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 9px 10px;
+      min-height: 42px;
+      border-radius: 2px;
       border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--ink);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
     }
 
-    /* AI Director Card + Free Lives */
+    /* Optional AI Director Card + Free Lives */
     .ai-card {
-      border-color: rgba(29, 78, 216, 0.24);
-      background: linear-gradient(180deg, rgba(29, 78, 216, 0.04), var(--surface) 40%);
+      border-top: 2px solid var(--leica);
     }
     .lives-bar {
       display: flex;
@@ -360,34 +440,34 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: #0E1638;
-      color: #f6f4ef;
-      border-radius: 10px;
-      padding: 8px 11px;
+      background: #111111;
+      color: #FAF9F7;
+      border-radius: 2px;
+      padding: 9px 12px;
       margin-bottom: 12px;
       font-size: 12px;
     }
-    .lives-bar.own { background: #0f3d38; }
-    .lives-bar.over { background: #3b1320; }
+    .lives-bar.own { background: #0F3D38; }
+    .lives-bar.over { background: #3B1320; }
     .lives-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lv-lbl {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: #b7c2e6;
+      color: #C9C6C0;
       text-transform: uppercase;
     }
     .hearts { display: inline-flex; align-items: center; gap: 3px; }
     .heart { width: 14px; height: 12px; display: block; }
-    .heart.full rect { fill: #ff5c74; }
-    .heart.lost rect { fill: rgba(255, 255, 255, 0.2); }
+    .heart.full rect { fill: #E11D48; }
+    .heart.lost rect { fill: rgba(255, 255, 255, 0.22); }
     .heart.pop { animation: heartPop 0.35s ease; }
     @keyframes heartPop { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
     .lv-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; }
-    .lv-own { color: #5eead4; font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+    .lv-own { color: #5EEAD4; font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
     .lv-msg {
       width: 100%;
       font-size: 12px;
-      color: #fecdd3;
+      color: #FECDD3;
       margin-top: 2px;
       display: flex;
       align-items: center;
@@ -400,12 +480,12 @@
       margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
     .ai-box {
-      background: var(--surface-2);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 10px 12px;
       font-size: 12.5px;
     }
@@ -414,10 +494,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: var(--accent);
+      color: var(--ink);
       text-transform: uppercase;
       font-weight: 700;
     }
@@ -433,8 +513,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 22, 56, 0.65);
-      backdrop-filter: blur(5px);
+      background: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -447,9 +527,8 @@
       max-width: 520px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 18px;
+      border-radius: 4px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -458,61 +537,78 @@
     .prov-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .prov-btn {
       border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 11px;
+      border-radius: 2px;
+      padding: 8px 12px;
+      min-height: 38px;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
-    .prov-btn.on { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .prov-btn.on { border-color: var(--ink); color: #fff; background: var(--ink); }
     .steps-box {
-      background: var(--surface-2);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 10px 12px;
       font-size: 12px;
       color: var(--muted);
       margin-bottom: 12px;
     }
     .steps-box ol { padding-left: 18px; display: grid; gap: 4px; }
-    .steps-box a { color: var(--accent); font-weight: 600; }
+    .steps-box a { color: var(--leica); font-weight: 600; }
 
     /* Unfinished Section */
     .unfinished {
-      margin-top: 26px;
-      background: rgba(255, 255, 255, 0.72);
+      margin-top: 28px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--leica);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 18px 20px;
     }
     .unfinished h2 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
+      font-size: 12.5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+      letter-spacing: 0.1em;
+      color: var(--ink);
       margin-bottom: 10px;
     }
     .unfinished ul {
       padding-left: 18px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       display: grid;
       gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 16px 12px 44px; }
+      .card { padding: 14px; }
+      .stage-actions { flex-direction: column; align-items: stretch; }
+      .privacy-pill { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <header class="challenge-bar">
     <div class="challenge-bar-left">
-      <a href="https://the-unfinished-30.vercel.app/" target="_blank" rel="noopener">The Unfinished 30</a>
+      <a href="https://the-unfinished-30.vercel.app/" target="_blank" rel="noopener noreferrer">The Unfinished 30</a>
       <span class="sep">·</span>
       <span data-i18n="dayBadge">Day 24/30</span>
       <span class="sep">·</span>
-      <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener" data-i18n="bySalah">by Salah Khenissi</a>
+      <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="bySalah">by Salah Khenissi</a>
     </div>
     <div class="challenge-bar-right">
       <button class="bar-btn" id="openAiModalBtn" type="button"><span class="ai-dot" id="aiDot"></span> <span data-i18n="aiBtn">Connect AI</span></button>
@@ -524,50 +620,62 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">PORTRAIT &amp; LINKEDIN STUDIO</div>
+        <div class="eyebrow"><span class="leica-dot"></span> <span data-i18n="eyebrow">GALLERY LIGHTBOX · 85MM PORTRAIT STUDIO</span></div>
         <h1>Headshot <em>Studio</em></h1>
-        <p class="hero-sub" data-i18n="subtitle">Frame, grade, and export crisp 1024×1024 circular LinkedIn or square portraits in your browser — plus an AI Retouch &amp; 85mm Prompt Director.</p>
+        <p class="hero-sub" data-i18n="subtitle">Frame, color-grade, and export crisp 1024×1024 circular LinkedIn or square portraits locally — with an optional AI Director for bespoke 85mm shoot prompts.</p>
       </div>
       <div class="privacy-pill">
-        <span>●</span>
-        <span data-i18n="privacy">100% local canvas · Photos stay on your device</span>
+        <span class="dot"></span>
+        <span data-i18n="privacy">100% local canvas · Photos never leave your device</span>
       </div>
     </section>
 
     <div class="studio-grid">
-      <!-- Left: Canvas Stage -->
+      <!-- Left: Gallery Lightbox Stage -->
       <section class="card stage-card">
         <div class="stage-top">
-          <span data-i18n="dragHint">Drag canvas to pan · Scroll to zoom</span>
+          <span data-i18n="dragHint">Drag to pan · Scroll to zoom · Double-click to reset</span>
           <span>1024 × 1024 PNG</span>
         </div>
 
         <div class="canvas-stage" id="canvasStage">
+          <span class="compare-badge" id="compareBadge" data-i18n="originalBadge">ORIGINAL</span>
           <canvas id="studioCanvas" width="720" height="720"></canvas>
         </div>
 
         <div class="stage-actions">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" id="guidesBtn" type="button">⊞ <span data-i18n="toggleGuides">Guides: On</span></button>
+          <div class="stage-tools">
+            <button class="btn" id="guidesBtn" type="button"></button>
+            <button class="btn btn-compare" id="compareBtn" type="button">◐ <span data-i18n="holdCompare">Hold: Original</span></button>
             <button class="btn" id="resetPosBtn" type="button">↺ <span data-i18n="resetFrame">Reset Crop</span></button>
           </div>
           <button class="btn btn-primary" id="exportPngBtn" type="button">↓ <span data-i18n="exportPng">Export 1024×1024 PNG</span></button>
         </div>
-        <div class="status-line" id="statusLine" role="status"></div>
+
+        <div class="shortcut-bar" aria-label="Keyboard shortcuts">
+          <span><kbd>R</kbd> <span data-i18n="keyReset">Reset</span></span>
+          <span><kbd>G</kbd> <span data-i18n="keyGuides">Guides</span></span>
+          <span><kbd>C</kbd> <span data-i18n="keyCompare">Hold Original</span></span>
+          <span><kbd>↑↓←→</kbd> <span data-i18n="keyNudge">Nudge</span></span>
+        </div>
+        <div class="status-line" id="statusLine" role="status" aria-live="polite" data-tone="ok"></div>
       </section>
 
-      <!-- Right: Studio Controls & AI Director -->
+      <!-- Right: Studio Controls & Optional AI Director -->
       <aside class="controls-stack">
         <!-- 1. Photo Input -->
         <div class="card">
-          <div class="section-title"><span data-i18n="secPhoto">1. Source Portrait</span></div>
+          <div class="section-title">
+            <span data-i18n="secPhoto">1. Source Portrait</span>
+            <span style="font-size:10.5px;" data-i18n="maxSizeNote">JPG, PNG, WebP · Max 20 MB</span>
+          </div>
           <div class="dropzone" id="dropzone">
-            <p data-i18n="dropHint"><strong>Drop a portrait photo</strong> (JPG, PNG, WebP) or test with the studio demo portrait.</p>
+            <p><strong data-i18n="dropStrong">Drop a portrait photo</strong> <span data-i18n="dropRest">or test every control with the studio demo portrait.</span></p>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
               <button class="btn" id="browseBtn" type="button" data-i18n="choosePhoto">Choose Photo</button>
               <button class="btn btn-primary" id="demoBtn" type="button">✦ <span data-i18n="demoPortrait">Demo Portrait</span></button>
             </div>
-            <input type="file" id="photoInput" accept="image/*" hidden />
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" hidden />
           </div>
         </div>
 
@@ -590,11 +698,11 @@
 
           <div class="ring-row">
             <span style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="ringLbl">Accent Ring:</span>
-            <button class="ring-dot active" data-ring="none" style="background:#fff;" type="button" title="None">∅</button>
-            <button class="ring-dot" data-ring="#c99738" style="background:#c99738;" type="button" title="Gold"></button>
-            <button class="ring-dot" data-ring="#1d4ed8" style="background:#1d4ed8;" type="button" title="Cobalt"></button>
-            <button class="ring-dot" data-ring="#0d9488" style="background:#0d9488;" type="button" title="Mint"></button>
-            <button class="ring-dot" data-ring="#e56a38" style="background:#e56a38;" type="button" title="Coral"></button>
+            <button class="ring-dot active" data-ring="none" style="background:#fff;color:#111;" type="button" title="None" aria-label="No ring">∅</button>
+            <button class="ring-dot" data-ring="#C99738" style="background:#C99738;" type="button" title="Gold" aria-label="Gold ring"></button>
+            <button class="ring-dot" data-ring="#1D4ED8" style="background:#1D4ED8;" type="button" title="Cobalt" aria-label="Cobalt ring"></button>
+            <button class="ring-dot" data-ring="#0F766E" style="background:#0F766E;" type="button" title="Emerald" aria-label="Emerald ring"></button>
+            <button class="ring-dot" data-ring="#E11D48" style="background:#E11D48;" type="button" title="Leica Red" aria-label="Leica red ring"></button>
           </div>
         </div>
 
@@ -629,9 +737,12 @@
           </div>
         </div>
 
-        <!-- 4. AI Headshot Prompt & Retouch Director -->
+        <!-- 4. Optional AI Headshot Prompt & Retouch Director -->
         <div class="card ai-card">
-          <div class="section-title"><span data-i18n="secAi">4. AI Headshot Prompt &amp; Retouch Director</span></div>
+          <div class="section-title">
+            <span data-i18n="secAi">4. Optional AI 85mm Prompt Director</span>
+            <span style="font-size:10px;" data-i18n="aiTextOnly">Text only · Photo never sent</span>
+          </div>
           <div class="lives-bar" id="livesBar"></div>
 
           <div class="slider-grid" style="margin-bottom:10px;">
@@ -701,9 +812,9 @@
     <section class="unfinished">
       <h2 data-i18n="unfinishedTitle">What's still unfinished</h2>
       <ul>
-        <li data-i18n="unfin1">True AI background segmentation (removing a messy bedroom behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.</li>
-        <li data-i18n="unfin2">The AI Director crafts pro 85mm prompts and retouch grades, but doesn't directly run image-to-image generation inside this single HTML file.</li>
-        <li data-i18n="unfin3">No automatic face-landmark centering yet — drag the canvas to center your eyes on the upper third line.</li>
+        <li data-i18n="unfin1">True AI background segmentation (removing a messy room behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.</li>
+        <li data-i18n="unfin2">The optional AI Director writes pro 85mm prompts and retouch grades, without running image-to-image pixel generation inside this single HTML file.</li>
+        <li data-i18n="unfin3">No automatic eye-landmark centering yet — drag the portrait to place your eyes on the upper-third guide line.</li>
       </ul>
     </section>
   </main>
@@ -713,7 +824,7 @@
     <div class="modal">
       <div class="modal-head">
         <h2 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h2>
-        <button class="btn btn-sm" id="closeAiModalBtn" type="button">✕</button>
+        <button class="btn btn-sm" id="closeAiModalBtn" type="button" aria-label="Close">✕</button>
       </div>
       <div class="prov-grid" id="provGrid"></div>
       <div class="steps-box"><ol id="modalSteps"></ol></div>
@@ -733,28 +844,47 @@
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
         <button class="btn" id="clearKeyBtn" type="button" data-i18n="clearKeyBtn">Remove Key</button>
-        <button class="btn btn-accent" id="saveKeyBtn" type="button" data-i18n="saveKeyBtn">Save Key</button>
+        <button class="btn btn-primary" id="saveKeyBtn" type="button" data-i18n="saveKeyBtn">Save Key</button>
       </div>
     </div>
   </div>
 
   <script>
+    const PREFS_KEY = "u30_day24_headshot_prefs_v2";
+    const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+    const ALLOWED_IMG_EXT = /\.(jpe?g|png|webp|avif)$/i;
+
+    function safeReadStorage(k) {
+      try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+    }
+    function safeWriteStorage(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    }
+
     const I18N = {
       en: {
         dayBadge: "Day 24/30",
         bySalah: "by Salah Khenissi",
         aiBtn: "Connect AI",
         downloadHtml: "Download HTML",
-        eyebrow: "PORTRAIT & LINKEDIN STUDIO",
-        subtitle: "Frame, grade, and export crisp 1024×1024 circular LinkedIn or square portraits in your browser — plus an AI Retouch & 85mm Prompt Director.",
-        privacy: "100% local canvas · Photos stay on your device",
-        dragHint: "Drag canvas to pan · Scroll to zoom",
+        eyebrow: "GALLERY LIGHTBOX · 85MM PORTRAIT STUDIO",
+        subtitle: "Frame, color-grade, and export crisp 1024×1024 circular LinkedIn or square portraits locally — with an optional AI Director for bespoke 85mm shoot prompts.",
+        privacy: "100% local canvas · Photos never leave your device",
+        dragHint: "Drag to pan · Scroll to zoom · Double-click to reset",
+        originalBadge: "ORIGINAL",
         toggleGuides: "Guides: On",
         toggleGuidesOff: "Guides: Off",
+        holdCompare: "Hold: Original",
         resetFrame: "Reset Crop",
         exportPng: "Export 1024×1024 PNG",
+        keyReset: "Reset",
+        keyGuides: "Guides",
+        keyCompare: "Hold Original",
+        keyNudge: "Nudge",
         secPhoto: "1. Source Portrait",
-        dropHint: "<strong>Drop a portrait photo</strong> (JPG, PNG, WebP) or test with the studio demo portrait.",
+        maxSizeNote: "JPG, PNG, WebP · Max 20 MB",
+        dropStrong: "Drop a portrait photo",
+        dropRest: "or test every control with the studio demo portrait.",
         choosePhoto: "Choose Photo",
         demoPortrait: "Demo Portrait",
         secFrame: "2. Framing, Ring & Studio Presets",
@@ -768,7 +898,8 @@
         lblSat: "Saturation",
         lblVig: "Vignette",
         lblRingW: "Ring Width",
-        secAi: "4. AI Headshot Prompt & Retouch Director",
+        secAi: "4. Optional AI 85mm Prompt Director",
+        aiTextOnly: "Text only · Photo never sent",
         dirRoleLbl: "Role / Vibe",
         dirOutfitLbl: "Wardrobe",
         dirLightLbl: "Lighting",
@@ -779,19 +910,25 @@
         applyGradeBtn: "Apply Grade",
         promptTitle: "85mm Pro Studio Prompt",
         copyBtn: "Copy",
-        copied: "Copied!",
+        copied: "Prompt copied!",
+        copyFailed: "Clipboard blocked — select and copy directly from the box.",
         statusDemo: "Studio demo portrait loaded.",
-        statusPhoto: "Portrait loaded! Drag to center your eyes on the upper third.",
-        statusExported: "1024×1024 PNG exported!",
-        statusGradeApplied: "Studio grade applied to canvas!",
+        statusPhoto: "Portrait loaded. Drag to align your eyes on the upper-third line.",
+        statusExported: "1024×1024 PNG exported.",
+        statusGradeApplied: "Studio grade applied to canvas.",
+        statusReset: "Framing reset to center.",
+        statusTooBig: "Image is over 20 MB. Compress or resize it first.",
+        statusBadType: "Unsupported image format. Use JPG, PNG, WebP, or AVIF.",
+        statusLoadErr: "Could not read that image file. Try another JPG or PNG.",
+        statusBadEndpoint: "Endpoint must start with https:// (or http://localhost).",
         unfinishedTitle: "What's still unfinished",
-        unfin1: "True AI background segmentation (removing a messy bedroom behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.",
-        unfin2: "The AI Director crafts pro 85mm prompts and retouch grades, but doesn't directly run image-to-image generation inside this single HTML file.",
-        unfin3: "No automatic face-landmark centering yet — drag the canvas to center your eyes on the upper third line.",
+        unfin1: "True AI background segmentation (removing a messy room behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.",
+        unfin2: "The optional AI Director writes pro 85mm prompts and retouch grades, without running image-to-image pixel generation inside this single HTML file.",
+        unfin3: "No automatic eye-landmark centering yet — drag the portrait to place your eyes on the upper-third guide line.",
         livesLbl: "Free Lives",
         livesOwn: "Your own key, no limit",
         livesOver: "Game over.",
-        livesOverMsg: "Plug in your own key to keep playing, no limit.",
+        livesOverMsg: "Plug in your own key — or use Instant Offline Prompt.",
         livesBtn: "Use my own key",
         modalTitle: "Connect your AI",
         apiKeyLbl: "API Key (stored locally in your browser)",
@@ -801,24 +938,34 @@
         saveKeyBtn: "Save Key",
         step1: "Pick a provider above and open its API key page:",
         step2: "Create a secret key and paste it into the API Key field below.",
-        step3: "Click Save Key — it stays in your browser's localStorage and calls the provider directly.",
-        aiWorking: "Directing studio shoot…"
+        step3: "Click Save Key — it stays in localStorage and calls the provider directly.",
+        aiWorking: "Directing studio shoot…",
+        aiReady: "AI Director notes ready.",
+        aiTimeout: "AI request timed out — try Instant Offline Prompt."
       },
       fr: {
         dayBadge: "Jour 24/30",
         bySalah: "par Salah Khenissi",
         aiBtn: "Connecter IA",
         downloadHtml: "Télécharger HTML",
-        eyebrow: "STUDIO PORTRAIT & LINKEDIN",
-        subtitle: "Cadrez, étalonnez et exportez des portraits 1024×1024 ronds (LinkedIn) ou carrés dans votre navigateur — avec un Directeur IA de retouche & prompt 85mm.",
-        privacy: "100% local · Vos photos restent sur votre appareil",
-        dragHint: "Glissez pour cadrer · Molette pour zoomer",
+        eyebrow: "TABLE LUMINEUSE · STUDIO PORTRAIT 85MM",
+        subtitle: "Cadrez, étalonnez et exportez des portraits 1024×1024 ronds (LinkedIn) ou carrés localement — avec un Directeur IA optionnel pour vos prompts 85mm.",
+        privacy: "100% local · Vos photos ne quittent jamais l'appareil",
+        dragHint: "Glissez pour cadrer · Molette pour zoomer · Double-clic : reset",
+        originalBadge: "ORIGINAL",
         toggleGuides: "Repères : On",
         toggleGuidesOff: "Repères : Off",
+        holdCompare: "Maintenir : Original",
         resetFrame: "Réinitialiser",
         exportPng: "Exporter PNG 1024×1024",
+        keyReset: "Reset",
+        keyGuides: "Repères",
+        keyCompare: "Original",
+        keyNudge: "Déplacer",
         secPhoto: "1. Portrait Source",
-        dropHint: "<strong>Déposez un portrait</strong> (JPG, PNG, WebP) ou testez avec le portrait démo.",
+        maxSizeNote: "JPG, PNG, WebP · Max 20 Mo",
+        dropStrong: "Déposez un portrait",
+        dropRest: "ou testez chaque réglage avec le portrait démo.",
         choosePhoto: "Choisir une photo",
         demoPortrait: "Portrait Démo",
         secFrame: "2. Cadrage, Anneau & Préréglages",
@@ -832,7 +979,8 @@
         lblSat: "Saturation",
         lblVig: "Vignettage",
         lblRingW: "Épaisseur anneau",
-        secAi: "4. Directeur IA Retouche & Prompt 85mm",
+        secAi: "4. Directeur IA 85mm (Optionnel)",
+        aiTextOnly: "Texte seul · Photo jamais envoyée",
         dirRoleLbl: "Rôle / Style",
         dirOutfitLbl: "Tenue",
         dirLightLbl: "Éclairage",
@@ -843,19 +991,25 @@
         applyGradeBtn: "Appliquer l'étalonnage",
         promptTitle: "Prompt Studio Pro 85mm",
         copyBtn: "Copier",
-        copied: "Copié !",
+        copied: "Prompt copié !",
+        copyFailed: "Presse-papiers bloqué — copiez directement depuis l'encadré.",
         statusDemo: "Portrait démo studio chargé.",
-        statusPhoto: "Photo chargée ! Glissez pour centrer les yeux sur le tiers supérieur.",
-        statusExported: "PNG 1024×1024 exporté !",
-        statusGradeApplied: "Étalonnage studio appliqué au canvas !",
+        statusPhoto: "Photo chargée. Glissez pour placer les yeux sur le tiers supérieur.",
+        statusExported: "PNG 1024×1024 exporté.",
+        statusGradeApplied: "Étalonnage studio appliqué au canvas.",
+        statusReset: "Cadrage recentré.",
+        statusTooBig: "Image supérieure à 20 Mo. Compressez-la d'abord.",
+        statusBadType: "Format non pris en charge. Utilisez JPG, PNG, WebP ou AVIF.",
+        statusLoadErr: "Impossible de lire cette image. Essayez un autre JPG ou PNG.",
+        statusBadEndpoint: "L'endpoint doit commencer par https:// (ou http://localhost).",
         unfinishedTitle: "Ce qui reste inachevé",
         unfin1: "Le détourage IA complet de l'arrière-plan nécessiterait un modèle WebGPU/WASM (~15 Mo) ; ici vous disposez du cadrage, vignettage et étalonnage.",
-        unfin2: "Le Directeur IA génère des prompts pro 85mm et réglages d'étalonnage, sans exécuter de génération d'image dans ce fichier HTML.",
+        unfin2: "Le Directeur IA optionnel génère des prompts pro 85mm et réglages d'étalonnage, sans génération d'image dans ce fichier HTML.",
         unfin3: "Pas encore de centrage automatique des yeux — glissez le canvas pour placer les yeux sur le tiers supérieur.",
         livesLbl: "Vies gratuites",
         livesOwn: "Votre propre clé, sans limite",
         livesOver: "Game over.",
-        livesOverMsg: "Branchez votre propre clé pour continuer sans limite.",
+        livesOverMsg: "Branchez votre clé — ou utilisez Prompt Hors-ligne.",
         livesBtn: "Utiliser ma clé",
         modalTitle: "Connecter votre IA",
         apiKeyLbl: "Clé API (stockée localement dans votre navigateur)",
@@ -865,8 +1019,10 @@
         saveKeyBtn: "Enregistrer",
         step1: "Choisissez un fournisseur ci-dessus et ouvrez sa page de clé API :",
         step2: "Créez une clé secrète et collez-la dans le champ Clé API ci-dessous.",
-        step3: "Cliquez sur Enregistrer — la clé reste dans votre localStorage et appelle directement l'API.",
-        aiWorking: "Direction artistique en cours…"
+        step3: "Cliquez sur Enregistrer — la clé reste dans localStorage et appelle directement l'API.",
+        aiWorking: "Direction artistique en cours…",
+        aiReady: "Notes du Directeur IA prêtes.",
+        aiTimeout: "Délai dépassé — essayez Prompt Hors-ligne."
       }
     };
 
@@ -894,6 +1050,7 @@
       vig: 22,
       bw: false,
       showGuides: true,
+      compareOriginal: false,
       suggestedGrade: null
     };
 
@@ -902,9 +1059,39 @@
 
     const canvas = document.getElementById("studioCanvas");
     const statusLine = document.getElementById("statusLine");
+    const compareBtn = document.getElementById("compareBtn");
+    const compareBadge = document.getElementById("compareBadge");
 
     function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
-    function setStatus(msg) { statusLine.textContent = msg; }
+    function setStatus(msg, tone = "ok") {
+      statusLine.dataset.tone = tone;
+      statusLine.textContent = msg;
+    }
+
+    function persistPrefs() {
+      safeWriteStorage(PREFS_KEY, {
+        lang: state.lang,
+        shape: state.shape,
+        preset: state.preset,
+        ringColor: state.ringColor,
+        ringWidth: state.ringWidth,
+        showGuides: state.showGuides
+      });
+    }
+
+    function restorePrefs() {
+      const saved = safeReadStorage(PREFS_KEY);
+      if (!saved || typeof saved !== "object") return;
+      if (saved.lang === "en" || saved.lang === "fr") state.lang = saved.lang;
+      if (saved.shape === "circle" || saved.shape === "square") state.shape = saved.shape;
+      if (PRESETS[saved.preset]) {
+        state.preset = saved.preset;
+        Object.assign(state, PRESETS[saved.preset]);
+      }
+      if (typeof saved.ringColor === "string") state.ringColor = saved.ringColor;
+      if (typeof saved.ringWidth === "number" && saved.ringWidth >= 6 && saved.ringWidth <= 36) state.ringWidth = saved.ringWidth;
+      if (typeof saved.showGuides === "boolean") state.showGuides = saved.showGuides;
+    }
 
     function createDemoPortraitCanvas() {
       const c = document.createElement("canvas");
@@ -950,7 +1137,8 @@
       neckGrad.addColorStop(1, "#b47d5a");
       g.fillStyle = neckGrad;
       g.beginPath();
-      g.roundRect(452, 560, 120, 140, 40);
+      if (g.roundRect) g.roundRect(452, 560, 120, 140, 40);
+      else g.rect(452, 560, 120, 140);
       g.fill();
 
       // Head
@@ -998,13 +1186,13 @@
       return c;
     }
 
-    function renderToCanvas(targetCanvas, includeGuides) {
+    function renderToCanvas(targetCanvas, includeGuides, bypassGrade = false) {
       const size = targetCanvas.width;
       const g = targetCanvas.getContext("2d");
       g.clearRect(0, 0, size, size);
 
       const scaleFactor = size / 1024;
-      const ringW = state.ringColor !== "none" ? state.ringWidth * scaleFactor : 0;
+      const ringW = !bypassGrade && state.ringColor !== "none" ? state.ringWidth * scaleFactor : 0;
       const isCircle = state.shape === "circle";
 
       g.save();
@@ -1026,15 +1214,17 @@
         const dx = (size - drawW) / 2 + state.panX * scaleFactor;
         const dy = (size - drawH) / 2 + state.panY * scaleFactor;
 
-        const brightness = 100 + state.exp;
-        const contrast = 100 + state.con;
-        const saturate = state.bw ? 0 : state.sat;
-        g.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%)`;
+        if (!bypassGrade) {
+          const brightness = 100 + state.exp;
+          const contrast = 100 + state.con;
+          const saturate = state.bw ? 0 : state.sat;
+          g.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%)`;
+        }
         g.drawImage(sourceImage, dx, dy, drawW, drawH);
         g.filter = "none";
       }
 
-      if (state.vig > 0) {
+      if (!bypassGrade && state.vig > 0) {
         const vigGrad = g.createRadialGradient(size / 2, size / 2, size * 0.25, size / 2, size / 2, size * 0.65);
         vigGrad.addColorStop(0, "transparent");
         vigGrad.addColorStop(1, `rgba(10, 10, 14, ${(state.vig / 100).toFixed(2)})`);
@@ -1043,7 +1233,7 @@
       }
       g.restore();
 
-      if (state.ringColor !== "none") {
+      if (!bypassGrade && state.ringColor !== "none") {
         g.save();
         g.strokeStyle = state.ringColor;
         g.lineWidth = ringW;
@@ -1059,7 +1249,7 @@
 
       if (includeGuides && state.showGuides) {
         g.save();
-        g.strokeStyle = "rgba(255, 255, 255, 0.32)";
+        g.strokeStyle = "rgba(255, 255, 255, 0.36)";
         g.lineWidth = 1.25;
         g.setLineDash([6, 6]);
         g.beginPath();
@@ -1070,7 +1260,25 @@
       }
     }
 
-    function renderPreview() { renderToCanvas(canvas, true); }
+    function renderPreview() {
+      renderToCanvas(canvas, true, state.compareOriginal);
+    }
+
+    function setCompareOriginal(on) {
+      state.compareOriginal = on;
+      compareBtn.classList.toggle("active", on);
+      compareBadge.classList.toggle("show", on);
+      renderPreview();
+    }
+
+    function renderGuidesBtn() {
+      const btn = document.getElementById("guidesBtn");
+      btn.replaceChildren();
+      btn.append(document.createTextNode("⊞ "));
+      const sp = document.createElement("span");
+      sp.textContent = state.showGuides ? t("toggleGuides") : t("toggleGuidesOff");
+      btn.appendChild(sp);
+    }
 
     function syncSlidersFromState() {
       document.getElementById("zoomInput").value = state.zoom;
@@ -1085,6 +1293,10 @@
       document.getElementById("vigVal").textContent = state.vig + "%";
       document.getElementById("ringWInput").value = state.ringWidth;
       document.getElementById("ringWVal").textContent = state.ringWidth + "px";
+
+      document.querySelectorAll("#shapeGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === state.shape));
+      document.querySelectorAll("#presetGroup .preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === state.preset));
+      document.querySelectorAll(".ring-dot").forEach((b) => b.classList.toggle("active", b.dataset.ring === state.ringColor));
     }
 
     function applyPreset(key) {
@@ -1092,9 +1304,16 @@
       if (!p) return;
       state.preset = key;
       state.exp = p.exp; state.con = p.con; state.sat = p.sat; state.vig = p.vig; state.bw = p.bw;
-      document.querySelectorAll("#presetGroup .preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
       syncSlidersFromState();
       renderPreview();
+      persistPrefs();
+    }
+
+    function resetFraming() {
+      state.panX = 0; state.panY = 0; state.zoom = 1.05;
+      syncSlidersFromState();
+      renderPreview();
+      setStatus(t("statusReset"), "ok");
     }
 
     function loadDemoPortrait() {
@@ -1102,20 +1321,31 @@
       state.panX = 0; state.panY = 0; state.zoom = 1.05;
       syncSlidersFromState();
       renderPreview();
-      setStatus(t("statusDemo"));
+      setStatus(t("statusDemo"), "ok");
     }
 
     function loadPhotoFile(file) {
       if (!file) return;
+      const validType = (file.type && /^image\/(jpeg|png|webp|avif)$/i.test(file.type)) || ALLOWED_IMG_EXT.test(file.name || "");
+      if (!validType) {
+        setStatus(t("statusBadType"), "error");
+        return;
+      }
+      if (file.size > MAX_IMAGE_BYTES) {
+        setStatus(t("statusTooBig"), "error");
+        return;
+      }
       const reader = new FileReader();
+      reader.onerror = () => setStatus(t("statusLoadErr"), "error");
       reader.onload = (e) => {
         const img = new Image();
+        img.onerror = () => setStatus(t("statusLoadErr"), "error");
         img.onload = () => {
           sourceImage = img;
           state.panX = 0; state.panY = 0; state.zoom = 1.08;
           syncSlidersFromState();
           renderPreview();
-          setStatus(t("statusPhoto"));
+          setStatus(t("statusPhoto"), "ok");
         };
         img.src = e.target.result;
       };
@@ -1125,7 +1355,7 @@
     function exportHighResPng() {
       const out = document.createElement("canvas");
       out.width = 1024; out.height = 1024;
-      renderToCanvas(out, false);
+      renderToCanvas(out, false, false);
       const url = out.toDataURL("image/png");
       const a = document.createElement("a");
       a.href = url;
@@ -1133,10 +1363,10 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setStatus(t("statusExported"));
+      setStatus(t("statusExported"), "ok");
     }
 
-    /* ================= U30AI MODULE (FREE LIVES + BYOK) ================= */
+    /* ================= U30AI MODULE (FREE LIVES + 5-PROVIDER BYOK) ================= */
     const U30AI = (() => {
       const APP_SLUG = "day-24-headshot-studio";
       const CFG_KEY = "u30_ai_cfg_" + APP_SLUG;
@@ -1152,9 +1382,24 @@
       const aiState = { prov: "gemini", model: PROV.gemini.model, endpoint: PROV.gemini.url, key: "", left: 0, total: 5, prevLeft: null, offline: false };
       const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
 
-      function heartSvg(cls) {
-        return '<svg class="heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' +
-          HEART.map((c) => `<rect x="${c[0]}" y="${c[1]}" width="1" height="1"/>`).join("") + "</svg>";
+      function createHeartEl(cls) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "heart " + cls);
+        svg.setAttribute("viewBox", "0 0 7 6");
+        svg.setAttribute("aria-hidden", "true");
+        HEART.forEach(([x, y]) => {
+          const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          r.setAttribute("x", String(x));
+          r.setAttribute("y", String(y));
+          r.setAttribute("width", "1");
+          r.setAttribute("height", "1");
+          svg.appendChild(r);
+        });
+        return svg;
+      }
+
+      function isSafeEndpoint(url) {
+        return /^https:\/\//i.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/i.test(url);
       }
 
       function loadSaved() {
@@ -1163,13 +1408,17 @@
           if (cfg && PROV[cfg.prov]) {
             aiState.prov = cfg.prov;
             aiState.model = cfg.model || PROV[cfg.prov].model;
-            aiState.endpoint = cfg.endpoint || PROV[cfg.prov].url;
+            aiState.endpoint = (cfg.endpoint && isSafeEndpoint(cfg.endpoint)) ? cfg.endpoint : PROV[cfg.prov].url;
           }
           aiState.key = localStorage.getItem(KEY_KEY) || "";
         } catch (_) {}
       }
 
       function saveConfig(prov, model, endpoint, key) {
+        if (!isSafeEndpoint(endpoint)) {
+          setStatus(t("statusBadEndpoint"), "error");
+          return false;
+        }
         aiState.prov = prov; aiState.model = model; aiState.endpoint = endpoint; aiState.key = key;
         try {
           localStorage.setItem(CFG_KEY, JSON.stringify({ prov, model, endpoint }));
@@ -1178,6 +1427,7 @@
         } catch (_) {}
         renderLives();
         document.getElementById("aiDot").classList.toggle("on", !!aiState.key);
+        return true;
       }
 
       async function fetchFreeLives() {
@@ -1211,7 +1461,7 @@
           bar.className = "lives-bar own";
           const own = document.createElement("span");
           own.className = "lv-own";
-          own.textContent = "∞ " + t("livesOwn") + ` (${PROV[aiState.prov].n})`;
+          own.textContent = `∞ ${t("livesOwn")} (${PROV[aiState.prov].n})`;
           leftWrap.appendChild(own);
           bar.appendChild(leftWrap);
           return;
@@ -1221,13 +1471,11 @@
         bar.className = "lives-bar" + (over ? " over" : "");
         const hs = document.createElement("span");
         hs.className = "hearts";
-        let html = "";
         for (let i = 0; i < aiState.total; i++) {
           const full = i < aiState.left;
           const popped = aiState.prevLeft != null && aiState.prevLeft > aiState.left && i >= aiState.left && i < aiState.prevLeft;
-          html += heartSvg(full ? "full" : "lost" + (popped ? " pop" : ""));
+          hs.appendChild(createHeartEl(full ? "full" : "lost" + (popped ? " pop" : "")));
         }
-        hs.innerHTML = html;
         const cnt = document.createElement("span");
         cnt.className = "lv-count";
         cnt.textContent = `${aiState.left}/${aiState.total}`;
@@ -1238,7 +1486,9 @@
           const msg = document.createElement("div");
           msg.className = "lv-msg";
           const sp = document.createElement("span");
-          sp.innerHTML = `<strong>${t("livesOver")}</strong> ${t("livesOverMsg")}`;
+          const strong = document.createElement("strong");
+          strong.textContent = t("livesOver") + " ";
+          sp.append(strong, document.createTextNode(t("livesOverMsg")));
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn btn-sm btn-accent";
@@ -1270,20 +1520,44 @@
         document.getElementById("aiModelInput").value = aiState.model;
         document.getElementById("aiEndpointInput").value = aiState.endpoint;
         document.getElementById("aiKeyInput").value = aiState.key;
+
         const cur = PROV[aiState.prov];
-        document.getElementById("modalSteps").innerHTML = `
-          <li>${t("step1")} <a href="${cur.keyUrl}" target="_blank" rel="noopener">${cur.n} API Keys ↗</a></li>
-          <li>${t("step2")}</li>
-          <li>${t("step3")}</li>
-        `;
+        const steps = document.getElementById("modalSteps");
+        steps.replaceChildren();
+
+        const li1 = document.createElement("li");
+        li1.append(document.createTextNode(t("step1") + " "));
+        const a = document.createElement("a");
+        a.href = cur.keyUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `${cur.n} API Keys ↗`;
+        li1.appendChild(a);
+
+        const li2 = document.createElement("li");
+        li2.textContent = t("step2");
+        const li3 = document.createElement("li");
+        li3.textContent = t("step3");
+
+        steps.append(li1, li2, li3);
       }
 
       function openModal() { renderModal(); document.getElementById("aiModal").classList.add("open"); }
       function closeModal() { document.getElementById("aiModal").classList.remove("open"); }
 
+      async function fetchWithTimeout(url, options, timeoutMs = 25000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function generate(prompt) {
         if (!aiState.key && aiState.left > 0 && !aiState.offline) {
-          const r = await fetch("/api/ai", {
+          const r = await fetchWithTimeout("/api/ai", {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ app: APP_SLUG, prompt })
@@ -1300,6 +1574,7 @@
 
         const p = PROV[aiState.prov];
         let url = aiState.endpoint.trim();
+        if (!isSafeEndpoint(url)) throw new Error(t("statusBadEndpoint"));
         const model = aiState.model.trim();
         const headers = { "content-type": "application/json" };
         let body, pick;
@@ -1323,7 +1598,7 @@
           pick = (j) => (((j.choices || [])[0] || {}).message || {}).content || "";
         }
 
-        const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+        const res = await fetchWithTimeout(url, { method: "POST", headers, body: JSON.stringify(body) });
         const json = await res.json().catch(() => null);
         if (!res.ok || !json) throw new Error((json && json.error && json.error.message) || `HTTP ${res.status}`);
         return pick(json);
@@ -1336,14 +1611,15 @@
         document.getElementById("openAiModalBtn").addEventListener("click", openModal);
         document.getElementById("closeAiModalBtn").addEventListener("click", closeModal);
         document.getElementById("aiModal").addEventListener("click", (e) => { if (e.target.id === "aiModal") closeModal(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
         document.getElementById("saveKeyBtn").addEventListener("click", () => {
-          saveConfig(
+          const ok = saveConfig(
             aiState.prov,
             document.getElementById("aiModelInput").value.trim() || PROV[aiState.prov].model,
             document.getElementById("aiEndpointInput").value.trim() || PROV[aiState.prov].url,
             document.getElementById("aiKeyInput").value.trim()
           );
-          closeModal();
+          if (ok) closeModal();
         });
         document.getElementById("clearKeyBtn").addEventListener("click", () => {
           document.getElementById("aiKeyInput").value = "";
@@ -1356,10 +1632,20 @@
     })();
 
     /* ================= AI DIRECTOR ================= */
+    function clampInt(val, min, max, fallback) {
+      const n = Number(val);
+      return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fallback;
+    }
+
     function showDirectorOutput(notes, promptText, gradeObj) {
       document.getElementById("retouchNotes").textContent = notes;
       document.getElementById("studioPromptOut").textContent = promptText;
-      state.suggestedGrade = gradeObj || { exp: 6, con: 12, sat: 104, vig: 24 };
+      state.suggestedGrade = gradeObj ? {
+        exp: clampInt(gradeObj.exp, -35, 35, 6),
+        con: clampInt(gradeObj.con, -30, 40, 12),
+        sat: clampInt(gradeObj.sat, 0, 160, 104),
+        vig: clampInt(gradeObj.vig, 0, 70, 24)
+      } : { exp: 6, con: 12, sat: 104, vig: 24 };
       document.getElementById("aiOutput").hidden = false;
     }
 
@@ -1370,7 +1656,7 @@
       const bg = document.getElementById("dirBg").value;
       const notes = state.lang === "fr"
         ? `Pour un profil ${role}, placez les yeux exactement sur la ligne du tiers supérieur. Un contraste (+12) et un léger vignettage (24%) détachent le visage du fond.`
-        : `For a ${role} portrait, align your eyes on the upper-third guide line. A +12 contrast boost and 24% vignette separate your silhouette cleanly.`;
+        : `For a ${role} portrait, align your eyes on the upper-third guide line. A +12 contrast lift and 24% vignette separate your silhouette cleanly.`;
       const prompt = `Hyper-realistic editorial headshot of a ${role} wearing a ${outfit}, ${light} lighting, ${bg} background. Shot on 85mm f/1.8 lens, natural skin texture with visible pores, sharp catchlights in eyes, chest-up LinkedIn framing.\n\nNegative: cartoon, 3d render, airbrushed plastic skin, distorted eyes, watermark.`;
       showDirectorOutput(notes, prompt, { exp: 6, con: 12, sat: 104, vig: 24 });
     }
@@ -1382,7 +1668,7 @@
       const bg = document.getElementById("dirBg").value;
       const btn = document.getElementById("aiDirectBtn");
       btn.disabled = true;
-      setStatus(t("aiWorking"));
+      setStatus(t("aiWorking"), "warn");
 
       const prompt = `You are a master portrait photographer & retouch director. Return ONLY valid JSON with keys:
 - "notes": concise 2-sentence retouch & LinkedIn framing advice in ${state.lang === "fr" ? "French" : "English"}.
@@ -1400,12 +1686,14 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
         }
         if (parsed && parsed.notes && parsed.prompt) {
           showDirectorOutput(parsed.notes, parsed.prompt, parsed.grade);
-          setStatus("AI Director notes ready!");
+          setStatus(t("aiReady"), "ok");
         } else {
           showDirectorOutput("AI Director response:", raw, { exp: 6, con: 12, sat: 104, vig: 24 });
+          setStatus(t("aiReady"), "ok");
         }
       } catch (err) {
-        setStatus(err.message || "AI error — try Instant Offline Prompt.");
+        const msg = err && err.name === "AbortError" ? t("aiTimeout") : (err.message || "AI unavailable — try Instant Offline Prompt.");
+        setStatus(msg, "error");
       } finally {
         btn.disabled = false;
       }
@@ -1414,10 +1702,10 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
     /* ================= EVENTS & INIT ================= */
     document.querySelectorAll("#shapeGroup .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelectorAll("#shapeGroup .seg-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
         state.shape = b.dataset.shape;
+        syncSlidersFromState();
         renderPreview();
+        persistPrefs();
       });
     });
 
@@ -1427,10 +1715,10 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
 
     document.querySelectorAll(".ring-dot").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelectorAll(".ring-dot").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
         state.ringColor = b.dataset.ring;
+        syncSlidersFromState();
         renderPreview();
+        persistPrefs();
       });
     });
 
@@ -1440,6 +1728,7 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
         if (prop === "sat") state.bw = state.sat === 0;
         document.getElementById(valId).textContent = fmt(state[prop]);
         renderPreview();
+        if (prop === "ringWidth") persistPrefs();
       });
     };
     bindSlider("zoomInput", "zoom", "zoomVal", (v) => v.toFixed(2) + "×");
@@ -1462,6 +1751,8 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
       renderPreview();
     });
     stage.addEventListener("pointerup", () => { isDragging = false; });
+    stage.addEventListener("pointercancel", () => { isDragging = false; });
+    stage.addEventListener("dblclick", resetFraming);
     stage.addEventListener("wheel", (e) => {
       e.preventDefault();
       state.zoom = Math.max(0.8, Math.min(2.5, state.zoom - e.deltaY * 0.001));
@@ -1471,15 +1762,52 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
 
     document.getElementById("guidesBtn").addEventListener("click", () => {
       state.showGuides = !state.showGuides;
-      document.getElementById("guidesBtn").innerHTML = `⊞ <span>${state.showGuides ? t("toggleGuides") : t("toggleGuidesOff")}</span>`;
+      renderGuidesBtn();
       renderPreview();
+      persistPrefs();
     });
-    document.getElementById("resetPosBtn").addEventListener("click", () => {
-      state.panX = 0; state.panY = 0; state.zoom = 1.05;
-      syncSlidersFromState();
-      renderPreview();
-    });
+
+    // Hold-to-Compare Before/After
+    compareBtn.addEventListener("pointerdown", () => setCompareOriginal(true));
+    compareBtn.addEventListener("pointerup", () => setCompareOriginal(false));
+    compareBtn.addEventListener("pointerleave", () => setCompareOriginal(false));
+    compareBtn.addEventListener("pointercancel", () => setCompareOriginal(false));
+
+    document.getElementById("resetPosBtn").addEventListener("click", resetFraming);
     document.getElementById("exportPngBtn").addEventListener("click", exportHighResPng);
+
+    // Keyboard shortcuts: R reset, G guides, C hold compare, Arrows nudge, +/- zoom
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        resetFraming();
+      } else if (e.key === "g" || e.key === "G") {
+        e.preventDefault();
+        state.showGuides = !state.showGuides;
+        renderGuidesBtn();
+        renderPreview();
+        persistPrefs();
+      } else if ((e.key === "c" || e.key === "C") && !e.repeat) {
+        setCompareOriginal(true);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault(); state.panY -= 12; renderPreview();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault(); state.panY += 12; renderPreview();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault(); state.panX -= 12; renderPreview();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault(); state.panX += 12; renderPreview();
+      } else if (e.key === "+" || e.key === "=") {
+        state.zoom = Math.min(2.5, state.zoom + 0.06); syncSlidersFromState(); renderPreview();
+      } else if (e.key === "-") {
+        state.zoom = Math.max(0.8, state.zoom - 0.06); syncSlidersFromState(); renderPreview();
+      }
+    });
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "c" || e.key === "C") setCompareOriginal(false);
+    });
 
     const dropzone = document.getElementById("dropzone");
     const photoInput = document.getElementById("photoInput");
@@ -1494,36 +1822,41 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
     });
     photoInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) loadPhotoFile(e.target.files[0]);
+      photoInput.value = "";
     });
 
     document.getElementById("aiDirectBtn").addEventListener("click", runAiDirector);
     document.getElementById("offlineDirBtn").addEventListener("click", runOfflineDirector);
     document.getElementById("applyGradeBtn").addEventListener("click", () => {
       if (!state.suggestedGrade) return;
-      state.exp = Number(state.suggestedGrade.exp) || 0;
-      state.con = Number(state.suggestedGrade.con) || 0;
-      state.sat = Number(state.suggestedGrade.sat) || 100;
-      state.vig = Number(state.suggestedGrade.vig) || 20;
+      state.exp = state.suggestedGrade.exp;
+      state.con = state.suggestedGrade.con;
+      state.sat = state.suggestedGrade.sat;
+      state.vig = state.suggestedGrade.vig;
       state.bw = state.sat === 0;
       syncSlidersFromState();
       renderPreview();
-      setStatus(t("statusGradeApplied"));
+      setStatus(t("statusGradeApplied"), "ok");
     });
     document.getElementById("copyPromptBtn").addEventListener("click", () => {
       const txt = document.getElementById("studioPromptOut").textContent;
-      if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).then(() => setStatus(t("copied")));
+      if (navigator.clipboard && txt) {
+        navigator.clipboard.writeText(txt)
+          .then(() => setStatus(t("copied"), "ok"))
+          .catch(() => setStatus(t("copyFailed"), "warn"));
+      } else {
+        setStatus(t("copyFailed"), "warn");
+      }
     });
 
     function applyTranslations() {
       document.documentElement.lang = state.lang;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        const val = t(key);
-        if (key === "dropHint") el.innerHTML = val;
-        else el.textContent = val;
+        el.textContent = t(key);
       });
       document.getElementById("langBtn").textContent = state.lang === "en" ? "FR" : "EN";
-      document.getElementById("guidesBtn").innerHTML = `⊞ <span>${state.showGuides ? t("toggleGuides") : t("toggleGuidesOff")}</span>`;
+      renderGuidesBtn();
       U30AI.renderLives();
       U30AI.renderModal();
     }
@@ -1531,6 +1864,7 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
     document.getElementById("langBtn").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "fr" : "en";
       applyTranslations();
+      persistPrefs();
     });
 
     document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
@@ -1546,6 +1880,7 @@ Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     });
 
+    restorePrefs();
     U30AI.init();
     applyTranslations();
     loadDemoPortrait();

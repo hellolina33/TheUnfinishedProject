@@ -9,18 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Playfair+Display:wght@400;600;800&family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0D0F14;
-      --panel: #151922;
-      --panel-2: #1C212E;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
-      --text: #F3F5FA;
-      --muted: #9AA3B8;
-      --lemon: #FFE36E;
-      --lemon-dark: #14130D;
-      --topbar: #0E1638;
-      --radius: 16px;
+      --bg: #F7F5F0;
+      --paper: #FFFFFF;
+      --panel-2: #EFECE4;
+      --ink: #111111;
+      --muted: #52504B;
+      --line: #D4D0C5;
+      --border: #111111;
+      --vermilion: #E53935;
+      --vermilion-dark: #B71C1C;
+      --cobalt: #1565C0;
+      --ochre: #F9A825;
+      --topbar: #111111;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --display: 'Space Grotesk', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
@@ -29,10 +31,23 @@
     body {
       font-family: var(--sans);
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Challenge Top Bar */
@@ -41,9 +56,9 @@
       top: 0;
       z-index: 100;
       background: var(--topbar);
-      color: #E8EEFF;
+      color: #F7F5F0;
       font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 3px solid var(--vermilion);
     }
     .u30-bar-inner {
       max-width: 1240px;
@@ -58,44 +73,41 @@
     .u30-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .u30-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
     .u30-bar a:hover { text-decoration: underline; }
-    .u30-sep { opacity: 0.4; }
-    .u30-author { color: #B6C5F0; font-weight: 400 !important; }
+    .u30-sep { opacity: 0.45; }
+    .u30-author { color: #D4D0C5; font-weight: 400 !important; }
     .u30-actions { display: flex; align-items: center; gap: 8px; }
     .u30-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: transparent;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
       padding: 5px 12px;
       font-size: 12px;
       font-weight: 600;
-      font-family: var(--sans);
+      font-family: var(--mono);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .u30-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .u30-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; }
     .u30-lang {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 2px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
     }
     .u30-lang button {
       background: transparent;
       border: none;
-      color: #B6C5F0;
+      color: #D4D0C5;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 4px 10px;
       cursor: pointer;
-      font-family: var(--sans);
+      font-family: var(--mono);
     }
-    .u30-lang button.active { background: #FFFFFF; color: var(--topbar); }
+    .u30-lang button.active { background: var(--ochre); color: #111111; }
 
     /* Main Layout */
     .wrap {
@@ -110,28 +122,35 @@
       gap: 20px;
       flex-wrap: wrap;
       margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border);
     }
-    .badge {
+    .bauhaus-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--mono);
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--lemon);
-      background: rgba(255, 227, 110, 0.12);
-      border: 1px solid rgba(255, 227, 110, 0.26);
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: var(--ink);
       margin-bottom: 10px;
     }
+    .bh-shapes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bh-tri { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 11px solid var(--vermilion); }
+    .bh-sq { width: 10px; height: 10px; background: var(--cobalt); }
+    .bh-ci { width: 10px; height: 10px; border-radius: 50%; background: var(--ochre); }
     .studio-header h1 {
-      font-family: 'Space Grotesk', var(--sans);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.2vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.02;
     }
     .studio-header p {
       color: var(--muted);
@@ -142,7 +161,7 @@
 
     .studio-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 368px 1fr;
       gap: 22px;
       align-items: start;
     }
@@ -150,15 +169,15 @@
       .studio-grid { grid-template-columns: 1fr; }
     }
 
-    /* Controls Sidebar */
+    /* Controls Sidebar — Bauhaus Foundry Spec Sheet */
     .controls {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: var(--paper);
+      border: 2px solid var(--border);
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+      box-shadow: 5px 5px 0 var(--border);
     }
     .ctrl-group {
       display: flex;
@@ -166,111 +185,128 @@
       gap: 8px;
     }
     .ctrl-label {
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
+    .contrast-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1.5px solid var(--border);
+      background: var(--panel-2);
+      color: var(--ink);
+    }
+    .contrast-badge.pass { background: #E3F2FD; border-color: var(--cobalt); color: #0D47A1; }
+    .contrast-badge.warn { background: #FFEBEE; border-color: var(--vermilion); color: var(--vermilion-dark); }
+
     .input-row {
       display: grid;
       grid-template-columns: 1fr 78px;
       gap: 8px;
     }
-    .text-input, .select-input {
+    .text-input {
       width: 100%;
-      background: var(--panel-2);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
       padding: 10px 12px;
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--sans);
       font-size: 14px;
+      font-weight: 500;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.14s, background 0.14s;
     }
-    .text-input:focus, .select-input:focus { border-color: var(--lemon); }
+    .text-input:focus { border-color: var(--cobalt); background: #FFFFFF; }
 
     /* Mark Grid */
     .mark-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .chip-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 9px 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      border-radius: 2px;
+      padding: 9px 6px;
+      min-height: 40px;
       font-size: 12px;
-      font-weight: 600;
-      font-family: var(--sans);
+      font-weight: 700;
+      font-family: var(--display);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      justify-content: center;
+      transition: all 0.12s ease;
     }
-    .chip-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .chip-btn:hover { border-color: var(--border); background: #FFFFFF; }
     .chip-btn.active {
-      background: rgba(255, 227, 110, 0.14);
-      border-color: var(--lemon);
-      color: var(--lemon);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
     }
 
     /* Palette Swatches */
     .palette-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .swatch {
       height: 36px;
-      border-radius: 10px;
-      border: 2px solid transparent;
+      border-radius: 2px;
+      border: 2px solid var(--border);
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.12s ease;
     }
     .swatch:hover { transform: translateY(-2px); }
-    .swatch.active { border-color: var(--lemon); box-shadow: 0 0 0 2px rgba(255, 227, 110, 0.25); }
+    .swatch.active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--vermilion); }
     .swatch-dot {
       position: absolute;
-      right: 5px;
-      bottom: 5px;
+      right: 4px;
+      bottom: 4px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
     }
 
     .custom-colors {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       margin-top: 2px;
     }
     .color-pill {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 2px;
       padding: 5px 8px;
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--ink);
     }
     .color-pill input[type="color"] {
-      width: 20px;
-      height: 20px;
-      border: none;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--border);
       background: none;
       cursor: pointer;
       padding: 0;
@@ -284,44 +320,44 @@
     }
     .seg-row.two { grid-template-columns: repeat(2, 1fr); }
     .seg-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      border-radius: 2px;
       padding: 8px 6px;
+      min-height: 38px;
       font-size: 12px;
       font-weight: 600;
       font-family: var(--sans);
       cursor: pointer;
-      transition: all 0.14s;
+      transition: all 0.12s;
     }
-    .seg-btn:hover { color: var(--text); border-color: var(--line-strong); }
+    .seg-btn:hover { border-color: var(--border); background: #FFFFFF; }
     .seg-btn.active {
-      background: var(--lemon);
-      color: var(--lemon-dark);
-      border-color: var(--lemon);
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
     }
 
     /* Stage Area */
     .stage-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
     .stage-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: var(--paper);
+      border: 2px solid var(--border);
       padding: 16px;
+      box-shadow: 5px 5px 0 var(--border);
     }
     .canvas-shell {
       position: relative;
       width: 100%;
       aspect-ratio: 1200 / 630;
-      border-radius: 12px;
       overflow: hidden;
-      background: #0B0D12;
-      border: 1px solid var(--line);
+      background: #111111;
+      border: 2px solid var(--border);
     }
     #stageCanvas {
       width: 100%;
@@ -332,13 +368,13 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(220, 38, 38, 0.92);
+      background: var(--vermilion);
       color: #FFFFFF;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
       padding: 5px 10px;
-      border-radius: 999px;
+      border: 1.5px solid #111111;
       display: none;
       align-items: center;
       gap: 6px;
@@ -357,34 +393,42 @@
     .playback-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-top: 14px;
     }
     .btn {
       appearance: none;
-      border: 1px solid var(--line-strong);
-      background: var(--panel-2);
-      color: var(--text);
-      font-family: var(--sans);
+      border: 2px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--display);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 9px 14px;
-      border-radius: 10px;
+      min-height: 40px;
+      border-radius: 2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
-    .btn:hover { background: #262C3D; border-color: rgba(255,255,255,0.32); }
+    .btn:hover { background: var(--panel-2); }
+    .btn:active { transform: translate(1px, 1px); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-lemon {
-      background: var(--lemon);
-      color: var(--lemon-dark);
-      border-color: var(--lemon);
+    .btn-primary {
+      background: var(--vermilion);
+      color: #FFFFFF;
+      border-color: var(--border);
     }
-    .btn-lemon:hover { background: #FFEC99; border-color: #FFEC99; }
+    .btn-primary:hover { background: var(--vermilion-dark); }
+    .btn-ochre {
+      background: var(--ochre);
+      color: #111111;
+      border-color: var(--border);
+    }
+    .btn-ochre:hover { background: #FBC02D; }
 
     .scrubber-wrap {
       flex: 1;
@@ -395,23 +439,41 @@
     }
     .scrubber {
       flex: 1;
-      accent-color: var(--lemon);
+      accent-color: var(--vermilion);
       cursor: pointer;
     }
     .timecode {
       font-family: var(--mono);
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
-      min-width: 84px;
+      min-width: 90px;
       text-align: right;
+    }
+    .kbd-hint {
+      margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .kbd-hint kbd {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     /* Export Panel */
     .export-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: var(--paper);
+      border: 2px solid var(--border);
       padding: 18px 20px;
+      box-shadow: 5px 5px 0 var(--border);
     }
     .export-head {
       display: flex;
@@ -422,67 +484,138 @@
       gap: 8px;
     }
     .export-head h2 {
-      font-family: 'Space Grotesk', var(--sans);
-      font-size: 16px;
+      font-family: var(--display);
+      font-size: 17px;
       font-weight: 700;
     }
     .export-head span {
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
       color: var(--muted);
     }
     .export-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 820px) {
       .export-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .export-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 12px;
-      color: var(--text);
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 10px;
+      color: var(--ink);
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
     .export-btn:hover {
-      border-color: var(--lemon);
-      transform: translateY(-2px);
-      background: #202636;
+      background: var(--ochre);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--border);
     }
-    .export-btn strong {
-      font-size: 13px;
-      color: var(--text);
+    .export-btn strong { font-family: var(--display); font-size: 13px; color: var(--ink); }
+    .export-btn small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .export-btn:hover small { color: #111111; }
+    .export-btn.highlight {
+      background: var(--vermilion);
+      color: #FFFFFF;
     }
-    .export-btn small {
+    .export-btn.highlight strong { color: #FFFFFF; }
+    .export-btn.highlight small { color: rgba(255, 255, 255, 0.88); }
+    .export-btn.highlight:hover { background: var(--vermilion-dark); }
+
+    /* Offline Tagline & Brand Pairing Lab */
+    .lab-card {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--cobalt);
+      padding: 18px 20px;
+      margin-top: 22px;
+      box-shadow: 5px 5px 0 var(--border);
+    }
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .lab-head h2 {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .lab-head span {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
     }
-    .export-btn.highlight {
-      background: rgba(255, 227, 110, 0.12);
-      border-color: rgba(255, 227, 110, 0.45);
+    .lab-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .export-btn.highlight strong { color: var(--lemon); }
+    .lab-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: var(--sans);
+    }
+    .lab-input:focus { outline: none; border-color: var(--cobalt); background: #FFFFFF; }
+    .lab-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .lab-chip {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .lab-chip:hover { background: var(--cobalt); color: #FFFFFF; border-color: var(--cobalt); }
+    .lab-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      padding: 10px 12px;
+    }
 
     /* Unfinished */
     .unfinished {
       margin-top: 40px;
       padding-top: 24px;
-      border-top: 1px solid var(--line);
+      border-top: 2px solid var(--border);
       color: var(--muted);
       font-size: 13.5px;
     }
     .unfinished h3 {
-      font-family: 'Space Grotesk', var(--sans);
+      font-family: var(--display);
       font-size: 18px;
-      color: var(--text);
+      color: var(--ink);
       margin-bottom: 10px;
     }
     .unfinished ul {
@@ -495,13 +628,14 @@
       position: fixed;
       bottom: 22px;
       right: 22px;
-      background: var(--lemon);
-      color: var(--lemon-dark);
+      background: var(--ink);
+      color: #F7F5F0;
+      border: 2px solid var(--ochre);
       padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -510,49 +644,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Free Lives & AI Brand Identity Director */
-    .director-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-top: 20px; }
-    .director-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .director-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); }
-    .director-head span { font-size: 12px; color: var(--muted); }
-    .lives { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-size: 12px; margin-bottom: 12px; }
-    .lives.own { background: rgba(63,208,160,0.12); border-color: rgba(63,208,160,0.35); color: #8EF0CF; }
-    .lives.over { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35); color: #FCA5A5; }
-    .lv-lbl { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .lives.own .lv-lbl { color: #8EF0CF; }
-    .lives .hearts { display: flex; gap: 5px; align-items: center; }
-    .heart { width: 14px; height: 12px; display: block; }
-    .heart.full rect { fill: #FF5C77; }
-    .heart.lost rect { fill: #313748; }
-    .heart.pop { animation: heartPop 0.38s ease; }
-    @keyframes heartPop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
-    .lv-count { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--text); }
-    .lv-count small { color: var(--muted); font-weight: 500; }
-    .lv-own { font-weight: 600; font-size: 12px; }
-    .lv-msg { font-size: 12px; margin: 0 4px; }
-    .director-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .director-input { flex: 1; min-width: 220px; background: rgba(0,0,0,0.28); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 13px; font-family: inherit; }
-    .director-input:focus { outline: none; border-color: var(--lemon); }
-    .director-out { background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; line-height: 1.65; color: #E2E8F0; white-space: pre-wrap; display: none; }
-    .director-out.show { display: block; }
-    .director-apply { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* BYOK Modal */
-    .u30-modal-bg { position: fixed; inset: 0; background: rgba(6, 9, 20, 0.72); backdrop-filter: blur(4px); z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .u30-modal-bg.open { display: flex; }
-    .u30-modal { background: #141824; border: 1px solid var(--border); border-radius: 18px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); color: var(--text); }
-    .u30-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .u30-modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
-    .u30-x { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; color: var(--text); }
-    .byok-steps { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-    .byok-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-    .byok-steps a, .byok-link { color: var(--lemon); font-weight: 600; }
-    .prov-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text); }
-    .prov-btn.sel { background: var(--lemon); color: var(--lemon-dark); border-color: var(--lemon); }
-    .field-lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
-    .modal-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: rgba(0,0,0,0.35); color: var(--text); margin-bottom: 12px; font-family: inherit; }
-    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+    @media (max-width: 560px) {
+      .wrap { padding: 20px 14px 60px; }
+      .controls, .stage-card, .export-card, .lab-card { box-shadow: 3px 3px 0 var(--border); padding: 14px; }
+      .btn, .chip-btn, .seg-btn { min-height: 44px; }
+      .custom-colors { grid-template-columns: 1fr; }
+      .u30-bar-inner { padding: 8px 14px; }
+    }
   </style>
 </head>
 <body>
@@ -562,7 +660,7 @@
       <div class="u30-left">
         <a href="/">The Unfinished 30 · Day 26/30</a>
         <span class="u30-sep">·</span>
-        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
       </div>
       <div class="u30-actions">
         <div class="u30-lang" role="group" aria-label="Language">
@@ -577,23 +675,26 @@
   <main class="wrap">
     <section class="studio-header">
       <div>
-        <div class="badge">✦ <span data-i18n="badge">Brand Mark & 3s Kinetic Intro</span></div>
+        <div class="bauhaus-bar">
+          <span class="bh-shapes" aria-hidden="true"><span class="bh-tri"></span><span class="bh-sq"></span><span class="bh-ci"></span></span>
+          <span data-i18n="badge">Bauhaus Print & 3s Motion Foundry</span>
+        </div>
         <h1>LogoMotion Studio</h1>
-        <p data-i18n="subtitle">Design a geometric brand monogram, preview 3-second kinetic intro animations live, and export crisp SVG, OG/Icon PNGs, or WebM video directly in your browser.</p>
+        <p data-i18n="subtitle">Build a crisp geometric monogram, check contrast live, preview 3-second kinetic intros, and export clean SVG, PNG, or WebM directly in your browser.</p>
       </div>
-      <button type="button" class="btn" id="randomizeBtn">🎲 <span data-i18n="randomize">Surprise Me</span></button>
+      <button type="button" class="btn btn-ochre" id="randomizeBtn">↻ <span data-i18n="randomize">Shuffle Brand</span></button>
     </section>
 
     <div class="studio-grid">
       <!-- Controls -->
       <aside class="controls">
         <div class="ctrl-group">
-          <label class="ctrl-label"><span data-i18n="brandLabel">Brand & Monogram</span></label>
+          <label class="ctrl-label" for="brandInput"><span data-i18n="brandLabel">Brand & Monogram</span></label>
           <div class="input-row">
-            <input type="text" id="brandInput" class="text-input" maxlength="24" value="SOLARIS" placeholder="Brand name" />
-            <input type="text" id="monoInput" class="text-input" maxlength="2" value="S" placeholder="SL" style="text-align:center;font-weight:700;" />
+            <input type="text" id="brandInput" class="text-input" maxlength="24" value="BAUFORM" placeholder="Brand name" aria-label="Brand name" />
+            <input type="text" id="monoInput" class="text-input" maxlength="2" value="B" placeholder="BF" aria-label="Monogram letters" style="text-align:center;font-weight:700;" />
           </div>
-          <input type="text" id="taglineInput" class="text-input" maxlength="48" value="KINETIC DESIGN LAB" placeholder="Tagline (optional)" />
+          <input type="text" id="taglineInput" class="text-input" maxlength="48" value="GEOMETRIC MOTION FOUNDRY" placeholder="Tagline (optional)" aria-label="Tagline" />
         </div>
 
         <div class="ctrl-group">
@@ -602,7 +703,10 @@
         </div>
 
         <div class="ctrl-group">
-          <span class="ctrl-label" data-i18n="paletteLabel">Color Palette</span>
+          <span class="ctrl-label">
+            <span data-i18n="paletteLabel">Color Palette</span>
+            <span class="contrast-badge" id="contrastBadge" title="Text on background WCAG contrast ratio">AA 16.4:1</span>
+          </span>
           <div class="palette-grid" id="paletteGrid"></div>
           <div class="custom-colors">
             <label class="color-pill"><input type="color" id="bgColor" /> <span data-i18n="colBg">BG</span></label>
@@ -644,26 +748,36 @@
           </div>
 
           <div class="playback-bar">
-            <button type="button" class="btn btn-lemon" id="replayBtn">↻ <span data-i18n="replay">Replay</span></button>
-            <button type="button" class="btn" id="playPauseBtn">❚❚</button>
+            <button type="button" class="btn btn-primary" id="replayBtn">↻ <span data-i18n="replay">Replay</span></button>
+            <button type="button" class="btn" id="playPauseBtn" aria-label="Play or pause">❚❚</button>
             <div class="scrubber-wrap">
-              <input type="range" id="scrubber" class="scrubber" min="0" max="3000" value="3000" />
+              <input type="range" id="scrubber" class="scrubber" min="0" max="3000" value="3000" aria-label="Animation timeline scrubber" />
               <span class="timecode" id="timecode">3.00s / 3.00s</span>
             </div>
             <button type="button" class="btn" id="loopBtn" data-i18n="loopOn">Loop: On</button>
             <button type="button" class="btn" id="gridBtn" data-i18n="gridOff">Grid: Off</button>
+          </div>
+          <div class="kbd-hint">
+            <span><kbd>Space</kbd> <span data-i18n="kbdReplay">Replay</span></span>
+            <span><kbd>R</kbd> <span data-i18n="kbdShuffle">Shuffle pairing</span></span>
+            <span><kbd>G</kbd> <span data-i18n="kbdGrid">Grid</span></span>
+            <span><kbd>L</kbd> <span data-i18n="kbdLoop">Loop</span></span>
           </div>
         </div>
 
         <div class="export-card">
           <div class="export-head">
             <h2 data-i18n="exportTitle">Instant Exports</h2>
-            <span data-i18n="exportSub">100% generated locally in your browser</span>
+            <span data-i18n="exportSub">100% local in your browser</span>
           </div>
           <div class="export-grid">
             <button type="button" class="export-btn" id="exportSvgBtn">
-              <strong data-i18n="expSvg">Crisp SVG</strong>
+              <strong data-i18n="expSvg">Download SVG</strong>
               <small>Vector lockup</small>
+            </button>
+            <button type="button" class="export-btn" id="copySvgBtn">
+              <strong data-i18n="expCopySvg">Copy SVG</strong>
+              <small>Clean XML</small>
             </button>
             <button type="button" class="export-btn" id="exportOgBtn">
               <strong data-i18n="expOg">OG Banner PNG</strong>
@@ -682,72 +796,49 @@
       </div>
     </div>
 
-    <!-- AI BRAND TAGLINE & IDENTITY DIRECTOR -->
-    <section class="director-card" aria-labelledby="dirTitle">
-      <div class="director-head">
-        <h2 id="dirTitle" data-i18n="dirTitle">✦ AI Brand Tagline & Identity Director</h2>
-        <span data-i18n="dirSub">3 monogram concepts, color rationale & 3s motion tagline</span>
+    <!-- OFFLINE TAGLINE & BRAND PAIRING LAB -->
+    <section class="lab-card" aria-labelledby="labTitle">
+      <div class="lab-head">
+        <h2 id="labTitle" data-i18n="labTitle">Offline Tagline & Brand Pairing Lab</h2>
+        <span data-i18n="labSub">Zero-latency local pairing — no API key needed</span>
       </div>
-      <div id="u30LivesBar" class="lives" hidden></div>
-      <div class="director-row">
-        <input type="text" id="dirBriefInput" class="director-input" placeholder="Describe your brand (e.g. minimalist acoustic coffee roaster in Kyoto)..." />
-        <button type="button" class="btn btn-lemon" id="askDirectorBtn" data-i18n="askDirector">✦ Direct Identity</button>
-        <button type="button" class="btn" id="offlineDirBtn" data-i18n="offlineDir">Offline Tagline Lab</button>
-        <button type="button" class="btn" id="openByokBtn" data-i18n="yourAiBtn">🔑 Your AI</button>
+      <div class="lab-row">
+        <input type="text" id="labBriefInput" class="lab-input" maxlength="80" placeholder="Optional keyword (e.g. architecture, audio, coffee, climate)..." aria-label="Brand keyword" />
+        <button type="button" class="btn btn-primary" id="pairAllBtn" data-i18n="pairAll">Randomize Palette + Mark + Tagline</button>
+        <button type="button" class="btn" id="refreshTaglinesBtn" data-i18n="moreTaglines">3 Fresh Taglines</button>
       </div>
-      <div id="directorOutput" class="director-out" role="region" aria-live="polite"></div>
-      <div id="directorApplyRow" class="director-apply"></div>
+      <div class="lab-chips" id="labTaglineChips"></div>
+      <div class="lab-note" id="labReadout" role="region" aria-live="polite"></div>
     </section>
 
     <!-- Honest Unfinished -->
     <section class="unfinished">
-      <h3 data-i18n="unfinishedTitle">What's unfinished</h3>
+      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="u1">Video export uses the browser's native Canvas MediaRecorder (WebM). Safari and some mobile browsers have limited WebM codec support; MP4/H.264 transcoding is not bundled.</li>
-        <li data-i18n="u2">Exported SVG references web font names (Space Grotesk / Playfair Display / JetBrains Mono) rather than converting glyphs to outlined Bézier paths.</li>
-        <li data-i18n="u3">Only 6 geometric marks and 4 kinetic presets are built so far — custom SVG upload and multi-keyframe timeline curves are next on the list.</li>
+        <li data-i18n="u1">Video export uses native Canvas MediaRecorder (WebM). Safari and some mobile browsers have limited WebM support; MP4/H.264 transcoding is not bundled.</li>
+        <li data-i18n="u2">Exported SVGs reference web font names (Space Grotesk / Playfair Display / JetBrains Mono) rather than converting text glyphs into outlined Bézier paths.</li>
+        <li data-i18n="u3">Six geometric marks and four motion presets are built so far — custom SVG upload and custom keyframe curves are not built yet.</li>
       </ul>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- CONNECT YOUR AI (BYOK) MODAL -->
-  <div class="u30-modal-bg" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokTitle">
-    <div class="u30-modal">
-      <div class="u30-modal-head">
-        <h3 id="byokTitle" data-i18n="byokModalTitle">Connect your AI</h3>
-        <button type="button" class="u30-x" id="closeByokBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="byok-steps">
-        <ol>
-          <li data-i18n="byokStep1">Pick a provider below and open its key page.</li>
-          <li data-i18n="byokStep2">Create an API key and paste it below (saved only in your browser localStorage).</li>
-          <li data-i18n="byokStep3">Save & close — enjoy unlimited brand direction directly from your browser.</li>
-        </ol>
-      </div>
-      <span class="field-lbl" data-i18n="byokProviderLbl">Provider</span>
-      <div class="prov-grid" id="byokProvGrid"></div>
-      <p style="font-size:12px;margin-bottom:10px;"><a id="byokKeyLink" class="byok-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="byokGetKey">↗ Get an API key for this provider</a></p>
-      <label class="field-lbl" for="byokModelInput" data-i18n="byokModelLbl">Model</label>
-      <input type="text" id="byokModelInput" class="modal-input" />
-      <div id="byokEndpointWrap" style="display:none;">
-        <label class="field-lbl" for="byokEndpointInput" data-i18n="byokEndpointLbl">Custom OpenAI-compatible endpoint</label>
-        <input type="text" id="byokEndpointInput" class="modal-input" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-      <label class="field-lbl" for="byokKeyInput" data-i18n="byokKeyLbl">API Key</label>
-      <input type="password" id="byokKeyInput" class="modal-input" placeholder="Paste your API key..." />
-      <div class="modal-foot">
-        <button type="button" class="btn" id="byokClearBtn" data-i18n="byokClear">Remove Key</button>
-        <button type="button" class="btn btn-lemon" id="byokSaveBtn" data-i18n="byokSave">Save Key</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day26_logomotion_v1';
+      const LANG_KEY = 'u30_day26_lang';
       const DURATION = 3000;
+      const ALLOWED_FONTS = ['Space Grotesk', 'Playfair Display', 'JetBrains Mono'];
+      const ALLOWED_WEIGHTS = ['400', '600', '700'];
+      const ALLOWED_LAYOUTS = ['horizontal', 'stacked'];
+
+      function safeStorageGet(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function safeStorageSet(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
 
       const MARKS = [
         { id: 'rounded-badge', en: 'Badge',    fr: 'Badge' },
@@ -766,28 +857,53 @@
       ];
 
       const PALETTES = [
-        { name: 'Obsidian Lemon', bg: '#101218', accent: '#FFE36E', text: '#F8F9FA' },
-        { name: 'Swiss Vermilion',bg: '#F7F5F0', accent: '#E8452C', text: '#141414' },
-        { name: 'Cobalt Cream',   bg: '#0E1C4D', accent: '#7CC4FF', text: '#FFF9EC' },
-        { name: 'Forest Mint',    bg: '#0E241E', accent: '#3FD0A0', text: '#F0FBF7' },
-        { name: 'Noir Coral',     bg: '#181119', accent: '#FF7D6B', text: '#FFF2F0' },
-        { name: 'Paper Ink',      bg: '#FFFFFF', accent: '#17141F', text: '#17141F' }
+        { name: 'Bauhaus Print',  bg: '#F7F5F0', accent: '#E53935', text: '#111111' },
+        { name: 'Dessau Cobalt',  bg: '#1565C0', accent: '#F9A825', text: '#F7F5F0' },
+        { name: 'Foundry Ink',    bg: '#111111', accent: '#F9A825', text: '#F7F5F0' },
+        { name: 'Weimar Ochre',   bg: '#F9A825', accent: '#111111', text: '#111111' },
+        { name: 'Forest Signal',  bg: '#11261E', accent: '#3FD0A0', text: '#F2FAF6' },
+        { name: 'Paper Charcoal', bg: '#FFFFFF', accent: '#1565C0', text: '#111111' }
       ];
 
       const DEMO_BRANDS = [
-        { brand: 'SOLARIS', mono: 'S', tagline: 'KINETIC DESIGN LAB', mark: 'orbit', palette: 0, motion: 'pop-reveal' },
-        { brand: 'ATELIER', mono: 'A', tagline: 'SWISS BRAND SYSTEMS', mark: 'split-circle', palette: 1, motion: 'slide-split' },
-        { brand: 'VERDANT', mono: 'V', tagline: 'CLIMATE INTELLIGENCE', mark: 'spark', palette: 3, motion: 'kinetic-pulse' },
-        { brand: 'MONOLITH', mono: 'M', tagline: 'SPATIAL COMPUTING', mark: 'isometric-cube', palette: 2, motion: 'typewriter-glow' },
-        { brand: 'KINETIX', mono: 'KX', tagline: 'MOTION ARCHITECTURE', mark: 'monogram-grid', palette: 4, motion: 'pop-reveal' }
+        { brand: 'BAUFORM',  mono: 'B',  tagline: 'GEOMETRIC MOTION FOUNDRY', mark: 'monogram-grid',  palette: 0, motion: 'slide-split' },
+        { brand: 'DESSAU',   mono: 'D',  tagline: 'MODULAR PRINT SYSTEMS',    mark: 'split-circle',   palette: 1, motion: 'pop-reveal' },
+        { brand: 'SOLARIS',  mono: 'S',  tagline: 'KINETIC DESIGN LAB',       mark: 'orbit',          palette: 2, motion: 'kinetic-pulse' },
+        { brand: 'MONOLITH', mono: 'M',  tagline: 'SPATIAL ARCHITECTURE',     mark: 'isometric-cube', palette: 3, motion: 'typewriter-glow' },
+        { brand: 'VERDANT',  mono: 'V',  tagline: 'CLIMATE INSTRUMENTATION',  mark: 'spark',          palette: 4, motion: 'pop-reveal' }
       ];
+
+      const TAGLINE_POOL = {
+        en: [
+          'PRECISION IN MOTION',
+          'FORM FOLLOWS CLARITY',
+          'BUILT TO OUTLAST TRENDS',
+          'MODULAR DESIGN SYSTEMS',
+          'QUIET INDUSTRIAL CRAFT',
+          'ENGINEERED FOR SIGNAL',
+          'SHARP GEOMETRIC IDENTITY',
+          'CRAFTED IN REAL TIME',
+          'LESS NOISE MORE FORM'
+        ],
+        fr: [
+          'LA PRÉCISION EN MOUVEMENT',
+          'LA FORME SUIT LA CLARTÉ',
+          'CONÇU POUR DURER',
+          'SYSTÈMES GRAPHIQUES MODULAIRES',
+          'ARTISANAT GÉOMÉTRIQUE',
+          'SIGNAL NET ZÉRO BRUIT',
+          'IDENTITÉ VISUELLE FRANCHE',
+          'FAÇONNÉ EN TEMPS RÉEL',
+          'MOINS D’EFFETS PLUS DE SENS'
+        ]
+      };
 
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          badge: 'Brand Mark & 3s Kinetic Intro',
-          subtitle: 'Design a geometric brand monogram, preview 3-second kinetic intro animations live, and export crisp SVG, OG/Icon PNGs, or WebM video directly in your browser.',
-          randomize: 'Surprise Me',
+          badge: 'Bauhaus Print & 3s Motion Foundry',
+          subtitle: 'Build a crisp geometric monogram, check contrast live, preview 3-second kinetic intros, and export clean SVG, PNG, or WebM directly in your browser.',
+          randomize: 'Shuffle Brand',
           brandLabel: 'Brand & Monogram',
           markLabel: 'Geometric Mark',
           paletteLabel: 'Color Palette',
@@ -807,53 +923,40 @@
           loopOff: 'Loop: Off',
           gridOn: 'Grid: On',
           gridOff: 'Grid: Off',
+          kbdReplay: 'Replay',
+          kbdShuffle: 'Shuffle pairing',
+          kbdGrid: 'Grid',
+          kbdLoop: 'Loop',
           exportTitle: 'Instant Exports',
-          exportSub: '100% generated locally in your browser',
-          expSvg: 'Crisp SVG',
+          exportSub: '100% local in your browser',
+          expSvg: 'Download SVG',
+          expCopySvg: 'Copy SVG',
           expOg: 'OG Banner PNG',
           expIcon: 'App Icon PNG',
           expWebm: '3s Intro Video',
-          unfinishedTitle: "What's unfinished",
-          u1: "Video export uses the browser's native Canvas MediaRecorder (WebM). Safari and some mobile browsers have limited WebM codec support; MP4/H.264 transcoding is not bundled.",
-          u2: 'Exported SVG references web font names (Space Grotesk / Playfair Display / JetBrains Mono) rather than converting glyphs to outlined Bézier paths.',
-          u3: 'Only 6 geometric marks and 4 kinetic presets are built so far — custom SVG upload and multi-keyframe timeline curves are next on the list.',
-          toastSvg: 'Crisp SVG downloaded!',
-          toastOg: '1200×630 OG PNG downloaded!',
-          toastIcon: '512×512 App Icon PNG downloaded!',
+          labTitle: 'Offline Tagline & Brand Pairing Lab',
+          labSub: 'Zero-latency local pairing — no API key needed',
+          pairAll: 'Randomize Palette + Mark + Tagline',
+          moreTaglines: '3 Fresh Taglines',
+          unfinishedTitle: "What's still unfinished",
+          u1: 'Video export uses native Canvas MediaRecorder (WebM). Safari and some mobile browsers have limited WebM support; MP4/H.264 transcoding is not bundled.',
+          u2: 'Exported SVGs reference web font names (Space Grotesk / Playfair Display / JetBrains Mono) rather than converting text glyphs into outlined Bézier paths.',
+          u3: 'Six geometric marks and four motion presets are built so far — custom SVG upload and custom keyframe curves are not built yet.',
+          toastSvg: 'Crisp SVG downloaded.',
+          toastSvgCopied: 'Clean SVG XML copied to clipboard.',
+          toastCopyFail: 'Clipboard unavailable in this browser.',
+          toastOg: '1200×630 OG PNG downloaded.',
+          toastIcon: '512×512 App Icon PNG downloaded.',
           toastWebmStart: 'Recording 3-second WebM intro...',
-          toastWebmDone: '3s WebM video downloaded!',
+          toastWebmDone: '3s WebM video downloaded.',
           toastWebmUnsupported: 'MediaRecorder WebM is not supported in this browser.',
-          dirTitle: '✦ AI Brand Tagline & Identity Director',
-          dirSub: '3 monogram concepts, color rationale & 3s motion tagline',
-          askDirector: '✦ Direct Identity',
-          offlineDir: 'Offline Tagline Lab',
-          yourAiBtn: '🔑 Your AI',
-          livesLbl: 'Free lives',
-          livesOwn: 'Your own key, no limit',
-          livesOver: 'Game over.',
-          livesOverMsg: 'Plug in your own key to keep playing, no limit.',
-          livesBtn: 'Use my own key',
-          dirLoading: 'Directing brand identity concepts…',
-          applyTagline: 'Apply tagline to canvas',
-          byokModalTitle: 'Connect your AI',
-          byokStep1: 'Pick a provider below and open its key page.',
-          byokStep2: 'Create an API key and paste it below (saved only in your browser localStorage).',
-          byokStep3: 'Save & close — enjoy unlimited brand direction directly from your browser.',
-          byokProviderLbl: 'Provider',
-          byokGetKey: '↗ Get an API key for this provider',
-          byokModelLbl: 'Model',
-          byokEndpointLbl: 'Custom OpenAI-compatible endpoint',
-          byokKeyLbl: 'API Key',
-          byokClear: 'Remove Key',
-          byokSave: 'Save Key',
-          toastKeySaved: 'API key saved locally in browser.',
-          toastKeyCleared: 'API key removed.'
+          toastPaired: 'New mark, palette & tagline paired.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          badge: 'Logo Géométrique & Intro 3s',
-          subtitle: 'Créez un monogramme géométrique, prévisualisez des intros animées de 3 secondes en direct, et exportez en SVG net, PNG OG/Icône ou vidéo WebM dans le navigateur.',
-          randomize: 'Surprends-moi',
+          badge: 'Fonderie Bauhaus & Intro 3s',
+          subtitle: 'Créez un monogramme géométrique, vérifiez le contraste en direct, prévisualisez des intros de 3 secondes et exportez en SVG, PNG ou WebM dans le navigateur.',
+          randomize: 'Mélanger',
           brandLabel: 'Marque & Monogramme',
           markLabel: 'Symbole Géométrique',
           paletteLabel: 'Palette de Couleurs',
@@ -873,56 +976,63 @@
           loopOff: 'Boucle : Non',
           gridOn: 'Grille : Oui',
           gridOff: 'Grille : Non',
+          kbdReplay: 'Rejouer',
+          kbdShuffle: 'Mélanger',
+          kbdGrid: 'Grille',
+          kbdLoop: 'Boucle',
           exportTitle: 'Exports Instantanés',
-          exportSub: '100 % généré localement dans votre navigateur',
-          expSvg: 'SVG Vectoriel',
+          exportSub: '100 % local dans votre navigateur',
+          expSvg: 'Télécharger SVG',
+          expCopySvg: 'Copier SVG',
           expOg: 'Bannière OG PNG',
           expIcon: 'Icône App PNG',
           expWebm: 'Vidéo Intro 3s',
+          labTitle: 'Lab Slogans & Accords Hors-Ligne',
+          labSub: 'Associations instantanées locales — sans clé API',
+          pairAll: 'Mélanger Palette + Symbole + Slogan',
+          moreTaglines: '3 nouveaux slogans',
           unfinishedTitle: 'Ce qui reste inachevé',
-          u1: 'L’export vidéo utilise l’API native MediaRecorder (WebM). Safari et certains navigateurs mobiles limitent WebM ; le transcodage MP4/H.264 n’est pas intégré.',
+          u1: 'L’export vidéo utilise MediaRecorder (WebM). Safari et certains navigateurs mobiles limitent WebM ; le transcodage MP4/H.264 n’est pas intégré.',
           u2: 'Le SVG exporté référence les polices web (Space Grotesk / Playfair Display / JetBrains Mono) au lieu de vectoriser les glyphes en courbes de Bézier.',
-          u3: 'Seulement 6 symboles géométriques et 4 animations sont disponibles — l’import SVG personnalisé et les courbes d’images-clés viendront ensuite.',
-          toastSvg: 'SVG vectoriel téléchargé !',
-          toastOg: 'PNG 1200×630 téléchargé !',
-          toastIcon: 'Icône 512×512 téléchargée !',
+          u3: 'Six symboles géométriques et quatre animations sont prêts — l’import SVG personnalisé et les courbes d’images-clés ne sont pas encore construits.',
+          toastSvg: 'SVG vectoriel téléchargé.',
+          toastSvgCopied: 'Code XML SVG copié dans le presse-papiers.',
+          toastCopyFail: 'Presse-papiers indisponible.',
+          toastOg: 'PNG 1200×630 téléchargé.',
+          toastIcon: 'Icône 512×512 téléchargée.',
           toastWebmStart: 'Enregistrement de l’intro WebM (3s)...',
-          toastWebmDone: 'Vidéo WebM 3s téléchargée !',
+          toastWebmDone: 'Vidéo WebM 3s téléchargée.',
           toastWebmUnsupported: 'MediaRecorder WebM n’est pas supporté par ce navigateur.',
-          dirTitle: '✦ Directeur d’Identité & Slogan IA',
-          dirSub: '3 concepts de monogramme, choix de couleurs & slogan animé 3s',
-          askDirector: '✦ Diriger l’identité',
-          offlineDir: 'Lab Slogans hors-ligne',
-          yourAiBtn: '🔑 Votre IA',
-          livesLbl: 'Vies gratuites',
-          livesOwn: 'Votre clé, sans limite',
-          livesOver: 'Game over.',
-          livesOverMsg: 'Branchez votre propre clé pour continuer, sans limite.',
-          livesBtn: 'Utiliser ma clé',
-          dirLoading: 'Direction artistique en cours…',
-          applyTagline: 'Appliquer le slogan au canevas',
-          byokModalTitle: 'Connecter votre IA',
-          byokStep1: 'Choisissez un fournisseur ci-dessous et ouvrez sa page de clé.',
-          byokStep2: 'Créez une clé API et collez-la ci-dessous (stockée uniquement dans votre navigateur).',
-          byokStep3: 'Enregistrez — profitez d’une direction artistique illimitée depuis votre navigateur.',
-          byokProviderLbl: 'Fournisseur',
-          byokGetKey: '↗ Obtenir une clé API pour ce fournisseur',
-          byokModelLbl: 'Modèle',
-          byokEndpointLbl: 'Endpoint compatible OpenAI personnalisé',
-          byokKeyLbl: 'Clé API',
-          byokClear: 'Supprimer la clé',
-          byokSave: 'Enregistrer',
-          toastKeySaved: 'Clé API enregistrée dans le navigateur.',
-          toastKeyCleared: 'Clé API supprimée.'
+          toastPaired: 'Nouvelle association symbole + palette + slogan.'
         }
       };
 
-      let lang = localStorage.getItem('u30_day26_lang') || 'en';
+      function safeHex(val, fallback) {
+        return typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val) ? val : fallback;
+      }
+      function safeFont(val) {
+        return ALLOWED_FONTS.includes(val) ? val : 'Space Grotesk';
+      }
+      function safeWeight(val) {
+        return ALLOWED_WEIGHTS.includes(String(val)) ? String(val) : '700';
+      }
+      function safeLayout(val) {
+        return ALLOWED_LAYOUTS.includes(val) ? val : 'horizontal';
+      }
+      function safeMark(val) {
+        return MARKS.some(m => m.id === val) ? val : 'monogram-grid';
+      }
+      function safeMotion(val) {
+        return MOTIONS.some(m => m.id === val) ? val : 'slide-split';
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let lang = safeStorageGet(LANG_KEY) === 'fr' ? 'fr' : 'en';
       let state = loadState();
-      let playing = true;
-      let loop = true;
+      let playing = !prefersReducedMotion;
+      let loop = !prefersReducedMotion;
       let showGrid = false;
-      let elapsed = 0;
+      let elapsed = prefersReducedMotion ? DURATION : 0;
       let lastTs = null;
       let isRecording = false;
 
@@ -930,27 +1040,44 @@
       const ctx = canvas.getContext('2d');
 
       function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (e) {}
+        const raw = safeStorageGet(STORAGE_KEY);
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                brand: typeof p.brand === 'string' ? p.brand.slice(0, 24) : 'BAUFORM',
+                mono: typeof p.mono === 'string' ? p.mono.slice(0, 2) : 'B',
+                tagline: typeof p.tagline === 'string' ? p.tagline.slice(0, 48) : 'GEOMETRIC MOTION FOUNDRY',
+                mark: safeMark(p.mark),
+                bg: safeHex(p.bg, '#F7F5F0'),
+                accent: safeHex(p.accent, '#E53935'),
+                text: safeHex(p.text, '#111111'),
+                font: safeFont(p.font),
+                weight: safeWeight(p.weight),
+                layout: safeLayout(p.layout),
+                motion: safeMotion(p.motion)
+              };
+            }
+          } catch (e) {}
+        }
         return {
-          brand: 'SOLARIS',
-          mono: 'S',
-          tagline: 'KINETIC DESIGN LAB',
-          mark: 'orbit',
-          bg: '#101218',
-          accent: '#FFE36E',
-          text: '#F8F9FA',
+          brand: 'BAUFORM',
+          mono: 'B',
+          tagline: 'GEOMETRIC MOTION FOUNDRY',
+          mark: 'monogram-grid',
+          bg: '#F7F5F0',
+          accent: '#E53935',
+          text: '#111111',
           font: 'Space Grotesk',
           weight: '700',
           layout: 'horizontal',
-          motion: 'pop-reveal'
+          motion: 'slide-split'
         };
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       }
 
       function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
@@ -960,7 +1087,33 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // WCAG 2.1 Contrast Ratio Calculator
+      function hexToRgb(hex) {
+        const clean = safeHex(hex, '#111111').slice(1);
+        const n = parseInt(clean, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function relativeLuminance(hex) {
+        const [r, g, b] = hexToRgb(hex).map(v => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+      function contrastRatio(hexA, hexB) {
+        const l1 = relativeLuminance(hexA);
+        const l2 = relativeLuminance(hexB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+      function updateContrastBadge() {
+        const ratio = contrastRatio(state.text, state.bg);
+        const badge = document.getElementById('contrastBadge');
+        const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'LOW';
+        badge.textContent = `${grade} ${ratio.toFixed(1)}:1`;
+        badge.className = 'contrast-badge ' + (ratio >= 4.5 ? 'pass' : 'warn');
       }
 
       // Easing helpers
@@ -975,11 +1128,10 @@
       function getEffectiveMono() {
         const m = (state.mono || '').trim();
         if (m) return m.toUpperCase().slice(0, 2);
-        const b = (state.brand || 'L').trim();
-        return b ? b[0].toUpperCase() : 'L';
+        const b = (state.brand || 'B').trim();
+        return b ? b[0].toUpperCase() : 'B';
       }
 
-      // Draw geometric mark centered at (0,0) inside size S
       function drawMarkCanvas(c, markType, size, accent, bg, mono, progress, font) {
         const r = size / 2;
         c.save();
@@ -1069,38 +1221,17 @@
           case 'isometric-cube': {
             const h = r * 0.94;
             const w = h * 0.866;
-            // Top face
             c.beginPath();
-            c.moveTo(0, -h);
-            c.lineTo(w, -h * 0.5);
-            c.lineTo(0, 0);
-            c.lineTo(-w, -h * 0.5);
-            c.closePath();
-            c.fillStyle = accent;
-            c.fill();
-            // Left face
+            c.moveTo(0, -h); c.lineTo(w, -h * 0.5); c.lineTo(0, 0); c.lineTo(-w, -h * 0.5); c.closePath();
+            c.fillStyle = accent; c.fill();
             c.beginPath();
-            c.moveTo(-w, -h * 0.5);
-            c.lineTo(0, 0);
-            c.lineTo(0, h);
-            c.lineTo(-w, h * 0.5);
-            c.closePath();
-            c.fillStyle = accent;
-            c.globalAlpha = 0.72;
-            c.fill();
-            // Right face
+            c.moveTo(-w, -h * 0.5); c.lineTo(0, 0); c.lineTo(0, h); c.lineTo(-w, h * 0.5); c.closePath();
+            c.fillStyle = accent; c.globalAlpha = 0.72; c.fill();
             c.beginPath();
-            c.moveTo(w, -h * 0.5);
-            c.lineTo(0, 0);
-            c.lineTo(0, h);
-            c.lineTo(w, h * 0.5);
-            c.closePath();
-            c.fillStyle = accent;
-            c.globalAlpha = 0.42;
-            c.fill();
+            c.moveTo(w, -h * 0.5); c.lineTo(0, 0); c.lineTo(0, h); c.lineTo(w, h * 0.5); c.closePath();
+            c.fillStyle = accent; c.globalAlpha = 0.42; c.fill();
             c.globalAlpha = 1;
-            c.strokeStyle = bg;
-            c.lineWidth = size * 0.04;
+            c.strokeStyle = bg; c.lineWidth = size * 0.04;
             c.beginPath();
             c.moveTo(0, 0); c.lineTo(0, h);
             c.moveTo(0, 0); c.lineTo(-w, -h * 0.5);
@@ -1133,24 +1264,13 @@
         const mono = getEffectiveMono();
         const stacked = state.layout === 'stacked';
 
-        // Background
         c.save();
         c.fillStyle = state.bg;
         c.fillRect(0, 0, W, H);
 
-        // Subtle radial ambient glow
-        const glowAlpha = state.motion === 'typewriter-glow'
-          ? 0.14 + 0.12 * Math.sin(p * Math.PI)
-          : 0.09;
-        const grad = c.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, W * 0.48);
-        grad.addColorStop(0, hexToRgba(state.accent, glowAlpha));
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = grad;
-        c.fillRect(0, 0, W, H);
-
         // Optional Studio Grid
         if (opts.grid) {
-          c.strokeStyle = hexToRgba(state.text, 0.07);
+          c.strokeStyle = hexToRgba(state.text, 0.09);
           c.lineWidth = 1;
           for (let x = 60; x < W; x += 60) {
             c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
@@ -1158,12 +1278,11 @@
           for (let y = 60; y < H; y += 60) {
             c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
           }
-          c.strokeStyle = hexToRgba(state.accent, 0.22);
+          c.strokeStyle = hexToRgba(state.accent, 0.35);
           c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke();
           c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke();
         }
 
-        // Measure text to center lockup nicely
         const markSize = stacked ? 148 : 134;
         const titleSize = brand.length > 13 ? 64 : 84;
         const tagSize = 21;
@@ -1177,7 +1296,6 @@
         const textBaseX = stacked ? W / 2 : markBaseX + markSize / 2 + gap;
         const textBaseY = stacked ? markBaseY + markSize / 2 + 64 : H / 2 - (tagline ? 14 : 0);
 
-        // Motion choreography
         let markScale = 1, markAlpha = 1, markRot = 0, markDx = 0, markDy = 0;
         let textAlpha = 1, textDx = 0, textDy = 0, tagAlpha = 1, tagDy = 0;
         let clipText = false;
@@ -1189,11 +1307,9 @@
           markScale = easeOutBack(tMark);
           markAlpha = clamp01(tMark * 2);
           markRot = (1 - easeOutCubic(tMark)) * -0.45;
-
           const tText = clamp01((p - 0.2) / 0.34);
           textAlpha = easeOutCubic(tText);
           textDy = (1 - easeOutCubic(tText)) * 34;
-
           const tTag = clamp01((p - 0.42) / 0.32);
           tagAlpha = easeOutCubic(tTag);
           tagDy = (1 - easeOutCubic(tTag)) * 20;
@@ -1201,7 +1317,6 @@
           const tEnter = clamp01(p / 0.25);
           markScale = 0.7 + 0.3 * easeOutCubic(tEnter);
           markAlpha = easeOutCubic(tEnter);
-
           const tSplit = clamp01((p - 0.22) / 0.36);
           const sp = easeInOutQuart(tSplit);
           if (!stacked) {
@@ -1219,8 +1334,6 @@
           const tEnter = clamp01(p / 0.38);
           markScale = easeOutBack(tEnter);
           markRot = (1 - easeOutCubic(tEnter)) * Math.PI * 0.75;
-
-          // Concentric pulse rings
           for (let i = 0; i < 2; i++) {
             const tp = clamp01((p - i * 0.14) / 0.55);
             if (tp > 0 && tp < 1) {
@@ -1241,7 +1354,6 @@
           const tMark = clamp01(p / 0.22);
           markAlpha = easeOutCubic(tMark);
           markScale = 0.85 + 0.15 * easeOutCubic(tMark);
-
           const tType = clamp01((p - 0.16) / 0.48);
           visibleChars = Math.max(0, Math.round(tType * brand.length));
           showCursor = p > 0.14 && p < 0.82 && Math.floor(timeMs / 180) % 2 === 0;
@@ -1250,7 +1362,6 @@
           tagDy = (1 - tagAlpha) * 10;
         }
 
-        // Draw Mark
         c.save();
         c.translate(markBaseX + markDx, markBaseY + markDy);
         c.rotate(markRot);
@@ -1259,7 +1370,6 @@
         drawMarkCanvas(c, state.mark, markSize, state.accent, state.bg, mono, p, state.font);
         c.restore();
 
-        // Draw Brand Text & Tagline
         c.save();
         if (clipText && !stacked) {
           c.beginPath();
@@ -1283,7 +1393,7 @@
         }
 
         if (tagline) {
-          c.globalAlpha = tagAlpha * 0.72;
+          c.globalAlpha = tagAlpha * 0.78;
           c.font = `600 ${tagSize}px "JetBrains Mono", monospace`;
           c.fillStyle = state.text;
           const tagY = textBaseY + titleSize * 0.56 + 10 + tagDy;
@@ -1294,13 +1404,10 @@
       }
 
       function hexToRgba(hex, alpha) {
-        const clean = hex.replace('#', '');
-        const n = parseInt(clean.length === 3 ? clean.split('').map(ch => ch + ch).join('') : clean, 16);
-        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        const [r, g, b] = hexToRgb(hex);
         return `rgba(${r},${g},${b},${alpha})`;
       }
 
-      // Animation loop
       function tick(ts) {
         if (lastTs === null) lastTs = ts;
         const dt = ts - lastTs;
@@ -1341,34 +1448,47 @@
         updatePlayIcon();
       }
 
-      // Build Crisp SVG string
+      // Hardened SVG builder: strict XML escaping + hex/font/weight whitelists
+      function escapeXml(str) {
+        return String(str)
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+          .replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[s]));
+      }
+
       function buildExportSvg() {
         const W = 1200, H = 630;
-        const brand = escapeXml((state.brand || 'BRAND').trim());
-        const tagline = escapeXml((state.tagline || '').trim());
+        const rawBrand = (state.brand || 'BRAND').trim() || 'BRAND';
+        const rawTagline = (state.tagline || '').trim();
+        const brand = escapeXml(rawBrand);
+        const tagline = escapeXml(rawTagline);
         const mono = escapeXml(getEffectiveMono());
-        const stacked = state.layout === 'stacked';
+        const bg = safeHex(state.bg, '#F7F5F0');
+        const accent = safeHex(state.accent, '#E53935');
+        const textCol = safeHex(state.text, '#111111');
+        const font = safeFont(state.font);
+        const weight = safeWeight(state.weight);
+        const stacked = safeLayout(state.layout) === 'stacked';
         const markSize = stacked ? 148 : 134;
-        const titleSize = state.brand.length > 13 ? 64 : 84;
+        const titleSize = rawBrand.length > 13 ? 64 : 84;
 
-        ctx.font = `${state.weight} ${titleSize}px "${state.font}", sans-serif`;
-        const titleWidth = ctx.measureText(state.brand.trim() || 'BRAND').width;
+        ctx.font = `${weight} ${titleSize}px "${font}", sans-serif`;
+        const titleWidth = ctx.measureText(rawBrand).width;
         const gap = 36;
         const totalW = stacked ? Math.max(markSize, titleWidth) : markSize + gap + titleWidth;
         const mx = stacked ? W / 2 : (W - totalW) / 2 + markSize / 2;
-        const my = stacked ? H / 2 - (tagline ? 68 : 48) : H / 2;
+        const my = stacked ? H / 2 - (rawTagline ? 68 : 48) : H / 2;
         const tx = stacked ? W / 2 : mx + markSize / 2 + gap;
-        const ty = stacked ? my + markSize / 2 + 64 : H / 2 - (tagline ? 14 : 0);
+        const ty = stacked ? my + markSize / 2 + 64 : H / 2 - (rawTagline ? 14 : 0);
         const anchor = stacked ? 'middle' : 'start';
 
-        const markSvg = buildMarkSvg(state.mark, markSize, state.accent, state.bg, mono, state.font);
+        const markSvg = buildMarkSvg(safeMark(state.mark), markSize, accent, bg, mono, font);
 
         return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <rect width="${W}" height="${H}" fill="${state.bg}"/>
+  <rect width="${W}" height="${H}" fill="${bg}"/>
   <g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)})">${markSvg}</g>
-  <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="${state.text}" font-family="${state.font}, sans-serif" font-weight="${state.weight}" font-size="${titleSize}">${brand}</text>
-  ${tagline ? `<text x="${tx.toFixed(1)}" y="${(ty + titleSize * 0.56 + 10).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="${state.text}" opacity="0.72" font-family="JetBrains Mono, monospace" font-weight="600" font-size="21">${tagline}</text>` : ''}
+  <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="${textCol}" font-family="${font}, sans-serif" font-weight="${weight}" font-size="${titleSize}">${brand}</text>
+  ${tagline ? `<text x="${tx.toFixed(1)}" y="${(ty + titleSize * 0.56 + 10).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="${textCol}" opacity="0.78" font-family="JetBrains Mono, monospace" font-weight="600" font-size="21">${tagline}</text>` : ''}
 </svg>`;
       }
 
@@ -1397,20 +1517,36 @@
         return '';
       }
 
-      function escapeXml(str) {
-        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[s]));
-      }
-
       function slugBrand() {
         return (state.brand || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'logo';
+      }
+
+      function downloadBlob(blob, filename) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }
 
       // Export handlers
       document.getElementById('exportSvgBtn').addEventListener('click', () => {
         const svg = buildExportSvg();
-        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-        downloadBlob(blob, `${slugBrand()}-logo.svg`);
+        downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${slugBrand()}-logo.svg`);
         showToast(t('toastSvg'));
+      });
+
+      document.getElementById('copySvgBtn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(buildExportSvg());
+            showToast(t('toastSvgCopied'));
+          } else {
+            throw new Error('no_clipboard');
+          }
+        } catch (e) {
+          showToast(t('toastCopyFail'));
+        }
       });
 
       document.getElementById('exportOgBtn').addEventListener('click', () => {
@@ -1418,6 +1554,7 @@
         off.width = 1200; off.height = 630;
         renderFrame(off.getContext('2d'), 1200, 630, DURATION, { grid: false });
         off.toBlob(blob => {
+          if (!blob) return;
           downloadBlob(blob, `${slugBrand()}-og-1200x630.png`);
           showToast(t('toastOg'));
         }, 'image/png');
@@ -1434,6 +1571,7 @@
         drawMarkCanvas(oc, state.mark, 290, state.accent, state.bg, getEffectiveMono(), 1, state.font);
         oc.restore();
         off.toBlob(blob => {
+          if (!blob) return;
           downloadBlob(blob, `${slugBrand()}-icon-512x512.png`);
           showToast(t('toastIcon'));
         }, 'image/png');
@@ -1458,50 +1596,45 @@
         document.getElementById('exportWebmBtn').disabled = true;
         showToast(t('toastWebmStart'));
 
-        const stream = canvas.captureStream(60);
-        const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
-        const chunks = [];
-        recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        try {
+          const stream = canvas.captureStream(60);
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+          recorder.start();
 
-        const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
-        recorder.start();
-
-        const start = performance.now();
-        await new Promise(resolve => {
-          function recStep(now) {
-            const tMs = Math.min(DURATION, now - start);
-            renderFrame(ctx, canvas.width, canvas.height, tMs, { grid: false });
-            document.getElementById('scrubber').value = Math.round(tMs);
-            document.getElementById('timecode').textContent = `${(tMs / 1000).toFixed(2)}s / 3.00s`;
-            if (tMs < DURATION) {
-              requestAnimationFrame(recStep);
-            } else {
-              setTimeout(resolve, 180);
+          const start = performance.now();
+          await new Promise(resolve => {
+            function recStep(now) {
+              const tMs = Math.min(DURATION, now - start);
+              renderFrame(ctx, canvas.width, canvas.height, tMs, { grid: false });
+              document.getElementById('scrubber').value = Math.round(tMs);
+              document.getElementById('timecode').textContent = `${(tMs / 1000).toFixed(2)}s / 3.00s`;
+              if (tMs < DURATION) {
+                requestAnimationFrame(recStep);
+              } else {
+                setTimeout(resolve, 180);
+              }
             }
-          }
-          requestAnimationFrame(recStep);
-        });
+            requestAnimationFrame(recStep);
+          });
 
-        recorder.stop();
-        await donePromise;
+          recorder.stop();
+          await donePromise;
 
-        const blob = new Blob(chunks, { type: mime });
-        downloadBlob(blob, `${slugBrand()}-intro-3s.webm`);
-        isRecording = false;
-        document.getElementById('recPill').classList.remove('active');
-        document.getElementById('exportWebmBtn').disabled = false;
-        showToast(t('toastWebmDone'));
+          downloadBlob(new Blob(chunks, { type: mime }), `${slugBrand()}-intro-3s.webm`);
+          showToast(t('toastWebmDone'));
+        } catch (err) {
+          showToast(t('toastWebmUnsupported'));
+        } finally {
+          isRecording = false;
+          document.getElementById('recPill').classList.remove('active');
+          document.getElementById('exportWebmBtn').disabled = false;
+        }
       });
 
-      function downloadBlob(blob, filename) {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      }
-
-      // Render UI Controls
+      // Render UI Controls (zero innerHTML interpolation)
       function renderControls() {
         document.getElementById('brandInput').value = state.brand;
         document.getElementById('monoInput').value = state.mono;
@@ -1509,49 +1642,59 @@
         document.getElementById('bgColor').value = state.bg;
         document.getElementById('accentColor').value = state.accent;
         document.getElementById('textColor').value = state.text;
+        updateContrastBadge();
 
         const markGrid = document.getElementById('markGrid');
-        markGrid.innerHTML = '';
+        markGrid.replaceChildren();
         MARKS.forEach(m => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'chip-btn' + (state.mark === m.id ? ' active' : '');
           b.textContent = m[lang];
+          b.setAttribute('aria-pressed', state.mark === m.id ? 'true' : 'false');
           b.addEventListener('click', () => {
             state.mark = m.id;
             saveState();
             renderControls();
+            renderPairingLab();
             replay();
           });
           markGrid.appendChild(b);
         });
 
         const palGrid = document.getElementById('paletteGrid');
-        palGrid.innerHTML = '';
+        palGrid.replaceChildren();
         PALETTES.forEach(p => {
           const s = document.createElement('button');
           s.type = 'button';
           s.title = p.name;
-          s.className = 'swatch' + (state.bg.toLowerCase() === p.bg.toLowerCase() && state.accent.toLowerCase() === p.accent.toLowerCase() ? ' active' : '');
+          s.setAttribute('aria-label', p.name);
+          const isActive = state.bg.toLowerCase() === p.bg.toLowerCase() && state.accent.toLowerCase() === p.accent.toLowerCase();
+          s.className = 'swatch' + (isActive ? ' active' : '');
           s.style.background = p.bg;
-          s.innerHTML = `<span class="swatch-dot" style="background:${p.accent}"></span>`;
+          const dot = document.createElement('span');
+          dot.className = 'swatch-dot';
+          dot.style.background = p.accent;
+          s.appendChild(dot);
           s.addEventListener('click', () => {
             state.bg = p.bg;
             state.accent = p.accent;
             state.text = p.text;
             saveState();
             renderControls();
+            renderPairingLab();
           });
           palGrid.appendChild(s);
         });
 
         const motionRow = document.getElementById('motionRow');
-        motionRow.innerHTML = '';
+        motionRow.replaceChildren();
         MOTIONS.forEach(mo => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'seg-btn' + (state.motion === mo.id ? ' active' : '');
           b.textContent = mo[lang];
+          b.setAttribute('aria-pressed', state.motion === mo.id ? 'true' : 'false');
           b.addEventListener('click', () => {
             state.motion = mo.id;
             saveState();
@@ -1561,9 +1704,80 @@
           motionRow.appendChild(b);
         });
 
-        document.querySelectorAll('#fontRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.font === state.font));
-        document.querySelectorAll('#weightRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.weight === String(state.weight)));
-        document.querySelectorAll('#layoutRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.layout === state.layout));
+        document.querySelectorAll('#fontRow .seg-btn').forEach(b => {
+          const on = b.dataset.font === state.font;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('#weightRow .seg-btn').forEach(b => {
+          const on = b.dataset.weight === String(state.weight);
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('#layoutRow .seg-btn').forEach(b => {
+          const on = b.dataset.layout === state.layout;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      /* ================= OFFLINE TAGLINE & BRAND PAIRING LAB ================= */
+      let taglineOffset = 0;
+      function getTaglineSuggestions() {
+        const kw = document.getElementById('labBriefInput').value.trim().toUpperCase();
+        const pool = TAGLINE_POOL[lang] || TAGLINE_POOL.en;
+        const out = [];
+        if (kw) {
+          out.push(lang === 'fr' ? `${kw} · FORME & PRÉCISION` : `${kw} · FORM & SIGNAL`);
+        }
+        for (let i = 0; out.length < 3; i++) {
+          out.push(pool[(taglineOffset + i) % pool.length]);
+        }
+        return out;
+      }
+
+      function renderPairingLab() {
+        const chips = document.getElementById('labTaglineChips');
+        chips.replaceChildren();
+        getTaglineSuggestions().forEach(line => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lab-chip';
+          btn.textContent = '+ ' + line;
+          btn.addEventListener('click', () => {
+            state.tagline = line.slice(0, 48);
+            saveState();
+            renderControls();
+            replay();
+          });
+          chips.appendChild(btn);
+        });
+
+        const ratio = contrastRatio(state.text, state.bg).toFixed(1);
+        const markRatio = contrastRatio(state.accent, state.bg).toFixed(1);
+        const readout = document.getElementById('labReadout');
+        readout.textContent = lang === 'fr'
+          ? `Spec active : ${state.brand || 'MARQUE'} [${getEffectiveMono()}] · Symbole ${state.mark} · Contraste texte ${ratio}:1 · Contraste symbole ${markRatio}:1 · Police ${state.font} ${state.weight}`
+          : `Active spec: ${state.brand || 'BRAND'} [${getEffectiveMono()}] · Mark ${state.mark} · Text contrast ${ratio}:1 · Mark contrast ${markRatio}:1 · Type ${state.font} ${state.weight}`;
+      }
+
+      function pairPaletteMarkTagline() {
+        const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        const mk = MARKS[Math.floor(Math.random() * MARKS.length)];
+        const mo = MOTIONS[Math.floor(Math.random() * MOTIONS.length)];
+        taglineOffset = (taglineOffset + 3) % TAGLINE_POOL.en.length;
+        const lines = getTaglineSuggestions();
+        state.bg = pal.bg;
+        state.accent = pal.accent;
+        state.text = pal.text;
+        state.mark = mk.id;
+        state.motion = mo.id;
+        state.tagline = lines[0].slice(0, 48);
+        saveState();
+        renderControls();
+        renderPairingLab();
+        replay();
+        showToast(t('toastPaired'));
       }
 
       function applyI18n() {
@@ -1576,21 +1790,23 @@
         document.getElementById('loopBtn').textContent = t(loop ? 'loopOn' : 'loopOff');
         document.getElementById('gridBtn').textContent = t(showGrid ? 'gridOn' : 'gridOff');
         renderControls();
+        renderPairingLab();
       }
 
       // Input Listeners
-      document.getElementById('brandInput').addEventListener('input', e => { state.brand = e.target.value; saveState(); });
-      document.getElementById('monoInput').addEventListener('input', e => { state.mono = e.target.value; saveState(); });
+      document.getElementById('brandInput').addEventListener('input', e => { state.brand = e.target.value; saveState(); renderPairingLab(); });
+      document.getElementById('monoInput').addEventListener('input', e => { state.mono = e.target.value; saveState(); renderPairingLab(); });
       document.getElementById('taglineInput').addEventListener('input', e => { state.tagline = e.target.value; saveState(); });
-      document.getElementById('bgColor').addEventListener('input', e => { state.bg = e.target.value; saveState(); renderControls(); });
-      document.getElementById('accentColor').addEventListener('input', e => { state.accent = e.target.value; saveState(); renderControls(); });
-      document.getElementById('textColor').addEventListener('input', e => { state.text = e.target.value; saveState(); renderControls(); });
+      document.getElementById('bgColor').addEventListener('input', e => { state.bg = e.target.value; saveState(); renderControls(); renderPairingLab(); });
+      document.getElementById('accentColor').addEventListener('input', e => { state.accent = e.target.value; saveState(); renderControls(); renderPairingLab(); });
+      document.getElementById('textColor').addEventListener('input', e => { state.text = e.target.value; saveState(); renderControls(); renderPairingLab(); });
+      document.getElementById('labBriefInput').addEventListener('input', renderPairingLab);
 
       document.querySelectorAll('#fontRow .seg-btn').forEach(b => b.addEventListener('click', () => {
-        state.font = b.dataset.font; saveState(); renderControls();
+        state.font = b.dataset.font; saveState(); renderControls(); renderPairingLab();
       }));
       document.querySelectorAll('#weightRow .seg-btn').forEach(b => b.addEventListener('click', () => {
-        state.weight = b.dataset.weight; saveState(); renderControls();
+        state.weight = b.dataset.weight; saveState(); renderControls(); renderPairingLab();
       }));
       document.querySelectorAll('#layoutRow .seg-btn').forEach(b => b.addEventListener('click', () => {
         state.layout = b.dataset.layout; saveState(); renderControls(); replay();
@@ -1632,263 +1848,48 @@
         state.text = pal.text;
         saveState();
         renderControls();
+        renderPairingLab();
         replay();
       });
 
-      document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; localStorage.setItem('u30_day26_lang', lang); applyI18n(); });
-      document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; localStorage.setItem('u30_day26_lang', lang); applyI18n(); });
+      document.getElementById('pairAllBtn').addEventListener('click', pairPaletteMarkTagline);
+      document.getElementById('refreshTaglinesBtn').addEventListener('click', () => {
+        taglineOffset = (taglineOffset + 3) % TAGLINE_POOL.en.length;
+        renderPairingLab();
+      });
+
+      document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; safeStorageSet(LANG_KEY, lang); applyI18n(); });
+      document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; safeStorageSet(LANG_KEY, lang); applyI18n(); });
 
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
         const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'day-26-logomotion-studio.html');
       });
 
-      /* ================= U30AI (Free Lives + BYOK) ================= */
-      window.U30AI = (function () {
-        const APP_SLUG = 'day-26-logomotion';
-        const CFG_KEY = 'u30_ai_cfg_v1';
-        const KEY_STORAGE = 'u30_ai_key_v1';
-        const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
-        const PROVS = {
-          gemini:    { name: 'Gemini',    fmt: 'gemini',    model: 'gemini-2.5-flash',          link: 'https://aistudio.google.com/apikey',           url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent' },
-          anthropic: { name: 'Anthropic', fmt: 'anthropic', model: 'claude-sonnet-4-20250514',  link: 'https://console.anthropic.com/settings/keys',  url: 'https://api.anthropic.com/v1/messages' },
-          openai:    { name: 'OpenAI',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: 'https://api.openai.com/v1/chat/completions' },
-          grok:      { name: 'Grok',      fmt: 'openai',    model: 'grok-3-mini',               link: 'https://console.x.ai/',                        url: 'https://api.x.ai/v1/chat/completions' },
-          custom:    { name: 'Custom',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: '' }
-        };
-
-        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '' };
-        try { const saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); if (saved && PROVS[saved.prov]) cfg = saved; } catch (e) {}
-        let key = '';
-        try { key = localStorage.getItem(KEY_STORAGE) || ''; } catch (e) {}
-        let free = { left: 0, total: 0, offline: false };
-        let prevLeft = null;
-
-        function heartSvg(cls) {
-          return '<svg class="heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' + HEART.map(c => '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1"/>').join('') + '</svg>';
-        }
-
-        function renderLives() {
-          const el = document.getElementById('u30LivesBar');
-          if (!el) return;
-          if (!key && !free.total && !free.offline) { el.hidden = true; return; }
-          el.hidden = false;
-          el.replaceChildren();
-          const lbl = document.createElement('span'); lbl.className = 'lv-lbl'; lbl.textContent = t('livesLbl');
-          if (key) {
-            el.className = 'lives own';
-            const o = document.createElement('span'); o.className = 'lv-own'; o.textContent = '∞ ' + t('livesOwn');
-            el.append(lbl, o);
-            return;
-          }
-          const over = free.left <= 0 || free.offline;
-          el.className = 'lives' + (over ? ' over' : '');
-          if (free.total > 0) {
-            const hs = document.createElement('span'); hs.className = 'hearts';
-            let html = '';
-            for (let i = 0; i < free.total; i++) {
-              const full = i < free.left;
-              const popped = prevLeft !== null && prevLeft > free.left && i >= free.left && i < prevLeft;
-              html += heartSvg(full ? 'full' : 'lost' + (popped ? ' pop' : ''));
-            }
-            hs.innerHTML = html;
-            const cnt = document.createElement('span'); cnt.className = 'lv-count'; cnt.innerHTML = free.left + '<small>/' + free.total + '</small>';
-            el.append(lbl, hs, cnt);
-          } else {
-            el.append(lbl);
-          }
-          if (over) {
-            const m = document.createElement('span'); m.className = 'lv-msg';
-            const b = document.createElement('b'); b.textContent = t('livesOver') + ' ';
-            m.append(b, document.createTextNode(t('livesOverMsg')));
-            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-lemon'; btn.style.cssText = 'padding:4px 10px;font-size:11px;'; btn.textContent = t('livesBtn');
-            btn.addEventListener('click', openModal);
-            el.append(m, btn);
-          }
-          prevLeft = free.left;
-        }
-
-        function loadFree() {
-          if (!window.fetch) return;
-          fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' })
-            .then(r => r.ok ? r.json().then(j => ({ ok: true, j })) : { ok: false, status: r.status })
-            .then(res => {
-              if (res.ok && res.j && typeof res.j.left === 'number') {
-                free = { left: res.j.left, total: res.j.total || res.j.left, offline: false };
-              } else if (res.status === 503) {
-                free = { left: 0, total: 5, offline: true };
-              }
-              renderLives();
-            }).catch(() => { free = { left: 0, total: 0, offline: true }; renderLives(); });
-        }
-
-        async function call(systemPrompt, userPrompt) {
-          if (!key && free.left > 0) {
-            const r = await fetch('/api/ai', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ app: APP_SLUG, prompt: userPrompt })
-            });
-            const j = await r.json().catch(() => null);
-            if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
-            if (!r.ok) {
-              if (r.status === 429 || r.status === 503) { free.left = 0; free.offline = (r.status === 503); renderLives(); }
-              throw new Error((j && j.error) || 'api_error');
-            }
-            return j.text;
-          }
-          if (!key) { openModal(); throw new Error('no_key'); }
-          const p = PROVS[cfg.prov] || PROVS.gemini;
-          const model = (cfg.model || p.model).trim();
-          let url = (cfg.prov === 'custom' ? cfg.endpoint : p.url).trim();
-          const headers = { 'content-type': 'application/json' };
-          let body, pick;
-          if (p.fmt === 'anthropic') {
-            headers['x-api-key'] = key;
-            headers['anthropic-version'] = '2023-06-01';
-            headers['anthropic-dangerous-direct-browser-access'] = 'true';
-            body = { model, max_tokens: 900, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] };
-            pick = j => (j.content || []).map(c => c.text || '').join('');
-          } else if (p.fmt === 'gemini') {
-            url = url.replace('{model}', encodeURIComponent(model));
-            headers['x-goog-api-key'] = key;
-            body = { systemInstruction: { parts: [{ text: systemPrompt }] }, contents: [{ role: 'user', parts: [{ text: userPrompt }] }] };
-            pick = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-          } else {
-            headers['authorization'] = 'Bearer ' + key;
-            body = { model, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
-            pick = j => (((j.choices || [])[0] || {}).message || {}).content || '';
-          }
-          const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
-          const j = await r.json().catch(() => null);
-          if (!r.ok || !j) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-          return pick(j);
-        }
-
-        function renderProvGrid() {
-          const grid = document.getElementById('byokProvGrid');
-          grid.replaceChildren();
-          Object.keys(PROVS).forEach(id => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'prov-btn' + (cfg.prov === id ? ' sel' : '');
-            b.textContent = PROVS[id].name;
-            b.addEventListener('click', () => {
-              cfg.prov = id;
-              cfg.model = PROVS[id].model;
-              document.getElementById('byokModelInput').value = cfg.model;
-              document.getElementById('byokKeyLink').href = PROVS[id].link;
-              document.getElementById('byokEndpointWrap').style.display = id === 'custom' ? 'block' : 'none';
-              renderProvGrid();
-            });
-            grid.appendChild(b);
-          });
-          document.getElementById('byokModelInput').value = cfg.model || PROVS[cfg.prov].model;
-          document.getElementById('byokEndpointInput').value = cfg.endpoint || '';
-          document.getElementById('byokKeyLink').href = PROVS[cfg.prov].link;
-          document.getElementById('byokEndpointWrap').style.display = cfg.prov === 'custom' ? 'block' : 'none';
-          document.getElementById('byokKeyInput').value = key;
-        }
-
-        function openModal() {
-          renderProvGrid();
-          document.getElementById('byokModal').classList.add('open');
-        }
-        function closeModal() {
-          document.getElementById('byokModal').classList.remove('open');
-        }
-
-        document.getElementById('openByokBtn').addEventListener('click', openModal);
-        document.getElementById('closeByokBtn').addEventListener('click', closeModal);
-        document.getElementById('byokSaveBtn').addEventListener('click', () => {
-          cfg.model = document.getElementById('byokModelInput').value.trim() || PROVS[cfg.prov].model;
-          cfg.endpoint = document.getElementById('byokEndpointInput').value.trim();
-          key = document.getElementById('byokKeyInput').value.trim();
-          try {
-            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-            if (key) localStorage.setItem(KEY_STORAGE, key);
-            else localStorage.removeItem(KEY_STORAGE);
-          } catch (e) {}
-          renderLives();
-          closeModal();
-          showToast(t('toastKeySaved'));
-        });
-        document.getElementById('byokClearBtn').addEventListener('click', () => {
-          key = '';
-          document.getElementById('byokKeyInput').value = '';
-          try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
-          renderLives();
-          showToast(t('toastKeyCleared'));
-        });
-
-        loadFree();
-        return { call, renderLives, openModal };
-      })();
-
-      /* ================= AI BRAND TAGLINE & IDENTITY DIRECTOR ================= */
-      const OFFLINE_TAGLINES = {
-        en: [
-          'PRECISION IN MOTION',
-          'BUILT FOR QUIET CLARITY',
-          'DESIGNED TO OUTLAST TRENDS',
-          'CRAFTED IN REAL TIME'
-        ],
-        fr: [
-          'LA PRÉCISION EN MOUVEMENT',
-          'PENSÉ POUR LA CLARTÉ',
-          'CONÇU POUR DURER',
-          'FAÇONNÉ EN TEMPS RÉEL'
-        ]
-      };
-
-      function runOfflineDirector() {
-        const out = document.getElementById('directorOutput');
-        const applyRow = document.getElementById('directorApplyRow');
-        const brief = document.getElementById('dirBriefInput').value.trim() || state.brand;
-        const pool = OFFLINE_TAGLINES[lang] || OFFLINE_TAGLINES.en;
-        const picked = pool[Math.floor(Math.random() * pool.length)];
-        out.textContent = lang === 'fr'
-          ? `Lab Hors-Ligne · ${state.brand}\n\n1. Monogramme « ${state.mono || state.brand.slice(0,2)} » en géométrie ${state.mark} : équilibre entre lisibilité à 32px et présence grand format.\n2. Contraste ${state.bg} × ${state.accent} : haute mémorisation visuelle sur fond sombre.\n3. Slogan recommandé pour « ${brief} » : ${picked}`
-          : `Offline Brand Lab · ${state.brand}\n\n1. "${state.mono || state.brand.slice(0,2)}" ${state.mark} monogram: engineered for crisp 32px favicon legibility and bold 1200×630 hero lockups.\n2. Palette ${state.bg} × ${state.accent}: high-contrast focal anchor.\n3. Suggested 3s motion tagline for "${brief}": ${picked}`;
-        out.classList.add('show');
-        applyRow.replaceChildren();
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'btn btn-lemon';
-        b.textContent = `${t('applyTagline')}: "${picked}"`;
-        b.addEventListener('click', () => {
-          state.tagline = picked;
-          saveState();
-          renderControls();
+      // Keyboard shortcuts (ignored while typing in text inputs)
+      document.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
           replay();
-        });
-        applyRow.appendChild(b);
-      }
-
-      document.getElementById('offlineDirBtn').addEventListener('click', runOfflineDirector);
-      document.getElementById('askDirectorBtn').addEventListener('click', async () => {
-        const out = document.getElementById('directorOutput');
-        const applyRow = document.getElementById('directorApplyRow');
-        applyRow.replaceChildren();
-        out.textContent = t('dirLoading');
-        out.classList.add('show');
-        const brief = document.getElementById('dirBriefInput').value.trim() || state.tagline;
-        const prompt = `Language: ${lang}\nBrand: ${state.brand}\nMonogram: ${state.mono}\nCurrent Mark: ${state.mark}\nColors: bg=${state.bg}, accent=${state.accent}, text=${state.text}\nBrief: ${brief}\nSuggest 3 monogram concepts, color rationale, and a punchy 3-second motion tagline.`;
-        try {
-          const text = await window.U30AI.call('You are a brand identity director. Suggest 3 monogram concepts, color rationale, and a 3-second motion tagline for the user brand in the requested language (en or fr).', prompt);
-          out.textContent = text;
-        } catch (err) {
-          runOfflineDirector();
+        } else if (e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          pairPaletteMarkTagline();
+        } else if (e.key.toLowerCase() === 'g') {
+          e.preventDefault();
+          showGrid = !showGrid;
+          document.getElementById('gridBtn').textContent = t(showGrid ? 'gridOn' : 'gridOff');
+        } else if (e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          loop = !loop;
+          document.getElementById('loopBtn').textContent = t(loop ? 'loopOn' : 'loopOff');
         }
       });
 
-      const _origApplyI18n = applyI18n;
-      applyI18n = function () {
-        _origApplyI18n();
-        if (window.U30AI) window.U30AI.renderLives();
-      };
-
       applyI18n();
       updatePlayIcon();
+      updateTimecode();
       requestAnimationFrame(tick);
     })();
   </script>

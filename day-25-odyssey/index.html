@@ -9,24 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4EE;
-      --paper: #FFFDF9;
-      --paper-soft: #EFECE3;
-      --ink: #18201C;
-      --ink-muted: #5A6660;
-      --line: #E0DDD2;
-      --line-strong: #C9C4B6;
-      --mint: #248F6B;
-      --mint-bright: #3FD0A0;
-      --mint-soft: #E5F7F0;
-      --amber: #C9821E;
-      --amber-soft: #FDF3E1;
-      --rose: #C4516A;
-      --rose-soft: #FCEBEF;
-      --topbar: #0E1638;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 2px 10px rgba(24, 32, 28, 0.04), 0 12px 32px rgba(24, 32, 28, 0.04);
+      --bg: #F3F1EC;
+      --paper: #FAF8F4;
+      --paper-soft: #E9E5DC;
+      --ink: #262523;
+      --ink-muted: #5C5954;
+      --line: #DCD7CC;
+      --line-strong: #BFB9AC;
+      --mint: #5E7461;
+      --mint-bright: #7A947E;
+      --mint-soft: #EAF0EA;
+      --amber: #A65D43;
+      --amber-soft: #F5E9E4;
+      --rose: #9E3F3B;
+      --rose-soft: #F6E5E4;
+      --topbar: #262523;
+      --radius: 4px;
+      --radius-sm: 3px;
+      --shadow: none;
       --serif: 'Instrument Serif', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -38,9 +38,23 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     /* Challenge Top Bar */
@@ -281,29 +295,31 @@
       color: var(--ink-muted);
     }
 
-    /* Card base */
+    /* Card base — Muji / Kinfolk architectural sheet */
     .card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
     }
 
     /* 1. North Star */
     .north-star-card {
-      padding: 26px 28px;
-      margin-bottom: 34px;
+      padding: 30px 32px;
+      margin-bottom: 40px;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #FFFDF9 0%, #F4FBF8 100%);
+      background: var(--paper);
+      border-top: 3px solid var(--amber);
     }
     .north-star-card::after {
-      content: '✦';
+      content: '01';
+      font-family: var(--mono);
       position: absolute;
       right: 26px;
-      top: 18px;
-      font-size: 48px;
-      color: rgba(36, 143, 107, 0.14);
+      top: 20px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--line-strong);
       pointer-events: none;
     }
     .ns-meta {
@@ -374,8 +390,8 @@
     }
     .m-card:hover { border-color: var(--line-strong); }
     .m-card.completed {
-      background: linear-gradient(180deg, #FFFDF9 0%, #F2FBF7 100%);
-      border-color: #B4E5D2;
+      background: var(--mint-soft);
+      border-color: var(--mint);
     }
     .m-top {
       display: flex;
@@ -743,40 +759,131 @@
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFDF9;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--sans);
+      cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.28); }
 
-    /* Free Lives & AI Mentor */
-    .mentor-section { margin-bottom: 24px; }
-    .mentor-card { padding: 20px 22px; background: linear-gradient(135deg, var(--paper) 0%, #F4FAF7 100%); border-color: #CFE6DC; }
-    .mentor-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .mentor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lives { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; margin-bottom: 12px; }
-    .lives.own { background: var(--mint-soft); border-color: #BEEAD9; color: #175742; }
-    .lives.over { background: var(--rose-soft); border-color: #F0C4CE; color: #7C2337; }
-    .lv-lbl { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
-    .lives.own .lv-lbl { color: #175742; }
-    .lives .hearts { display: flex; gap: 5px; align-items: center; }
-    .heart { width: 14px; height: 12px; display: block; }
-    .heart.full rect { fill: #D94862; }
-    .heart.lost rect { fill: #D5D0C4; }
-    .heart.pop { animation: heartPop 0.38s ease; }
-    @keyframes heartPop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
-    .lv-count { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); }
-    .lv-count small { color: var(--ink-muted); font-weight: 500; }
-    .lv-own { font-weight: 600; font-size: 12px; }
-    .lv-msg { font-size: 12px; margin: 0 4px; }
-    .mentor-output { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 13.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; display: none; }
-    .mentor-output.show { display: block; }
-    .mentor-meta { font-size: 11px; color: var(--ink-muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    /* Instant 1-6-4 Balance Audit */
+    .audit-section { margin-bottom: 38px; }
+    .audit-card {
+      padding: 24px 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mint);
+    }
+    .audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .audit-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #14533E;
+      border: 1px solid #B5E4D2;
+    }
+    .audit-status-pill.warn {
+      background: var(--amber-soft);
+      color: #7A4B0A;
+      border-color: #EBD2A3;
+    }
+    .audit-status-pill.alert {
+      background: var(--rose-soft);
+      color: #7D2138;
+      border-color: #F0C2CE;
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) {
+      .audit-grid { grid-template-columns: 1fr; }
+    }
+    .audit-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--mint);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .audit-item.warn { border-left-color: var(--amber); }
+    .audit-item.alert { border-left-color: var(--rose); }
+    .audit-item-lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .audit-item-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .audit-rec {
+      background: var(--paper);
+      border: 1px solid #CFE6DC;
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .audit-rec strong { color: var(--mint); }
+    .kbd-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .kbd-row kbd {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--ink);
+      font-size: 10px;
+    }
 
-    /* Modals (Zen Wizard & BYOK) */
+    /* Modals (Zen Wizard) */
     .u30-modal-bg { position: fixed; inset: 0; background: rgba(14, 22, 56, 0.56); backdrop-filter: blur(4px); z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px; }
     .u30-modal-bg.open { display: flex; }
     .u30-modal { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.24); }
     .u30-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .u30-modal-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.1; }
-    .u30-x { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+    .u30-x { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; cursor: pointer; font-size: 16px; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
     .wiz-bars { display: flex; gap: 6px; margin-bottom: 18px; }
     .wiz-bar { height: 4px; flex: 1; border-radius: 999px; background: var(--line); transition: background 0.25s; }
     .wiz-bar.on { background: var(--mint); }
@@ -785,24 +892,31 @@
     .wiz-input { width: 100%; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-family: var(--sans); font-size: 14px; background: #fff; color: var(--ink); margin-bottom: 12px; }
     .wiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     @media (max-width: 480px) { .wiz-opts { grid-template-columns: 1fr; } }
-    .wiz-opt { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); transition: all 0.15s; }
+    .wiz-opt { text-align: left; padding: 11px 12px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); transition: all 0.15s; }
     .wiz-opt:hover { border-color: var(--mint); }
-    .wiz-opt.sel { background: var(--mint-soft); border-color: var(--mint); color: #175742; }
+    .wiz-opt.sel { background: var(--mint-soft); border-color: var(--mint); color: #14533E; }
     .wiz-pact { background: #18201C; color: #FFFDF9; padding: 18px; border-radius: 14px; font-family: var(--serif); font-size: 20px; font-style: italic; text-align: center; margin-bottom: 14px; }
     .wiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
-    .prov-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
-    .prov-btn.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .byok-steps { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-muted); margin-bottom: 12px; }
-    .byok-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-    .byok-steps a { color: var(--mint); font-weight: 600; }
-    .field-lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 4px; }
+
+    /* Mobile 360px touch & layout ergonomics */
+    @media (max-width: 560px) {
+      .wrap { padding: 24px 14px 64px; }
+      .north-star-card { padding: 20px 18px; }
+      .rituals-card, .balance-card, .reflection-card, .audit-card { padding: 18px 16px; }
+      .btn { min-height: 44px; padding: 10px 14px; }
+      .p-step { min-height: 38px; font-size: 11.5px; }
+      .day-dot { width: 38px; height: 38px; font-size: 11px; flex: 1; max-width: 44px; }
+      .week-dots { width: 100%; justify-content: space-between; }
+      .clarity-btn { width: 38px; height: 38px; }
+      .u30-bar-inner { padding: 8px 14px; }
+      .toast { left: 16px; right: 16px; bottom: 16px; justify-content: space-between; }
+    }
 
     /* Print-ready 1-page A4 sheet */
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #FFFFFF; font-size: 11px; }
-      .u30-bar, .toolbar, .demo-banner, .unfinished, .no-print, .toast, .mentor-section, .u30-modal-bg { display: none !important; }
+      .u30-bar, .toolbar, .demo-banner, .unfinished, .no-print, .toast, .audit-section, .u30-modal-bg { display: none !important; }
       .wrap { padding: 0; max-width: 100%; }
       .hero { margin-bottom: 10px; padding-bottom: 8px; }
       .hero h1 { font-size: 24px; }
@@ -841,7 +955,7 @@
       <div class="u30-left">
         <a href="/">The Unfinished 30 · Day 25/30</a>
         <span class="u30-sep">·</span>
-        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
       </div>
       <div class="u30-actions">
         <div class="u30-lang" role="group" aria-label="Language">
@@ -857,25 +971,26 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="hero-eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">1-6-4 Life & Quarter Architecture</span></div>
+        <div class="hero-eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">1-6-4 Quarter Sheet</span></div>
         <h1>Odyssey 1-6-4</h1>
-        <p class="hero-sub" data-i18n="subtitle">One annual North Star, six quarterly milestones across life's pillars, and four weekly non-negotiables. Calm clarity on a single page.</p>
+        <p class="hero-sub" data-i18n="subtitle">One annual North Star, six quarterly milestones, four weekly non-negotiables. Zero accounts, zero AI fluff — just a quiet page you can print.</p>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn btn-mint" id="openWizardBtn" data-i18n="openWizard">✦ Zen Setup Wizard</button>
-        <button type="button" class="btn" id="clearMineBtn" data-i18n="clearStart">Clear & Start Mine</button>
-        <button type="button" class="btn" id="loadDemoBtn" data-i18n="loadDemo">Load Example</button>
+        <button type="button" class="btn btn-mint" id="openWizardBtn" data-i18n="openWizard">Guided Setup</button>
+        <button type="button" class="btn" id="clearMineBtn" data-i18n="clearStart">Start Blank</button>
+        <button type="button" class="btn" id="loadDemoBtn" data-i18n="loadDemo">Example</button>
+        <button type="button" class="btn" id="copyMdBtn" data-i18n="copyMd">Copy Markdown</button>
         <button type="button" class="btn" id="exportJsonBtn" data-i18n="exportJson">Export JSON</button>
         <button type="button" class="btn" id="importJsonBtn" data-i18n="importJson">Import</button>
-        <input type="file" id="importFile" accept="application/json" style="display:none" />
-        <button type="button" class="btn btn-primary" id="printBtn" data-i18n="printA4">Print A4 Sheet</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none" />
+        <button type="button" class="btn btn-primary" id="printBtn" data-i18n="printA4">Print A4</button>
       </div>
     </section>
 
     <!-- Demo Banner -->
     <div class="demo-banner" id="demoBanner">
-      <span data-i18n="demoNotice"><strong>Viewing a preloaded example plan</strong> so you can explore the 1-6-4 method immediately. Everything autosaves locally in your browser.</span>
-      <button type="button" class="btn btn-mint" id="bannerClearBtn" style="padding:6px 12px;font-size:12px;" data-i18n="clearStartShort">Clear & Start Mine</button>
+      <span data-i18n="demoNotice"><strong>Preloaded example</strong> — edit anything directly or wipe it clean. Your plan autosaves locally in this browser.</span>
+      <button type="button" class="btn btn-mint" id="bannerClearBtn" style="padding:6px 12px;font-size:12px;" data-i18n="clearStartShort">Start Blank</button>
     </div>
 
     <!-- 1. ANNUAL NORTH STAR -->
@@ -885,7 +1000,7 @@
           <span class="step-num">1</span>
           <h2 id="sec1-title" data-i18n="sec1Title">Annual North Star</h2>
         </div>
-        <span class="section-hint" data-i18n="sec1Hint">If only one theme defines this year, what is it?</span>
+        <span class="section-hint" data-i18n="sec1Hint">If only one sentence defines this year, write it here.</span>
       </div>
       <div class="card north-star-card">
         <div class="ns-meta">
@@ -900,11 +1015,11 @@
             <option value="Q3">Q3 · Jul–Sep</option>
             <option value="Q4">Q4 · Oct–Dec</option>
           </select>
-          <span class="pill-select" id="overallScorePill" style="background:var(--mint-soft);border-color:#BEEAD9;color:#175742;">0%</span>
-          <span class="pill-select no-print" id="xpLevelPill" style="background:var(--amber-soft);border-color:#EBD4A7;color:#7A4E0B;">Lvl 1 · 0 XP</span>
+          <span class="pill-select" id="overallScorePill" style="background:var(--mint-soft);border-color:var(--mint);color:#262523;">0%</span>
+          <span class="pill-select no-print" id="pillarsActivePill" style="background:var(--amber-soft);border-color:var(--amber);color:#5E2E1D;">0/6 active</span>
         </div>
-        <input type="text" id="northStarTitle" class="ns-title-input" placeholder="Your guiding sentence for the year..." />
-        <textarea id="northStarWhy" class="ns-why-input" rows="2" placeholder="Why this matters deeply right now..."></textarea>
+        <input type="text" id="northStarTitle" class="ns-title-input" maxlength="160" placeholder="Your guiding sentence for the year..." />
+        <textarea id="northStarWhy" class="ns-why-input" rows="2" maxlength="500" placeholder="Why this matters deeply right now..."></textarea>
       </div>
     </section>
 
@@ -915,7 +1030,7 @@
           <span class="step-num">6</span>
           <h2 id="sec6-title" data-i18n="sec6Title">Quarterly Milestones</h2>
         </div>
-        <span class="section-hint" data-i18n="sec6Hint">One concrete outcome per life pillar — tap progress steps as you move.</span>
+        <span class="section-hint" data-i18n="sec6Hint">One concrete outcome per pillar — tap steps as you ship.</span>
       </div>
       <div class="milestones-grid" id="milestonesGrid"></div>
     </section>
@@ -926,7 +1041,7 @@
         <div class="section-head">
           <div class="section-title">
             <span class="step-num">4</span>
-            <h2 data-i18n="sec4Title">Weekly Non-Negotiables</h2>
+            <h2 id="sec4-title" data-i18n="sec4Title">Weekly Non-Negotiables</h2>
           </div>
           <span class="section-hint" data-i18n="sec4Hint">4 small rhythms that make the quarter inevitable.</span>
         </div>
@@ -934,7 +1049,10 @@
           <div id="ritualsList" style="display:flex;flex-direction:column;gap:10px;"></div>
           <div class="ritual-summary">
             <span data-i18n="weeklyRhythm">Weekly consistency</span>
-            <strong id="ritualScore">0 / 28</strong>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <strong id="ritualScore">0 / 28</strong>
+              <button type="button" class="btn btn-ghost no-print" id="resetWeekBtn" style="padding:4px 10px;font-size:12px;" data-i18n="resetWeek">New Week</button>
+            </div>
           </div>
         </div>
       </div>
@@ -956,6 +1074,30 @@
       </div>
     </section>
 
+    <!-- INSTANT DETERMINISTIC 1-6-4 BALANCE AUDIT -->
+    <section class="audit-section no-print" aria-labelledby="secAudit-title">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="step-num">⚖</span>
+          <h2 id="secAudit-title" data-i18n="auditTitle">1-6-4 Balance Audit</h2>
+        </div>
+        <span class="section-hint" data-i18n="auditHint">Instant local diagnostic — flags neglected pillars and overcommitment automatically.</span>
+      </div>
+      <div class="card audit-card">
+        <div class="audit-top">
+          <span class="audit-status-pill" id="auditStatusPill">Balanced</span>
+          <span id="auditProfileBadge" style="font-size:12px;color:var(--ink-muted);font-family:var(--mono);"></span>
+        </div>
+        <div class="audit-grid" id="auditGrid"></div>
+        <div class="audit-rec" id="auditRec" role="region" aria-live="polite"></div>
+        <div class="kbd-row">
+          <span><kbd>Ctrl/⌘</kbd>+<kbd>S</kbd> <span data-i18n="kbdSave">Confirm save</span></span>
+          <span><kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>4</kbd> <span data-i18n="kbdJump">Jump sections</span></span>
+          <span><kbd>Esc</kbd> <span data-i18n="kbdEsc">Close modal</span></span>
+        </div>
+      </div>
+    </section>
+
     <!-- WEEKLY REFLECTION JOURNAL -->
     <section aria-labelledby="secRef-title">
       <div class="section-head">
@@ -968,12 +1110,12 @@
       <div class="card reflection-card">
         <div class="reflection-grid">
           <div class="prompt-box gave">
-            <div class="prompt-label">✦ <span data-i18n="promptGave">What gave energy this week?</span></div>
-            <textarea id="refGave" class="prompt-textarea" placeholder="Moments, people, or deep work that left you energized..."></textarea>
+            <div class="prompt-label">+ <span data-i18n="promptGave">What gave energy this week?</span></div>
+            <textarea id="refGave" class="prompt-textarea" maxlength="1000" placeholder="Moments, people, or deep work that left you energized..."></textarea>
           </div>
           <div class="prompt-box drained">
-            <div class="prompt-label">◌ <span data-i18n="promptDrained">What drained energy?</span></div>
-            <textarea id="refDrained" class="prompt-textarea" placeholder="Friction, commitments, or habits to simplify next week..."></textarea>
+            <div class="prompt-label">− <span data-i18n="promptDrained">What drained energy?</span></div>
+            <textarea id="refDrained" class="prompt-textarea" maxlength="1000" placeholder="Friction, commitments, or habits to simplify next week..."></textarea>
           </div>
         </div>
         <div class="reflection-footer no-print">
@@ -987,50 +1129,24 @@
       </div>
     </section>
 
-    <!-- AI 1-6-4 FOCUS MENTOR -->
-    <section class="mentor-section no-print" aria-labelledby="secMentor-title">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="step-num">✦</span>
-          <h2 id="secMentor-title" data-i18n="mentorTitle">AI 1-6-4 Focus Mentor</h2>
-        </div>
-        <span class="section-hint" data-i18n="mentorHint">Spots overcommitment & sharpens your weekly focus.</span>
-      </div>
-      <div class="card mentor-card">
-        <div id="u30LivesBar" class="lives" hidden></div>
-        <div class="mentor-top">
-          <div class="mentor-actions">
-            <button type="button" class="btn btn-mint" id="askMentorBtn" data-i18n="askMentor">✦ Review My 1-6-4 Plan</button>
-            <button type="button" class="btn" id="offlineAuditBtn" data-i18n="offlineAudit">Offline Audit</button>
-            <button type="button" class="btn" id="openByokBtn" data-i18n="yourAiBtn">🔑 Your AI</button>
-          </div>
-          <span id="mentorProfileBadge" style="font-size:12px;color:var(--ink-muted);font-family:var(--mono);"></span>
-        </div>
-        <div id="mentorOutput" class="mentor-output" role="region" aria-live="polite"></div>
-        <div class="mentor-meta">
-          <span id="mentorNotice" data-i18n="mentorNoticeDefault">Uses free server tries when available, or your own browser-stored key.</span>
-        </div>
-      </div>
-    </section>
-
     <!-- HONEST WHAT'S UNFINISHED -->
     <section class="unfinished">
-      <h3 data-i18n="unfinishedTitle">What's unfinished</h3>
+      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="u1">Everything lives in browser localStorage only — there is no cloud sync or multi-device account yet (use Export JSON to back up).</li>
-        <li data-i18n="u2">Historical quarter archiving is lightweight: switching quarters keeps the same 6 slots rather than maintaining separate per-quarter databases.</li>
-        <li data-i18n="u3">No calendar reminders or Sunday reflection push notifications — it relies on your own calm weekly ritual.</li>
+        <li data-i18n="u1">Everything stays in browser localStorage only — no accounts or cloud sync (use Export JSON to back up between devices).</li>
+        <li data-i18n="u2">Switching quarters updates the header label on the same 6 milestone slots instead of archiving separate quarter databases.</li>
+        <li data-i18n="u3">No automated Sunday reminders or calendar hooks — the weekly ritual stays manual by design.</li>
       </ul>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ZEN 1-6-4 SETUP WIZARD MODAL -->
+  <!-- GUIDED 1-6-4 SETUP WIZARD MODAL -->
   <div class="u30-modal-bg" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
     <div class="u30-modal">
       <div class="u30-modal-head">
-        <h3 id="wizTitle" data-i18n="wizModalTitle">Zen 1-6-4 Setup Wizard</h3>
+        <h3 id="wizTitle" data-i18n="wizModalTitle">1-6-4 Guided Setup</h3>
         <button type="button" class="u30-x" id="closeWizardBtn" aria-label="Close">✕</button>
       </div>
       <div class="wiz-bars" id="wizBars"></div>
@@ -1042,85 +1158,67 @@
     </div>
   </div>
 
-  <!-- CONNECT YOUR AI (BYOK) MODAL -->
-  <div class="u30-modal-bg" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokTitle">
-    <div class="u30-modal">
-      <div class="u30-modal-head">
-        <h3 id="byokTitle" data-i18n="byokModalTitle">Connect your AI</h3>
-        <button type="button" class="u30-x" id="closeByokBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="byok-steps">
-        <ol>
-          <li data-i18n="byokStep1">Pick a provider below and open its key page.</li>
-          <li data-i18n="byokStep2">Create an API key and paste it below (saved only in your browser localStorage).</li>
-          <li data-i18n="byokStep3">Save & close — enjoy unlimited AI reviews directly from your browser.</li>
-        </ol>
-      </div>
-      <span class="field-lbl" data-i18n="byokProviderLbl">Provider</span>
-      <div class="prov-grid" id="byokProvGrid"></div>
-      <p style="font-size:12px;margin-bottom:10px;"><a id="byokKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="byokGetKey">↗ Get an API key for this provider</a></p>
-      <label class="field-lbl" for="byokModelInput" data-i18n="byokModelLbl">Model</label>
-      <input type="text" id="byokModelInput" class="wiz-input" />
-      <div id="byokEndpointWrap" style="display:none;">
-        <label class="field-lbl" for="byokEndpointInput" data-i18n="byokEndpointLbl">Custom OpenAI-compatible endpoint</label>
-        <input type="text" id="byokEndpointInput" class="wiz-input" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-      <label class="field-lbl" for="byokKeyInput" data-i18n="byokKeyLbl">API Key</label>
-      <input type="password" id="byokKeyInput" class="wiz-input" placeholder="Paste your API key..." />
-      <div class="wiz-foot">
-        <button type="button" class="btn" id="byokClearBtn" data-i18n="byokClear">Remove Key</button>
-        <button type="button" class="btn btn-mint" id="byokSaveBtn" data-i18n="byokSave">Save Key</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day25_odyssey_v1';
+      const LANG_KEY = 'u30_day25_lang';
+      const MAX_IMPORT_BYTES = 512 * 1024;
+      const VALID_STEPS = [0, 25, 50, 75, 100];
 
       const PILLARS = [
-        { id: 'work',    color: '#248F6B', en: 'Work',    fr: 'Travail' },
-        { id: 'health',  color: '#32A852', en: 'Health',  fr: 'Santé' },
-        { id: 'family',  color: '#D97736', en: 'Family',  fr: 'Famille' },
-        { id: 'craft',   color: '#4F6BED', en: 'Craft',   fr: 'Artisanat' },
-        { id: 'finance', color: '#B58900', en: 'Finance', fr: 'Finances' },
-        { id: 'rest',    color: '#8E62D6', en: 'Rest',    fr: 'Repos' }
+        { id: 'work',    color: '#5E7461', en: 'Work',    fr: 'Travail' },
+        { id: 'health',  color: '#3F7D58', en: 'Health',  fr: 'Santé' },
+        { id: 'family',  color: '#A65D43', en: 'Family',  fr: 'Famille' },
+        { id: 'craft',   color: '#4E5D78', en: 'Craft',   fr: 'Artisanat' },
+        { id: 'finance', color: '#8F6F2B', en: 'Finance', fr: 'Finances' },
+        { id: 'rest',    color: '#7A637C', en: 'Rest',    fr: 'Repos' }
       ];
 
       const DAYS_EN = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       const DAYS_FR = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
+      function safeStorageGet(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function safeStorageSet(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: '1-6-4 Life & Quarter Architecture',
-          subtitle: "One annual North Star, six quarterly milestones across life's pillars, and four weekly non-negotiables. Calm clarity on a single page.",
-          clearStart: '✦ Clear & Start Mine',
-          clearStartShort: 'Clear & Start Mine',
-          loadDemo: 'Load Example',
+          eyebrow: '1-6-4 Quarter Sheet',
+          subtitle: 'One annual North Star, six quarterly milestones, four weekly non-negotiables. Zero accounts, zero AI fluff — just a quiet page you can print.',
+          clearStart: 'Start Blank',
+          clearStartShort: 'Start Blank',
+          loadDemo: 'Example',
+          copyMd: 'Copy Markdown',
           exportJson: 'Export JSON',
           importJson: 'Import',
-          printA4: 'Print A4 Sheet',
-          demoNotice: '<strong>Viewing a preloaded example plan</strong> so you can explore the 1-6-4 method immediately. Everything autosaves locally in your browser.',
+          printA4: 'Print A4',
+          demoNotice: 'Preloaded example — edit anything directly or wipe it clean. Your plan autosaves locally in this browser.',
           sec1Title: 'Annual North Star',
-          sec1Hint: 'If only one theme defines this year, what is it?',
+          sec1Hint: 'If only one sentence defines this year, write it here.',
           sec6Title: 'Quarterly Milestones',
-          sec6Hint: 'One concrete outcome per life pillar — tap progress steps as you move.',
+          sec6Hint: 'One concrete outcome per pillar — tap steps as you ship.',
           sec4Title: 'Weekly Non-Negotiables',
           sec4Hint: '4 small rhythms that make the quarter inevitable.',
           weeklyRhythm: 'Weekly consistency',
+          resetWeek: 'New Week',
           balanceTitle: 'Life Balance',
           balanceHint: 'Live shape of your 6 pillars',
+          auditTitle: '1-6-4 Balance Audit',
+          auditHint: 'Instant local diagnostic — flags neglected pillars and overcommitment automatically.',
           refTitle: 'Weekly Reflection',
           refHint: 'Five quiet minutes on Sunday to recalibrate.',
           promptGave: 'What gave energy this week?',
           promptDrained: 'What drained energy?',
           clarityLabel: 'Clarity score:',
           saveReflection: 'Save Weekly Snapshot',
-          unfinishedTitle: "What's unfinished",
-          u1: 'Everything lives in browser localStorage only — there is no cloud sync or multi-device account yet (use Export JSON to back up).',
-          u2: 'Historical quarter archiving is lightweight: switching quarters keeps the same 6 slots rather than maintaining separate per-quarter databases.',
-          u3: 'No calendar reminders or Sunday reflection push notifications — it relies on your own calm weekly ritual.',
+          unfinishedTitle: "What's still unfinished",
+          u1: 'Everything stays in browser localStorage only — no accounts or cloud sync (use Export JSON to back up between devices).',
+          u2: 'Switching quarters updates the header label on the same 6 milestone slots instead of archiving separate quarter databases.',
+          u3: 'No automated Sunday reminders or calendar hooks — the weekly ritual stays manual by design.',
           phNorthStar: 'Your guiding sentence for the year...',
           phWhy: 'Why this matters deeply right now...',
           phMilestone: 'Concrete outcome for this pillar...',
@@ -1128,69 +1226,64 @@
           phRitual: 'Weekly non-negotiable ritual...',
           phGave: 'Moments, people, or deep work that left you energized...',
           phDrained: 'Friction, commitments, or habits to simplify next week...',
-          toastCleared: 'Blank canvas ready — design your quarter.',
+          toastCleared: 'Blank canvas ready.',
+          toastWeekReset: 'Weekly checkboxes cleared for a fresh Monday.',
+          toastUndone: 'Previous plan restored.',
           toastDemo: 'Example 1-6-4 plan loaded.',
           toastExported: 'Plan exported as JSON.',
-          toastImported: 'Plan imported successfully.',
-          toastInvalid: 'Could not read that JSON file.',
-          toastSnapshot: 'Weekly reflection snapshot saved.',
+          toastCopiedMd: 'Markdown summary copied to clipboard.',
+          toastCopyFail: 'Clipboard unavailable in this browser.',
+          toastImported: 'Plan imported cleanly.',
+          toastInvalid: 'Invalid or oversized JSON file (max 512 KB).',
+          toastSnapshot: 'Weekly snapshot saved.',
           toastEmptyRef: 'Write a quick reflection note before saving.',
+          toastSaved: 'Saved locally in browser.',
+          undo: 'Undo',
           avgProgress: 'Quarter avg',
+          activePillars: '{n}/6 active',
           clarityWord: 'Clarity',
           deleteLog: 'Remove',
-          openWizard: '✦ Zen Setup Wizard',
-          mentorTitle: 'AI 1-6-4 Focus Mentor',
-          mentorHint: 'Spots overcommitment & sharpens your weekly focus.',
-          askMentor: '✦ Review My 1-6-4 Plan',
-          offlineAudit: 'Offline Audit',
-          yourAiBtn: '🔑 Your AI',
-          mentorNoticeDefault: 'Free tries go to Gemini via this site server. Plug in your own key anytime for unlimited use.',
-          livesLbl: 'Free lives',
-          livesOwn: 'Your own key, no limit',
-          livesOver: 'Game over.',
-          livesOverMsg: 'Plug in your own key to keep playing, no limit.',
-          livesBtn: 'Use my own key',
-          livesLeft: '{n} of {m} free tries left',
-          mentorLoading: 'Reviewing your 1-6-4 architecture…',
-          wizModalTitle: 'Zen 1-6-4 Setup Wizard',
+          openWizard: 'Guided Setup',
+          wizModalTitle: '1-6-4 Guided Setup',
           wizBack: '← Back',
           wizNext: 'Continue →',
-          wizFinish: '✦ Apply Blueprint',
-          byokModalTitle: 'Connect your AI',
-          byokStep1: 'Pick a provider below and open its key page.',
-          byokStep2: 'Create an API key and paste it below (saved only in your browser localStorage).',
-          byokStep3: 'Save & close — enjoy unlimited AI reviews directly from your browser.',
-          byokProviderLbl: 'Provider',
-          byokGetKey: '↗ Get an API key for this provider',
-          byokModelLbl: 'Model',
-          byokEndpointLbl: 'Custom OpenAI-compatible endpoint',
-          byokKeyLbl: 'API Key',
-          byokClear: 'Remove Key',
-          byokSave: 'Save Key',
-          toastWizApplied: 'Zen 1-6-4 blueprint applied!',
-          toastKeySaved: 'API key saved locally in browser.',
-          toastKeyCleared: 'API key removed.'
+          wizFinish: 'Apply Blueprint',
+          toastWizApplied: 'Blueprint applied to your sheet.',
+          kbdSave: 'Confirm save',
+          kbdJump: 'Jump sections',
+          kbdEsc: 'Close modal',
+          statusBalanced: 'Balanced Quarter',
+          statusDrifting: 'Uneven Spread',
+          statusBurnout: 'Overcommitment Risk',
+          statusEmpty: 'Draft Mode',
+          lblLeading: 'Leading Pillar',
+          lblNeglected: 'Most Neglected',
+          lblRhythm: 'Weekly Rhythm'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Architecture de Vie & Trimestre 1-6-4',
-          subtitle: 'Une Étoile Polaire annuelle, six jalons trimestriels sur vos piliers de vie, et quatre non-négociables hebdomadaires. La clarté sur une seule page.',
-          clearStart: '✦ Vider & Créer le Mien',
-          clearStartShort: 'Vider & Commencer',
-          loadDemo: 'Charger l’exemple',
+          eyebrow: 'Feuille Trimestrielle 1-6-4',
+          subtitle: 'Une Étoile Polaire annuelle, six jalons trimestriels, quatre non-négociables hebdomadaires. Zéro compte, zéro blabla IA — juste une page calme à imprimer.',
+          clearStart: 'Page blanche',
+          clearStartShort: 'Page blanche',
+          loadDemo: 'Exemple',
+          copyMd: 'Copier Markdown',
           exportJson: 'Exporter JSON',
           importJson: 'Importer',
           printA4: 'Imprimer A4',
-          demoNotice: '<strong>Vous consultez un plan d’exemple préchargé</strong> pour découvrir la méthode 1-6-4 en quelques secondes. Tout est sauvegardé localement.',
+          demoNotice: 'Exemple préchargé — modifiez directement ou repartez de zéro. Tout se sauvegarde localement dans ce navigateur.',
           sec1Title: 'Étoile Polaire Annuelle',
-          sec1Hint: 'Si un seul thème devait définir cette année, lequel serait-il ?',
+          sec1Hint: 'Si une seule phrase définit cette année, écrivez-la ici.',
           sec6Title: 'Jalons Trimestriels',
-          sec6Hint: 'Un résultat concret par pilier — cliquez sur les paliers pour avancer.',
+          sec6Hint: 'Un résultat concret par pilier — cliquez les paliers pour avancer.',
           sec4Title: 'Non-Négociables de la Semaine',
           sec4Hint: '4 petits rythmes qui rendent le trimestre inévitable.',
           weeklyRhythm: 'Régularité hebdomadaire',
+          resetWeek: 'Nouvelle semaine',
           balanceTitle: 'Équilibre de Vie',
           balanceHint: 'Silhouette en direct de vos 6 piliers',
+          auditTitle: 'Audit d’Équilibre 1-6-4',
+          auditHint: 'Diagnostic local instantané — repère les piliers négligés et la surcharge.',
           refTitle: 'Réflexion Hebdomadaire',
           refHint: 'Cinq minutes calmes le dimanche pour réajuster le cap.',
           promptGave: 'Qu’est-ce qui m’a donné de l’énergie ?',
@@ -1198,9 +1291,9 @@
           clarityLabel: 'Clarté :',
           saveReflection: 'Enregistrer le bilan',
           unfinishedTitle: 'Ce qui reste inachevé',
-          u1: 'Tout reste uniquement dans le localStorage du navigateur — pas encore de synchronisation cloud (utilisez Exporter JSON pour sauvegarder).',
-          u2: 'L’archivage des trimestres est léger : changer de trimestre conserve les mêmes 6 emplacements plutôt que des bases séparées.',
-          u3: 'Pas de rappels calendrier ni de notifications le dimanche — tout repose sur votre propre rituel calme.',
+          u1: 'Tout reste dans le localStorage du navigateur — pas de compte ni synchro cloud (utilisez Exporter JSON pour sauvegarder).',
+          u2: 'Changer de trimestre met à jour le libellé sur les mêmes 6 emplacements plutôt que de créer des archives séparées.',
+          u3: 'Pas de rappels automatiques ni de notifications — le rituel du dimanche reste volontairement manuel.',
           phNorthStar: 'Votre phrase directrice pour l’année...',
           phWhy: 'Pourquoi cela compte profondément maintenant...',
           phMilestone: 'Résultat concret pour ce pilier...',
@@ -1208,53 +1301,44 @@
           phRitual: 'Rituel hebdomadaire non-négociable...',
           phGave: 'Moments, personnes ou sessions de travail qui vous ont porté...',
           phDrained: 'Frictions, engagements ou habitudes à alléger...',
-          toastCleared: 'Page blanche prête — dessinez votre trimestre.',
+          toastCleared: 'Page blanche prête.',
+          toastWeekReset: 'Cases de la semaine remises à zéro.',
+          toastUndone: 'Plan précédent restauré.',
           toastDemo: 'Plan d’exemple 1-6-4 chargé.',
           toastExported: 'Plan exporté en JSON.',
+          toastCopiedMd: 'Résumé Markdown copié.',
+          toastCopyFail: 'Presse-papiers indisponible.',
           toastImported: 'Plan importé avec succès.',
-          toastInvalid: 'Impossible de lire ce fichier JSON.',
+          toastInvalid: 'Fichier JSON invalide ou trop lourd (max 512 Ko).',
           toastSnapshot: 'Bilan hebdomadaire enregistré.',
           toastEmptyRef: 'Écrivez quelques mots avant d’enregistrer.',
+          toastSaved: 'Sauvegardé localement.',
+          undo: 'Annuler',
           avgProgress: 'Moy. trimestre',
+          activePillars: '{n}/6 actifs',
           clarityWord: 'Clarté',
           deleteLog: 'Supprimer',
-          openWizard: '✦ Assistant Zen 1-6-4',
-          mentorTitle: 'Mentor Focus IA 1-6-4',
-          mentorHint: 'Détecte la surcharge & affine votre priorité de la semaine.',
-          askMentor: '✦ Analyser mon plan 1-6-4',
-          offlineAudit: 'Audit hors-ligne',
-          yourAiBtn: '🔑 Votre IA',
-          mentorNoticeDefault: 'Les essais gratuits passent par Gemini sur ce serveur. Branchez votre propre clé à tout moment.',
-          livesLbl: 'Vies gratuites',
-          livesOwn: 'Votre clé, sans limite',
-          livesOver: 'Game over.',
-          livesOverMsg: 'Branchez votre propre clé pour continuer, sans limite.',
-          livesBtn: 'Utiliser ma clé',
-          livesLeft: '{n} sur {m} essais gratuits',
-          mentorLoading: 'Analyse de votre architecture 1-6-4…',
-          wizModalTitle: 'Assistant de configuration Zen 1-6-4',
+          openWizard: 'Configuration guidée',
+          wizModalTitle: 'Configuration guidée 1-6-4',
           wizBack: '← Retour',
           wizNext: 'Continuer →',
-          wizFinish: '✦ Appliquer le plan',
-          byokModalTitle: 'Connecter votre IA',
-          byokStep1: 'Choisissez un fournisseur ci-dessous et ouvrez sa page de clé.',
-          byokStep2: 'Créez une clé API et collez-la ci-dessous (stockée uniquement dans votre navigateur).',
-          byokStep3: 'Enregistrez — profitez d’analyses IA illimitées directement depuis votre navigateur.',
-          byokProviderLbl: 'Fournisseur',
-          byokGetKey: '↗ Obtenir une clé API pour ce fournisseur',
-          byokModelLbl: 'Modèle',
-          byokEndpointLbl: 'Endpoint compatible OpenAI personnalisé',
-          byokKeyLbl: 'Clé API',
-          byokClear: 'Supprimer la clé',
-          byokSave: 'Enregistrer',
-          toastWizApplied: 'Plan Zen 1-6-4 appliqué !',
-          toastKeySaved: 'Clé API enregistrée dans le navigateur.',
-          toastKeyCleared: 'Clé API supprimée.'
+          wizFinish: 'Appliquer le plan',
+          toastWizApplied: 'Plan appliqué sur votre feuille.',
+          kbdSave: 'Confirmer la sauvegarde',
+          kbdJump: 'Aller aux sections',
+          kbdEsc: 'Fermer la fenêtre',
+          statusBalanced: 'Trimestre Équilibré',
+          statusDrifting: 'Écart Marqué',
+          statusBurnout: 'Risque de Surcharge',
+          statusEmpty: 'Mode Brouillon',
+          lblLeading: 'Pilier Moteur',
+          lblNeglected: 'Plus Négligé',
+          lblRhythm: 'Rythme Hebdo'
         }
       };
 
-      function makeDemoState(lang) {
-        if (lang === 'fr') {
+      function makeDemoState(l) {
+        if (l === 'fr') {
           return {
             isDemo: true,
             year: '2026',
@@ -1329,34 +1413,114 @@
         };
       }
 
-      let lang = localStorage.getItem('u30_day25_lang') || 'en';
+      function sanitizeState(raw) {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.milestones) || raw.milestones.length !== 6) {
+          return null;
+        }
+        const validYears = ['2025', '2026', '2027'];
+        const validQuarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+        const clampStr = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+        const snapStep = n => {
+          const num = Number(n);
+          if (!Number.isFinite(num)) return 0;
+          return VALID_STEPS.reduce((prev, curr) => Math.abs(curr - num) < Math.abs(prev - num) ? curr : prev, 0);
+        };
+        const milestones = PILLARS.map((p, i) => {
+          const src = raw.milestones[i] || {};
+          return {
+            id: p.id,
+            title: clampStr(src.title, 200),
+            note: clampStr(src.note, 240),
+            progress: snapStep(src.progress)
+          };
+        });
+        const srcRituals = Array.isArray(raw.rituals) ? raw.rituals : [];
+        const rituals = [0, 1, 2, 3].map(i => {
+          const r = srcRituals[i] || {};
+          const d = Array.isArray(r.days) ? r.days : [];
+          return {
+            text: clampStr(r.text, 160),
+            days: [0, 1, 2, 3, 4, 5, 6].map(j => Boolean(d[j]))
+          };
+        });
+        const srcLogs = Array.isArray(raw.logs) ? raw.logs.slice(0, 8) : [];
+        const logs = srcLogs.filter(x => x && typeof x === 'object').map(x => ({
+          date: clampStr(x.date, 40),
+          gave: clampStr(x.gave, 1000),
+          drained: clampStr(x.drained, 1000),
+          clarity: Math.min(5, Math.max(1, Math.round(Number(x.clarity) || 3)))
+        }));
+        const out = {
+          isDemo: Boolean(raw.isDemo),
+          year: validYears.includes(String(raw.year)) ? String(raw.year) : '2026',
+          quarter: validQuarters.includes(String(raw.quarter)) ? String(raw.quarter) : 'Q2',
+          northStarTitle: clampStr(raw.northStarTitle, 160),
+          northStarWhy: clampStr(raw.northStarWhy, 500),
+          milestones,
+          rituals,
+          refGave: clampStr(raw.refGave, 1000),
+          refDrained: clampStr(raw.refDrained, 1000),
+          clarity: Math.min(5, Math.max(1, Math.round(Number(raw.clarity) || 3))),
+          logs
+        };
+        if (raw.profile && typeof raw.profile === 'object') {
+          out.profile = {
+            name: clampStr(raw.profile.name, 60),
+            chronotype: clampStr(raw.profile.chronotype, 60),
+            obstacle: clampStr(raw.profile.obstacle, 60),
+            sector: clampStr(raw.profile.sector, 60)
+          };
+        }
+        return out;
+      }
+
+      let lang = safeStorageGet(LANG_KEY) === 'fr' ? 'fr' : 'en';
       let state = loadState();
+      let undoSnapshot = null;
 
       function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.milestones) && parsed.milestones.length === 6) {
-              return parsed;
-            }
-          }
-        } catch (e) {}
+        const raw = safeStorageGet(STORAGE_KEY);
+        if (raw) {
+          try {
+            const clean = sanitizeState(JSON.parse(raw));
+            if (clean) return clean;
+          } catch (e) {}
+        }
         return makeDemoState(lang);
       }
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       }
 
-      function showToast(msg) {
+      function cloneState(s) {
+        return JSON.parse(JSON.stringify(s));
+      }
+
+      function showToast(msg, allowUndo) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        el.replaceChildren();
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+        if (allowUndo && undoSnapshot) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-undo';
+          btn.textContent = t('undo');
+          btn.addEventListener('click', () => {
+            if (!undoSnapshot) return;
+            state = undoSnapshot;
+            undoSnapshot = null;
+            saveState();
+            renderAll();
+            showToast(t('toastUndone'), false);
+          });
+          el.appendChild(btn);
+        }
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+        showToast._t = setTimeout(() => el.classList.remove('show'), allowUndo ? 5200 : 2400);
       }
 
       function t(key) {
@@ -1369,11 +1533,7 @@
         document.getElementById('langFr').classList.toggle('active', lang === 'fr');
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
-          if (key === 'demoNotice') {
-            el.innerHTML = t(key);
-          } else {
-            el.textContent = t(key);
-          }
+          el.textContent = t(key);
         });
         document.getElementById('northStarTitle').placeholder = t('phNorthStar');
         document.getElementById('northStarWhy').placeholder = t('phWhy');
@@ -1387,11 +1547,13 @@
         document.getElementById('northStarTitle').value = state.northStarTitle;
         document.getElementById('northStarWhy').value = state.northStarWhy;
         document.getElementById('demoBanner').classList.toggle('hidden', !state.isDemo);
+        const activeCount = state.milestones.filter(m => m.title.trim().length > 0).length;
+        document.getElementById('pillarsActivePill').textContent = t('activePillars').replace('{n}', String(activeCount));
       }
 
       function renderMilestones() {
         const grid = document.getElementById('milestonesGrid');
-        grid.innerHTML = '';
+        grid.replaceChildren();
         state.milestones.forEach((m, idx) => {
           const pillar = PILLARS[idx];
           const card = document.createElement('div');
@@ -1399,31 +1561,39 @@
 
           const top = document.createElement('div');
           top.className = 'm-top';
-          top.innerHTML = `
-            <span class="pillar-tag">
-              <span class="pillar-dot" style="background:${pillar.color}"></span>
-              ${pillar[lang]}
-            </span>
-            <span class="m-pct">${m.progress}%</span>
-          `;
+          const tag = document.createElement('span');
+          tag.className = 'pillar-tag';
+          const dot = document.createElement('span');
+          dot.className = 'pillar-dot';
+          dot.style.background = pillar.color;
+          tag.append(dot, document.createTextNode(pillar[lang]));
+          const pct = document.createElement('span');
+          pct.className = 'm-pct';
+          pct.textContent = m.progress + '%';
+          top.append(tag, pct);
 
           const title = document.createElement('textarea');
           title.className = 'm-title';
           title.rows = 2;
+          title.maxLength = 200;
           title.placeholder = t('phMilestone');
           title.value = m.title;
+          title.setAttribute('aria-label', pillar[lang] + ' milestone');
           title.addEventListener('input', () => {
             m.title = title.value;
             state.isDemo = false;
             saveState();
-            document.getElementById('demoBanner').classList.add('hidden');
+            renderNorthStar();
+            renderAudit();
           });
 
           const note = document.createElement('input');
           note.type = 'text';
           note.className = 'm-note';
+          note.maxLength = 240;
           note.placeholder = t('phNote');
           note.value = m.note;
+          note.setAttribute('aria-label', pillar[lang] + ' next step');
           note.addEventListener('input', () => {
             m.note = note.value;
             state.isDemo = false;
@@ -1432,16 +1602,18 @@
 
           const steps = document.createElement('div');
           steps.className = 'progress-steps';
-          [0, 25, 50, 75, 100].forEach(val => {
+          VALID_STEPS.forEach(val => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'p-step' + (m.progress === val ? ' active' : '');
             btn.textContent = val + '%';
+            btn.setAttribute('aria-pressed', m.progress === val ? 'true' : 'false');
             btn.addEventListener('click', () => {
               m.progress = val;
               saveState();
               renderMilestones();
               renderBalance();
+              renderAudit();
             });
             steps.appendChild(btn);
           });
@@ -1453,7 +1625,7 @@
 
       function renderRituals() {
         const list = document.getElementById('ritualsList');
-        list.innerHTML = '';
+        list.replaceChildren();
         const dayLabels = lang === 'fr' ? DAYS_FR : DAYS_EN;
         let checked = 0;
 
@@ -1465,18 +1637,21 @@
           left.className = 'ritual-input-wrap';
           const num = document.createElement('span');
           num.className = 'ritual-idx';
-          num.textContent = rIdx + 1;
+          num.textContent = String(rIdx + 1);
 
           const input = document.createElement('input');
           input.type = 'text';
           input.className = 'ritual-input';
+          input.maxLength = 160;
           input.placeholder = t('phRitual');
           input.value = r.text;
+          input.setAttribute('aria-label', 'Ritual ' + (rIdx + 1));
           input.addEventListener('input', () => {
             r.text = input.value;
             state.isDemo = false;
             saveState();
             document.getElementById('demoBanner').classList.add('hidden');
+            renderAudit();
           });
           left.append(num, input);
 
@@ -1493,6 +1668,7 @@
               r.days[dIdx] = !r.days[dIdx];
               saveState();
               renderRituals();
+              renderAudit();
             });
             dots.appendChild(dot);
           });
@@ -1508,64 +1684,163 @@
         const svg = document.getElementById('radarSvg');
         const cx = 130, cy = 130, maxR = 88;
         const levels = [0.25, 0.5, 0.75, 1];
-        let html = '';
+        const parts = [];
 
-        // Concentric hex rings
         levels.forEach(lvl => {
           const pts = PILLARS.map((_, i) => {
             const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
             const r = maxR * lvl;
             return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
           }).join(' ');
-          html += `<polygon points="${pts}" fill="none" stroke="#E0DDD2" stroke-width="1" />`;
+          parts.push(`<polygon points="${pts}" fill="none" stroke="#DCD7CC" stroke-width="1" />`);
         });
 
-        // Axis spokes & labels
         PILLARS.forEach((p, i) => {
           const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
           const x2 = cx + maxR * Math.cos(angle);
           const y2 = cy + maxR * Math.sin(angle);
           const lx = cx + (maxR + 22) * Math.cos(angle);
           const ly = cy + (maxR + 22) * Math.sin(angle);
-          html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E0DDD2" stroke-width="1" />`;
-          html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A6660" font-family="Plus Jakarta Sans, sans-serif">${p[lang]}</text>`;
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#DCD7CC" stroke-width="1" />`);
+          parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5C5954" font-family="Plus Jakarta Sans, sans-serif">${p[lang]}</text>`);
         });
 
-        // Data polygon
         const dataPts = state.milestones.map((m, i) => {
           const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
           const r = Math.max(8, (m.progress / 100) * maxR);
-          return {
-            x: cx + r * Math.cos(angle),
-            y: cy + r * Math.sin(angle),
-            color: PILLARS[i].color
-          };
+          return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), color: PILLARS[i].color };
         });
         const polyStr = dataPts.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
-        html += `<polygon points="${polyStr}" fill="rgba(63, 208, 160, 0.25)" stroke="#248F6B" stroke-width="2.5" stroke-linejoin="round" />`;
+        parts.push(`<polygon points="${polyStr}" fill="rgba(94, 116, 97, 0.22)" stroke="#5E7461" stroke-width="2.2" stroke-linejoin="round" />`);
         dataPts.forEach(pt => {
-          html += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="${pt.color}" stroke="#FFFDF9" stroke-width="2" />`;
+          parts.push(`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="${pt.color}" stroke="#FAF8F4" stroke-width="2" />`);
         });
+        svg.innerHTML = parts.join('');
 
-        svg.innerHTML = html;
-
-        // Average score pill
         const avg = Math.round(state.milestones.reduce((s, m) => s + m.progress, 0) / 6);
         document.getElementById('overallScorePill').textContent = `${t('avgProgress')}: ${avg}%`;
 
-        // Mini horizontal bars
         const bars = document.getElementById('balanceBars');
-        bars.innerHTML = state.milestones.map((m, i) => `
-          <div class="b-bar-item">
-            <div class="b-bar-label">
-              <span>${PILLARS[i][lang]}</span>
-              <span>${m.progress}%</span>
-            </div>
-            <div class="b-bar-track">
-              <div class="b-bar-fill" style="width:${m.progress}%;background:${PILLARS[i].color};"></div>
-            </div>
-          </div>
-        `).join('');
+        bars.replaceChildren();
+        state.milestones.forEach((m, i) => {
+          const item = document.createElement('div');
+          item.className = 'b-bar-item';
+          const lbl = document.createElement('div');
+          lbl.className = 'b-bar-label';
+          const s1 = document.createElement('span');
+          s1.textContent = PILLARS[i][lang];
+          const s2 = document.createElement('span');
+          s2.textContent = m.progress + '%';
+          lbl.append(s1, s2);
+          const track = document.createElement('div');
+          track.className = 'b-bar-track';
+          const fill = document.createElement('div');
+          fill.className = 'b-bar-fill';
+          fill.style.width = m.progress + '%';
+          fill.style.background = PILLARS[i].color;
+          track.appendChild(fill);
+          item.append(lbl, track);
+          bars.appendChild(item);
+        });
+      }
+
+      function computeAudit() {
+        const ms = state.milestones;
+        const avg = Math.round(ms.reduce((s, m) => s + m.progress, 0) / 6);
+        const sorted = ms.map((m, idx) => ({ m, pillar: PILLARS[idx] })).sort((a, b) => a.m.progress - b.m.progress);
+        const weakest = sorted[0];
+        const strongest = sorted[sorted.length - 1];
+        const spread = strongest.m.progress - weakest.m.progress;
+        const workPillar = ms.find(m => m.id === 'work') || { progress: 0 };
+        const restPillar = ms.find(m => m.id === 'rest') || { progress: 0 };
+        const ritualTotal = state.rituals.reduce((a, r) => a + r.days.filter(Boolean).length, 0);
+        const ritualPct = Math.round((ritualTotal / 28) * 100);
+        const namedCount = ms.filter(m => m.title.trim().length > 0).length;
+        const burnoutRisk = workPillar.progress >= 75 && restPillar.progress <= 25;
+
+        let status = 'balanced';
+        if (namedCount === 0 && !state.northStarTitle.trim()) status = 'empty';
+        else if (burnoutRisk || spread >= 75) status = 'alert';
+        else if (spread >= 50 || ritualPct < 35) status = 'warn';
+
+        let rec = '';
+        if (lang === 'fr') {
+          if (status === 'empty') {
+            rec = 'Commencez par une phrase pour votre Étoile Polaire, puis remplissez au moins 3 piliers avant de suivre vos rituels.';
+          } else if (burnoutRisk) {
+            rec = `Signal de surcharge : Travail est à ${workPillar.progress}% alors que Repos plafonne à ${restPillar.progress}%. Bloquez une demi-journée sans écran cette semaine avant d’ajouter de nouveaux objectifs.`;
+          } else if (spread >= 75) {
+            rec = `Écart de ${spread} pts entre ${strongest.pillar.fr} (${strongest.m.progress}%) et ${weakest.pillar.fr} (${weakest.m.progress}%). Protégez un créneau de 45 min cette semaine uniquement pour faire avancer « ${weakest.pillar.fr} » au palier suivant.`;
+          } else if (ritualPct < 35) {
+            rec = `Votre régularité hebdomadaire est à ${ritualTotal}/28 (${ritualPct}%). Réduisez vos 4 rituels à leur version la plus petite (10–15 min) pour relancer la dynamique.`;
+          } else {
+            rec = `Architecture solide (${avg}% de moyenne, ${ritualTotal}/28 coches). Prochain levier le plus simple : un bloc de 45 min dédié à ${weakest.pillar.fr} (${weakest.m.progress}%).`;
+          }
+        } else {
+          if (status === 'empty') {
+            rec = 'Start with one sentence for your Annual North Star, then define at least 3 concrete pillars before tracking daily dots.';
+          } else if (burnoutRisk) {
+            rec = `Overcommitment flag: Work is at ${workPillar.progress}% while Rest sits at ${restPillar.progress}%. Protect one offline half-day this week before taking on more scope.`;
+          } else if (spread >= 75) {
+            rec = `${spread}-point spread between ${strongest.pillar.en} (${strongest.m.progress}%) and ${weakest.pillar.en} (${weakest.m.progress}%). Block one 45-minute slot this week solely to move "${weakest.pillar.en}" up one step.`;
+          } else if (ritualPct < 35) {
+            rec = `Weekly consistency is at ${ritualTotal}/28 (${ritualPct}%). Shrink your 4 non-negotiables to their 15-minute minimum viable version so they actually happen.`;
+          } else {
+            rec = `Steady quarter shape (${avg}% avg, ${ritualTotal}/28 checks). Highest-leverage next move: one focused 45-minute block on ${weakest.pillar.en} (${weakest.m.progress}%).`;
+          }
+        }
+
+        return { status, avg, weakest, strongest, spread, ritualTotal, ritualPct, rec };
+      }
+
+      function renderAudit() {
+        const a = computeAudit();
+        const pill = document.getElementById('auditStatusPill');
+        pill.className = 'audit-status-pill' + (a.status === 'alert' ? ' alert' : a.status === 'warn' ? ' warn' : '');
+        const statusMap = { balanced: 'statusBalanced', warn: 'statusDrifting', alert: 'statusBurnout', empty: 'statusEmpty' };
+        pill.textContent = t(statusMap[a.status]);
+
+        const badge = document.getElementById('auditProfileBadge');
+        if (state.profile) {
+          badge.textContent = [state.profile.name, state.profile.chronotype, state.profile.sector].filter(Boolean).join(' · ');
+        } else {
+          badge.textContent = `${state.quarter} ${state.year}`;
+        }
+
+        const grid = document.getElementById('auditGrid');
+        grid.replaceChildren();
+        const items = [
+          {
+            cls: '',
+            lbl: t('lblLeading'),
+            val: `${a.strongest.pillar[lang]} · ${a.strongest.m.progress}%`
+          },
+          {
+            cls: a.weakest.m.progress <= 25 ? 'alert' : 'warn',
+            lbl: t('lblNeglected'),
+            val: `${a.weakest.pillar[lang]} · ${a.weakest.m.progress}%`
+          },
+          {
+            cls: a.ritualPct < 35 ? 'warn' : '',
+            lbl: t('lblRhythm'),
+            val: `${a.ritualTotal} / 28 (${a.ritualPct}%)`
+          }
+        ];
+        items.forEach(it => {
+          const box = document.createElement('div');
+          box.className = 'audit-item' + (it.cls ? ' ' + it.cls : '');
+          const l = document.createElement('div');
+          l.className = 'audit-item-lbl';
+          l.textContent = it.lbl;
+          const v = document.createElement('div');
+          v.className = 'audit-item-val';
+          v.textContent = it.val;
+          box.append(l, v);
+          grid.appendChild(box);
+        });
+
+        const recEl = document.getElementById('auditRec');
+        recEl.textContent = a.rec;
       }
 
       function renderReflection() {
@@ -1573,12 +1848,13 @@
         document.getElementById('refDrained').value = state.refDrained || '';
 
         const btns = document.getElementById('clarityBtns');
-        btns.innerHTML = '';
+        btns.replaceChildren();
         for (let i = 1; i <= 5; i++) {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'clarity-btn' + (state.clarity === i ? ' active' : '');
-          b.textContent = i;
+          b.textContent = String(i);
+          b.setAttribute('aria-pressed', state.clarity === i ? 'true' : 'false');
           b.addEventListener('click', () => {
             state.clarity = i;
             saveState();
@@ -1588,29 +1864,42 @@
         }
 
         const logsWrap = document.getElementById('savedLogs');
-        logsWrap.innerHTML = '';
+        logsWrap.replaceChildren();
         (state.logs || []).forEach((entry, idx) => {
           const div = document.createElement('div');
           div.className = 'log-entry';
-          div.innerHTML = `
-            <div>
-              <div class="log-meta">${entry.date} · ${t('clarityWord')} ${entry.clarity}/5</div>
-              <div><strong>+</strong> ${escapeHtml(entry.gave || '—')}</div>
-              <div><strong>−</strong> ${escapeHtml(entry.drained || '—')}</div>
-            </div>
-            <button type="button" class="btn btn-ghost" style="padding:4px 8px;font-size:11px;">${t('deleteLog')}</button>
-          `;
-          div.querySelector('button').addEventListener('click', () => {
+
+          const body = document.createElement('div');
+          const meta = document.createElement('div');
+          meta.className = 'log-meta';
+          meta.textContent = `${entry.date} · ${t('clarityWord')} ${entry.clarity}/5`;
+
+          const plusRow = document.createElement('div');
+          const plusStrong = document.createElement('strong');
+          plusStrong.textContent = '+ ';
+          plusRow.append(plusStrong, document.createTextNode(entry.gave || '—'));
+
+          const minusRow = document.createElement('div');
+          const minusStrong = document.createElement('strong');
+          minusStrong.textContent = '− ';
+          minusRow.append(minusStrong, document.createTextNode(entry.drained || '—'));
+
+          body.append(meta, plusRow, minusRow);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-ghost';
+          delBtn.style.cssText = 'padding:4px 8px;font-size:11px;';
+          delBtn.textContent = t('deleteLog');
+          delBtn.addEventListener('click', () => {
             state.logs.splice(idx, 1);
             saveState();
             renderReflection();
           });
+
+          div.append(body, delBtn);
           logsWrap.appendChild(div);
         });
-      }
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
       }
 
       function renderAll() {
@@ -1619,6 +1908,7 @@
         renderMilestones();
         renderRituals();
         renderBalance();
+        renderAudit();
         renderReflection();
       }
 
@@ -1626,16 +1916,19 @@
       document.getElementById('yearSelect').addEventListener('change', e => {
         state.year = e.target.value;
         saveState();
+        renderAudit();
       });
       document.getElementById('quarterSelect').addEventListener('change', e => {
         state.quarter = e.target.value;
         saveState();
+        renderAudit();
       });
       document.getElementById('northStarTitle').addEventListener('input', e => {
         state.northStarTitle = e.target.value;
         state.isDemo = false;
         saveState();
         document.getElementById('demoBanner').classList.add('hidden');
+        renderAudit();
       });
       document.getElementById('northStarWhy').addEventListener('input', e => {
         state.northStarWhy = e.target.value;
@@ -1654,7 +1947,7 @@
 
       document.getElementById('saveSnapshotBtn').addEventListener('click', () => {
         if (!state.refGave.trim() && !state.refDrained.trim()) {
-          showToast(t('toastEmptyRef'));
+          showToast(t('toastEmptyRef'), false);
           return;
         }
         state.logs = state.logs || [];
@@ -1667,24 +1960,70 @@
         state.logs = state.logs.slice(0, 8);
         saveState();
         renderReflection();
-        showToast(t('toastSnapshot'));
+        showToast(t('toastSnapshot'), false);
       });
 
       function clearAndStart() {
+        undoSnapshot = cloneState(state);
         state = makeBlankState();
         saveState();
         renderAll();
-        showToast(t('toastCleared'));
+        showToast(t('toastCleared'), true);
         document.getElementById('northStarTitle').focus();
       }
       document.getElementById('clearMineBtn').addEventListener('click', clearAndStart);
       document.getElementById('bannerClearBtn').addEventListener('click', clearAndStart);
 
+      document.getElementById('resetWeekBtn').addEventListener('click', () => {
+        undoSnapshot = cloneState(state);
+        state.rituals.forEach(r => { r.days = [false, false, false, false, false, false, false]; });
+        saveState();
+        renderRituals();
+        renderAudit();
+        showToast(t('toastWeekReset'), true);
+      });
+
       document.getElementById('loadDemoBtn').addEventListener('click', () => {
+        undoSnapshot = cloneState(state);
         state = makeDemoState(lang);
         saveState();
         renderAll();
-        showToast(t('toastDemo'));
+        showToast(t('toastDemo'), true);
+      });
+
+      function buildMarkdownSummary() {
+        const a = computeAudit();
+        const lines = [
+          `# Odyssey 1-6-4 — ${state.quarter} ${state.year}`,
+          '',
+          `## 1. ${t('sec1Title')}`,
+          `**${state.northStarTitle || '—'}**`,
+          state.northStarWhy ? `> ${state.northStarWhy}` : '',
+          '',
+          `## 6. ${t('sec6Title')} (${a.avg}%)`,
+          ...state.milestones.map((m, i) => `- **${PILLARS[i][lang]}** (${m.progress}%): ${m.title || '—'}${m.note ? ` — _${m.note}_` : ''}`),
+          '',
+          `## 4. ${t('sec4Title')} (${a.ritualTotal}/28)`,
+          ...state.rituals.map((r, i) => `${i + 1}. ${r.text || '—'} (${r.days.filter(Boolean).length}/7)`),
+          '',
+          `## ${t('auditTitle')}`,
+          a.rec
+        ];
+        return lines.filter(x => x !== undefined).join('\n');
+      }
+
+      document.getElementById('copyMdBtn').addEventListener('click', async () => {
+        const md = buildMarkdownSummary();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(md);
+            showToast(t('toastCopiedMd'), false);
+          } else {
+            throw new Error('no_clipboard');
+          }
+        } catch (e) {
+          showToast(t('toastCopyFail'), false);
+        }
       });
 
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
@@ -1694,7 +2033,7 @@
         a.download = `odyssey-1-6-4-${state.year}-${state.quarter}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
-        showToast(t('toastExported'));
+        showToast(t('toastExported'), false);
       });
 
       const importFile = document.getElementById('importFile');
@@ -1702,19 +2041,24 @@
       importFile.addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
+        if (file.size > MAX_IMPORT_BYTES) {
+          showToast(t('toastInvalid'), false);
+          importFile.value = '';
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            if (!parsed || !Array.isArray(parsed.milestones) || parsed.milestones.length !== 6) {
-              throw new Error('Invalid format');
-            }
-            state = parsed;
+            const parsed = JSON.parse(String(reader.result || ''));
+            const clean = sanitizeState(parsed);
+            if (!clean) throw new Error('Invalid format');
+            undoSnapshot = cloneState(state);
+            state = clean;
             saveState();
             renderAll();
-            showToast(t('toastImported'));
+            showToast(t('toastImported'), true);
           } catch (err) {
-            showToast(t('toastInvalid'));
+            showToast(t('toastInvalid'), false);
           }
         };
         reader.readAsText(file);
@@ -1725,7 +2069,7 @@
 
       document.getElementById('langEn').addEventListener('click', () => {
         lang = 'en';
-        localStorage.setItem('u30_day25_lang', lang);
+        safeStorageSet(LANG_KEY, lang);
         if (state.isDemo) {
           state = makeDemoState('en');
           saveState();
@@ -1734,7 +2078,7 @@
       });
       document.getElementById('langFr').addEventListener('click', () => {
         lang = 'fr';
-        localStorage.setItem('u30_day25_lang', lang);
+        safeStorageSet(LANG_KEY, lang);
         if (state.isDemo) {
           state = makeDemoState('fr');
           saveState();
@@ -1752,248 +2096,61 @@
         URL.revokeObjectURL(a.href);
       });
 
-      function renderXP() {
-        const msXP = (state.milestones || []).reduce((acc, m) => acc + Math.round((m.progress || 0) * 5), 0);
-        const ritXP = (state.rituals || []).reduce((acc, r) => acc + ((r.days || []).filter(Boolean).length * 20), 0);
-        const xp = msXP + ritXP;
-        const lvl = Math.floor(xp / 500) + 1;
-        const pill = document.getElementById('xpLevelPill');
-        if (pill) pill.textContent = `Lvl ${lvl} · ${xp} XP`;
-        const badge = document.getElementById('mentorProfileBadge');
-        if (badge && state.profile) {
-          badge.textContent = [state.profile.name, state.profile.chronotype, state.profile.vibe].filter(Boolean).join(' · ');
-        }
-      }
-
-      const _origRenderAll = renderAll;
-      renderAll = function () {
-        _origRenderAll();
-        renderXP();
-        if (window.U30AI) window.U30AI.renderLives();
-      };
-
-      /* ================= U30AI (Free Lives + BYOK) ================= */
-      window.U30AI = (function () {
-        const APP_SLUG = 'day-25-odyssey';
-        const CFG_KEY = 'u30_ai_cfg_v1';
-        const KEY_STORAGE = 'u30_ai_key_v1';
-        const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
-        const PROVS = {
-          gemini:    { name: 'Gemini',    fmt: 'gemini',    model: 'gemini-2.5-flash',          link: 'https://aistudio.google.com/apikey',           url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent' },
-          anthropic: { name: 'Anthropic', fmt: 'anthropic', model: 'claude-sonnet-4-20250514',  link: 'https://console.anthropic.com/settings/keys',  url: 'https://api.anthropic.com/v1/messages' },
-          openai:    { name: 'OpenAI',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: 'https://api.openai.com/v1/chat/completions' },
-          grok:      { name: 'Grok',      fmt: 'openai',    model: 'grok-3-mini',               link: 'https://console.x.ai/',                        url: 'https://api.x.ai/v1/chat/completions' },
-          custom:    { name: 'Custom',    fmt: 'openai',    model: 'gpt-4o-mini',               link: 'https://platform.openai.com/api-keys',         url: '' }
-        };
-
-        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '' };
-        try { const saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); if (saved && PROVS[saved.prov]) cfg = saved; } catch (e) {}
-        let key = '';
-        try { key = localStorage.getItem(KEY_STORAGE) || ''; } catch (e) {}
-        let free = { left: 0, total: 0, offline: false };
-        let prevLeft = null;
-
-        function heartSvg(cls) {
-          return '<svg class="heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' + HEART.map(c => '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1"/>').join('') + '</svg>';
-        }
-
-        function renderLives() {
-          const el = document.getElementById('u30LivesBar');
-          if (!el) return;
-          if (!key && !free.total && !free.offline) { el.hidden = true; return; }
-          el.hidden = false;
-          el.replaceChildren();
-          const lbl = document.createElement('span'); lbl.className = 'lv-lbl'; lbl.textContent = t('livesLbl');
-          if (key) {
-            el.className = 'lives own';
-            const o = document.createElement('span'); o.className = 'lv-own'; o.textContent = '∞ ' + t('livesOwn');
-            el.append(lbl, o);
-            return;
-          }
-          const over = free.left <= 0 || free.offline;
-          el.className = 'lives' + (over ? ' over' : '');
-          if (free.total > 0) {
-            const hs = document.createElement('span'); hs.className = 'hearts';
-            let html = '';
-            for (let i = 0; i < free.total; i++) {
-              const full = i < free.left;
-              const popped = prevLeft !== null && prevLeft > free.left && i >= free.left && i < prevLeft;
-              html += heartSvg(full ? 'full' : 'lost' + (popped ? ' pop' : ''));
-            }
-            hs.innerHTML = html;
-            const cnt = document.createElement('span'); cnt.className = 'lv-count'; cnt.innerHTML = free.left + '<small>/' + free.total + '</small>';
-            el.append(lbl, hs, cnt);
-          } else {
-            el.append(lbl);
-          }
-          if (over) {
-            const m = document.createElement('span'); m.className = 'lv-msg'; m.innerHTML = '<b>' + escapeHtml(t('livesOver')) + '</b> ' + escapeHtml(t('livesOverMsg'));
-            const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-mint'; b.style.cssText = 'padding:4px 10px;font-size:11px;'; b.textContent = t('livesBtn');
-            b.addEventListener('click', openModal);
-            el.append(m, b);
-          }
-          prevLeft = free.left;
-        }
-
-        function loadFree() {
-          if (!window.fetch) return;
-          fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' })
-            .then(r => r.ok ? r.json().then(j => ({ ok: true, j })) : { ok: false, status: r.status })
-            .then(res => {
-              if (res.ok && res.j && typeof res.j.left === 'number') {
-                free = { left: res.j.left, total: res.j.total || res.j.left, offline: false };
-              } else if (res.status === 503) {
-                free = { left: 0, total: 5, offline: true };
-              }
-              renderLives();
-            }).catch(() => { free = { left: 0, total: 0, offline: true }; renderLives(); });
-        }
-
-        async function call(systemPrompt, userPrompt) {
-          if (!key && free.left > 0) {
-            const r = await fetch('/api/ai', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ app: APP_SLUG, prompt: userPrompt })
-            });
-            const j = await r.json().catch(() => null);
-            if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
-            if (!r.ok) {
-              if (r.status === 429 || r.status === 503) { free.left = 0; free.offline = (r.status === 503); renderLives(); }
-              throw new Error((j && j.error) || 'api_error');
-            }
-            return j.text;
-          }
-          if (!key) { openModal(); throw new Error('no_key'); }
-          const p = PROVS[cfg.prov] || PROVS.gemini;
-          const model = (cfg.model || p.model).trim();
-          let url = (cfg.prov === 'custom' ? cfg.endpoint : p.url).trim();
-          const headers = { 'content-type': 'application/json' };
-          let body, pick;
-          if (p.fmt === 'anthropic') {
-            headers['x-api-key'] = key;
-            headers['anthropic-version'] = '2023-06-01';
-            headers['anthropic-dangerous-direct-browser-access'] = 'true';
-            body = { model, max_tokens: 900, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] };
-            pick = j => (j.content || []).map(c => c.text || '').join('');
-          } else if (p.fmt === 'gemini') {
-            url = url.replace('{model}', encodeURIComponent(model));
-            headers['x-goog-api-key'] = key;
-            body = { systemInstruction: { parts: [{ text: systemPrompt }] }, contents: [{ role: 'user', parts: [{ text: userPrompt }] }] };
-            pick = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-          } else {
-            headers['authorization'] = 'Bearer ' + key;
-            body = { model, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
-            pick = j => (((j.choices || [])[0] || {}).message || {}).content || '';
-          }
-          const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
-          const j = await r.json().catch(() => null);
-          if (!r.ok || !j) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-          return pick(j);
-        }
-
-        function renderProvGrid() {
-          const grid = document.getElementById('byokProvGrid');
-          grid.replaceChildren();
-          Object.keys(PROVS).forEach(id => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'prov-btn' + (cfg.prov === id ? ' sel' : '');
-            b.textContent = PROVS[id].name;
-            b.addEventListener('click', () => {
-              cfg.prov = id;
-              cfg.model = PROVS[id].model;
-              document.getElementById('byokModelInput').value = cfg.model;
-              document.getElementById('byokKeyLink').href = PROVS[id].link;
-              document.getElementById('byokEndpointWrap').style.display = id === 'custom' ? 'block' : 'none';
-              renderProvGrid();
-            });
-            grid.appendChild(b);
-          });
-          document.getElementById('byokModelInput').value = cfg.model || PROVS[cfg.prov].model;
-          document.getElementById('byokEndpointInput').value = cfg.endpoint || '';
-          document.getElementById('byokKeyLink').href = PROVS[cfg.prov].link;
-          document.getElementById('byokEndpointWrap').style.display = cfg.prov === 'custom' ? 'block' : 'none';
-          document.getElementById('byokKeyInput').value = key;
-        }
-
-        function openModal() {
-          renderProvGrid();
-          document.getElementById('byokModal').classList.add('open');
-        }
-        function closeModal() {
-          document.getElementById('byokModal').classList.remove('open');
-        }
-
-        document.getElementById('openByokBtn').addEventListener('click', openModal);
-        document.getElementById('closeByokBtn').addEventListener('click', closeModal);
-        document.getElementById('byokSaveBtn').addEventListener('click', () => {
-          cfg.model = document.getElementById('byokModelInput').value.trim() || PROVS[cfg.prov].model;
-          cfg.endpoint = document.getElementById('byokEndpointInput').value.trim();
-          key = document.getElementById('byokKeyInput').value.trim();
-          try {
-            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-            if (key) localStorage.setItem(KEY_STORAGE, key);
-            else localStorage.removeItem(KEY_STORAGE);
-          } catch (e) {}
-          renderLives();
-          closeModal();
-          showToast(t('toastKeySaved'));
-        });
-        document.getElementById('byokClearBtn').addEventListener('click', () => {
-          key = '';
-          document.getElementById('byokKeyInput').value = '';
-          try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
-          renderLives();
-          showToast(t('toastKeyCleared'));
-        });
-
-        loadFree();
-        return { call, renderLives, openModal };
-      })();
-
-      /* ================= AI 1-6-4 FOCUS MENTOR ================= */
-      function runOfflineAudit() {
-        const ms = state.milestones || [];
-        const weakest = ms.reduce((min, m) => (m.progress < min.progress ? m : min), ms[0]);
-        const strongest = ms.reduce((max, m) => (m.progress > max.progress ? m : max), ms[0]);
-        const ritualTotal = (state.rituals || []).reduce((a, r) => a + (r.days || []).filter(Boolean).length, 0);
-        const wPillar = PILLARS.find(p => p.id === weakest.pillar);
-        const sPillar = PILLARS.find(p => p.id === strongest.pillar);
-        const out = document.getElementById('mentorOutput');
-        if (lang === 'fr') {
-          out.textContent = `Audit Hors-Ligne 1-6-4 (${state.quarter} ${state.year})\n\n• Étoile Polaire : ${state.northStarTitle || '(non définie)'}\n• Pilier moteur : ${sPillar ? sPillar.fr : ''} (${strongest.progress}%)\n• Pilier le plus négligé : ${wPillar ? wPillar.fr : ''} (${weakest.progress}%) → "${weakest.title || '—'}"\n• Régularité hebdo : ${ritualTotal} / 28 coches (${Math.round((ritualTotal/28)*100)}%)\n\nRecommandation : Bloquez un créneau de 45 min cette semaine uniquement pour faire passer "${wPillar ? wPillar.fr : ''}" au palier suivant.`;
-        } else {
-          out.textContent = `Offline 1-6-4 Diagnostic (${state.quarter} ${state.year})\n\n• North Star: ${state.northStarTitle || '(not set)'}\n• Strongest pillar: ${sPillar ? sPillar.en : ''} (${strongest.progress}%)\n• Most neglected pillar: ${wPillar ? wPillar.en : ''} (${weakest.progress}%) → "${weakest.title || '—'}"\n• Weekly rhythm: ${ritualTotal} / 28 checks (${Math.round((ritualTotal/28)*100)}%)\n\nRecommendation: Protect one 45-minute block this week solely to advance "${wPillar ? wPillar.en : ''}" to the next progress step.`;
-        }
-        out.classList.add('show');
-      }
-
-      document.getElementById('offlineAuditBtn').addEventListener('click', runOfflineAudit);
-      document.getElementById('askMentorBtn').addEventListener('click', async () => {
-        const out = document.getElementById('mentorOutput');
-        out.textContent = t('mentorLoading');
-        out.classList.add('show');
-        const msText = (state.milestones || []).map((m, i) => `${i+1}. [${m.pillar}] ${m.title || 'empty'} (${m.progress}%)`).join('\n');
-        const ritText = (state.rituals || []).map((r, i) => `${i+1}. ${r.title || 'empty'} (${(r.days||[]).filter(Boolean).length}/7 days)`).join('\n');
-        const prof = state.profile ? `Profile: ${state.profile.name || 'Anon'}, Chronotype: ${state.profile.chronotype || '-'}, Obstacle: ${state.profile.obstacle || '-'}, Vibe: ${state.profile.vibe || '-'}` : '';
-        const prompt = `Language: ${lang}\n${prof}\n1 North Star: ${state.northStarTitle} — Why: ${state.northStarWhy}\n6 Quarterly Milestones:\n${msText}\n4 Weekly Non-Negotiables:\n${ritText}\nReview this 1-6-4 plan, spot any overcommitment or imbalance, and give 1 sharper weekly focus.`;
-        try {
-          const text = await window.U30AI.call('You are a calm life-architecture mentor using the 1-6-4 method. Review the user 1 North Star, 6 milestones, and 4 weekly non-negotiables, spot overcommitment, and suggest 1 sharper weekly focus in the requested language (en or fr).', prompt);
-          out.textContent = text;
-        } catch (err) {
-          runOfflineAudit();
-        }
-      });
-
-      /* ================= ZEN 1-6-4 SETUP WIZARD ================= */
-      const wiz = { step: 0, name: '', vision: '', sector: 'Projects & Business', chronotype: 'Early Bird (5h–9h)', obstacle: 'Analysis Paralysis', vibe: 'Direct & Unfiltered' };
+      /* ================= GUIDED 1-6-4 SETUP WIZARD ================= */
+      const wiz = { step: 0, name: '', vision: '', sector: 'Projects & Craft', chronotype: 'Early Bird (5h–9h)', obstacle: 'Overcommitment' };
       const WIZ_STEPS = [
-        { id: 'identity', enTitle: '01. Identity & Biology', frTitle: '01. Identité & Biologie', enDesc: 'Your callsign & peak attention window.', frDesc: 'Votre nom & votre pic d’attention biologique.', field: 'chronotype', opts: ['Early Bird (5h–9h)', 'Deep Noon (10h–14h)', 'Late Peak (17h–21h)', 'Night Owl (22h–2h)'], hasName: true },
-        { id: 'vision', enTitle: '02. Vision & Sector', frTitle: '02. Vision & Secteur', enDesc: 'Where 80% of your energy goes this year.', frDesc: 'Où 80% de votre énergie ira cette année.', field: 'sector', opts: ['Projects & Business', 'Physical Performance', 'Wisdom & Learning', 'Art & Creation'], hasVision: true },
-        { id: 'obstacle', enTitle: '03. Friction Point', frTitle: '03. Point de Friction', enDesc: 'What usually derails your momentum?', frDesc: 'Quel est votre point de rupture habituel ?', field: 'obstacle', opts: ['Analysis Paralysis', 'Pure Procrastination', 'Mental Fatigue', 'Loss of Meaning'] },
-        { id: 'vibe', enTitle: '04. Mentor Tone', frTitle: '04. Ton du Mentor', enDesc: 'How should your 1-6-4 Focus Mentor speak?', frDesc: 'Comment le Mentor doit-il moduler son ton ?', field: 'vibe', opts: ['Analytical & Crisp', 'Direct & Unfiltered', 'Warm & Human', 'Socratic / Questioning'] },
-        { id: 'pact', enTitle: '05. The Pact', frTitle: '05. Le Pacte', enDesc: 'Ready to reduce noise and honor your time?', frDesc: 'Prêt à réduire le bruit et honorer votre temps ?', isPact: true }
+        {
+          id: 'identity',
+          enTitle: '01. Peak Window',
+          frTitle: '01. Fenêtre de Clarté',
+          enDesc: 'Your name & when your focus is sharpest.',
+          frDesc: 'Votre prénom & votre pic d’attention quotidien.',
+          field: 'chronotype',
+          opts: [
+            { val: 'Early Bird (5h–9h)', en: 'Early Bird (5h–9h)', fr: 'Matinal (5h–9h)' },
+            { val: 'Midday Deep (10h–14h)', en: 'Midday Deep (10h–14h)', fr: 'Zénith (10h–14h)' },
+            { val: 'Late Peak (17h–21h)', en: 'Late Peak (17h–21h)', fr: 'Fin de journée (17h–21h)' },
+            { val: 'Night Owl (22h–2h)', en: 'Night Owl (22h–2h)', fr: 'Nocturne (22h–2h)' }
+          ],
+          hasName: true
+        },
+        {
+          id: 'vision',
+          enTitle: '02. Annual North Star',
+          frTitle: '02. Étoile Polaire',
+          enDesc: 'Where 80% of your deliberate energy goes this year.',
+          frDesc: 'Où ira 80 % de votre énergie volontaire cette année.',
+          field: 'sector',
+          opts: [
+            { val: 'Projects & Craft', en: 'Projects & Craft', fr: 'Projets & Artisanat' },
+            { val: 'Health & Vitality', en: 'Health & Vitality', fr: 'Santé & Énergie' },
+            { val: 'Family & Presence', en: 'Family & Presence', fr: 'Famille & Présence' },
+            { val: 'Financial Calm', en: 'Financial Calm', fr: 'Sérénité Financière' }
+          ],
+          hasVision: true
+        },
+        {
+          id: 'obstacle',
+          enTitle: '03. Main Friction',
+          frTitle: '03. Friction Principale',
+          enDesc: 'What usually breaks your weekly rhythm?',
+          frDesc: 'Qu’est-ce qui casse habituellement votre rythme ?',
+          field: 'obstacle',
+          opts: [
+            { val: 'Overcommitment', en: 'Overcommitment', fr: 'Surcharge d’engagements' },
+            { val: 'Context Switching', en: 'Context Switching', fr: 'Dispersion constante' },
+            { val: 'Mental Fatigue', en: 'Mental Fatigue', fr: 'Fatigue mentale' },
+            { val: 'Perfectionism', en: 'Perfectionism', fr: 'Perfectionnisme' }
+          ]
+        },
+        {
+          id: 'pact',
+          enTitle: '04. The Quiet Pact',
+          frTitle: '04. Le Pacte',
+          enDesc: 'One page, six milestones, four small weekly promises.',
+          frDesc: 'Une page, six jalons, quatre petites promesses par semaine.',
+          isPact: true
+        }
       ];
 
       function renderWizard() {
@@ -2012,14 +2169,14 @@
         body.append(st, sd);
 
         if (s.hasName) {
-          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input';
-          inp.placeholder = lang === 'fr' ? 'Votre prénom ou pseudonyme…' : 'Your name or callsign…';
+          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input'; inp.maxLength = 60;
+          inp.placeholder = lang === 'fr' ? 'Votre prénom…' : 'Your name…';
           inp.value = wiz.name;
           inp.addEventListener('input', e => { wiz.name = e.target.value; });
           body.appendChild(inp);
         }
         if (s.hasVision) {
-          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input';
+          const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'wiz-input'; inp.maxLength = 160;
           inp.placeholder = lang === 'fr' ? 'Votre Étoile Polaire en une phrase…' : 'Your North Star in one crisp sentence…';
           inp.value = wiz.vision;
           inp.addEventListener('input', e => { wiz.vision = e.target.value; });
@@ -2029,37 +2186,66 @@
           const grid = document.createElement('div'); grid.className = 'wiz-opts';
           s.opts.forEach(opt => {
             const b = document.createElement('button'); b.type = 'button';
-            b.className = 'wiz-opt' + (wiz[s.field] === opt ? ' sel' : '');
-            b.textContent = opt;
-            b.addEventListener('click', () => { wiz[s.field] = opt; renderWizard(); });
+            b.className = 'wiz-opt' + (wiz[s.field] === opt.val ? ' sel' : '');
+            b.textContent = lang === 'fr' ? opt.fr : opt.en;
+            b.addEventListener('click', () => { wiz[s.field] = opt.val; renderWizard(); });
             grid.appendChild(b);
           });
           body.appendChild(grid);
         }
         if (s.isPact) {
           const pact = document.createElement('div'); pact.className = 'wiz-pact';
-          pact.textContent = lang === 'fr' ? '« Je m’engage à réduire le bruit et à honorer mon temps quotidiennement. »' : '“I commit to reducing noise and honoring my time daily.”';
+          pact.textContent = lang === 'fr'
+            ? '« Moins d’objectifs, tenus avec calme et constance. »'
+            : '“Fewer promises, kept with calm consistency.”';
           body.appendChild(pact);
         }
         document.getElementById('wizPrevBtn').style.visibility = wiz.step === 0 ? 'hidden' : 'visible';
         document.getElementById('wizNextBtn').textContent = wiz.step === WIZ_STEPS.length - 1 ? t('wizFinish') : t('wizNext');
       }
 
-      document.getElementById('openWizardBtn').addEventListener('click', () => { wiz.step = 0; renderWizard(); document.getElementById('wizardModal').classList.add('open'); });
-      document.getElementById('closeWizardBtn').addEventListener('click', () => document.getElementById('wizardModal').classList.remove('open'));
+      const wizModal = document.getElementById('wizardModal');
+      function closeWizard() { wizModal.classList.remove('open'); }
+      document.getElementById('openWizardBtn').addEventListener('click', () => {
+        wiz.step = 0;
+        renderWizard();
+        wizModal.classList.add('open');
+      });
+      document.getElementById('closeWizardBtn').addEventListener('click', closeWizard);
+      wizModal.addEventListener('click', e => { if (e.target === wizModal) closeWizard(); });
       document.getElementById('wizPrevBtn').addEventListener('click', () => { if (wiz.step > 0) { wiz.step--; renderWizard(); } });
       document.getElementById('wizNextBtn').addEventListener('click', () => {
         if (wiz.step < WIZ_STEPS.length - 1) { wiz.step++; renderWizard(); return; }
-        state.profile = { name: wiz.name.trim() || 'Explorer', chronotype: wiz.chronotype, obstacle: wiz.obstacle, vibe: wiz.vibe, sector: wiz.sector };
+        state.profile = { name: wiz.name.trim(), chronotype: wiz.chronotype, obstacle: wiz.obstacle, sector: wiz.sector };
         if (wiz.vision.trim()) {
           state.northStarTitle = wiz.vision.trim();
-          state.northStarWhy = `${wiz.sector} · ${wiz.chronotype} · ${wiz.vibe}`;
+          state.northStarWhy = `${wiz.sector} · ${wiz.chronotype} · Watch out for: ${wiz.obstacle}`;
           state.isDemo = false;
         }
         saveState();
         renderAll();
-        document.getElementById('wizardModal').classList.remove('open');
-        showToast(t('toastWizApplied'));
+        closeWizard();
+        showToast(t('toastWizApplied'), false);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && wizModal.classList.contains('open')) {
+          closeWizard();
+          return;
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          saveState();
+          showToast(t('toastSaved'), false);
+          return;
+        }
+        if (e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          const targets = ['sec1-title', 'sec6-title', 'sec4-title', 'secRef-title'];
+          const el = document.getElementById(targets[Number(e.key) - 1]);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
 
       renderAll();

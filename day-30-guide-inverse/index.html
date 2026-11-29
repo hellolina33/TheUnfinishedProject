@@ -9,27 +9,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FDFBF7;
-      --surface: #FFFFFF;
-      --surface-soft: #F6F1E7;
-      --ink: #17141F;
-      --ink-muted: #5C556B;
-      --border: #E5DDD0;
-      --lemon: #FFE36E;
-      --coral: #FF6B4A;
-      --coral-dark: #D94D2E;
-      --sage: #1E8E6E;
-      --sage-soft: #E5F6F0;
-      --topbar: #0E1638;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(23, 20, 31, 0.06);
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-soft: #F2ECE0;
+      --ink: #171614;
+      --ink-muted: #524D47;
+      --border: #DDD4C4;
+      --lemon: #F3E5AB;
+      --crimson: #C81E1E;
+      --crimson-dark: #9B1616;
+      --coral: #C81E1E;
+      --coral-dark: #9B1616;
+      --sage: #1E6B52;
+      --sage-soft: #E5F1EC;
+      --topbar: #171614;
+      --radius: 6px;
+      --shadow: 0 2px 0 rgba(23, 22, 20, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -37,7 +39,7 @@
     /* Challenge Top Bar */
     .challenge-bar {
       background: var(--topbar);
-      color: #F4F6FF;
+      color: #FAF6EE;
       font-size: 13px;
       padding: 10px 20px;
       display: flex;
@@ -45,7 +47,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 3px solid var(--crimson);
     }
     .challenge-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
     .challenge-bar a:hover { text-decoration: underline; }
@@ -56,81 +58,103 @@
     .bar-btn {
       background: rgba(255,255,255,0.1);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.24);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
     }
     .bar-btn:hover { background: rgba(255,255,255,0.2); }
-    .bar-btn.active { background: var(--lemon); color: var(--ink); border-color: var(--lemon); }
+    .bar-btn.active { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2.5px solid var(--crimson);
+      outline-offset: 2px;
+    }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px 64px; }
 
-    /* Hero */
+    /* Hero — Gallimard Book Cover meets Manifesto */
     .hero {
-      background: linear-gradient(135deg, #FFF7D6 0%, #FFE8B8 55%, #FFD7C9 100%);
+      position: relative;
+      background: var(--surface);
       border: 2px solid var(--ink);
-      border-radius: 22px;
-      padding: 28px;
+      outline: 1px solid var(--crimson);
+      outline-offset: -8px;
+      border-radius: 4px;
+      padding: 34px 32px;
       box-shadow: 6px 6px 0 var(--ink);
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 26px;
       align-items: center;
       margin-bottom: 24px;
     }
+    /* Tactile Crimson Bookmark Ribbon */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: 26px;
+      width: 24px;
+      height: 44px;
+      background: var(--crimson);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      pointer-events: none;
+    }
     @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
     }
     .eyebrow {
       display: inline-block;
-      background: var(--ink);
-      color: var(--lemon);
+      background: transparent;
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
       font: 700 11px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 6px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
     }
     .hero h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.08;
-      margin-bottom: 8px;
+      font-size: clamp(30px, 4.3vw, 48px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
     .hero-sub {
       font-size: 15.5px;
-      color: #342E42;
-      max-width: 58ch;
-      margin-bottom: 14px;
+      color: var(--ink-muted);
+      max-width: 65ch;
+      margin-bottom: 16px;
     }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
     }
     .hero-meta span {
-      background: rgba(255,255,255,0.75);
-      border: 1px solid rgba(23,20,31,0.18);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 2px;
     }
 
     /* 60s Pause Widget */
     .pause-box {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
       padding: 18px;
       text-align: center;
-      box-shadow: 4px 4px 0 rgba(23,20,31,0.12);
     }
     .pause-title {
       font-family: 'Fraunces', Georgia, serif;
@@ -142,16 +166,16 @@
       height: 108px;
       margin: 12px auto;
       border-radius: 50%;
-      border: 3px solid var(--ink);
-      background: var(--sage-soft);
+      border: 2.5px solid var(--ink);
+      background: var(--surface);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: transform 1.8s ease-in-out, background 0.6s;
     }
-    .pause-circle.inhale { transform: scale(1.12); background: #D7F5EA; }
-    .pause-circle.exhale { transform: scale(0.94); background: #FFF2C6; }
+    .pause-circle.inhale { transform: scale(1.1); background: var(--sage-soft); }
+    .pause-circle.exhale { transform: scale(0.94); background: #FBF1DF; }
     .pause-time { font: 800 22px/1 'JetBrains Mono', monospace; }
     .pause-cue { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
 
@@ -589,6 +613,69 @@
       z-index: 140;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Global Diagnostic Summary Banner */
+    .global-diag {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-left: 5px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .global-diag-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      align-items: center;
+    }
+    .global-diag-stats strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--crimson);
+    }
+    .chap-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .chap-detail p, .chap-quote, .surv-col li { max-width: 65ch; }
+    mark.hl {
+      background: #FDE68A;
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .dict-meta {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .btn-danger-arm { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px 12px 48px; }
+      .card { padding: 16px; }
+      .bar-btn, .nav-tab, .btn, .chap-btn, .trinity-btn, .sab-pill { min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -596,7 +683,7 @@
     <div class="bar-left">
       <a href="/">The Unfinished 30 · Day 30/30</a>
       <span class="bar-dot">•</span>
-      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="bar-actions">
       <button class="bar-btn active" id="langFr" type="button">FR</button>
@@ -647,6 +734,7 @@
 
     <!-- TAB 1: 8 MECHANISMS -->
     <section class="panel active" id="panel-chapters">
+      <div class="global-diag" id="globalDiagBar" aria-live="polite"></div>
       <div class="chapters-layout">
         <div class="chap-list" id="chapList"></div>
         <div class="card chap-detail" id="chapDetail"></div>
@@ -660,7 +748,8 @@
         <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:14px;" data-i18n="dictIntro">
           Pour parler la même langue (celle des gens au bout du rouleau), voici quelques définitions essentielles.
         </p>
-        <input type="search" id="dictSearch" class="dict-search" placeholder="Rechercher un mot (ASAP, KPI, Slack, Weekend...)" />
+        <input type="search" id="dictSearch" class="dict-search" placeholder="Rechercher un mot (ASAP, KPI, Slack, Weekend...)" aria-label="Rechercher dans le dictionnaire" />
+        <div class="dict-meta" id="dictMeta"></div>
         <div class="dict-grid" id="dictGrid"></div>
       </div>
     </section>
@@ -723,7 +812,14 @@
         <textarea id="notesArea" class="notes-area" placeholder="Écrivez ici vos observations, vos zombies à tuer cette semaine, ou vos limites..."></textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:10px;">
           <span style="font-size:12px;color:var(--ink-muted);" id="notesSavedStatus"></span>
-          <button class="btn btn-lemon btn-sm" id="exportNotesBtn" type="button" data-i18n="notesExport">Exporter (.txt)</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-lemon btn-sm" id="exportNotesBtn" type="button" data-i18n="notesExport">Exporter (.txt)</button>
+            <button class="btn btn-sm" id="exportWorkbookBtn" type="button" data-i18n="notesExportJson">Sauvegarde (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span data-i18n="notesImportJson">Importer (.json)</span>
+              <input type="file" id="importWorkbookInput" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
         </div>
       </div>
     </section>
@@ -800,7 +896,7 @@
       <div class="u30-steps">
         <strong data-i18n="byokStepsTitle">Configuration en 3 étapes (stockée dans votre navigateur) :</strong>
         <ol>
-          <li id="u30KeyLinkStep">Obtenez une clé : <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></li>
+          <li id="u30KeyLinkStep">Obtenez une clé : <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
           <li data-i18n="byokStep2">Collez votre clé ci-dessus et cliquez sur Enregistrer.</li>
           <li data-i18n="byokStep3">Votre clé reste dans localStorage et part uniquement vers le fournisseur choisi.</li>
         </ol>
@@ -812,7 +908,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -1219,12 +1315,24 @@
         { id: 'martyr', fr: '🕯️ Martyr de l’Open Space', en: '🕯️ Open-Space Martyr' }
       ];
 
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+      function safeGet(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function safeSet(k, v) {
+        try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(showToast._tm);
-        showToast._tm = setTimeout(() => t.classList.remove('show'), 2200);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 2400);
       }
 
       /* ===== 60s PAUSE TIMER ===== */
@@ -1244,14 +1352,19 @@
         const inhale = phase < 4;
         c.className = 'pause-circle ' + (inhale ? 'inhale' : 'exhale');
         cue.textContent = inhale ? (lang === 'fr' ? 'Inspire…' : 'Inhale…') : (lang === 'fr' ? 'Expire…' : 'Exhale…');
-        document.getElementById('pauseToggleBtn').textContent = lang === 'fr' ? 'Pause' : 'Pause';
+        document.getElementById('pauseToggleBtn').textContent = 'Pause';
       }
       document.getElementById('pauseToggleBtn').addEventListener('click', () => {
         if (pauseTimer) { clearInterval(pauseTimer); pauseTimer = null; renderPause(); return; }
         if (pauseLeft <= 0) pauseLeft = 60;
         pauseTimer = setInterval(() => {
           pauseLeft--;
-          if (pauseLeft <= 0) { pauseLeft = 0; clearInterval(pauseTimer); pauseTimer = null; }
+          if (pauseLeft <= 0) {
+            pauseLeft = 0;
+            clearInterval(pauseTimer);
+            pauseTimer = null;
+            showToast(lang === 'fr' ? 'Pause de 60s terminée. Bien joué.' : '60s pause complete. Well done.');
+          }
           renderPause();
         }, 1000);
         renderPause();
@@ -1260,20 +1373,117 @@
         clearInterval(pauseTimer); pauseTimer = null; pauseLeft = 60; renderPause();
       });
 
-      /* ===== CHAPTERS & DIAGNOSTIC QUIZZES ===== */
+      /* ===== CHAPTERS & GLOBAL DIAGNOSTIC SUMMARY ===== */
       const MISSION_STORE = 'u30_day30_missions_v1';
+      const QUIZ_STORE = 'u30_day30_quiz_v1';
       let missionsDone = {};
-      try { missionsDone = JSON.parse(localStorage.getItem(MISSION_STORE) || '{}'); } catch (e) {}
-      const quizAnswers = {};
+      let quizAnswers = {};
+      let diagResetArmed = false;
+      let diagResetTimer = null;
+
+      try {
+        const m = JSON.parse(safeGet(MISSION_STORE) || '{}');
+        if (m && typeof m === 'object') missionsDone = m;
+      } catch (e) {}
+      try {
+        const q = JSON.parse(safeGet(QUIZ_STORE) || '{}');
+        if (q && typeof q === 'object') quizAnswers = q;
+      } catch (e) {}
+
+      function computeGlobalDiag() {
+        let totalSignals = 0;
+        let completedMissions = 0;
+        let topChap = null;
+        let topScore = 0;
+        CHAPTERS.forEach(ch => {
+          if (missionsDone[ch.id]) completedMissions++;
+          const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
+          const score = ans.filter(Boolean).length;
+          totalSignals += score;
+          if (score > topScore) {
+            topScore = score;
+            topChap = ch;
+          }
+        });
+        return { totalSignals, maxSignals: CHAPTERS.length * 3, completedMissions, topChap, topScore };
+      }
+
+      function renderGlobalDiag() {
+        const bar = document.getElementById('globalDiagBar');
+        if (!bar) return;
+        const g = computeGlobalDiag();
+        const isFr = lang === 'fr';
+        let levelText = '';
+        if (g.totalSignals === 0) {
+          levelText = isFr ? 'Cochez les diagnostics par chapitre pour cartographier votre Team Intérieure.' : 'Check diagnostics across chapters to map your Inner Team.';
+        } else if (g.totalSignals <= 7) {
+          levelText = isFr ? 'Zone verte — signaux légers' : 'Green zone — mild signals';
+        } else if (g.totalSignals <= 15) {
+          levelText = isFr ? 'Zone orange — surcharge en cours' : 'Amber zone — overload building';
+        } else {
+          levelText = isFr ? 'Zone rouge — passez en Mode Sans Échec' : 'Red zone — switch to Safe Mode';
+        }
+        const topHtml = g.topChap
+          ? `<span>${isFr ? 'Dominant :' : 'Top active:'} <strong>${escapeHtml(g.topChap.num)} · ${escapeHtml(g.topChap[lang].title.split(':')[0].trim())} (${g.topScore}/3)</strong></span>`
+          : '';
+        bar.innerHTML = `
+          <div class="global-diag-stats">
+            <span>${isFr ? 'Bilan global :' : 'Global score:'} <strong>${g.totalSignals}/${g.maxSignals}</strong></span>
+            <span>${isFr ? 'Missions :' : 'Missions:'} <strong>${g.completedMissions}/${CHAPTERS.length}</strong></span>
+            ${topHtml}
+            <span style="color:var(--ink-muted);">${escapeHtml(levelText)}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${g.topChap && SABOTEURS.some(s => s.id === g.topChap.id)
+              ? `<button class="btn btn-sm" id="decodeTopBtn" type="button">${isFr ? 'Décoder ce profil →' : 'Decode top profile →'}</button>`
+              : ''}
+            ${(g.totalSignals > 0 || g.completedMissions > 0)
+              ? `<button class="btn btn-sm ${diagResetArmed ? 'btn-danger-arm' : ''}" id="resetDiagBtn" type="button">${diagResetArmed ? (isFr ? 'Confirmer reset ?' : 'Confirm reset?') : (isFr ? 'Réinitialiser' : 'Reset')}</button>`
+              : ''}
+          </div>
+        `;
+        const decodeBtn = document.getElementById('decodeTopBtn');
+        if (decodeBtn && g.topChap) {
+          decodeBtn.addEventListener('click', () => {
+            selectedSaboteur = g.topChap.id;
+            renderSaboteurPills();
+            activateTab('coach');
+          });
+        }
+        const resetBtn = document.getElementById('resetDiagBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (!diagResetArmed) {
+              diagResetArmed = true;
+              renderGlobalDiag();
+              clearTimeout(diagResetTimer);
+              diagResetTimer = setTimeout(() => { diagResetArmed = false; renderGlobalDiag(); }, 3000);
+              return;
+            }
+            diagResetArmed = false;
+            clearTimeout(diagResetTimer);
+            missionsDone = {};
+            quizAnswers = {};
+            safeSet(MISSION_STORE, '{}');
+            safeSet(QUIZ_STORE, '{}');
+            renderChapters();
+            showToast(lang === 'fr' ? 'Diagnostics et missions réinitialisés' : 'Diagnostics and missions reset');
+          });
+        }
+      }
 
       function renderChapters() {
+        renderGlobalDiag();
         const list = document.getElementById('chapList');
         list.innerHTML = CHAPTERS.map((ch, idx) => {
           const d = ch[lang];
           const done = missionsDone[ch.id] ? ' ✓' : '';
+          const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
+          const sc = ans.filter(Boolean).length;
+          const scTag = sc > 0 ? ` · ${sc}/3` : '';
           return `<button class="chap-btn ${idx === activeChap ? 'active' : ''}" data-idx="${idx}" type="button">` +
-            `<span class="chap-num">${ch.num}</span>` +
-            `<div><div class="chap-meta-title">${d.title}${done}</div><div class="chap-meta-sub">${d.sub}</div></div>` +
+            `<span class="chap-num">${escapeHtml(ch.num)}</span>` +
+            `<div><div class="chap-meta-title">${escapeHtml(d.title)}${done}</div><div class="chap-meta-sub">${escapeHtml(d.sub)}${escapeHtml(scTag)}</div></div>` +
             `</button>`;
         }).join('');
         list.querySelectorAll('.chap-btn').forEach(btn => {
@@ -1283,7 +1493,7 @@
         const ch = CHAPTERS[activeChap];
         const d = ch[lang];
         const detail = document.getElementById('chapDetail');
-        const ans = quizAnswers[ch.id] || [false, false, false];
+        const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
         const yesCount = ans.filter(Boolean).length;
         const verdict = yesCount === 0
           ? (lang === 'fr' ? '0/3 — Ras pour ce mécanisme. Tu es peut-être un moine tibétain (ou dans le déni au chapitre 2).' : '0/3 — Clear on this one. You may be a Zen monk (or in denial in Chapter 2).')
@@ -1292,23 +1502,23 @@
           : (lang === 'fr' ? `${yesCount}/3 — Alerte rouge ! Ce membre de ta Team Intérieure a clairement la télécommande.` : `${yesCount}/3 — Red alert! This inner saboteur definitely has the remote control.`);
 
         detail.innerHTML = `
-          <div style="font:800 11px/1 'JetBrains Mono',monospace;color:var(--coral-dark);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">
-            ${lang === 'fr' ? 'Chapitre ' : 'Chapter '}${ch.num} · ${d.sub}
+          <div style="font:800 11px/1 'JetBrains Mono',monospace;color:var(--crimson);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">
+            ${lang === 'fr' ? 'Chapitre ' : 'Chapter '}${escapeHtml(ch.num)} · ${escapeHtml(d.sub)}
           </div>
-          <h2>${d.title}</h2>
-          <blockquote class="chap-quote">${d.quote}</blockquote>
+          <h2>${escapeHtml(d.title)}</h2>
+          <blockquote class="chap-quote">${escapeHtml(d.quote)}</blockquote>
           <div class="triad-grid">
             <div class="triad-box poison">
-              <div class="triad-lbl">${d.poisonTitle}</div>
-              <p>${d.poison}</p>
+              <div class="triad-lbl">${escapeHtml(d.poisonTitle)}</div>
+              <p>${escapeHtml(d.poison)}</p>
             </div>
             <div class="triad-box antidote">
-              <div class="triad-lbl">${d.antidoteTitle}</div>
-              <p>${d.antidote}</p>
+              <div class="triad-lbl">${escapeHtml(d.antidoteTitle)}</div>
+              <p>${escapeHtml(d.antidote)}</p>
             </div>
             <div class="triad-box mission">
-              <div class="triad-lbl">${d.missionTitle}</div>
-              <p>${d.mission}</p>
+              <div class="triad-lbl">${escapeHtml(d.missionTitle)}</div>
+              <p>${escapeHtml(d.mission)}</p>
               <label class="mission-check">
                 <input type="checkbox" id="missionChk" ${missionsDone[ch.id] ? 'checked' : ''} />
                 <span>${lang === 'fr' ? 'Mission accomplie' : 'Mission completed'}</span>
@@ -1316,37 +1526,68 @@
             </div>
           </div>
           <div class="quiz-box">
-            <h3>${d.quizTitle}</h3>
+            <h3>${escapeHtml(d.quizTitle)}</h3>
             <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:6px;">${lang === 'fr' ? 'Coche ce qui te parle vraiment :' : 'Check what genuinely applies to you:'}</p>
             ${d.questions.map((q, qi) => `
               <label class="quiz-q">
                 <input type="checkbox" class="q-chk" data-qi="${qi}" ${ans[qi] ? 'checked' : ''} />
-                <span>${q}</span>
+                <span>${escapeHtml(q)}</span>
               </label>
             `).join('')}
-            <div class="quiz-verdict"><strong>${lang === 'fr' ? 'Verdict :' : 'Verdict:'}</strong> ${verdict}</div>
+            <div class="quiz-verdict"><strong>${lang === 'fr' ? 'Verdict :' : 'Verdict:'}</strong> ${escapeHtml(verdict)}</div>
+          </div>
+          <div class="chap-nav-row">
+            <button class="btn btn-sm" id="prevChapBtn" type="button" ${activeChap === 0 ? 'disabled' : ''}>← ${lang === 'fr' ? 'Précédent' : 'Previous'}</button>
+            <span style="font-size:11.5px;color:var(--ink-muted);">${lang === 'fr' ? 'Raccourci : ← / →' : 'Shortcut: ← / →'}</span>
+            <button class="btn btn-sm" id="nextChapBtn" type="button" ${activeChap === CHAPTERS.length - 1 ? 'disabled' : ''}>${lang === 'fr' ? 'Suivant' : 'Next'} →</button>
           </div>
         `;
         document.getElementById('missionChk').addEventListener('change', (e) => {
           missionsDone[ch.id] = e.target.checked;
-          try { localStorage.setItem(MISSION_STORE, JSON.stringify(missionsDone)); } catch (err) {}
+          safeSet(MISSION_STORE, JSON.stringify(missionsDone));
           renderChapters();
         });
         detail.querySelectorAll('.q-chk').forEach(chk => {
           chk.addEventListener('change', () => {
-            if (!quizAnswers[ch.id]) quizAnswers[ch.id] = [false, false, false];
+            if (!Array.isArray(quizAnswers[ch.id])) quizAnswers[ch.id] = [false, false, false];
             quizAnswers[ch.id][Number(chk.dataset.qi)] = chk.checked;
+            safeSet(QUIZ_STORE, JSON.stringify(quizAnswers));
             renderChapters();
           });
         });
+        const prevBtn = document.getElementById('prevChapBtn');
+        const nextBtn = document.getElementById('nextChapBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => { if (activeChap > 0) { activeChap--; renderChapters(); } });
+        if (nextBtn) nextBtn.addEventListener('click', () => { if (activeChap < CHAPTERS.length - 1) { activeChap++; renderChapters(); } });
       }
 
-      /* ===== DICTIONARY ===== */
+      /* ===== DICTIONARY WITH SAFE HIGHLIGHT ===== */
+      function highlightSafe(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escapedQ = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!escapedQ) return safe;
+        return safe.replace(new RegExp('(' + escapedQ + ')', 'gi'), '<mark class="hl">$1</mark>');
+      }
+
       function renderDictionary() {
-        const q = (document.getElementById('dictSearch').value || '').toLowerCase().trim();
-        const items = DICTIONARY.filter(x => !q || x.term.toLowerCase().includes(q) || x[lang].toLowerCase().includes(q));
-        document.getElementById('dictGrid').innerHTML = items.map(x =>
-          `<div class="dict-item"><div class="dict-term">${x.term}</div><div class="dict-def">${x[lang]}</div></div>`
+        const input = document.getElementById('dictSearch');
+        const q = (input.value || '').trim();
+        const ql = q.toLowerCase();
+        const items = DICTIONARY.filter(x => !ql || x.term.toLowerCase().includes(ql) || x[lang].toLowerCase().includes(ql));
+        const meta = document.getElementById('dictMeta');
+        if (meta) {
+          meta.textContent = lang === 'fr'
+            ? `${items.length} / ${DICTIONARY.length} définitions`
+            : `${items.length} / ${DICTIONARY.length} entries`;
+        }
+        const grid = document.getElementById('dictGrid');
+        if (!items.length) {
+          grid.innerHTML = `<p style="color:var(--ink-muted);font-size:14px;padding:14px 0;">${lang === 'fr' ? 'Aucun mot trouvé. Essayez « ASAP », « KPI », « Slack » ou « Weekend ».' : 'No matching term. Try "ASAP", "KPI", "Slack", or "Weekend".'}</p>`;
+          return;
+        }
+        grid.innerHTML = items.map(x =>
+          `<div class="dict-item"><div class="dict-term">${highlightSafe(x.term, q)}</div><div class="dict-def">${highlightSafe(x[lang], q)}</div></div>`
         ).join('');
       }
       document.getElementById('dictSearch').addEventListener('input', renderDictionary);
@@ -1355,12 +1596,12 @@
       function renderSurvival() {
         const s = SURVIVAL[lang];
         document.getElementById('survGrid').innerHTML = `
-          <div class="surv-col dos"><h3>${s.dosTitle}</h3><ul>${s.dos.map(i => `<li>${i}</li>`).join('')}</ul></div>
-          <div class="surv-col donts"><h3>${s.dontsTitle}</h3><ul>${s.donts.map(i => `<li>${i}</li>`).join('')}</ul></div>
+          <div class="surv-col dos"><h3>${escapeHtml(s.dosTitle)}</h3><ul>${s.dos.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
+          <div class="surv-col donts"><h3>${escapeHtml(s.dontsTitle)}</h3><ul>${s.donts.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
         `;
       }
 
-      /* ===== ARSENAL: NO GENERATOR, TRINITY & QUOTE PNG ===== */
+      /* ===== ARSENAL: NO GENERATOR, TRINITY & GALLIMARD QUOTE PNG ===== */
       function renderNoPhrase() {
         const arr = NO_PHRASES[lang];
         document.getElementById('noPhraseBox').textContent = arr[noIdx % arr.length];
@@ -1368,25 +1609,25 @@
       document.getElementById('nextNoBtn').addEventListener('click', () => { noIdx++; renderNoPhrase(); });
       document.getElementById('copyNoBtn').addEventListener('click', () => {
         const txt = document.getElementById('noPhraseBox').textContent;
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
         showToast(lang === 'fr' ? 'Phrase copiée !' : 'Phrase copied!');
       });
 
       const TRINITY_STORE = 'u30_day30_trinity_v1';
       let trinity = { sleep: false, walk: false, eat: false };
-      try { trinity = Object.assign(trinity, JSON.parse(localStorage.getItem(TRINITY_STORE) || '{}')); } catch (e) {}
+      try { trinity = Object.assign(trinity, JSON.parse(safeGet(TRINITY_STORE) || '{}')); } catch (e) {}
       function renderTrinity() {
         const labels = lang === 'fr'
           ? [['sleep', '😴 Dormir (7h+)'], ['walk', '🚶 Marcher (20 min)'], ['eat', '🥗 Vrai repas']]
           : [['sleep', '😴 Sleep (7h+)'], ['walk', '🚶 Walk (20 min)'], ['eat', '🥗 Real meal']];
         const g = document.getElementById('trinityGrid');
         g.innerHTML = labels.map(([k, l]) =>
-          `<button class="trinity-btn ${trinity[k] ? 'done' : ''}" data-tk="${k}" type="button">${l} ${trinity[k] ? '✓' : ''}</button>`
+          `<button class="trinity-btn ${trinity[k] ? 'done' : ''}" data-tk="${k}" type="button">${escapeHtml(l)} ${trinity[k] ? '✓' : ''}</button>`
         ).join('');
         g.querySelectorAll('.trinity-btn').forEach(b => {
           b.addEventListener('click', () => {
             trinity[b.dataset.tk] = !trinity[b.dataset.tk];
-            try { localStorage.setItem(TRINITY_STORE, JSON.stringify(trinity)); } catch (e) {}
+            safeSet(TRINITY_STORE, JSON.stringify(trinity));
             renderTrinity();
           });
         });
@@ -1394,7 +1635,7 @@
 
       function populateQuoteSelect() {
         const sel = document.getElementById('quoteSelect');
-        sel.innerHTML = CHAPTERS.map((c, i) => `<option value="${i}">${c.num} · ${c[lang].quote.slice(0, 62)}…</option>`).join('');
+        sel.innerHTML = CHAPTERS.map((c, i) => `<option value="${i}">${escapeHtml(c.num)} · ${escapeHtml(c[lang].quote.slice(0, 62))}…</option>`).join('');
         drawQuoteCard();
       }
       function drawQuoteCard() {
@@ -1404,37 +1645,44 @@
         const ch = CHAPTERS[idx] || CHAPTERS[0];
         const quote = ch[lang].quote;
 
-        ctx.fillStyle = '#FFE36E';
+        // Gallimard Book Paper Canvas
+        ctx.fillStyle = '#FAF6EE';
         ctx.fillRect(0, 0, 960, 540);
-        ctx.fillStyle = '#FFFDF7';
-        ctx.strokeStyle = '#17141F';
-        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#171614';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(28, 28, 904, 484);
+        ctx.strokeStyle = '#C81E1E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(40, 40, 880, 460);
+
+        // Bookmark ribbon
+        ctx.fillStyle = '#C81E1E';
         ctx.beginPath();
-        ctx.roundRect(48, 48, 864, 444, 24);
+        ctx.moveTo(852, 28); ctx.lineTo(886, 28); ctx.lineTo(886, 86); ctx.lineTo(869, 72); ctx.lineTo(852, 86);
+        ctx.closePath();
         ctx.fill();
-        ctx.stroke();
 
-        ctx.fillStyle = '#FF6B4A';
-        ctx.font = 'bold 18px "JetBrains Mono", monospace';
-        ctx.fillText((lang === 'fr' ? 'FOUTEZ-VOUS LA PAIX · CHAPITRE ' : 'THE REVERSE BURNOUT GUIDE · CH. ') + ch.num, 88, 108);
+        ctx.fillStyle = '#C81E1E';
+        ctx.font = 'bold 17px "JetBrains Mono", monospace';
+        ctx.fillText((lang === 'fr' ? 'FOUTEZ-VOUS LA PAIX · CHAPITRE ' : 'THE REVERSE BURNOUT GUIDE · CH. ') + ch.num, 82, 108);
 
-        ctx.fillStyle = '#17141F';
+        ctx.fillStyle = '#171614';
         ctx.font = 'italic 600 32px "Fraunces", Georgia, serif';
         const words = quote.split(' ');
-        let line = '', y = 190;
+        let line = '', y = 192;
         for (let i = 0; i < words.length; i++) {
           const test = line + words[i] + ' ';
-          if (ctx.measureText(test).width > 770 && line) {
-            ctx.fillText(line, 88, y);
+          if (ctx.measureText(test).width > 780 && line) {
+            ctx.fillText(line.trim(), 82, y);
             line = words[i] + ' ';
             y += 46;
           } else { line = test; }
         }
-        ctx.fillText(line, 88, y);
+        ctx.fillText(line.trim(), 82, y);
 
-        ctx.fillStyle = '#5C556B';
-        ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Salah Khenissi · Day 30/30 · The Unfinished 30', 88, 448);
+        ctx.fillStyle = '#524D47';
+        ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Salah Khenissi · Day 30/30 · The Unfinished 30', 82, 456);
       }
       document.getElementById('quoteSelect').addEventListener('change', drawQuoteCard);
       document.getElementById('downloadQuoteBtn').addEventListener('click', () => {
@@ -1442,22 +1690,33 @@
         a.download = 'foutez-vous-la-paix-quote.png';
         a.href = document.getElementById('quoteCanvas').toDataURL('image/png');
         a.click();
+        showToast(lang === 'fr' ? 'Carte citation PNG téléchargée !' : 'Quote card PNG downloaded!');
       });
 
-      /* ===== NOTEBOOK ===== */
+      /* ===== NOTEBOOK + JSON WORKBOOK BACKUP/RESTORE ===== */
       const NOTES_STORE = 'u30_day30_notes_v1';
       const notesArea = document.getElementById('notesArea');
-      try { notesArea.value = localStorage.getItem(NOTES_STORE) || ''; } catch (e) {}
+      notesArea.value = safeGet(NOTES_STORE) || '';
+
+      function updateNotesStatus(justSaved) {
+        const txt = notesArea.value || '';
+        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        const countLabel = lang === 'fr' ? `${words} mot(s)` : `${words} word(s)`;
+        const savedLabel = justSaved ? (lang === 'fr' ? ' · Enregistré localement ✓' : ' · Saved locally ✓') : '';
+        document.getElementById('notesSavedStatus').textContent = countLabel + savedLabel;
+      }
+
       notesArea.addEventListener('input', () => {
-        try { localStorage.setItem(NOTES_STORE, notesArea.value); } catch (e) {}
-        document.getElementById('notesSavedStatus').textContent = lang === 'fr' ? 'Enregistré localement ✓' : 'Saved locally ✓';
+        safeSet(NOTES_STORE, notesArea.value);
+        updateNotesStatus(true);
       });
+
       function renderNotePrompts() {
         const prompts = lang === 'fr'
           ? ['Quel zombie dois-je tuer cette semaine ?', 'Mon acte invisible du jour :', 'Ma limite non-négociable :']
           : ['What zombie should I kill this week?', 'My invisible act today:', 'My non-negotiable boundary:'];
         const wrap = document.getElementById('notePrompts');
-        wrap.innerHTML = prompts.map(p => `<button class="btn btn-sm" type="button">+ ${p}</button>`).join('');
+        wrap.innerHTML = prompts.map(p => `<button class="btn btn-sm" type="button">+ ${escapeHtml(p)}</button>`).join('');
         wrap.querySelectorAll('button').forEach((b, i) => {
           b.addEventListener('click', () => {
             notesArea.value = (notesArea.value ? notesArea.value + '\n\n' : '') + prompts[i] + '\n- ';
@@ -1466,12 +1725,83 @@
           });
         });
       }
+
       document.getElementById('exportNotesBtn').addEventListener('click', () => {
         const blob = new Blob([notesArea.value || ''], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = 'carnet-rescape-day30.txt';
         a.click();
+        URL.revokeObjectURL(url);
+        showToast(lang === 'fr' ? 'Carnet exporté (.txt)' : 'Notebook exported (.txt)');
+      });
+
+      document.getElementById('exportWorkbookBtn').addEventListener('click', () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          notes: notesArea.value || '',
+          missionsDone,
+          quizAnswers,
+          trinity
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'foutez-vous-la-paix-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(lang === 'fr' ? 'Sauvegarde complète (.json) téléchargée' : 'Full workbook backup (.json) downloaded');
+      });
+
+      document.getElementById('importWorkbookInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (file.size > 262144 || (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json')) {
+          showToast(lang === 'fr' ? 'Fichier JSON invalide ou trop lourd (max 256 Ko)' : 'Invalid or oversized JSON file (max 256 KB)');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const p = JSON.parse(String(reader.result || ''));
+            if (!p || typeof p !== 'object') throw new Error('Invalid');
+            if (typeof p.notes === 'string') {
+              notesArea.value = p.notes.slice(0, 100000);
+              safeSet(NOTES_STORE, notesArea.value);
+            }
+            if (p.missionsDone && typeof p.missionsDone === 'object') {
+              const cleanM = {};
+              CHAPTERS.forEach(c => { if (p.missionsDone[c.id]) cleanM[c.id] = true; });
+              missionsDone = cleanM;
+              safeSet(MISSION_STORE, JSON.stringify(missionsDone));
+            }
+            if (p.quizAnswers && typeof p.quizAnswers === 'object') {
+              const cleanQ = {};
+              CHAPTERS.forEach(c => {
+                if (Array.isArray(p.quizAnswers[c.id])) {
+                  cleanQ[c.id] = [Boolean(p.quizAnswers[c.id][0]), Boolean(p.quizAnswers[c.id][1]), Boolean(p.quizAnswers[c.id][2])];
+                }
+              });
+              quizAnswers = cleanQ;
+              safeSet(QUIZ_STORE, JSON.stringify(quizAnswers));
+            }
+            if (p.trinity && typeof p.trinity === 'object') {
+              trinity = { sleep: Boolean(p.trinity.sleep), walk: Boolean(p.trinity.walk), eat: Boolean(p.trinity.eat) };
+              safeSet(TRINITY_STORE, JSON.stringify(trinity));
+            }
+            renderChapters();
+            renderTrinity();
+            updateNotesStatus(true);
+            showToast(lang === 'fr' ? 'Sauvegarde restaurée !' : 'Workbook restored!');
+          } catch (err) {
+            showToast(lang === 'fr' ? 'Fichier JSON invalide' : 'Invalid JSON backup');
+          }
+        };
+        reader.readAsText(file);
       });
 
       /* ===== U30AI MODULE (day-30-guide-inverse) ===== */
@@ -1488,8 +1818,8 @@
         let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
         let free = { left: 5, total: 5, offline: false };
 
-        function loadCfg() { try { const r = localStorage.getItem(KEY_STORE); if (r) cfg = Object.assign(cfg, JSON.parse(r)); } catch (e) {} }
-        function saveCfg() { try { localStorage.setItem(KEY_STORE, JSON.stringify(cfg)); } catch (e) {} }
+        function loadCfg() { try { const r = safeGet(KEY_STORE); if (r) cfg = Object.assign(cfg, JSON.parse(r)); } catch (e) {} }
+        function saveCfg() { safeSet(KEY_STORE, JSON.stringify(cfg)); }
         function heartSvg(cls) {
           return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
             '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
@@ -1523,8 +1853,8 @@
             const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
             if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
             if (!r.ok) return;
-            const j = await r.json();
-            if (typeof j.left === 'number') { free = { left: j.left, total: j.total || 5, offline: false }; renderLives(); }
+            const j = await r.json().catch(() => null);
+            if (j && typeof j.left === 'number') { free = { left: j.left, total: j.total || 5, offline: false }; renderLives(); }
           } catch (e) { free.offline = true; renderLives(); }
         }
         function openModal() { syncModal(); document.getElementById('u30ByokModal').classList.add('open'); }
@@ -1536,7 +1866,8 @@
           document.getElementById('u30Endpoint').value = cfg.endpoint || '';
           document.getElementById('u30EndpointWrap').style.display = cfg.prov === 'custom' ? 'flex' : 'none';
           document.getElementById('u30ApiKey').value = cfg.key || '';
-          document.getElementById('u30KeyLinkStep').innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') + `<a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>`;
+          document.getElementById('u30KeyLinkStep').innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') +
+            `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel)}</a>`;
         }
         async function ask(prompt, systemFallback) {
           if (cfg.key) {
@@ -1548,9 +1879,9 @@
                 headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
                 body: JSON.stringify({ systemInstruction: { parts: [{ text: systemFallback }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200, temperature: 0.7 } })
               });
-              const j = await r.json();
+              const j = await r.json().catch(() => null);
               if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+              return (((j && j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
             }
             if (p.fmt === 'anthropic') {
               const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -1558,19 +1889,20 @@
                 headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
                 body: JSON.stringify({ model, max_tokens: 1200, system: systemFallback, messages: [{ role: 'user', content: prompt }] })
               });
-              const j = await r.json();
+              const j = await r.json().catch(() => null);
               if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (j.content || []).map(c => c.text || '').join('');
+              return ((j && j.content) || []).map(c => c.text || '').join('');
             }
             const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
+            if (!url || !/^https:\/\//i.test(url)) throw new Error('Invalid HTTPS endpoint URL');
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
               body: JSON.stringify({ model, messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }] })
             });
-            const j = await r.json();
+            const j = await r.json().catch(() => null);
             if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-            return (((j.choices || [])[0] || {}).message || {}).content || '';
+            return (((j && j.choices || [])[0] || {}).message || {}).content || '';
           }
           const r = await fetch('/api/ai', {
             method: 'POST',
@@ -1602,13 +1934,13 @@
             cfg.key = ''; saveCfg(); syncModal(); renderLives();
           });
         }
-        return { init, ask, renderLives };
+        return { init, ask, renderLives, syncModal, closeModal };
       })();
 
       function renderSaboteurPills() {
         const wrap = document.getElementById('saboteurPills');
         wrap.innerHTML = SABOTEURS.map(s =>
-          `<button class="sab-pill ${s.id === selectedSaboteur ? 'active' : ''}" data-sab="${s.id}" type="button">${s[lang]}</button>`
+          `<button class="sab-pill ${s.id === selectedSaboteur ? 'active' : ''}" data-sab="${escapeHtml(s.id)}" type="button">${escapeHtml(s[lang])}</button>`
         ).join('');
         wrap.querySelectorAll('.sab-pill').forEach(b => {
           b.addEventListener('click', () => { selectedSaboteur = b.dataset.sab; renderSaboteurPills(); });
@@ -1638,7 +1970,7 @@
         const btn = document.getElementById('runCoachAiBtn');
         const out = document.getElementById('coachOutput');
         const sab = SABOTEURS.find(s => s.id === selectedSaboteur) || SABOTEURS[0];
-        const ctx = document.getElementById('coachInput').value.trim() || sab[lang];
+        const ctx = document.getElementById('coachInput').value.trim().slice(0, 800) || sab[lang];
         btn.disabled = true;
         out.textContent = lang === 'fr' ? 'Décodage en cours...' : 'Decoding...';
         const prompt = `Language: ${lang === 'fr' ? 'French' : 'English'}\nDominant inner saboteur: ${sab[lang]}\nUser situation: ${ctx}`;
@@ -1652,20 +1984,49 @@
         }
       });
 
-      /* ===== TABS & I18N ===== */
-      document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-          tab.classList.add('active');
-          document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      /* ===== TABS, KEYBOARD NAV & I18N ===== */
+      let activeTab = 'chapters';
+      function activateTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          const isAct = t.dataset.tab === tabName;
+          t.classList.toggle('active', isAct);
+          t.setAttribute('aria-selected', isAct ? 'true' : 'false');
         });
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('panel-' + tabName);
+        if (panel) panel.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.setAttribute('role', 'tab');
+        tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        const inField = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === 'Escape') {
+          U30AI.closeModal();
+          return;
+        }
+        if (!inField && activeTab === 'chapters') {
+          if (e.key === 'ArrowLeft' && activeChap > 0) {
+            e.preventDefault();
+            activeChap--;
+            renderChapters();
+          } else if (e.key === 'ArrowRight' && activeChap < CHAPTERS.length - 1) {
+            e.preventDefault();
+            activeChap++;
+            renderChapters();
+          }
+        }
       });
 
       const I18N = {
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Jour 30/30 · Le Livre Interactif',
+          eyebrow: 'Jour 30/30 · Édition Interactive',
           bookTitle: 'Foutez-vous la Paix',
           bookSub: 'Le guide inversé du burn-out : comprendre les 8 mécanismes de l’auto-sabotage pour enfin les court-circuiter — sans en faire un nouveau projet à optimiser.',
           meta1: '8 Mécanismes & Diagnostics',
@@ -1697,6 +2058,8 @@
           notesTitle: 'Carnet de Notes du Rescapé',
           notesSub: 'Sauvegardé automatiquement dans votre navigateur (localStorage). Aucune donnée ne quitte votre appareil.',
           notesExport: 'Exporter (.txt)',
+          notesExportJson: 'Sauvegarde (.json)',
+          notesImportJson: 'Importer (.json)',
           coachTitle: 'Décodeur de Team Intérieure (Coach IA)',
           coachSub: 'Identifiez quel tyran intérieur a pris la télécommande aujourd’hui et obtenez un antidote concret sans bullshit.',
           coachInputLbl: 'Décrivez la situation qui vous épuise (ou laissez vide pour le profil sélectionné)',
@@ -1705,9 +2068,9 @@
           openByok: 'Connecter votre IA',
           coachPlaceholder: 'Sélectionnez un membre de votre Team Intérieure ci-dessus et cliquez sur « Décoder avec l’IA » ou « Antidote Local Instantané ».',
           unfTitle: 'Ce qui reste inachevé',
-          unf1: 'Cette version interactive condense les 8 mécanismes, le dictionnaire et l’arsenal du manuscrit sans remplacer la lecture complète du livre.',
-          unf2: 'Les diagnostics, missions et le carnet de notes sont stockés uniquement dans le localStorage de votre navigateur (pas de synchronisation cloud).',
-          unf3: 'Le Coach IA « Décodeur de Team Intérieure » n’est pas un outil médical ou thérapeutique — en cas d’épuisement sévère, consultez un professionnel de santé.',
+          unf1: 'Cette édition interactive condense les 8 mécanismes, le dictionnaire et l’arsenal du manuscrit sans remplacer la lecture intégrale du livre.',
+          unf2: 'Vos diagnostics, missions et notes vivent uniquement dans le localStorage de votre navigateur (sauvegarde JSON manuelle disponible).',
+          unf3: 'Le Décodeur IA est un compagnon de réflexion, pas un outil médical ou thérapeutique — en cas d’épuisement sévère, consultez un professionnel de santé.',
           byokModalTitle: 'Connecter votre IA',
           lblModel: 'Modèle',
           lblEndpoint: 'URL Endpoint',
@@ -1720,9 +2083,9 @@
         },
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: 'Day 30/30 · Interactive Book',
+          eyebrow: 'Day 30/30 · Interactive Edition',
           bookTitle: 'Give Yourself a Break',
-          bookSub: 'The Reverse Burnout Guide: understand the 8 inner self-sabotage mechanisms and short-circuit them—without turning recovery into another productivity sprint.',
+          bookSub: 'The Reverse Burnout Guide: spot the 8 inner self-sabotage mechanisms and short-circuit them—without turning recovery into another sprint.',
           meta1: '8 Mechanisms & Diagnostics',
           meta2: 'Dictionary & Survival Guide',
           meta3: 'Survivor Arsenal & AI Coach',
@@ -1746,12 +2109,14 @@
           trinityTitle: 'The Survivor Holy Trinity',
           trinitySub: 'Today’s Safe Mode: check off the 3 vital pillars.',
           quoteCardTitle: 'Shareable Quote Card (PNG)',
-          quoteCardSub: 'Generate a crisp book quote card for the one colleague who understands your 3 PM sigh.',
+          quoteCardSub: 'Generate a Gallimard-style quote card for the one colleague who understands your 3 PM sigh.',
           quoteSelectLbl: 'Choose a quote',
           quoteDownload: 'Download PNG',
           notesTitle: 'Survivor Notebook',
           notesSub: 'Auto-saved in your browser (localStorage). Nothing ever leaves your device.',
           notesExport: 'Export (.txt)',
+          notesExportJson: 'Backup (.json)',
+          notesImportJson: 'Restore (.json)',
           coachTitle: 'Inner Team Decoder (AI Coach)',
           coachSub: 'Spot which inner tyrant grabbed the remote today and get a concrete, zero-fluff antidote.',
           coachInputLbl: 'Describe what is draining you (or leave blank for the selected profile)',
@@ -1761,8 +2126,8 @@
           coachPlaceholder: 'Pick an Inner Team member above and click "Decode with AI" or "Instant Local Antidote".',
           unfTitle: 'What’s still unfinished',
           unf1: 'This interactive edition condenses the 8 mechanisms, dictionary, and arsenal rather than replacing the full manuscript.',
-          unf2: 'Diagnostics, missions, and your notebook are stored only in browser localStorage (no cloud sync).',
-          unf3: 'The Inner Team Decoder AI coach is not a medical or therapeutic tool—please seek professional care for severe burnout.',
+          unf2: 'Diagnostics, missions, and your notebook live only in browser localStorage (manual JSON backup/restore included).',
+          unf3: 'The Inner Team Decoder AI coach is a reflective companion, not medical or clinical care—please seek professional help for severe burnout.',
           byokModalTitle: 'Connect your AI',
           lblModel: 'Model',
           lblEndpoint: 'Endpoint URL',
@@ -1783,6 +2148,12 @@
           const k = el.getAttribute('data-i18n');
           if (I18N[lang][k]) el.textContent = I18N[lang][k];
         });
+        document.getElementById('dictSearch').placeholder = lang === 'fr'
+          ? 'Rechercher un mot (ASAP, KPI, Slack, Weekend...)'
+          : 'Search a term (ASAP, KPI, Slack, Weekend...)';
+        document.getElementById('notesArea').placeholder = lang === 'fr'
+          ? 'Écrivez ici vos observations, vos zombies à tuer cette semaine, ou vos limites...'
+          : 'Write down your observations, zombies to kill this week, or boundaries...';
         renderPause();
         renderChapters();
         renderDictionary();
@@ -1791,21 +2162,26 @@
         renderTrinity();
         populateQuoteSelect();
         renderNotePrompts();
+        updateNotesStatus(false);
         renderSaboteurPills();
         U30AI.renderLives();
+        U30AI.syncModal();
       }
 
       document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; applyLanguage(); });
       document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
         const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = 'day-30-guide-inverse-burnout.html';
         a.click();
+        URL.revokeObjectURL(url);
       });
 
       U30AI.init();
+      activateTab('chapters');
       applyLanguage();
     })();
   </script>

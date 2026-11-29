@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Day 22 · Vibe Visualizer — The Unfinished 30</title>
-  <meta name="description" content="Turn any audio recording into an animated social media audiogram video directly in your browser. Zero uploads, zero backend." />
+  <meta name="description" content="Turn any audio recording into an animated social media audiogram video directly in your browser. Zero uploads, zero APIs, zero backend." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0e16;
-      --surface: #181624;
-      --surface-2: #211e30;
-      --border: rgba(255, 248, 234, 0.11);
-      --border-strong: rgba(255, 248, 234, 0.22);
-      --text: #f7f3eb;
-      --muted: #a69fb8;
-      --accent: #ff8ec7;
-      --accent-2: #ffd84d;
-      --mint: #3fd0a0;
-      --danger: #ff5c74;
-      --radius: 16px;
+      --bg: #121417;
+      --surface: #181B20;
+      --surface-2: #1E2228;
+      --bezel: #0B0D10;
+      --border: rgba(232, 236, 242, 0.14);
+      --border-strong: rgba(232, 236, 242, 0.28);
+      --text: #F2F4F7;
+      --muted: #9AA3B2;
+      --accent: #C8FF00;
+      --accent-2: #C8FF00;
+      --mint: #C8FF00;
+      --danger: #FF4D4D;
+      --radius: 4px;
       --topbar-bg: #0E1638;
     }
 
@@ -29,10 +30,11 @@
 
     body {
       font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(900px 500px at 12% -10%, rgba(255, 142, 199, 0.14), transparent 60%),
-        radial-gradient(700px 450px at 90% 10%, rgba(255, 216, 77, 0.09), transparent 60%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
@@ -42,12 +44,12 @@
     /* Slim #0E1638 Challenge Top Bar */
     .challenge-bar {
       background: var(--topbar-bg);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 9px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 13px;
       position: sticky;
@@ -57,18 +59,18 @@
     .challenge-bar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .challenge-bar a {
-      color: #f7f3eb;
+      color: #F2F4F7;
       text-decoration: none;
       font-weight: 600;
       transition: opacity 0.15s;
     }
     .challenge-bar a:hover { opacity: 0.78; }
-    .challenge-bar .sep { color: rgba(255, 255, 255, 0.3); }
-    .challenge-bar .author { color: #b7c2e6; font-weight: 500; }
+    .challenge-bar .sep { color: rgba(255, 255, 255, 0.35); }
+    .challenge-bar .author { color: #c7d1f2; font-weight: 500; }
     .challenge-bar-right {
       display: flex;
       align-items: center;
@@ -76,14 +78,17 @@
       flex-wrap: wrap;
     }
     .bar-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: #f7f3eb;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F2F4F7;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      padding: 6px 12px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 600;
-      font-family: inherit;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -91,73 +96,70 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .bar-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent);
     }
-    .bar-btn:focus-visible, .btn:focus-visible, .seg-btn:focus-visible, .theme-chip:focus-visible, .pack-btn:focus-visible {
-      outline: 2px solid var(--accent-2);
+    .bar-btn:focus-visible,
+    .btn:focus-visible,
+    .seg-btn:focus-visible,
+    .theme-chip:focus-visible,
+    .pack-btn:focus-visible,
+    .preset-hook-btn:focus-visible {
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
-    }
-    .ai-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #6b7280;
-      display: inline-block;
-    }
-    .ai-dot.on {
-      background: var(--mint);
-      box-shadow: 0 0 8px var(--mint);
     }
 
     /* Main Container */
     .container {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 20px 16px 56px;
     }
 
     .hero {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       margin-bottom: 6px;
     }
     .hero-eyebrow .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 10px var(--mint);
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(200, 255, 0, 0.65);
     }
     h1 {
-      font-size: clamp(30px, 4.2vw, 46px);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
       font-weight: 700;
+      text-transform: uppercase;
     }
     h1 em {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent-2);
+      font-family: 'JetBrains Mono', monospace;
+      font-style: normal;
+      font-weight: 700;
+      color: var(--accent);
     }
     .hero-sub {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
       max-width: 60ch;
       margin-top: 8px;
     }
@@ -165,21 +167,25 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(63, 208, 160, 0.1);
-      border: 1px solid rgba(63, 208, 160, 0.28);
-      color: #a9f0d8;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       white-space: nowrap;
     }
+    .privacy-pill span:first-child { color: var(--accent); }
 
-    /* Studio Grid */
+    /* Broadcast Rack Grid */
     .studio-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: 16px;
       align-items: start;
     }
     @media (max-width: 940px) {
@@ -190,17 +196,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      padding: 16px;
+      position: relative;
     }
 
-    /* Stage */
+    /* Sony PVM Monitor Bezel Stage */
     .stage-card {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
       top: 58px;
+      background: var(--bezel);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     @media (max-width: 940px) {
       .stage-card { position: static; }
@@ -211,72 +220,109 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
     .stage-meta {
       display: flex;
       align-items: center;
       gap: 10px;
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--muted);
+      letter-spacing: 0.04em;
     }
     .rec-badge {
       display: none;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 92, 116, 0.16);
-      border: 1px solid rgba(255, 92, 116, 0.45);
-      color: #ffb3bf;
+      background: rgba(255, 77, 77, 0.16);
+      border: 1px solid var(--danger);
+      color: #FFD1D1;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 2px;
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.06em;
     }
     .rec-badge.active { display: inline-flex; }
+    .rec-badge.countdown {
+      background: rgba(200, 255, 0, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     .rec-dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
+      border-radius: 1px;
       background: var(--danger);
-      animation: pulse 1s infinite;
+      box-shadow: 0 0 8px var(--danger);
+      animation: pulse 0.9s steps(2, end) infinite;
+    }
+    .rec-badge.countdown .rec-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
     .canvas-shell {
-      background: #09080f;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      position: relative;
+      background: #060709;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 360px;
-      max-height: 600px;
+      min-height: 300px;
+      max-height: 580px;
       overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
+    .canvas-shell.is-recording {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.45);
+    }
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 7, 9, 0.72);
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(58px, 10vw, 96px);
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .countdown-overlay.show { display: flex; }
     #vizCanvas {
       max-width: 100%;
-      max-height: 560px;
+      max-height: 540px;
       width: auto;
       height: auto;
-      border-radius: 10px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 2px;
       display: block;
     }
 
-    /* Transport */
+    /* Broadcast Deck Transport */
     .transport {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 2px;
+      padding: 12px;
     }
     .transport-top {
       display: flex;
@@ -287,42 +333,50 @@
     .btn {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-2);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-family: inherit;
-      font-size: 13px;
+      border-radius: 3px;
+      padding: 10px 13px;
+      min-height: 44px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+      transition: transform 0.08s, background 0.12s, border-color 0.12s, color 0.12s;
     }
     .btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.34);
+      background: #272C35;
+      border-color: var(--text);
     }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 7px 10px; min-height: 36px; font-size: 11px; border-radius: 2px; }
     .btn-primary {
-      background: linear-gradient(135deg, #ff8ec7, #ffd84d);
-      color: #16111f;
-      border-color: transparent;
+      background: var(--accent);
+      color: #0D1009;
+      border-color: var(--accent);
+      font-weight: 700;
     }
     .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      background: linear-gradient(135deg, #ff8ec7, #ffd84d);
-      border-color: transparent;
+      background: #D8FF45;
+      border-color: #D8FF45;
+      color: #0D1009;
     }
     .btn-record {
-      background: rgba(255, 92, 116, 0.14);
-      border-color: rgba(255, 92, 116, 0.45);
-      color: #ffd0d7;
+      background: rgba(255, 77, 77, 0.14);
+      border-color: var(--danger);
+      color: #FFD1D1;
       margin-left: auto;
+    }
+    .btn-record:hover:not(:disabled) {
+      background: rgba(255, 77, 77, 0.25);
+      border-color: var(--danger);
     }
     .btn-record.recording {
       background: var(--danger);
@@ -330,10 +384,21 @@
       color: #fff;
     }
 
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 2px 5px;
+      border-radius: 2px;
+      background: var(--bezel);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
     .scrub-bar {
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
+      height: 22px;
     }
     .track-info {
       display: flex;
@@ -343,6 +408,7 @@
       font-size: 12px;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
     }
     .track-name {
       overflow: hidden;
@@ -351,43 +417,59 @@
       max-width: 65%;
       color: var(--text);
     }
-    .status-toast {
-      font-size: 12.5px;
-      color: var(--mint);
-      min-height: 18px;
+    .shortcut-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
     }
+    .status-toast {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 20px;
+      font-weight: 500;
+    }
+    .status-toast[data-tone="error"] { color: #FF8585; }
+    .status-toast[data-tone="warn"] { color: #FFD84D; }
 
-    /* Controls Column */
+    /* Control Rack Modules */
     .controls-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .section-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--muted);
       margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .dropzone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 12px;
-      padding: 16px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 2px;
+      padding: 14px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--bezel);
       transition: border-color 0.15s, background 0.15s;
       cursor: pointer;
     }
     .dropzone.dragover {
       border-color: var(--accent);
-      background: rgba(255, 142, 199, 0.08);
+      background: rgba(200, 255, 0, 0.06);
     }
     .dropzone p {
       font-size: 13px;
@@ -405,7 +487,7 @@
     .seg-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
     .seg-grid.four { grid-template-columns: repeat(4, 1fr); }
     @media (max-width: 460px) {
@@ -413,10 +495,11 @@
     }
     .seg-btn {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bezel);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 6px;
+      border-radius: 2px;
+      padding: 9px 6px;
+      min-height: 46px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -424,33 +507,35 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      transition: all 0.15s;
+      transition: all 0.12s;
     }
     .seg-btn span.sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
-      opacity: 0.7;
+      opacity: 0.78;
     }
     .seg-btn.active {
-      background: rgba(255, 142, 199, 0.14);
+      background: rgba(200, 255, 0, 0.12);
       border-color: var(--accent);
-      color: var(--text);
+      color: var(--accent);
     }
 
     /* Creator Packs */
     .pack-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .pack-btn {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bezel);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 10px;
+      border-radius: 2px;
+      padding: 10px 11px;
+      min-height: 44px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
@@ -459,31 +544,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.12s, background 0.12s;
     }
     .pack-btn:hover { border-color: var(--border-strong); }
     .pack-btn.active {
-      border-color: var(--accent-2);
-      background: rgba(255, 216, 77, 0.1);
+      border-color: var(--accent);
+      background: rgba(200, 255, 0, 0.1);
     }
     .pack-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
-      color: var(--muted);
+      color: var(--accent);
       text-transform: uppercase;
     }
 
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .theme-chip {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bezel);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 10px;
+      border-radius: 2px;
+      padding: 10px 11px;
+      min-height: 44px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
@@ -491,17 +577,17 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.12s, background 0.12s;
     }
     .theme-chip.active {
-      border-color: var(--accent-2);
-      background: rgba(255, 216, 77, 0.1);
+      border-color: var(--accent);
+      background: rgba(200, 255, 0, 0.1);
     }
     .swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
@@ -509,17 +595,20 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
     .field:last-child { margin-bottom: 0; }
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
     .field label {
-      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
       font-weight: 500;
       display: flex;
@@ -529,10 +618,11 @@
     .field textarea,
     .field select {
       width: 100%;
-      background: var(--surface-2);
+      background: var(--bezel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 11px;
+      border-radius: 2px;
+      padding: 9px 11px;
+      min-height: 40px;
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
@@ -546,239 +636,108 @@
     }
     .field input[type="range"] {
       width: 100%;
-      accent-color: var(--accent-2);
+      accent-color: var(--accent);
     }
 
-    /* AI Social Hook & Caption Generator + Free Lives */
-    .ai-card {
-      border-color: rgba(255, 142, 199, 0.25);
-      background: linear-gradient(180deg, rgba(255, 142, 199, 0.05), var(--surface) 45%);
+    /* 1-Click Caption & Hook Presets (Broadcast Chyron Bank) */
+    .presets-card {
+      border-color: var(--border-strong);
+      border-top: 2px solid var(--accent);
     }
-    .lives-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(14, 22, 56, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin-bottom: 12px;
-      font-size: 12px;
-    }
-    .lives-bar.own {
-      border-color: rgba(63, 208, 160, 0.35);
-      background: rgba(63, 208, 160, 0.09);
-    }
-    .lives-bar.over {
-      border-color: rgba(255, 92, 116, 0.42);
-      background: rgba(255, 92, 116, 0.1);
-    }
-    .lives-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lv-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .hearts {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .heart {
-      width: 14px;
-      height: 12px;
-      display: block;
-    }
-    .heart.full rect { fill: #ff5c74; }
-    .heart.lost rect { fill: rgba(255, 255, 255, 0.16); }
-    .heart.pop { animation: heartPop 0.35s ease; }
-    @keyframes heartPop {
-      0% { transform: scale(1.4); }
-      100% { transform: scale(1); }
-    }
-    .lv-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .lv-own {
-      color: var(--mint);
-      font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-    }
-    .lv-msg {
-      width: 100%;
-      font-size: 12px;
-      color: #ffd0d7;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ai-results {
-      margin-top: 12px;
+    .preset-hook-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .ai-box {
-      background: var(--surface-2);
+    .preset-hook-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bezel);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 10px 12px;
-    }
-    .ai-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--accent-2);
-      text-transform: uppercase;
-    }
-    .hook-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .hook-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ai-caption-text {
-      font-size: 12.5px;
-      color: #e6e0f2;
-      white-space: pre-wrap;
-      line-height: 1.45;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 16, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .modal-head h2 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .prov-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .prov-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
+      min-height: 44px;
+      color: var(--text);
       font-family: inherit;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.12s, background 0.12s;
     }
-    .prov-btn.on {
+    .preset-hook-btn:hover {
       border-color: var(--accent);
+      background: rgba(200, 255, 0, 0.06);
+    }
+    .preset-hook-title {
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text);
-      background: rgba(255, 142, 199, 0.15);
     }
-    .steps-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
+    .preset-hook-sub {
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 12px;
     }
-    .steps-box ol { padding-left: 18px; display: grid; gap: 4px; }
-    .steps-box a { color: var(--accent-2); }
+    .preset-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* Unfinished Section */
     .unfinished {
-      margin-top: 28px;
-      background: rgba(255, 255, 255, 0.025);
+      margin-top: 24px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
+      border-left: 3px solid var(--danger);
+      border-radius: 2px;
+      padding: 18px 20px;
     }
     .unfinished h2 {
-      font-size: 15px;
+      font-size: 13px;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      color: var(--accent);
       margin-bottom: 10px;
     }
     .unfinished ul {
       padding-left: 18px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       display: grid;
       gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 16px 12px 44px; }
+      .card { padding: 14px; }
+      .field-row { grid-template-columns: 1fr; }
+      .pack-grid, .theme-grid { grid-template-columns: 1fr; }
+      .btn-record { margin-left: 0; width: 100%; }
+      .privacy-pill { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <header class="challenge-bar">
     <div class="challenge-bar-left">
-      <a href="https://the-unfinished-30.vercel.app/" target="_blank" rel="noopener">The Unfinished 30</a>
+      <a href="https://the-unfinished-30.vercel.app/" target="_blank" rel="noopener noreferrer">The Unfinished 30</a>
       <span class="sep">·</span>
       <span data-i18n="dayBadge">Day 22/30</span>
       <span class="sep">·</span>
-      <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener" data-i18n="bySalah">by Salah Khenissi</a>
+      <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="bySalah">by Salah Khenissi</a>
     </div>
     <div class="challenge-bar-right">
-      <button class="bar-btn" id="openAiModalBtn" type="button"><span class="ai-dot" id="aiDot"></span> <span data-i18n="aiBtn">Connect AI</span></button>
       <button class="bar-btn" id="langBtn" type="button">FR</button>
       <button class="bar-btn" id="downloadHtmlBtn" type="button">↓ <span data-i18n="downloadHtml">Download HTML</span></button>
     </div>
@@ -789,11 +748,11 @@
       <div>
         <div class="hero-eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">BROWSER AUDIOGRAM STUDIO</span></div>
         <h1>Vibe <em>Visualizer</em></h1>
-        <p class="hero-sub" data-i18n="subtitle">Drop a voice note, podcast clip, or synth loop — pick a Creator Pack, style captions, generate social hooks, and export a 30 FPS WebM audiogram in your browser.</p>
+        <p class="hero-sub" data-i18n="subtitle">Drop a voice note, podcast clip, or synth loop — pick a Creator Pack, swap in a 1-click hook, and export a 30 FPS WebM audiogram right in your browser.</p>
       </div>
       <div class="privacy-pill">
         <span>●</span>
-        <span data-i18n="privacy">100% local · Audio never leaves your device</span>
+        <span data-i18n="privacy">100% local · Zero uploads, zero APIs</span>
       </div>
     </section>
 
@@ -808,28 +767,35 @@
           </div>
           <div class="rec-badge" id="recBadge">
             <span class="rec-dot"></span>
-            <span data-i18n="recording">REC</span>
+            <span id="recBadgeLabel" data-i18n="recording">REC</span>
             <span id="recTimer">00:00</span>
           </div>
         </div>
 
-        <div class="canvas-shell">
+        <div class="canvas-shell" id="canvasShell">
+          <div class="countdown-overlay" id="countdownOverlay" aria-hidden="true">3</div>
           <canvas id="vizCanvas" width="1080" height="1080"></canvas>
         </div>
 
         <div class="transport">
           <div class="transport-top">
-            <button class="btn btn-primary" id="playBtn" type="button">▶ <span data-i18n="play">Play</span></button>
-            <button class="btn" id="restartBtn" type="button" title="Restart">↺ <span data-i18n="restart">Restart</span></button>
-            <button class="btn" id="snapBtn" type="button" title="Snapshot PNG">📷 <span data-i18n="snapPng">PNG</span></button>
-            <button class="btn btn-record" id="recordBtn" type="button">● <span data-i18n="recordExport">Record &amp; Export WebM</span></button>
+            <button class="btn btn-primary" id="playBtn" type="button"></button>
+            <button class="btn" id="restartBtn" type="button" title="Restart (R)">↺ <span data-i18n="restart">Restart</span></button>
+            <button class="btn" id="snapBtn" type="button" title="Snapshot PNG (S)">📷 <span data-i18n="snapPng">PNG</span></button>
+            <button class="btn btn-record" id="recordBtn" type="button"></button>
           </div>
           <input class="scrub-bar" id="scrubBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio" />
           <div class="track-info">
-            <span class="track-name" id="trackName" data-i18n="noAudioYet">Idle preview · Load audio or click Demo Beat</span>
+            <span class="track-name" id="trackName" data-i18n="noAudioYet">Idle preview · Load audio or hit Play for Demo Beat</span>
             <span id="timeReadout">00:00 / 00:00</span>
           </div>
-          <div class="status-toast" id="statusToast" role="status"></div>
+          <div class="shortcut-bar" aria-label="Keyboard shortcuts">
+            <span><kbd>Space</kbd> <span data-i18n="keyPlay">Play/Pause</span></span>
+            <span><kbd>R</kbd> <span data-i18n="keyRestart">Restart</span></span>
+            <span><kbd>S</kbd> <span data-i18n="keySnap">PNG</span></span>
+            <span><kbd>←</kbd><kbd>→</kbd> <span data-i18n="keySeek">±5s</span></span>
+          </div>
+          <div class="status-toast" id="statusToast" role="status" aria-live="polite" data-tone="ok"></div>
         </div>
       </section>
 
@@ -837,20 +803,26 @@
       <aside class="controls-stack">
         <!-- 1. Audio Source -->
         <div class="card">
-          <div class="section-title"><span data-i18n="secAudio">1. Audio Source</span></div>
+          <div class="section-title">
+            <span data-i18n="secAudio">1. Audio Source</span>
+            <span style="font-size:11px;opacity:0.8;" data-i18n="maxSizeNote">Max 40 MB</span>
+          </div>
           <div class="dropzone" id="dropzone">
-            <p data-i18n="dropHint"><strong>Drop an audio file</strong> (MP3, WAV, M4A, OGG) or try the built-in lo-fi beat.</p>
+            <p><strong data-i18n="dropStrong">Drop an audio file</strong> <span data-i18n="dropRest">(MP3, WAV, M4A, OGG) or try the built-in lo-fi beat.</span></p>
             <div class="audio-actions">
               <button class="btn" id="browseBtn" type="button" data-i18n="chooseFile">Choose Audio File</button>
               <button class="btn btn-primary" id="demoBeatBtn" type="button">✦ <span data-i18n="demoBeat">Use Demo Beat</span></button>
             </div>
-            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac" hidden />
           </div>
         </div>
 
         <!-- 2. Creator Packs & Theme -->
         <div class="card">
-          <div class="section-title"><span data-i18n="secPacks">2. Creator Packs &amp; Theme</span></div>
+          <div class="section-title">
+            <span data-i18n="secPacks">2. Creator Packs &amp; Theme</span>
+            <button class="btn btn-sm" id="resetPrefsBtn" type="button" data-i18n="resetBtn">Reset</button>
+          </div>
           <div class="pack-grid" id="packGroup">
             <button class="pack-btn active" data-pack="zen" type="button">
               <span>Zen Creator</span>
@@ -974,57 +946,15 @@ Build fast, learn in public, and keep shipping.</textarea>
           </div>
         </div>
 
-        <!-- 5. AI Social Hook & Caption Generator -->
-        <div class="card ai-card">
+        <!-- 5. 1-Click Caption & Hook Presets (Zero-API Local) -->
+        <div class="card presets-card">
           <div class="section-title">
-            <span data-i18n="secAi">5. AI Social Hook &amp; Caption Generator</span>
+            <span data-i18n="secHookPresets">5. 1-Click Caption &amp; Hook Presets</span>
+            <span id="presetPackTag" class="pack-badge">ZEN</span>
           </div>
-
-          <div class="lives-bar" id="livesBar"></div>
-
-          <div class="field">
-            <label for="aiTopicInput" data-i18n="aiTopicLbl">Rough transcript or clip idea</label>
-            <textarea id="aiTopicInput" rows="2" placeholder="e.g. I spent 30 days shipping unfinished prototypes instead of waiting for perfection..."></textarea>
-          </div>
-          <div class="field-row">
-            <div class="field" style="margin-bottom:0;">
-              <label for="aiPlatform" data-i18n="aiPlatformLbl">Platform</label>
-              <select id="aiPlatform">
-                <option value="TikTok / Reels">TikTok / Reels</option>
-                <option value="LinkedIn">LinkedIn</option>
-                <option value="YouTube Shorts">YouTube Shorts</option>
-                <option value="X / Twitter">X / Twitter</option>
-              </select>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="aiTone" data-i18n="aiToneLbl">Tone</label>
-              <select id="aiTone">
-                <option value="Punchy">Punchy</option>
-                <option value="Storytelling">Storytelling</option>
-                <option value="Contrarian">Contrarian</option>
-                <option value="Calm &amp; Reflective">Calm &amp; Reflective</option>
-              </select>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="aiGenerateBtn" type="button">✦ <span data-i18n="aiGenBtn">Generate Hooks &amp; Caption</span></button>
-            <button class="btn" id="offlineHooksBtn" type="button" data-i18n="offlineHooksBtn">Instant Offline Hooks</button>
-          </div>
-
-          <div class="ai-results" id="aiResults" hidden>
-            <div class="ai-box">
-              <div class="ai-box-head">
-                <span data-i18n="hooksTitle">3 Scroll-Stopping Hooks</span>
-              </div>
-              <div class="hook-list" id="hookList"></div>
-            </div>
-            <div class="ai-box">
-              <div class="ai-box-head">
-                <span data-i18n="captionTitle">Social Post Caption &amp; Hashtags</span>
-                <button class="btn btn-sm" id="copyCaptionBtn" type="button" data-i18n="copyBtn">Copy</button>
-              </div>
-              <div class="ai-caption-text" id="aiCaptionOut"></div>
-            </div>
+          <div class="preset-hook-list" id="presetHookList"></div>
+          <div class="preset-actions">
+            <button class="btn btn-sm" id="copySocialPostBtn" type="button">📋 <span data-i18n="copySocialBtn">Copy Ready-to-Post Caption</span></button>
           </div>
         </div>
       </aside>
@@ -1033,69 +963,66 @@ Build fast, learn in public, and keep shipping.</textarea>
     <section class="unfinished">
       <h2 data-i18n="unfinishedTitle">What's still unfinished</h2>
       <ul>
-        <li data-i18n="unfin1">Exports as WebM (VP9/VP8 + Opus). Native MP4/H.264 export would require bundling FFmpeg.wasm (~25 MB), which we skipped to keep this a zero-build single HTML file.</li>
-        <li data-i18n="unfin2">Recording happens in real time using MediaRecorder — so exporting a 15-second clip takes 15 seconds while it plays.</li>
-        <li data-i18n="unfin3">No automatic speech-to-text Whisper transcription yet; multi-line captions cycle evenly across the audio duration.</li>
+        <li data-i18n="unfin1">Exports as WebM (VP9/VP8 + Opus). Native MP4/H.264 would require bundling FFmpeg.wasm (~25 MB), skipped to keep this a zero-build single HTML file.</li>
+        <li data-i18n="unfin2">Recording runs in real time via MediaRecorder — a 15-second clip takes 15 seconds while it plays.</li>
+        <li data-i18n="unfin3">No auto-transcription yet; multi-line captions cycle evenly across your clip's duration.</li>
       </ul>
     </section>
   </main>
 
-  <!-- Connect Your AI Modal -->
-  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h2>
-        <button class="btn btn-sm" id="closeAiModalBtn" type="button">✕</button>
-      </div>
-      <div class="prov-grid" id="provGrid"></div>
-      <div class="steps-box">
-        <ol id="modalSteps"></ol>
-      </div>
-      <div class="field">
-        <label for="aiKeyInput" data-i18n="apiKeyLbl">API Key (stored locally in your browser)</label>
-        <input id="aiKeyInput" type="password" placeholder="sk-... or AIza..." autocomplete="off" />
-      </div>
-      <div class="field-row">
-        <div class="field" style="margin-bottom:0;">
-          <label for="aiModelInput" data-i18n="modelLbl">Model</label>
-          <input id="aiModelInput" type="text" />
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="aiEndpointInput" data-i18n="endpointLbl">Endpoint</label>
-          <input id="aiEndpointInput" type="text" />
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn" id="clearKeyBtn" type="button" data-i18n="clearKeyBtn">Remove Key</button>
-        <button class="btn btn-primary" id="saveKeyBtn" type="button" data-i18n="saveKeyBtn">Save Key</button>
-      </div>
-    </div>
-  </div>
-
   <script>
+    /* ================= SAFE STORAGE ================= */
+    const PREFS_KEY = "u30_day22_vibe_prefs_v2";
+    const MAX_AUDIO_BYTES = 40 * 1024 * 1024;
+    const ALLOWED_EXT = /\.(mp3|wav|m4a|ogg|webm|flac|aac)$/i;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function safeReadStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+    function safeWriteStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+
     /* ================= I18N ================= */
     const I18N = {
       en: {
         dayBadge: "Day 22/30",
         bySalah: "by Salah Khenissi",
-        aiBtn: "Connect AI",
         downloadHtml: "Download HTML",
         eyebrow: "BROWSER AUDIOGRAM STUDIO",
-        subtitle: "Drop a voice note, podcast clip, or synth loop — pick a Creator Pack, style captions, generate social hooks, and export a 30 FPS WebM audiogram in your browser.",
-        privacy: "100% local · Audio never leaves your device",
+        subtitle: "Drop a voice note, podcast clip, or synth loop — pick a Creator Pack, swap in a 1-click hook, and export a 30 FPS WebM audiogram right in your browser.",
+        privacy: "100% local · Zero uploads, zero APIs",
         recording: "REC",
+        starting: "STARTING",
         play: "Play",
         pause: "Pause",
         restart: "Restart",
         snapPng: "PNG",
         recordExport: "Record & Export WebM",
         stopExport: "Stop & Download WebM",
-        noAudioYet: "Idle preview · Load audio or click Demo Beat",
+        cancelCountdown: "Cancel Countdown",
+        noAudioYet: "Idle preview · Load audio or hit Play for Demo Beat",
+        keyPlay: "Play/Pause",
+        keyRestart: "Restart",
+        keySnap: "PNG",
+        keySeek: "±5s",
         secAudio: "1. Audio Source",
-        dropHint: "<strong>Drop an audio file</strong> (MP3, WAV, M4A, OGG) or try the built-in lo-fi beat.",
+        maxSizeNote: "Max 40 MB",
+        dropStrong: "Drop an audio file",
+        dropRest: "(MP3, WAV, M4A, OGG) or try the built-in lo-fi beat.",
         chooseFile: "Choose Audio File",
         demoBeat: "Use Demo Beat",
         secPacks: "2. Creator Packs & Theme",
+        resetBtn: "Reset",
         secFormat: "3. Aspect Ratio & Waveform",
         ratioSquare: "Square",
         ratioVertical: "Reels / TikTok",
@@ -1115,66 +1042,58 @@ Build fast, learn in public, and keep shipping.</textarea>
         labelTitle: "Episode / Clip Title",
         labelSpeaker: "Speaker / Handle",
         labelCaption: "Caption / Timed Lines (1 per line, cycles with audio)",
-        secAi: "5. AI Social Hook & Caption Generator",
-        aiTopicLbl: "Rough transcript or clip idea",
-        aiPlatformLbl: "Platform",
-        aiToneLbl: "Tone",
-        aiGenBtn: "Generate Hooks & Caption",
-        offlineHooksBtn: "Instant Offline Hooks",
-        hooksTitle: "3 Scroll-Stopping Hooks",
-        captionTitle: "Social Post Caption & Hashtags",
-        copyBtn: "Copy",
-        copied: "Copied!",
-        applyHook: "Use as Title",
+        secHookPresets: "5. 1-Click Caption & Hook Presets",
+        copySocialBtn: "Copy Ready-to-Post Caption",
+        copied: "Social caption copied!",
+        copyFailed: "Clipboard blocked — copy directly from the box above.",
+        presetApplied: "Hook & timed captions applied!",
+        resetDone: "Studio settings reset to defaults.",
         unfinishedTitle: "What's still unfinished",
-        unfin1: "Exports as WebM (VP9/VP8 + Opus). Native MP4/H.264 export would require bundling FFmpeg.wasm (~25 MB), which we skipped to keep this a zero-build single HTML file.",
-        unfin2: "Recording happens in real time using MediaRecorder — so exporting a 15-second clip takes 15 seconds while it plays.",
-        unfin3: "No automatic speech-to-text Whisper transcription yet; multi-line captions cycle evenly across the audio duration.",
-        statusDemoReady: "Demo lo-fi beat ready and playing.",
-        statusLoaded: "Audio loaded! Adjust style or hit Record & Export WebM.",
-        statusRecording: "Recording live canvas + audio… Click Stop when done.",
-        statusSaved: "WebM audiogram downloaded!",
-        statusSnap: "PNG frame snapshot saved!",
-        statusNoRecorder: "MediaRecorder is not supported in this browser.",
-        statusLoadFirst: "Load an audio file or Demo Beat first.",
-        livesLbl: "Free Lives",
-        livesOwn: "Your own key, no limit",
-        livesOver: "Game over.",
-        livesOverMsg: "Plug in your own key to keep playing, no limit.",
-        livesBtn: "Use my own key",
-        modalTitle: "Connect your AI",
-        apiKeyLbl: "API Key (stored locally in your browser)",
-        modelLbl: "Model",
-        endpointLbl: "Endpoint",
-        clearKeyBtn: "Remove Key",
-        saveKeyBtn: "Save Key",
-        step1: "Pick a provider above and open its API key page:",
-        step2: "Create a secret key and paste it into the API Key field below.",
-        step3: "Click Save Key — it stays in your browser's localStorage and calls the provider directly.",
-        aiWorking: "Generating…",
-        aiNeedTopic: "Enter a rough transcript or clip idea first."
+        unfin1: "Exports as WebM (VP9/VP8 + Opus). Native MP4/H.264 would require bundling FFmpeg.wasm (~25 MB), skipped to keep this a zero-build single HTML file.",
+        unfin2: "Recording runs in real time via MediaRecorder — a 15-second clip takes 15 seconds while it plays.",
+        unfin3: "No auto-transcription yet; multi-line captions cycle evenly across your clip's duration.",
+        statusDemoReady: "Demo lo-fi beat loaded and playing.",
+        statusLoaded: "Audio loaded. Tweak your style or hit Record & Export WebM.",
+        statusCountdown: "Recording starts in 3…",
+        statusCountdownCanceled: "Recording countdown canceled.",
+        statusRecording: "Recording live canvas + audio… Hit Stop when done.",
+        statusSaved: "WebM audiogram downloaded.",
+        statusSnap: "PNG snapshot saved.",
+        statusNoRecorder: "MediaRecorder isn't supported in this browser.",
+        statusLoadFirst: "Loading Demo Beat so you can record right away…",
+        statusTooBig: "File is over 40 MB. Trim it first so the browser doesn't run out of RAM.",
+        statusBadType: "Unsupported file type. Drop an MP3, WAV, M4A, OGG, or FLAC audio file.",
+        statusDecodeErr: "Couldn't decode that audio file. Try a standard MP3 or WAV."
       },
       fr: {
         dayBadge: "Jour 22/30",
         bySalah: "par Salah Khenissi",
-        aiBtn: "Connecter IA",
         downloadHtml: "Télécharger HTML",
         eyebrow: "STUDIO AUDIOGRAMME NAVIGATEUR",
-        subtitle: "Déposez un mémo vocal, un extrait de podcast ou un beat — choisissez un Creator Pack, stylisez les sous-titres, générez des hooks et exportez en WebM 30 FPS.",
-        privacy: "100% local · L'audio ne quitte jamais votre appareil",
+        subtitle: "Déposez un mémo vocal, un extrait de podcast ou un beat — choisissez un Creator Pack, appliquez un hook en 1 clic et exportez en WebM 30 FPS dans le navigateur.",
+        privacy: "100% local · Zéro upload, zéro API",
         recording: "ENR",
+        starting: "DÉPART",
         play: "Lecture",
         pause: "Pause",
         restart: "Rejouer",
         snapPng: "PNG",
         recordExport: "Enregistrer & Exporter WebM",
         stopExport: "Arrêter & Télécharger WebM",
-        noAudioYet: "Aperçu en veille · Chargez un audio ou le Beat Démo",
+        cancelCountdown: "Annuler le décompte",
+        noAudioYet: "Aperçu en veille · Chargez un audio ou lancez le Beat Démo",
+        keyPlay: "Lecture/Pause",
+        keyRestart: "Rejouer",
+        keySnap: "PNG",
+        keySeek: "±5s",
         secAudio: "1. Source Audio",
-        dropHint: "<strong>Déposez un fichier audio</strong> (MP3, WAV, M4A, OGG) ou essayez le beat lo-fi intégré.",
+        maxSizeNote: "Max 40 Mo",
+        dropStrong: "Déposez un fichier audio",
+        dropRest: "(MP3, WAV, M4A, OGG) ou essayez le beat lo-fi intégré.",
         chooseFile: "Choisir un fichier",
         demoBeat: "Beat Démo",
         secPacks: "2. Creator Packs & Thème",
+        resetBtn: "Réinitialiser",
         secFormat: "3. Format & Onde sonore",
         ratioSquare: "Carré",
         ratioVertical: "Reels / TikTok",
@@ -1194,44 +1113,28 @@ Build fast, learn in public, and keep shipping.</textarea>
         labelTitle: "Titre de l'épisode / extrait",
         labelSpeaker: "Intervenant / @pseudo",
         labelCaption: "Légende / Lignes rythmées (1 par ligne)",
-        secAi: "5. Générateur IA de Hooks & Légendes",
-        aiTopicLbl: "Idée de clip ou transcription brute",
-        aiPlatformLbl: "Plateforme",
-        aiToneLbl: "Ton",
-        aiGenBtn: "Générer Hooks & Légende",
-        offlineHooksBtn: "Hooks Instantanés (Hors-ligne)",
-        hooksTitle: "3 Accroches Virales",
-        captionTitle: "Légende & Hashtags prêts à poster",
-        copyBtn: "Copier",
-        copied: "Copié !",
-        applyHook: "Mettre en titre",
+        secHookPresets: "5. Presets Hooks & Sous-titres (1 clic)",
+        copySocialBtn: "Copier le post prêt à publier",
+        copied: "Légende copiée !",
+        copyFailed: "Presse-papiers bloqué — copiez directement depuis le champ texte.",
+        presetApplied: "Hook et lignes de sous-titres appliqués !",
+        resetDone: "Réglages réinitialisés.",
         unfinishedTitle: "Ce qui reste inachevé",
         unfin1: "Export en WebM (VP9/VP8 + Opus). Un export natif MP4/H.264 nécessiterait FFmpeg.wasm (~25 Mo), omis pour garder un fichier HTML unique sans build.",
-        unfin2: "L'enregistrement se fait en temps réel via MediaRecorder — un extrait de 15 s prend donc 15 s à exporter.",
-        unfin3: "Pas encore de transcription automatique Whisper ; les lignes de sous-titres alternent régulièrement sur la durée de l'audio.",
+        unfin2: "L'enregistrement tourne en temps réel via MediaRecorder — un extrait de 15 s prend donc 15 s à exporter.",
+        unfin3: "Pas encore de transcription automatique ; les lignes de sous-titres alternent régulièrement sur la durée de l'audio.",
         statusDemoReady: "Beat lo-fi démo prêt et en lecture.",
-        statusLoaded: "Audio chargé ! Personnalisez ou cliquez sur Enregistrer WebM.",
+        statusLoaded: "Audio chargé. Ajustez le style ou lancez l'enregistrement WebM.",
+        statusCountdown: "Enregistrement dans 3…",
+        statusCountdownCanceled: "Décompte annulé.",
         statusRecording: "Enregistrement canvas + audio en cours… Cliquez sur Arrêter.",
-        statusSaved: "Audiogramme WebM téléchargé !",
-        statusSnap: "Capture PNG enregistrée !",
+        statusSaved: "Audiogramme WebM téléchargé.",
+        statusSnap: "Capture PNG enregistrée.",
         statusNoRecorder: "MediaRecorder n'est pas supporté par ce navigateur.",
-        statusLoadFirst: "Chargez d'abord un fichier audio ou le Beat Démo.",
-        livesLbl: "Vies gratuites",
-        livesOwn: "Votre propre clé, sans limite",
-        livesOver: "Game over.",
-        livesOverMsg: "Branchez votre propre clé pour continuer sans limite.",
-        livesBtn: "Utiliser ma clé",
-        modalTitle: "Connecter votre IA",
-        apiKeyLbl: "Clé API (stockée localement dans votre navigateur)",
-        modelLbl: "Modèle",
-        endpointLbl: "Endpoint",
-        clearKeyBtn: "Supprimer la clé",
-        saveKeyBtn: "Enregistrer",
-        step1: "Choisissez un fournisseur ci-dessus et ouvrez sa page de clé API :",
-        step2: "Créez une clé secrète et collez-la dans le champ Clé API ci-dessous.",
-        step3: "Cliquez sur Enregistrer — la clé reste dans votre localStorage et appelle directement l'API.",
-        aiWorking: "Génération…",
-        aiNeedTopic: "Entrez d'abord une idée de clip ou transcription."
+        statusLoadFirst: "Chargement du Beat Démo pour enregistrer immédiatement…",
+        statusTooBig: "Fichier supérieur à 40 Mo. Coupez-le d'abord pour éviter de saturer la RAM.",
+        statusBadType: "Format non pris en charge. Déposez un fichier MP3, WAV, M4A, OGG ou FLAC.",
+        statusDecodeErr: "Impossible de décoder ce fichier audio. Essayez un MP3 ou WAV standard."
       }
     };
 
@@ -1245,39 +1148,185 @@ Build fast, learn in public, and keep shipping.</textarea>
     const THEMES = {
       midnightGold: {
         bg1: "#141124", bg2: "#0a0912", orb1: "rgba(255, 142, 199, 0.22)", orb2: "rgba(255, 216, 77, 0.16)",
-        title: "#f7f3eb", speaker: "#ffd84d", caption: "#d5cde6",
+        title: "#f7f3eb", speaker: "#ffd84d", caption: "#dfd8f0",
         wave1: "#ff8ec7", wave2: "#ffd84d", badgeBg: "rgba(255, 216, 77, 0.14)", badgeText: "#ffd84d",
-        pillBg: "rgba(20, 17, 36, 0.78)"
+        pillBg: "rgba(20, 17, 36, 0.82)"
       },
       warmCream: {
         bg1: "#fcf6eb", bg2: "#efe2cc", orb1: "rgba(224, 109, 83, 0.16)", orb2: "rgba(45, 79, 138, 0.12)",
-        title: "#1d1814", speaker: "#c94c32", caption: "#4f4338",
+        title: "#1d1814", speaker: "#c94c32", caption: "#4a3e33",
         wave1: "#e06d53", wave2: "#2d4f8a", badgeBg: "rgba(201, 76, 50, 0.12)", badgeText: "#b13c24",
-        pillBg: "rgba(255, 255, 255, 0.85)"
+        pillBg: "rgba(255, 255, 255, 0.88)"
       },
       neoMint: {
         bg1: "#0c2220", bg2: "#061211", orb1: "rgba(63, 208, 160, 0.22)", orb2: "rgba(110, 231, 255, 0.14)",
-        title: "#f0fcf8", speaker: "#3fd0a0", caption: "#a6d8cc",
-        wave1: "#3fd0a0", wave2: "#6ee7ff", badgeBg: "rgba(63, 208, 160, 0.15)", badgeText: "#5ee8ba",
-        pillBg: "rgba(6, 18, 17, 0.8)"
+        title: "#f0fcf8", speaker: "#4ce0b0", caption: "#b5e6da",
+        wave1: "#3fd0a0", wave2: "#6ee7ff", badgeBg: "rgba(63, 208, 160, 0.15)", badgeText: "#6cf0c5",
+        pillBg: "rgba(6, 18, 17, 0.84)"
       },
       sunsetCoral: {
         bg1: "#2d1327", bg2: "#160a18", orb1: "rgba(255, 124, 107, 0.26)", orb2: "rgba(255, 195, 113, 0.16)",
-        title: "#fff5f2", speaker: "#ff9b7d", caption: "#e2b8c4",
+        title: "#fff5f2", speaker: "#ff9b7d", caption: "#ebd0d9",
         wave1: "#ff7c6b", wave2: "#ffc371", badgeBg: "rgba(255, 124, 107, 0.16)", badgeText: "#ffb199",
-        pillBg: "rgba(22, 10, 24, 0.8)"
+        pillBg: "rgba(22, 10, 24, 0.84)"
       }
     };
 
     const CREATOR_PACKS = {
-      zen: { theme: "neoMint", wave: "mirror", wavePos: "middle", subPreset: "minimalist" },
-      finance: { theme: "midnightGold", wave: "bars", wavePos: "bottom", subPreset: "tiktok" },
-      minimalist: { theme: "warmCream", wave: "points", wavePos: "middle", subPreset: "documentary" },
-      neon: { theme: "sunsetCoral", wave: "circle", wavePos: "middle", subPreset: "netflix" }
+      zen: { theme: "neoMint", wave: "mirror", wavePos: "middle", subPreset: "minimalist", tag: "ZEN" },
+      finance: { theme: "midnightGold", wave: "bars", wavePos: "bottom", subPreset: "tiktok", tag: "FINANCE" },
+      minimalist: { theme: "warmCream", wave: "points", wavePos: "middle", subPreset: "documentary", tag: "MINIMALIST" },
+      neon: { theme: "sunsetCoral", wave: "circle", wavePos: "middle", subPreset: "netflix", tag: "NEON" }
     };
 
-    const state = {
-      lang: "en",
+    const HOOK_PRESETS = {
+      zen: {
+        en: [
+          {
+            title: "Quiet focus beats loud hustle",
+            captions: "Slow down long enough to hear what actually matters.\nTwo hours of deep work beat ten hours of reactive noise.\nProtect your mornings before the inbox wakes up.",
+            tags: "#deepwork #calmbuilder #voicejournal"
+          },
+          {
+            title: "The 10-minute reset I use every afternoon",
+            captions: "Close every tab except the one thing you promised to finish.\nBreathe out longer than you breathe in.\nStart ugly, finish calm.",
+            tags: "#mindfulwork #solopreneur #focus"
+          },
+          {
+            title: "Why my best ideas show up on walks",
+            captions: "Screens give you answers, but silence gives you better questions.\nLeave the phone in airplane mode for twenty minutes.\nRecord one voice note when you get back.",
+            tags: "#creativeprocess #walkingnotes #buildinpublic"
+          }
+        ],
+        fr: [
+          {
+            title: "Le calme bat toujours le bruit",
+            captions: "Ralentissez assez pour entendre ce qui compte vraiment.\nDeux heures de focus valent dix heures de notifications.\nProtégez vos matinées avant d'ouvrir vos mails.",
+            tags: "#deepwork #calme #journalvocal"
+          },
+          {
+            title: "Mon reset de 10 minutes chaque après-midi",
+            captions: "Fermez tous les onglets sauf la tâche prioritaire.\nExpirez plus longuement que vous n'inspirez.\nCommencez imparfait, terminez serein.",
+            tags: "#focus #indiemaker #productivite"
+          },
+          {
+            title: "Pourquoi mes meilleures idées naissent en marchant",
+            captions: "Les écrans donnent des réponses, le silence donne les bonnes questions.\nPassez en mode avion vingt minutes.\nEnregistrez un mémo vocal au retour.",
+            tags: "#creativite #buildinpublic #audiogramme"
+          }
+        ]
+      },
+      finance: {
+        en: [
+          {
+            title: "The hidden tax on waiting for perfection",
+            captions: "Every week a product sits in drafts has a real opportunity cost.\nFeedback from five real users beats fifty hours of guessing.\nShip small, measure fast, compound daily.",
+            tags: "#indiehackers #bootstrapping #pricing"
+          },
+          {
+            title: "3 numbers every solo builder should check weekly",
+            captions: "First: how many people actually used it twice.\nSecond: your runway in months, not vanity revenue.\nThird: hours spent building vs. hours spent tweaking.",
+            tags: "#founderfinance #saas #metrics"
+          },
+          {
+            title: "Why simple tools out-earn bloated platforms",
+            captions: "Users don't pay for feature lists — they pay to save ten minutes.\nCut the onboarding friction in half.\nClarity converts better than hype.",
+            tags: "#productstrategy #microsaas #business"
+          }
+        ],
+        fr: [
+          {
+            title: "Le coût caché du perfectionnisme",
+            captions: "Chaque semaine passée en brouillon a un coût d'opportunité réel.\nCinq vrais retours valent cinquante heures d'hypothèses.\nLivrez petit, mesurez vite, capitalisez.",
+            tags: "#entrepreneuriat #bootstrapping #produit"
+          },
+          {
+            title: "3 chiffres à vérifier chaque semaine en solo",
+            captions: "Premier : combien reviennent une deuxième fois.\nDeuxième : votre trésorerie en mois, pas les vanity metrics.\nTroisième : le temps passé à livrer vs. peaufiner.",
+            tags: "#finance #indiemaker #microsaas"
+          },
+          {
+            title: "Pourquoi les outils simples gagnent mieux",
+            captions: "On ne paie pas pour 40 options, on paie pour gagner dix minutes.\nCoupez la friction d'entrée en deux.\nLa clarté convertit mieux que le buzz.",
+            tags: "#strategie #produit #business"
+          }
+        ]
+      },
+      minimalist: {
+        en: [
+          {
+            title: "Building 30 unfinished things in public",
+            captions: "Ship the rough version today.\nPolish is a privilege of things that actually exist.\nBuild fast, learn in public, and keep shipping.",
+            tags: "#theunfinished30 #buildinpublic #maker"
+          },
+          {
+            title: "Delete half the UI, double the clarity",
+            captions: "If a button needs a paragraph to explain it, cut it.\nLeave only the controls people touch every session.\nRestraint is a design feature.",
+            tags: "#minimaldesign #ux #craft"
+          },
+          {
+            title: "One HTML file, zero build step",
+            captions: "No bundler, no backend, no login wall.\nOpen it offline in five years and it still works.\nSimple software ages gracefully.",
+            tags: "#webcraft #html #localfirst"
+          }
+        ],
+        fr: [
+          {
+            title: "Construire 30 projets inachevés en public",
+            captions: "Livrez la version brute aujourd'hui.\nLe polish est un luxe réservé aux choses qui existent.\nConstruisez vite, apprenez en public, continuez.",
+            tags: "#theunfinished30 #buildinpublic #maker"
+          },
+          {
+            title: "Supprimez la moitié de l'UI, doublez la clarté",
+            captions: "Si un bouton demande un paragraphe d'explication, retirez-le.\nGardez uniquement ce qu'on utilise vraiment.\nLa retenue est une fonctionnalité.",
+            tags: "#designminimaliste #ux #artisanat"
+          },
+          {
+            title: "Un fichier HTML, zéro build",
+            captions: "Pas de bundler, pas de serveur, pas de compte à créer.\nOuvrez-le hors-ligne dans cinq ans : il marche encore.\nLe logiciel simple vieillit bien.",
+            tags: "#web #localfirst #html"
+          }
+        ]
+      },
+      neon: {
+        en: [
+          {
+            title: "Late-night synth loop, 100% Web Audio",
+            captions: "No DAW, no plugins — just oscillators and a low-pass filter.\nTurn up the sensitivity and watch the halo breathe.\nRecorded straight off the canvas in 30 FPS.",
+            tags: "#webaudio #lofi #creativecoding"
+          },
+          {
+            title: "Stop posting static screenshots of audio",
+            captions: "Movement stops the thumb in the first two seconds.\nPair your sharpest 15-second clip with bold captions.\nExport WebM locally and ship.",
+            tags: "#audiogram #podcastclips #reels"
+          },
+          {
+            title: "Midnight prototype session — Day 22",
+            captions: "Started with a blank canvas at 10 PM.\nCut the fluff, kept the waveform and the export button.\nDone is louder than perfect.",
+            tags: "#nightowl #shipfast #creativecoding"
+          }
+        ],
+        fr: [
+          {
+            title: "Boucle synthé nocturne, 100% Web Audio",
+            captions: "Sans DAW ni plugins — juste des oscillateurs et un filtre.\nMontez la sensibilité et regardez le halo respirer.\nCapturé directement depuis le canvas en 30 FPS.",
+            tags: "#webaudio #lofi #creativecoding"
+          },
+          {
+            title: "Arrêtez les captures fixes pour vos audios",
+            captions: "Le mouvement retient l'attention dès les deux premières secondes.\nAssociez vos 15 meilleures secondes à des sous-titres nets.\nExportez en WebM localement et publiez.",
+            tags: "#audiogramme #podcast #reels"
+          },
+          {
+            title: "Session prototype de minuit — Jour 22",
+            captions: "Parti d'un canvas vide à 22h.\nOn retire le superflu, on garde l'onde et l'export.\nFait vaut mieux que parfait.",
+            tags: "#buildinpublic #shipfast #prototype"
+          }
+        ]
+      }
+    };
+
+    const DEFAULTS = {
       ratio: "1:1",
       wave: "bars",
       wavePos: "middle",
@@ -1285,8 +1334,17 @@ Build fast, learn in public, and keep shipping.</textarea>
       pack: "zen",
       subPreset: "minimalist",
       sensitivity: 1.25,
+      speaker: "Salah Khenissi · @theunfinished30",
+      title: "Building 30 Unfinished Things in Public",
+      caption: "Ship the rough version today.\nPolish is a privilege of things that actually exist.\nBuild fast, learn in public, and keep shipping."
+    };
+
+    const state = {
+      lang: "en",
+      ...DEFAULTS,
       isPlaying: false,
       isRecording: false,
+      isCountingDown: false,
       audioBuffer: null,
       trackLabel: "",
       pauseOffset: 0,
@@ -1296,11 +1354,13 @@ Build fast, learn in public, and keep shipping.</textarea>
 
     let audioCtx = null, analyser = null, sourceNode = null, audioDest = null;
     let freqData = null, timeData = null;
-    let mediaRecorder = null, recordedChunks = [], recInterval = null;
+    let mediaRecorder = null, recordedChunks = [], recInterval = null, countdownTimer = null;
 
     const canvas = document.getElementById("vizCanvas");
     const ctx = canvas.getContext("2d");
     const canvasDimsEl = document.getElementById("canvasDims");
+    const canvasShell = document.getElementById("canvasShell");
+    const countdownOverlay = document.getElementById("countdownOverlay");
     const playBtn = document.getElementById("playBtn");
     const restartBtn = document.getElementById("restartBtn");
     const snapBtn = document.getElementById("snapBtn");
@@ -1310,29 +1370,116 @@ Build fast, learn in public, and keep shipping.</textarea>
     const timeReadoutEl = document.getElementById("timeReadout");
     const statusToastEl = document.getElementById("statusToast");
     const recBadge = document.getElementById("recBadge");
+    const recBadgeLabel = document.getElementById("recBadgeLabel");
     const recTimerEl = document.getElementById("recTimer");
+    const speakerInput = document.getElementById("speakerInput");
+    const titleInput = document.getElementById("titleInput");
+    const captionInput = document.getElementById("captionInput");
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function setStatus(msg, tone = "ok") {
+      statusToastEl.dataset.tone = tone;
+      statusToastEl.textContent = msg;
+    }
+
+    function persistPrefs() {
+      safeWriteStorage(PREFS_KEY, {
+        lang: state.lang,
+        ratio: state.ratio,
+        wave: state.wave,
+        wavePos: state.wavePos,
+        theme: state.theme,
+        pack: state.pack,
+        subPreset: state.subPreset,
+        sensitivity: state.sensitivity,
+        speaker: speakerInput.value,
+        title: titleInput.value,
+        caption: captionInput.value
+      });
+    }
+
+    function restorePrefs() {
+      const saved = safeReadStorage(PREFS_KEY);
+      if (!saved || typeof saved !== "object") return;
+      if (saved.lang === "en" || saved.lang === "fr") state.lang = saved.lang;
+      if (RATIOS[saved.ratio]) state.ratio = saved.ratio;
+      if (["bars", "mirror", "circle", "points"].includes(saved.wave)) state.wave = saved.wave;
+      if (["top", "middle", "bottom"].includes(saved.wavePos)) state.wavePos = saved.wavePos;
+      if (THEMES[saved.theme]) state.theme = saved.theme;
+      if (CREATOR_PACKS[saved.pack]) state.pack = saved.pack;
+      if (["tiktok", "netflix", "documentary", "minimalist"].includes(saved.subPreset)) state.subPreset = saved.subPreset;
+      if (typeof saved.sensitivity === "number" && saved.sensitivity >= 0.5 && saved.sensitivity <= 2.2) {
+        state.sensitivity = saved.sensitivity;
+      }
+      if (typeof saved.speaker === "string") speakerInput.value = saved.speaker.slice(0, 60);
+      if (typeof saved.title === "string") titleInput.value = saved.title.slice(0, 80);
+      if (typeof saved.caption === "string") captionInput.value = saved.caption.slice(0, 320);
+    }
+
+    function syncControlsFromState() {
+      const dims = RATIOS[state.ratio];
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      canvasDimsEl.textContent = `${dims.w} × ${dims.h}`;
+
+      document.querySelectorAll("#packGroup .pack-btn").forEach((b) => b.classList.toggle("active", b.dataset.pack === state.pack));
+      document.querySelectorAll("#themeGroup .theme-chip").forEach((b) => b.classList.toggle("active", b.dataset.theme === state.theme));
+      document.querySelectorAll("#ratioGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.ratio === state.ratio));
+      document.querySelectorAll("#waveGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.wave === state.wave));
+      document.getElementById("wavePosSelect").value = state.wavePos;
+      document.getElementById("subPresetSelect").value = state.subPreset;
+      document.getElementById("sensInput").value = state.sensitivity;
+      document.getElementById("sensVal").textContent = state.sensitivity.toFixed(2) + "×";
+      renderHookPresets();
+    }
+
+    function renderHookPresets() {
+      const list = document.getElementById("presetHookList");
+      const tagEl = document.getElementById("presetPackTag");
+      const packCfg = CREATOR_PACKS[state.pack] || CREATOR_PACKS.zen;
+      tagEl.textContent = packCfg.tag;
+      const items = (HOOK_PRESETS[state.pack] && HOOK_PRESETS[state.pack][state.lang]) || HOOK_PRESETS.zen.en;
+
+      list.replaceChildren();
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-hook-btn";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "preset-hook-title";
+        titleEl.textContent = item.title;
+
+        const subEl = document.createElement("span");
+        subEl.className = "preset-hook-sub";
+        subEl.textContent = item.captions.split("\n")[0];
+
+        btn.append(titleEl, subEl);
+        btn.addEventListener("click", () => {
+          titleInput.value = item.title.slice(0, 80);
+          captionInput.value = item.captions.slice(0, 320);
+          persistPrefs();
+          setStatus(t("presetApplied"), "ok");
+        });
+        list.appendChild(btn);
+      });
     }
 
     function applyTranslations() {
       document.documentElement.lang = state.lang;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        const val = t(key);
-        if (key === "dropHint") el.innerHTML = val;
-        else el.textContent = val;
+        el.textContent = t(key);
       });
       document.getElementById("langBtn").textContent = state.lang === "en" ? "FR" : "EN";
       updatePlayBtnLabel();
       updateRecordBtnLabel();
       if (!state.audioBuffer) trackNameEl.textContent = t("noAudioYet");
-      U30AI.renderLives();
-      U30AI.renderModal();
+      renderHookPresets();
     }
-
-    function setStatus(msg) { statusToastEl.textContent = msg; }
 
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
@@ -1443,7 +1590,7 @@ Build fast, learn in public, and keep shipping.</textarea>
       ensureAudioContext();
       stopPlayback(false);
       const offset = typeof fromOffset === "number" ? fromOffset : state.pauseOffset;
-      const safeOffset = Math.max(0, Math.min(offset, state.audioBuffer.duration - 0.01));
+      const safeOffset = Math.max(0, Math.min(offset, Math.max(0, state.audioBuffer.duration - 0.01)));
       sourceNode = audioCtx.createBufferSource();
       sourceNode.buffer = state.audioBuffer;
       sourceNode.loop = true;
@@ -1462,15 +1609,26 @@ Build fast, learn in public, and keep shipping.</textarea>
     }
 
     function updatePlayBtnLabel() {
-      playBtn.innerHTML = state.isPlaying ? `❚❚ <span>${t("pause")}</span>` : `▶ <span>${t("play")}</span>`;
+      playBtn.replaceChildren();
+      playBtn.append(document.createTextNode(state.isPlaying ? "❚❚ " : "▶ "));
+      const sp = document.createElement("span");
+      sp.textContent = state.isPlaying ? t("pause") : t("play");
+      playBtn.appendChild(sp);
     }
 
     function updateRecordBtnLabel() {
-      recordBtn.classList.toggle("recording", state.isRecording);
-      recordBtn.innerHTML = state.isRecording ? `■ <span>${t("stopExport")}</span>` : `● <span>${t("recordExport")}</span>`;
+      recordBtn.classList.toggle("recording", state.isRecording || state.isCountingDown);
+      recordBtn.replaceChildren();
+      const icon = state.isRecording ? "■ " : state.isCountingDown ? "✕ " : "● ";
+      recordBtn.append(document.createTextNode(icon));
+      const sp = document.createElement("span");
+      sp.textContent = state.isRecording ? t("stopExport") : state.isCountingDown ? t("cancelCountdown") : t("recordExport");
+      recordBtn.appendChild(sp);
     }
 
     async function loadDemoBeat() {
+      if (state.isRecording && mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      cancelCountdown();
       ensureAudioContext();
       stopPlayback(true);
       const buf = await synthesizeDemoBeat();
@@ -1478,38 +1636,51 @@ Build fast, learn in public, and keep shipping.</textarea>
       state.trackLabel = "Warm Lo-Fi Synth Loop (12s)";
       trackNameEl.textContent = state.trackLabel;
       startPlayback(0);
-      setStatus(t("statusDemoReady"));
+      setStatus(t("statusDemoReady"), "ok");
     }
 
     async function loadAudioFile(file) {
       if (!file) return;
-      ensureAudioContext();
-      stopPlayback(true);
-      const arr = await file.arrayBuffer();
-      const decoded = await audioCtx.decodeAudioData(arr);
-      state.audioBuffer = decoded;
-      state.trackLabel = file.name;
-      trackNameEl.textContent = file.name;
-      startPlayback(0);
-      setStatus(t("statusLoaded"));
+      const hasValidType = (file.type && file.type.startsWith("audio/")) || ALLOWED_EXT.test(file.name || "");
+      if (!hasValidType) {
+        setStatus(t("statusBadType"), "error");
+        return;
+      }
+      if (file.size > MAX_AUDIO_BYTES) {
+        setStatus(t("statusTooBig"), "error");
+        return;
+      }
+      try {
+        if (state.isRecording && mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        cancelCountdown();
+        ensureAudioContext();
+        stopPlayback(true);
+        const arr = await file.arrayBuffer();
+        const decoded = await audioCtx.decodeAudioData(arr);
+        state.audioBuffer = decoded;
+        state.trackLabel = file.name;
+        trackNameEl.textContent = file.name;
+        startPlayback(0);
+        setStatus(t("statusLoaded"), "ok");
+      } catch (_) {
+        setStatus(t("statusDecodeErr"), "error");
+      }
     }
 
-    async function toggleRecording() {
-      if (state.isRecording) {
-        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-        return;
+    function cancelCountdown() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
       }
-      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
-        setStatus(t("statusNoRecorder"));
-        return;
-      }
-      if (!state.audioBuffer) {
-        setStatus(t("statusLoadFirst"));
-        await loadDemoBeat();
-      } else if (!state.isPlaying) {
-        startPlayback(state.pauseOffset);
-      }
+      state.isCountingDown = false;
+      countdownOverlay.classList.remove("show");
+      recBadge.classList.remove("active", "countdown");
+      updateRecordBtnLabel();
+    }
+
+    function startMediaRecorderNow() {
       ensureAudioContext();
+      if (!state.isPlaying) startPlayback(state.pauseOffset);
       const canvasStream = canvas.captureStream(30);
       const tracks = [...canvasStream.getVideoTracks()];
       if (audioDest && audioDest.stream) tracks.push(...audioDest.stream.getAudioTracks());
@@ -1520,8 +1691,10 @@ Build fast, learn in public, and keep shipping.</textarea>
       mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
         state.isRecording = false;
-        recBadge.classList.remove("active");
+        canvasShell.classList.remove("is-recording");
+        recBadge.classList.remove("active", "countdown");
         clearInterval(recInterval);
+        canvasStream.getTracks().forEach((tr) => tr.stop());
         updateRecordBtnLabel();
         if (recordedChunks.length > 0) {
           const blob = new Blob(recordedChunks, { type: mimeType || "video/webm" });
@@ -1533,24 +1706,90 @@ Build fast, learn in public, and keep shipping.</textarea>
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
-          setStatus(t("statusSaved"));
+          setStatus(t("statusSaved"), "ok");
         }
       };
       mediaRecorder.start(250);
       state.isRecording = true;
       state.recStartTime = Date.now();
+      canvasShell.classList.add("is-recording");
+      recBadge.classList.remove("countdown");
       recBadge.classList.add("active");
+      recBadgeLabel.textContent = t("recording");
       recTimerEl.textContent = "00:00";
       recInterval = setInterval(() => {
         recTimerEl.textContent = formatTime((Date.now() - state.recStartTime) / 1000);
       }, 250);
       updateRecordBtnLabel();
-      setStatus(t("statusRecording"));
+      setStatus(t("statusRecording"), "ok");
+    }
+
+    async function toggleRecording() {
+      if (state.isCountingDown) {
+        cancelCountdown();
+        setStatus(t("statusCountdownCanceled"), "warn");
+        return;
+      }
+      if (state.isRecording) {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        return;
+      }
+      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+        setStatus(t("statusNoRecorder"), "error");
+        return;
+      }
+      if (!state.audioBuffer) {
+        setStatus(t("statusLoadFirst"), "warn");
+        await loadDemoBeat();
+      }
+
+      // 3-2-1 visual countdown so users can frame or restart cleanly
+      let count = 3;
+      state.isCountingDown = true;
+      countdownOverlay.textContent = String(count);
+      countdownOverlay.classList.add("show");
+      recBadge.classList.add("active", "countdown");
+      recBadgeLabel.textContent = t("starting");
+      recTimerEl.textContent = "00:03";
+      updateRecordBtnLabel();
+      setStatus(t("statusCountdown"), "warn");
+
+      countdownTimer = setInterval(() => {
+        count -= 1;
+        if (count > 0) {
+          countdownOverlay.textContent = String(count);
+          recTimerEl.textContent = `00:0${count}`;
+        } else {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          state.isCountingDown = false;
+          countdownOverlay.classList.remove("show");
+          startMediaRecorderNow();
+        }
+      }, 750);
     }
 
     /* ================= CANVAS RENDERER ================= */
-    function wrapText(context, text, x, y, maxWidth, lineHeight, maxLines) {
-      const words = (text || "").split(/\s+/).filter(Boolean);
+    function breakLongWord(context, word, maxWidth) {
+      if (context.measureText(word).width <= maxWidth) return [word];
+      const parts = [];
+      let cur = "";
+      for (const ch of word) {
+        if (context.measureText(cur + ch).width > maxWidth && cur) {
+          parts.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) parts.push(cur);
+      return parts;
+    }
+
+    function computeWrappedLines(context, text, maxWidth, maxLines) {
+      const rawWords = (text || "").split(/\s+/).filter(Boolean);
+      const words = [];
+      for (const w of rawWords) words.push(...breakLongWord(context, w, maxWidth));
       const lines = [];
       let line = "";
       for (let i = 0; i < words.length; i++) {
@@ -1563,7 +1802,11 @@ Build fast, learn in public, and keep shipping.</textarea>
         }
       }
       if (line) lines.push(line);
-      const trimmed = lines.slice(0, maxLines);
+      return lines.slice(0, maxLines);
+    }
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+      const trimmed = computeWrappedLines(context, text, maxWidth, maxLines);
       trimmed.forEach((l, idx) => context.fillText(l, x, y + idx * lineHeight));
       return trimmed.length;
     }
@@ -1579,7 +1822,7 @@ Build fast, learn in public, and keep shipping.</textarea>
     }
 
     function getActiveCaptionLine(curTime, dur) {
-      const raw = document.getElementById("captionInput").value.trim();
+      const raw = captionInput.value.trim();
       if (!raw) return "";
       const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       if (lines.length <= 1) return lines[0] || "";
@@ -1592,7 +1835,7 @@ Build fast, learn in public, and keep shipping.</textarea>
       const W = canvas.width, H = canvas.height;
       const theme = THEMES[state.theme];
       const pad = Math.round(W * 0.075);
-      const tSec = nowMs * 0.001;
+      const tSec = prefersReducedMotion ? 0 : nowMs * 0.001;
 
       const cur = getCurrentPlaybackTime();
       const dur = state.audioBuffer ? state.audioBuffer.duration : 12;
@@ -1638,10 +1881,14 @@ Build fast, learn in public, and keep shipping.</textarea>
       ctx.fillStyle = orb2;
       ctx.fillRect(0, 0, W, H);
 
-      // Speaker Badge
-      const speaker = document.getElementById("speakerInput").value.trim() || "@theunfinished30";
+      // Speaker Badge (safe truncation so it never overflows)
+      const speaker = speakerInput.value.trim() || "@theunfinished30";
       ctx.font = `600 ${Math.round(W * 0.023)}px 'JetBrains Mono', monospace`;
-      const badgeText = speaker.toUpperCase();
+      const maxBadgeTextW = W - pad * 2 - 44;
+      let badgeText = speaker.toUpperCase();
+      while (badgeText.length > 3 && ctx.measureText(badgeText).width > maxBadgeTextW) {
+        badgeText = badgeText.slice(0, -2) + "…";
+      }
       const badgeW = Math.min(W - pad * 2, ctx.measureText(badgeText).width + 44);
       const badgeH = Math.round(W * 0.048);
       ctx.fillStyle = theme.badgeBg;
@@ -1653,7 +1900,7 @@ Build fast, learn in public, and keep shipping.</textarea>
       ctx.fillText(badgeText, pad + 22, pad + badgeH / 2);
 
       // Episode Title
-      const title = document.getElementById("titleInput").value.trim() || "Vibe Visualizer";
+      const title = titleInput.value.trim() || "Vibe Visualizer";
       const titleSize = state.ratio === "9:16" ? Math.round(W * 0.058) : Math.round(W * 0.05);
       ctx.fillStyle = theme.title;
       ctx.textBaseline = "top";
@@ -1747,7 +1994,7 @@ Build fast, learn in public, and keep shipping.</textarea>
         ctx.fill();
       }
 
-      // Subtitle / Caption Rendering (4 Presets)
+      // Subtitle / Caption Rendering (4 Presets with safe wrapping)
       const caption = getActiveCaptionLine(cur, dur);
       if (caption) {
         const capSize = Math.round(W * 0.032);
@@ -1755,15 +2002,8 @@ Build fast, learn in public, and keep shipping.</textarea>
         ctx.textBaseline = "top";
         if (state.subPreset === "tiktok") {
           ctx.font = `700 ${capSize}px 'Space Grotesk', sans-serif`;
-          const lines = [];
-          let line = "";
-          caption.split(/\s+/).forEach((w) => {
-            const test = line ? line + " " + w : w;
-            if (ctx.measureText(test).width > W - pad * 2 - 48 && line) { lines.push(line); line = w; }
-            else line = test;
-          });
-          if (line) lines.push(line);
-          lines.slice(0, 2).forEach((l, idx) => {
+          const lines = computeWrappedLines(ctx, caption, W - pad * 2 - 48, 2);
+          lines.forEach((l, idx) => {
             const tw = ctx.measureText(l).width;
             const px = (W - tw) / 2 - 22;
             const py = capY + idx * (capSize * 1.45);
@@ -1808,359 +2048,6 @@ Build fast, learn in public, and keep shipping.</textarea>
       requestAnimationFrame(drawFrame);
     }
 
-    /* ================= U30AI MODULE (FREE LIVES + BYOK) ================= */
-    const U30AI = (() => {
-      const APP_SLUG = "day-22-vibe-visualizer";
-      const CFG_KEY = "u30_ai_cfg_" + APP_SLUG;
-      const KEY_KEY = "u30_ai_key_" + APP_SLUG;
-      const PROV = {
-        gemini: {
-          n: "Gemini",
-          model: "gemini-2.5-flash",
-          url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-          keyUrl: "https://aistudio.google.com/apikey",
-          fmt: "gemini"
-        },
-        anthropic: {
-          n: "Anthropic",
-          model: "claude-sonnet-4-20250514",
-          url: "https://api.anthropic.com/v1/messages",
-          keyUrl: "https://console.anthropic.com/settings/keys",
-          fmt: "anthropic"
-        },
-        openai: {
-          n: "OpenAI",
-          model: "gpt-4o-mini",
-          url: "https://api.openai.com/v1/chat/completions",
-          keyUrl: "https://platform.openai.com/api-keys",
-          fmt: "openai"
-        },
-        xai: {
-          n: "Grok",
-          model: "grok-3-mini",
-          url: "https://api.x.ai/v1/chat/completions",
-          keyUrl: "https://console.x.ai/",
-          fmt: "openai"
-        },
-        custom: {
-          n: "Custom",
-          model: "gpt-4o-mini",
-          url: "https://api.openai.com/v1/chat/completions",
-          keyUrl: "https://platform.openai.com/api-keys",
-          fmt: "openai"
-        }
-      };
-
-      const aiState = { prov: "gemini", model: PROV.gemini.model, endpoint: PROV.gemini.url, key: "", left: 0, total: 5, prevLeft: null, offline: false };
-      const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
-
-      function heartSvg(cls) {
-        return '<svg class="heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' +
-          HEART.map((c) => `<rect x="${c[0]}" y="${c[1]}" width="1" height="1"/>`).join("") + "</svg>";
-      }
-
-      function loadSaved() {
-        try {
-          const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-          if (cfg && PROV[cfg.prov]) {
-            aiState.prov = cfg.prov;
-            aiState.model = cfg.model || PROV[cfg.prov].model;
-            aiState.endpoint = cfg.endpoint || PROV[cfg.prov].url;
-          }
-          aiState.key = localStorage.getItem(KEY_KEY) || "";
-        } catch (_) {}
-      }
-
-      function saveConfig(prov, model, endpoint, key) {
-        aiState.prov = prov; aiState.model = model; aiState.endpoint = endpoint; aiState.key = key;
-        try {
-          localStorage.setItem(CFG_KEY, JSON.stringify({ prov, model, endpoint }));
-          if (key) localStorage.setItem(KEY_KEY, key);
-          else localStorage.removeItem(KEY_KEY);
-        } catch (_) {}
-        renderLives();
-        document.getElementById("aiDot").classList.toggle("on", !!aiState.key);
-      }
-
-      async function fetchFreeLives() {
-        try {
-          const r = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`, { cache: "no-store" });
-          if (!r.ok) throw new Error("offline");
-          const j = await r.json();
-          if (typeof j.left === "number") {
-            aiState.left = j.left;
-            aiState.total = j.total || 5;
-            aiState.offline = false;
-          } else {
-            aiState.offline = true;
-            aiState.left = 0;
-          }
-        } catch (_) {
-          aiState.offline = true;
-          aiState.left = 0;
-        }
-        renderLives();
-      }
-
-      function renderLives() {
-        const bar = document.getElementById("livesBar");
-        if (!bar) return;
-        bar.replaceChildren();
-        document.getElementById("aiDot").classList.toggle("on", !!aiState.key);
-
-        const leftWrap = document.createElement("div");
-        leftWrap.className = "lives-left";
-        const lbl = document.createElement("span");
-        lbl.className = "lv-lbl";
-        lbl.textContent = t("livesLbl");
-        leftWrap.appendChild(lbl);
-
-        if (aiState.key) {
-          bar.className = "lives-bar own";
-          const own = document.createElement("span");
-          own.className = "lv-own";
-          own.textContent = "∞ " + t("livesOwn") + ` (${PROV[aiState.prov].n})`;
-          leftWrap.appendChild(own);
-          bar.appendChild(leftWrap);
-          return;
-        }
-
-        const over = aiState.left <= 0 || aiState.offline;
-        bar.className = "lives-bar" + (over ? " over" : "");
-        const hs = document.createElement("span");
-        hs.className = "hearts";
-        let html = "";
-        for (let i = 0; i < aiState.total; i++) {
-          const full = i < aiState.left;
-          const popped = aiState.prevLeft != null && aiState.prevLeft > aiState.left && i >= aiState.left && i < aiState.prevLeft;
-          html += heartSvg(full ? "full" : "lost" + (popped ? " pop" : ""));
-        }
-        hs.innerHTML = html;
-        const cnt = document.createElement("span");
-        cnt.className = "lv-count";
-        cnt.textContent = `${aiState.left}/${aiState.total}`;
-        leftWrap.append(hs, cnt);
-        bar.appendChild(leftWrap);
-
-        if (over) {
-          const msg = document.createElement("div");
-          msg.className = "lv-msg";
-          const sp = document.createElement("span");
-          sp.innerHTML = `<strong>${t("livesOver")}</strong> ${t("livesOverMsg")}`;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn btn-sm btn-primary";
-          btn.textContent = t("livesBtn");
-          btn.addEventListener("click", openModal);
-          msg.append(sp, btn);
-          bar.appendChild(msg);
-        }
-        aiState.prevLeft = aiState.left;
-      }
-
-      function renderModal() {
-        const grid = document.getElementById("provGrid");
-        if (!grid) return;
-        grid.replaceChildren();
-        Object.keys(PROV).forEach((p) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "prov-btn" + (aiState.prov === p ? " on" : "");
-          b.textContent = PROV[p].n;
-          b.addEventListener("click", () => {
-            aiState.prov = p;
-            aiState.model = PROV[p].model;
-            aiState.endpoint = PROV[p].url;
-            document.getElementById("aiModelInput").value = aiState.model;
-            document.getElementById("aiEndpointInput").value = aiState.endpoint;
-            renderModal();
-          });
-          grid.appendChild(b);
-        });
-        document.getElementById("aiModelInput").value = aiState.model;
-        document.getElementById("aiEndpointInput").value = aiState.endpoint;
-        document.getElementById("aiKeyInput").value = aiState.key;
-
-        const steps = document.getElementById("modalSteps");
-        const cur = PROV[aiState.prov];
-        steps.innerHTML = `
-          <li>${t("step1")} <a href="${cur.keyUrl}" target="_blank" rel="noopener">${cur.n} API Keys ↗</a></li>
-          <li>${t("step2")}</li>
-          <li>${t("step3")}</li>
-        `;
-      }
-
-      function openModal() {
-        renderModal();
-        document.getElementById("aiModal").classList.add("open");
-      }
-      function closeModal() {
-        document.getElementById("aiModal").classList.remove("open");
-      }
-
-      async function generate(prompt) {
-        if (!aiState.key && aiState.left > 0 && !aiState.offline) {
-          const r = await fetch("/api/ai", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => null);
-          if (j && typeof j.left === "number") {
-            aiState.left = j.left;
-            renderLives();
-          }
-          if (!r.ok || !j || typeof j.text !== "string") {
-            if (r.status === 429 || r.status === 503) {
-              aiState.left = 0;
-              renderLives();
-            }
-            throw new Error((j && j.error) || "Free tier unavailable");
-          }
-          return j.text;
-        }
-
-        if (!aiState.key) {
-          openModal();
-          throw new Error("API key required");
-        }
-
-        const p = PROV[aiState.prov];
-        let url = aiState.endpoint.trim();
-        const model = aiState.model.trim();
-        const headers = { "content-type": "application/json" };
-        let body, pick;
-
-        if (p.fmt === "anthropic") {
-          Object.assign(headers, {
-            "x-api-key": aiState.key,
-            "anthropic-version": "2023-06-01",
-            "anthropic-dangerous-direct-browser-access": "true"
-          });
-          body = { model, max_tokens: 900, messages: [{ role: "user", content: prompt }] };
-          pick = (j) => (j.content || []).map((c) => c.text || "").join("");
-        } else if (p.fmt === "gemini") {
-          url = url.replace("{model}", encodeURIComponent(model));
-          headers["x-goog-api-key"] = aiState.key;
-          body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
-          pick = (j) => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || "").join("");
-        } else {
-          headers.authorization = "Bearer " + aiState.key;
-          body = { model, messages: [{ role: "user", content: prompt }] };
-          pick = (j) => (((j.choices || [])[0] || {}).message || {}).content || "";
-        }
-
-        const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
-        const json = await res.json().catch(() => null);
-        if (!res.ok || !json) throw new Error((json && json.error && json.error.message) || `HTTP ${res.status}`);
-        return pick(json);
-      }
-
-      function init() {
-        loadSaved();
-        renderLives();
-        fetchFreeLives();
-        document.getElementById("openAiModalBtn").addEventListener("click", openModal);
-        document.getElementById("closeAiModalBtn").addEventListener("click", closeModal);
-        document.getElementById("aiModal").addEventListener("click", (e) => { if (e.target.id === "aiModal") closeModal(); });
-        document.getElementById("saveKeyBtn").addEventListener("click", () => {
-          saveConfig(
-            aiState.prov,
-            document.getElementById("aiModelInput").value.trim() || PROV[aiState.prov].model,
-            document.getElementById("aiEndpointInput").value.trim() || PROV[aiState.prov].url,
-            document.getElementById("aiKeyInput").value.trim()
-          );
-          closeModal();
-        });
-        document.getElementById("clearKeyBtn").addEventListener("click", () => {
-          document.getElementById("aiKeyInput").value = "";
-          saveConfig(aiState.prov, aiState.model, aiState.endpoint, "");
-          closeModal();
-        });
-      }
-
-      return { init, renderLives, renderModal, generate, openModal };
-    })();
-
-    /* ================= AI HOOK & CAPTION GENERATOR ================= */
-    function renderAiOutput(hooks, caption) {
-      const box = document.getElementById("aiResults");
-      const list = document.getElementById("hookList");
-      const capEl = document.getElementById("aiCaptionOut");
-      list.replaceChildren();
-      hooks.forEach((h) => {
-        const row = document.createElement("div");
-        row.className = "hook-item";
-        const span = document.createElement("span");
-        span.textContent = h;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn btn-sm";
-        btn.textContent = t("applyHook");
-        btn.addEventListener("click", () => {
-          document.getElementById("titleInput").value = h.slice(0, 80);
-          setStatus("Applied hook to audiogram title!");
-        });
-        row.append(span, btn);
-        list.appendChild(row);
-      });
-      capEl.textContent = caption;
-      box.hidden = false;
-    }
-
-    function generateOfflineHooks() {
-      const topic = document.getElementById("aiTopicInput").value.trim() || "shipping unfinished prototypes in public";
-      const platform = document.getElementById("aiPlatform").value;
-      const short = topic.replace(/\b(uhm|uh|like|basically|actually)\b/gi, "").replace(/\s+/g, " ").trim();
-      const hooks = state.lang === "fr" ? [
-        `Arrêtez d'attendre la perfection : ${short.slice(0, 48)}…`,
-        `Ce que personne ne vous dit sur : ${short.slice(0, 46)}`,
-        `J'ai testé une approche radicale — voici le résultat.`
-      ] : [
-        `Stop waiting for perfection: ${short.slice(0, 48)}…`,
-        `Nobody talks about this part of ${short.slice(0, 44)}`,
-        `I tested shipping rough instead of polishing — here's what happened.`
-      ];
-      const caption = `${hooks[0]}\n\n${short}\n\n#buildinpublic #audiogram #${platform.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
-      renderAiOutput(hooks, caption);
-    }
-
-    async function generateAiHooks() {
-      const topic = document.getElementById("aiTopicInput").value.trim();
-      if (!topic) { setStatus(t("aiNeedTopic")); document.getElementById("aiTopicInput").focus(); return; }
-      const platform = document.getElementById("aiPlatform").value;
-      const tone = document.getElementById("aiTone").value;
-      const btn = document.getElementById("aiGenerateBtn");
-      btn.disabled = true;
-      setStatus(t("aiWorking"));
-
-      const prompt = `You are a social media producer. Output ONLY valid JSON with keys "hooks" (array of 3 punchy hooks under 75 chars each) and "caption" (a concise post caption with 3 hashtags).
-Language: ${state.lang === "fr" ? "French" : "English"}
-Platform: ${platform}
-Tone: ${tone}
-Topic / Transcript (clean any filler words): ${topic}`;
-
-      try {
-        const raw = await U30AI.generate(prompt);
-        const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
-        let parsed = null;
-        try { parsed = JSON.parse(cleaned); } catch (_) {
-          const a = cleaned.indexOf("{"), b = cleaned.lastIndexOf("}");
-          if (a >= 0 && b > a) parsed = JSON.parse(cleaned.slice(a, b + 1));
-        }
-        if (parsed && Array.isArray(parsed.hooks) && parsed.caption) {
-          renderAiOutput(parsed.hooks.slice(0, 3), parsed.caption);
-          setStatus("AI hooks & caption ready!");
-        } else {
-          renderAiOutput([raw.slice(0, 75)], raw);
-        }
-      } catch (err) {
-        setStatus(err.message || "AI error — try Instant Offline Hooks.");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
     /* ================= UI WIRING ================= */
     function applyCreatorPack(packId) {
       const p = CREATOR_PACKS[packId];
@@ -2170,12 +2057,19 @@ Topic / Transcript (clean any filler words): ${topic}`;
       state.wave = p.wave;
       state.wavePos = p.wavePos;
       state.subPreset = p.subPreset;
+      syncControlsFromState();
+      persistPrefs();
+    }
 
-      document.querySelectorAll("#packGroup .pack-btn").forEach((b) => b.classList.toggle("active", b.dataset.pack === packId));
-      document.querySelectorAll("#themeGroup .theme-chip").forEach((b) => b.classList.toggle("active", b.dataset.theme === p.theme));
-      document.querySelectorAll("#waveGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.wave === p.wave));
-      document.getElementById("wavePosSelect").value = p.wavePos;
-      document.getElementById("subPresetSelect").value = p.subPreset;
+    function takePngSnapshot() {
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vibe-visualizer-${state.ratio.replace(":", "x")}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setStatus(t("statusSnap"), "ok");
     }
 
     document.querySelectorAll("#packGroup .pack-btn").forEach((btn) => {
@@ -2184,37 +2078,75 @@ Topic / Transcript (clean any filler words): ${topic}`;
 
     document.querySelectorAll("#ratioGroup .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#ratioGroup .seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
         state.ratio = btn.dataset.ratio;
-        const dims = RATIOS[state.ratio];
-        canvas.width = dims.w;
-        canvas.height = dims.h;
-        canvasDimsEl.textContent = `${dims.w} × ${dims.h}`;
+        syncControlsFromState();
+        persistPrefs();
       });
     });
 
     document.querySelectorAll("#waveGroup .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#waveGroup .seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
         state.wave = btn.dataset.wave;
+        syncControlsFromState();
+        persistPrefs();
       });
     });
 
     document.querySelectorAll("#themeGroup .theme-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#themeGroup .theme-chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
         state.theme = btn.dataset.theme;
+        syncControlsFromState();
+        persistPrefs();
       });
     });
 
-    document.getElementById("wavePosSelect").addEventListener("change", (e) => { state.wavePos = e.target.value; });
-    document.getElementById("subPresetSelect").addEventListener("change", (e) => { state.subPreset = e.target.value; });
+    document.getElementById("wavePosSelect").addEventListener("change", (e) => {
+      state.wavePos = e.target.value;
+      persistPrefs();
+    });
+    document.getElementById("subPresetSelect").addEventListener("change", (e) => {
+      state.subPreset = e.target.value;
+      persistPrefs();
+    });
     document.getElementById("sensInput").addEventListener("input", (e) => {
       state.sensitivity = parseFloat(e.target.value);
       document.getElementById("sensVal").textContent = state.sensitivity.toFixed(2) + "×";
+      persistPrefs();
+    });
+
+    [speakerInput, titleInput, captionInput].forEach((el) => {
+      el.addEventListener("input", persistPrefs);
+    });
+
+    document.getElementById("resetPrefsBtn").addEventListener("click", () => {
+      safeRemoveStorage(PREFS_KEY);
+      Object.assign(state, {
+        ratio: DEFAULTS.ratio,
+        wave: DEFAULTS.wave,
+        wavePos: DEFAULTS.wavePos,
+        theme: DEFAULTS.theme,
+        pack: DEFAULTS.pack,
+        subPreset: DEFAULTS.subPreset,
+        sensitivity: DEFAULTS.sensitivity
+      });
+      speakerInput.value = DEFAULTS.speaker;
+      titleInput.value = DEFAULTS.title;
+      captionInput.value = DEFAULTS.caption;
+      syncControlsFromState();
+      setStatus(t("resetDone"), "ok");
+    });
+
+    document.getElementById("copySocialPostBtn").addEventListener("click", () => {
+      const items = (HOOK_PRESETS[state.pack] && HOOK_PRESETS[state.pack][state.lang]) || HOOK_PRESETS.zen.en;
+      const tags = items[0] ? items[0].tags : "#audiogram #buildinpublic";
+      const post = `${titleInput.value.trim()}\n\n${captionInput.value.trim()}\n\n${tags}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(post)
+          .then(() => setStatus(t("copied"), "ok"))
+          .catch(() => setStatus(t("copyFailed"), "warn"));
+      } else {
+        setStatus(t("copyFailed"), "warn");
+      }
     });
 
     playBtn.addEventListener("click", async () => {
@@ -2228,17 +2160,7 @@ Topic / Transcript (clean any filler words): ${topic}`;
       startPlayback(0);
     });
 
-    snapBtn.addEventListener("click", () => {
-      const url = canvas.toDataURL("image/png");
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `vibe-visualizer-${state.ratio.replace(":", "x")}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setStatus(t("statusSnap"));
-    });
-
+    snapBtn.addEventListener("click", takePngSnapshot);
     recordBtn.addEventListener("click", toggleRecording);
 
     scrubBar.addEventListener("input", () => {
@@ -2262,20 +2184,36 @@ Topic / Transcript (clean any filler words): ${topic}`;
     });
     fileInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) loadAudioFile(e.target.files[0]);
+      fileInput.value = "";
     });
 
-    document.getElementById("aiGenerateBtn").addEventListener("click", generateAiHooks);
-    document.getElementById("offlineHooksBtn").addEventListener("click", generateOfflineHooks);
-    document.getElementById("copyCaptionBtn").addEventListener("click", () => {
-      const txt = document.getElementById("aiCaptionOut").textContent;
-      if (navigator.clipboard && txt) {
-        navigator.clipboard.writeText(txt).then(() => setStatus(t("copied")));
+    // Keyboard shortcuts (Space play/pause, R restart, S snapshot, Arrows ±5s)
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        playBtn.click();
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        restartBtn.click();
+      } else if (e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        takePngSnapshot();
+      } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && state.audioBuffer) {
+        e.preventDefault();
+        const delta = e.key === "ArrowRight" ? 5 : -5;
+        const cur = getCurrentPlaybackTime();
+        const next = Math.max(0, Math.min(state.audioBuffer.duration - 0.1, cur + delta));
+        if (state.isPlaying) startPlayback(next);
+        else state.pauseOffset = next;
       }
     });
 
     document.getElementById("langBtn").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "fr" : "en";
       applyTranslations();
+      persistPrefs();
     });
 
     document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
@@ -2291,7 +2229,8 @@ Topic / Transcript (clean any filler words): ${topic}`;
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     });
 
-    U30AI.init();
+    restorePrefs();
+    syncControlsFromState();
     applyTranslations();
     requestAnimationFrame(drawFrame);
   </script>

@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FFF6FA;
+      --bg: #F6F2E9;
       --paper: #FFFDF7;
-      --ink: #181624;
-      --ink-muted: #5C5870;
-      --pink: #FF5CA8;
-      --pink-soft: #FFB8DE;
-      --yellow: #FFD84D;
-      --cyan: #29C7AC;
-      --blue: #A9D6FF;
-      --topbar: #0E1638;
-      --border: 2.5px solid #181624;
-      --shadow: 4px 4px 0 #181624;
-      --radius: 16px;
+      --ink: #111111;
+      --ink-muted: #4A4656;
+      --pink: #FF2A85;
+      --pink-soft: #FF94C2;
+      --yellow: #FFD60A;
+      --cyan: #00B4D8;
+      --blue: #90E0EF;
+      --topbar: #111111;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0 #111111;
+      --radius: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,8 +29,8 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      background-image: radial-gradient(#F3D2E4 1.2px, transparent 1.2px);
-      background-size: 20px 20px;
+      background-image: radial-gradient(rgba(17,17,17,0.16) 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.45;
@@ -39,7 +39,7 @@
     /* Challenge Top Bar */
     .challenge-bar {
       background: var(--topbar);
-      color: #F4F6FF;
+      color: #FFFDF7;
       font-size: 13px;
       padding: 10px 20px;
       display: flex;
@@ -47,6 +47,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      border-bottom: 3px solid var(--pink);
     }
     .challenge-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
     .challenge-bar a:hover { text-decoration: underline; }
@@ -55,18 +56,24 @@
     .bar-author { opacity: 0.85; font-weight: 400 !important; }
     .bar-actions { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.12);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.28);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
+      min-height: 36px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
-    .bar-btn:hover { background: rgba(255,255,255,0.2); }
-    .bar-btn.active { background: var(--pink-soft); color: #181624; border-color: var(--pink-soft); }
+    .bar-btn:hover { background: rgba(255,255,255,0.22); }
+    .bar-btn.active { background: var(--yellow); color: #111111; border-color: var(--yellow); }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
 
     /* Container */
     .container {
@@ -135,10 +142,12 @@
     }
     .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
     .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .btn-pink { background: var(--pink); color: #FFFFFF; }
     .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .btn-cyan { background: var(--cyan); color: var(--ink); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; box-shadow: 2px 2px 0 var(--ink); }
+    .btn-cyan { background: var(--cyan); color: #111111; }
+    .btn-danger-arm { background: #D90429; color: #FFFFFF; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; box-shadow: 2px 2px 0 var(--ink); }
 
     /* Workspace */
     .studio {
@@ -562,6 +571,45 @@
       flex-direction: column;
       gap: 4px;
     }
+    .panel-ops-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .stage-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+    .kbd-hint kbd {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px 12px 48px; }
+      .stage-card, .editor-card { padding: 14px; }
+      .bar-btn, .btn, .pill-btn, .tab-btn, .chip, .upload-label { min-height: 44px; }
+      .ed-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -570,7 +618,7 @@
     <div class="bar-left">
       <a href="/">The Unfinished 30 · Day 29/30</a>
       <span class="bar-dot">•</span>
-      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="bar-actions">
       <button class="bar-btn active" id="langEn" type="button">EN</button>
@@ -585,7 +633,7 @@
         <div class="badge" data-i18n="badge">4-Panel Comic &amp; Webtoon Studio</div>
         <h1>Infinite Webtoon</h1>
         <p class="hero-sub" data-i18n="subtitle">
-          Craft punchy 4-panel comics in seconds — pick layouts, expressive SVG characters, speech bubbles, SFX stickers, or remix a script and export a crisp PNG strip.
+          Build a 4-panel indie comic strip offline in seconds — pick layouts, characters, bubbles, SFX stickers, or fire up the AI scriptwriter and export a crisp PNG.
         </p>
       </div>
       <div class="hero-actions">
@@ -603,12 +651,20 @@
             <button class="pill-btn" data-layout="vertical" type="button" data-i18n="layVert">Vertical Webtoon</button>
             <button class="pill-btn" data-layout="horizontal" type="button" data-i18n="layHoriz">Horizontal Strip</button>
           </div>
-          <button class="btn btn-sm" id="resetDemoBtn" type="button" data-i18n="btnReset">Reset Demo</button>
+          <div class="stage-tools">
+            <button class="btn btn-sm" id="undoBtn" type="button" disabled data-i18n="btnUndo">Undo</button>
+            <button class="btn btn-sm" id="exportJsonBtn" type="button" data-i18n="btnJsonOut">JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span data-i18n="btnJsonIn">Load JSON</span>
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button class="btn btn-sm" id="resetDemoBtn" type="button" data-i18n="btnReset">Reset Demo</button>
+          </div>
         </div>
 
         <div class="title-input-row">
-          <input type="text" id="comicTitle" aria-label="Comic Title" />
-          <input type="text" id="comicAuthor" class="author-in" aria-label="Author" />
+          <input type="text" id="comicTitle" aria-label="Comic Title" maxlength="80" />
+          <input type="text" id="comicAuthor" class="author-in" aria-label="Author" maxlength="60" />
         </div>
 
         <div class="comic-frame">
@@ -618,6 +674,7 @@
           </div>
           <div class="panels-grid layout-grid" id="panelsGrid"></div>
         </div>
+        <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> select panel · <kbd>Ctrl/⌘+Z</kbd> undo · <kbd>Esc</kbd> close modal</div>
       </div>
 
       <!-- Right: Panel Inspector -->
@@ -627,6 +684,11 @@
           <button class="tab-btn" data-idx="1" type="button">Panel 2</button>
           <button class="tab-btn" data-idx="2" type="button">Panel 3</button>
           <button class="tab-btn" data-idx="3" type="button">Panel 4</button>
+        </div>
+        <div class="panel-ops-row">
+          <button class="btn btn-sm" id="swapLeftBtn" type="button" data-i18n="opSwapL">◀ Swap</button>
+          <button class="btn btn-sm" id="swapRightBtn" type="button" data-i18n="opSwapR">Swap ▶</button>
+          <button class="btn btn-sm btn-cyan" id="dupNextBtn" type="button" data-i18n="opDup">Copy → Next</button>
         </div>
 
         <div class="ed-section">
@@ -781,7 +843,7 @@
         </div>
         <div class="u30-steps">
           <ol>
-            <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></li>
+            <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
             <li data-i18n="byokStep2">Paste your key above and click Save Key.</li>
             <li data-i18n="byokStep3">Saved in localStorage; sent only from your browser to your provider.</li>
           </ol>
@@ -790,7 +852,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -927,6 +989,26 @@
               { bg: 'sky', charL: 'builder', moodL: 'happy', charR: 'coffee', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Oui, mais avec un mode sombre.', sfx: 'SHIPPED!' }
             ]
           }
+        },
+        {
+          en: {
+            title: 'AI Meeting Summary',
+            panels: [
+              { bg: 'sky', charL: 'manager', moodL: 'hyped', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Our AI bot took notes for the whole 2-hour call!', sfx: 'DING!' },
+              { bg: 'sunset', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Awesome. What were the action items?', sfx: 'WAIT...' },
+              { bg: 'yellow', charL: 'laptop', moodL: 'happy', charR: 'cat', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Summary: Schedule a follow-up meeting to align.', sfx: 'BOOM!' },
+              { bg: 'night', charL: 'builder', moodL: 'stressed', charR: 'cat', moodR: 'hyped', bubbleType: 'thought', bubbleSide: 'left', text: 'Even the robot wants out of this sprint.', sfx: 'MEOW!!' }
+            ]
+          },
+          fr: {
+            title: 'Résumé de Réunion IA',
+            panels: [
+              { bg: 'sky', charL: 'manager', moodL: 'hyped', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Notre bot IA a résumé nos 2 heures de call !', sfx: 'DING!' },
+              { bg: 'sunset', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Super. C’est quoi les prochaines actions ?', sfx: 'WAIT...' },
+              { bg: 'yellow', charL: 'laptop', moodL: 'happy', charR: 'cat', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Résumé : planifier une autre réunion de cadrage.', sfx: 'BOOM!' },
+              { bg: 'night', charL: 'builder', moodL: 'stressed', charR: 'cat', moodR: 'hyped', bubbleType: 'thought', bubbleSide: 'left', text: 'Même le robot veut quitter ce sprint.', sfx: 'MEOW!!' }
+            ]
+          }
         }
       ];
 
@@ -934,13 +1016,21 @@
         en: {
           downloadHtml: 'Download HTML',
           badge: '4-Panel Comic & Webtoon Studio',
-          subtitle: 'Craft punchy 4-panel comics in seconds — pick layouts, expressive characters, speech bubbles, SFX stickers, or remix a script and export a crisp PNG strip.',
+          subtitle: 'Build a 4-panel indie comic strip offline in seconds — pick layouts, characters, bubbles, SFX stickers, or fire up the AI scriptwriter and export a crisp PNG.',
           btnScript: 'AI / Remix Script',
           btnExport: 'Export High-Res PNG',
           layGrid: '2×2 Grid',
           layVert: 'Vertical Webtoon',
           layHoriz: 'Horizontal Strip',
+          btnUndo: 'Undo',
+          btnJsonOut: 'JSON',
+          btnJsonIn: 'Load JSON',
           btnReset: 'Reset Demo',
+          btnResetConfirm: 'Click again!',
+          opSwapL: '◀ Swap',
+          opSwapR: 'Swap ▶',
+          opDup: 'Copy → Next',
+          kbdHint: 'Shortcuts: 1–4 select panel · Ctrl/⌘+Z undo · Esc close modal',
           edScene: 'Scene Background & Pattern',
           edUpload: 'Upload Panel Image',
           edClearImg: 'Clear Image',
@@ -952,17 +1042,31 @@
           edSfx: 'Comic SFX Sticker',
           sfxClear: 'None',
           unfTitle: "What's still unfinished",
-          unf1: 'Characters use clean fixed-slot placement rather than freeform drag-and-drop posing.',
-          unf2: 'Uploaded panel images are stored as Data URLs, so very large photos may hit browser localStorage limits.',
-          unf3: 'BYOK AI script generation calls your chosen provider directly from the browser (subject to provider CORS rules).',
-          modalTitle: 'Script Generator',
+          unf1: 'Characters sit in two fixed slots — freeform drag-and-drop posing and custom ink drawing aren’t built yet.',
+          unf2: 'Uploaded panel photos are auto-downscaled (max 960px) to fit browser localStorage; clearing site data removes them.',
+          unf3: 'Optional BYOK AI scriptwriting calls your provider directly from the browser (subject to provider CORS rules).',
+          modalTitle: 'AI 4-Panel Comic Scriptwriter',
           modalTopicLbl: 'Comic Topic or Idea',
+          modalGenreLbl: 'Webtoon Genre',
+          modalToneLbl: 'Story Tone',
           btnLocalRemix: 'Instant Offline Script',
-          btnByokGen: 'Generate with BYOK AI',
-          byokTitle: 'Optional BYOK AI Key (stored only in localStorage)',
-          byokNote: 'Zero backend: your key stays in your browser localStorage. No key? Use "Instant Offline Script" above!',
+          btnByokGen: 'Write 4-Panel Script with AI',
+          byokTitle: 'Connect your AI (Free Lives or BYOK in localStorage)',
+          saveKey: 'Save Key',
+          clearKey: 'Clear Key',
+          byokStep2: 'Paste your key above and click Save Key.',
+          byokStep3: 'Saved in localStorage; sent only from your browser to your provider.',
           toastExport: 'High-res PNG strip downloaded!',
           toastReset: 'Demo comic restored',
+          toastUndo: 'Undid last change',
+          toastSwap: 'Panels swapped',
+          toastDup: 'Copied panel to next slot',
+          toastImgBad: 'Use PNG, JPG, WebP, or GIF under 4 MB',
+          toastImgOk: 'Panel image added (downscaled for storage)',
+          toastStorageFull: 'Browser storage full — image kept for this session only',
+          toastJsonOut: 'Comic strip exported as JSON',
+          toastJsonIn: 'Comic strip loaded from JSON!',
+          toastJsonErr: 'Invalid or oversized JSON file (max 512 KB)',
           toastLocal: 'New 4-panel script generated!',
           toastNeedKey: 'Paste an API key first, or use Instant Offline Script',
           toastGenerating: 'Asking AI for 4 punchy panels...',
@@ -971,13 +1075,21 @@
         fr: {
           downloadHtml: 'Télécharger HTML',
           badge: 'Studio BD & Webtoon 4 Cases',
-          subtitle: 'Créez des strips 4 cases en quelques secondes — mise en page, personnages expressifs, bulles, onomatopées SFX, ou générez un script et exportez en PNG haute définition.',
+          subtitle: 'Créez un strip BD indépendant hors-ligne en quelques secondes — mise en page, personnages, bulles, stickers SFX, ou scénariste IA et export PNG HD.',
           btnScript: 'Script IA / Remix',
           btnExport: 'Exporter PNG HD',
           layGrid: 'Grille 2×2',
           layVert: 'Webtoon Vertical',
           layHoriz: 'Strip Horizontal',
+          btnUndo: 'Annuler',
+          btnJsonOut: 'JSON',
+          btnJsonIn: 'Charger JSON',
           btnReset: 'Réinitialiser',
+          btnResetConfirm: 'Confirmer !',
+          opSwapL: '◀ Inverser',
+          opSwapR: 'Inverser ▶',
+          opDup: 'Copier → Suiv.',
+          kbdHint: 'Raccourcis : 1–4 changer de case · Ctrl/⌘+Z annuler · Échap fermer',
           edScene: 'Décor & Motif de fond',
           edUpload: 'Importer une image',
           edClearImg: 'Retirer image',
@@ -989,17 +1101,31 @@
           edSfx: 'Sticker SFX BD',
           sfxClear: 'Aucun',
           unfTitle: 'Ce qui reste inachevé',
-          unf1: 'Les personnages sont placés sur deux emplacements fixes (pas encore de glisser-déposer libre ni de dessin au trait).',
-          unf2: 'Les images importées sont stockées en Data URL ; des photos très lourdes peuvent dépasser le quota localStorage.',
-          unf3: 'La génération IA BYOK appelle directement le fournisseur depuis le navigateur (selon ses règles CORS).',
-          modalTitle: 'Générateur de Script',
+          unf1: 'Les personnages occupent deux emplacements fixes (pas encore de glisser-déposer libre ni de dessin au trait).',
+          unf2: 'Les images importées sont redimensionnées (max 960px) pour tenir dans localStorage.',
+          unf3: 'Le mode BYOK optionnel appelle directement votre fournisseur IA depuis le navigateur (selon ses règles CORS).',
+          modalTitle: 'Scénariste BD 4 Cases (IA)',
           modalTopicLbl: 'Sujet ou idée de BD',
+          modalGenreLbl: 'Genre Webtoon',
+          modalToneLbl: 'Ton du récit',
           btnLocalRemix: 'Script Hors-Ligne Instantané',
-          btnByokGen: 'Générer avec IA (BYOK)',
-          byokTitle: 'Clé API BYOK optionnelle (stockée uniquement en localStorage)',
-          byokNote: 'Zéro serveur : votre clé reste dans votre navigateur. Pas de clé ? Utilisez « Script Hors-Ligne » !',
+          btnByokGen: 'Écrire 4 cases avec l’IA',
+          byokTitle: 'Connecter votre IA (Vies Gratuites ou BYOK)',
+          saveKey: 'Enregistrer',
+          clearKey: 'Effacer',
+          byokStep2: 'Collez votre clé ci-dessus et cliquez sur Enregistrer.',
+          byokStep3: 'Stockée dans localStorage ; envoyée uniquement vers votre fournisseur.',
           toastExport: 'Strip PNG haute résolution téléchargé !',
           toastReset: 'BD de démonstration restaurée',
+          toastUndo: 'Dernière modification annulée',
+          toastSwap: 'Cases inversées',
+          toastDup: 'Case copiée vers la suivante',
+          toastImgBad: 'Format PNG, JPG, WebP ou GIF uniquement (max 4 Mo)',
+          toastImgOk: 'Image ajoutée (optimisée pour le stockage)',
+          toastStorageFull: 'Stockage plein — image gardée pour cette session uniquement',
+          toastJsonOut: 'Strip exporté en JSON',
+          toastJsonIn: 'Strip chargé depuis JSON !',
+          toastJsonErr: 'Fichier JSON invalide ou trop lourd (max 512 Ko)',
           toastLocal: 'Nouveau script 4 cases généré !',
           toastNeedKey: 'Ajoutez une clé API ou utilisez le Script Hors-Ligne',
           toastGenerating: 'Génération des 4 cases en cours...',
@@ -1007,14 +1133,78 @@
         }
       };
 
+      const VALID_BGS = new Set(Object.keys(BG_PALETTES));
+      const VALID_CHARS = new Set(CHAR_OPTIONS.map(c => c.id));
+      const VALID_MOODS = new Set(MOOD_OPTIONS.map(m => m.id));
+      const VALID_BUBBLES = new Set(['speech', 'thought', 'caption', 'none']);
+      const VALID_SIDES = new Set(['left', 'right', 'center']);
+      const VALID_LAYOUTS = new Set(['grid', 'vertical', 'horizontal']);
+
       let lang = 'en';
       let selectedPanel = 0;
       let comic = clone(DEMO_COMICS.en);
       let imageCache = {};
       let localRemixIdx = 0;
+      let undoStack = [];
+      let resetArmed = false;
+      let resetTimer = null;
 
       function clone(o) { return JSON.parse(JSON.stringify(o)); }
       function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function sanitizePanel(p) {
+        const src = (p && typeof p === 'object') ? p : {};
+        const rawImg = typeof src.customImg === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src.customImg) ? src.customImg : '';
+        return {
+          bg: VALID_BGS.has(src.bg) ? src.bg : 'sky',
+          charL: VALID_CHARS.has(src.charL) ? src.charL : 'none',
+          moodL: VALID_MOODS.has(src.moodL) ? src.moodL : 'happy',
+          charR: VALID_CHARS.has(src.charR) ? src.charR : 'none',
+          moodR: VALID_MOODS.has(src.moodR) ? src.moodR : 'happy',
+          bubbleType: VALID_BUBBLES.has(src.bubbleType) ? src.bubbleType : 'speech',
+          bubbleSide: VALID_SIDES.has(src.bubbleSide) ? src.bubbleSide : 'left',
+          text: String(src.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').slice(0, 180),
+          sfx: String(src.sfx || '').replace(/[\u0000-\u001F\u007F]/g, ' ').slice(0, 28),
+          customImg: rawImg
+        };
+      }
+
+      function sanitizeComic(c) {
+        const src = (c && typeof c === 'object') ? c : DEMO_COMICS.en;
+        const panels = Array.isArray(src.panels) && src.panels.length === 4
+          ? src.panels.map(sanitizePanel)
+          : DEMO_COMICS.en.panels.map(sanitizePanel);
+        return {
+          title: String(src.title || 'Untitled Comic').slice(0, 80),
+          author: String(src.author || '').slice(0, 60),
+          layout: VALID_LAYOUTS.has(src.layout) ? src.layout : 'grid',
+          panels
+        };
+      }
+
+      function pushUndo() {
+        undoStack.push(clone(comic));
+        if (undoStack.length > 20) undoStack.shift();
+        updateUndoBtn();
+      }
+
+      function updateUndoBtn() {
+        const btn = document.getElementById('undoBtn');
+        if (btn) btn.disabled = undoStack.length === 0;
+      }
+
+      function performUndo() {
+        if (!undoStack.length) return;
+        comic = undoStack.pop();
+        updateUndoBtn();
+        saveComic();
+        syncEditorFromPanel();
+        renderAllPanels();
+        showToast(t('toastUndo'));
+      }
 
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1025,16 +1215,21 @@
       }
 
       function saveComic() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comic)); } catch (e) {}
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comic));
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
 
       function loadComic() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.panels) && parsed.panels.length === 4) {
-              comic = parsed;
+              comic = sanitizeComic(parsed);
             }
           }
         } catch (e) {}
@@ -1326,10 +1521,16 @@
 
       function drawBubble(ctx, type, side, text, w, h) {
         ctx.save();
-        const fontSize = Math.max(13, Math.round(w * 0.041));
-        ctx.font = '700 ' + fontSize + 'px "Comic Neue", "Plus Jakarta Sans", sans-serif';
+        let fontSize = Math.max(13, Math.round(w * 0.041));
         const maxTextW = w * 0.76;
-        const lines = wrapText(ctx, text, maxTextW).slice(0, 4);
+        ctx.font = '700 ' + fontSize + 'px "Comic Neue", "Plus Jakarta Sans", sans-serif';
+        let lines = wrapText(ctx, text, maxTextW);
+        if (lines.length > 4) {
+          fontSize = Math.max(11, Math.round(w * 0.034));
+          ctx.font = '700 ' + fontSize + 'px "Comic Neue", "Plus Jakarta Sans", sans-serif';
+          lines = wrapText(ctx, text, maxTextW);
+        }
+        lines = lines.slice(0, 4);
         const lineH = fontSize * 1.24;
         const textBlockW = Math.max(...lines.map(l => ctx.measureText(l).width), w * 0.24);
         const padX = w * 0.045;
@@ -1425,7 +1626,25 @@
       }
 
       function wrapText(ctx, text, maxW) {
-        const words = text.split(/\s+/);
+        const rawWords = String(text || '').trim().split(/\s+/).filter(Boolean);
+        const words = [];
+        rawWords.forEach(word => {
+          if (ctx.measureText(word).width <= maxW) {
+            words.push(word);
+          } else {
+            let chunk = '';
+            for (let i = 0; i < word.length; i++) {
+              const next = chunk + word[i];
+              if (ctx.measureText(next).width > maxW && chunk) {
+                words.push(chunk);
+                chunk = word[i];
+              } else {
+                chunk = next;
+              }
+            }
+            if (chunk) words.push(chunk);
+          }
+        });
         const lines = [];
         let cur = '';
         words.forEach(word => {
@@ -1438,7 +1657,7 @@
           }
         });
         if (cur) lines.push(cur);
-        return lines;
+        return lines.length ? lines : [''];
       }
 
       // ---- DOM Rendering ----
@@ -1643,7 +1862,7 @@
           ep.value = cfg.endpoint || '';
           ep.style.display = cfg.prov === 'custom' ? 'block' : 'none';
           const ls = document.getElementById('u30KeyLinkStep');
-          if (ls) ls.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') + `<a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>`;
+          if (ls) ls.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') + `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel)}</a>`;
         }
         async function ask(prompt, systemFallback) {
           if (cfg.key) {
@@ -1655,9 +1874,9 @@
                 headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
                 body: JSON.stringify({ systemInstruction: { parts: [{ text: systemFallback }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200, temperature: 0.8 } })
               });
-              const j = await r.json();
+              const j = await r.json().catch(() => null);
               if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
+              return (((j && j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
             }
             if (p.fmt === 'anthropic') {
               const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -1665,19 +1884,20 @@
                 headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
                 body: JSON.stringify({ model, max_tokens: 1200, system: systemFallback, messages: [{ role: 'user', content: prompt }] })
               });
-              const j = await r.json();
+              const j = await r.json().catch(() => null);
               if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (j.content || []).map(c => c.text || '').join('');
+              return ((j && j.content) || []).map(c => c.text || '').join('');
             }
             const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
+            if (!url || !/^https:\/\//i.test(url)) throw new Error('Invalid HTTPS endpoint URL');
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
               body: JSON.stringify({ model, messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }] })
             });
-            const j = await r.json();
+            const j = await r.json().catch(() => null);
             if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-            return (((j.choices || [])[0] || {}).message || {}).content || '';
+            return (((j && j.choices || [])[0] || {}).message || {}).content || '';
           }
           const r = await fetch('/api/ai', {
             method: 'POST',
@@ -1717,11 +1937,11 @@
             renderLives();
           });
         }
-        return { init, ask, renderLives };
+        return { init, ask, renderLives, syncModal };
       })();
 
       async function generateWithByok() {
-        const topic = document.getElementById('aiTopic').value.trim() || 'Remote work meetings';
+        const topic = document.getElementById('aiTopic').value.trim().slice(0, 120) || 'Remote work meetings';
         const genre = document.getElementById('aiGenre').value;
         const tone = document.getElementById('aiTone').value;
         const btn = document.getElementById('byokGenerateBtn');
@@ -1730,11 +1950,12 @@
         const prompt = `Genre: ${genre}\nTone: ${tone}\nTopic: "${topic}"\nLanguage: ${lang === 'fr' ? 'French' : 'English'}\n\nReturn ONLY valid JSON with shape: {"title":"...","panels":[{"bg":"sky|sunset|mint|yellow|night|cream","charL":"builder|manager|cat|coffee|laptop|none","moodL":"happy|stressed|deadpan|hyped","charR":"builder|manager|cat|coffee|laptop|none","moodR":"happy|stressed|deadpan|hyped","bubbleType":"speech|thought|caption","bubbleSide":"left|right|center","text":"max 12 words","sfx":"SHORT SFX"}]}`;
         try {
           const rawText = await U30AI.ask(prompt, "You are a witty 4-panel webtoon scriptwriter. Return ONLY valid JSON for a 4-panel comic strip.");
-          const match = rawText.match(/\{[\s\S]*\}/);
+          const match = String(rawText || '').match(/\{[\s\S]*\}/);
           const parsed = JSON.parse(match ? match[0] : rawText);
           if (parsed && Array.isArray(parsed.panels) && parsed.panels.length === 4) {
-            comic.title = parsed.title || topic;
-            comic.panels = parsed.panels.map(p => ({ ...p, customImg: '' }));
+            pushUndo();
+            const safe = sanitizeComic({ title: parsed.title || topic, author: comic.author, layout: comic.layout, panels: parsed.panels.map(p => ({ ...p, customImg: '' })) });
+            comic = safe;
             saveComic();
             syncEditorFromPanel();
             renderAllPanels();
@@ -1750,6 +1971,37 @@
         }
       }
 
+      function downscaleImageFile(file, maxDim, callback) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+            const cw = Math.max(1, Math.round(img.width * scale));
+            const ch = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = cw;
+            c.height = ch;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, cw, ch);
+            callback(c.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => showToast(t('toastImgBad'));
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function disarmReset() {
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        const btn = document.getElementById('resetDemoBtn');
+        if (btn) {
+          btn.classList.remove('btn-danger-arm');
+          btn.textContent = t('btnReset');
+        }
+      }
+
       function applyLanguage() {
         document.documentElement.lang = lang;
         document.getElementById('langEn').classList.toggle('active', lang === 'en');
@@ -1761,7 +2013,10 @@
         populateSelectOptions();
         syncEditorFromPanel();
         renderAllPanels();
-        if (typeof U30AI !== 'undefined') U30AI.renderLives();
+        if (typeof U30AI !== 'undefined') {
+          U30AI.renderLives();
+          U30AI.syncModal();
+        }
       }
 
       function bindEvents() {
@@ -1782,13 +2037,52 @@
           });
         });
 
+        document.getElementById('swapLeftBtn').addEventListener('click', () => {
+          const target = (selectedPanel + 3) % 4;
+          pushUndo();
+          const tmp = comic.panels[selectedPanel];
+          comic.panels[selectedPanel] = comic.panels[target];
+          comic.panels[target] = tmp;
+          selectedPanel = target;
+          saveComic();
+          syncEditorFromPanel();
+          renderAllPanels();
+          showToast(t('toastSwap'));
+        });
+
+        document.getElementById('swapRightBtn').addEventListener('click', () => {
+          const target = (selectedPanel + 1) % 4;
+          pushUndo();
+          const tmp = comic.panels[selectedPanel];
+          comic.panels[selectedPanel] = comic.panels[target];
+          comic.panels[target] = tmp;
+          selectedPanel = target;
+          saveComic();
+          syncEditorFromPanel();
+          renderAllPanels();
+          showToast(t('toastSwap'));
+        });
+
+        document.getElementById('dupNextBtn').addEventListener('click', () => {
+          const target = (selectedPanel + 1) % 4;
+          pushUndo();
+          comic.panels[target] = clone(comic.panels[selectedPanel]);
+          selectedPanel = target;
+          saveComic();
+          syncEditorFromPanel();
+          renderAllPanels();
+          showToast(t('toastDup'));
+        });
+
+        document.getElementById('undoBtn').addEventListener('click', performUndo);
+
         document.getElementById('comicTitle').addEventListener('input', e => {
-          comic.title = e.target.value;
+          comic.title = e.target.value.slice(0, 80);
           saveComic();
           renderAllPanels();
         });
         document.getElementById('comicAuthor').addEventListener('input', e => {
-          comic.author = e.target.value;
+          comic.author = e.target.value.slice(0, 60);
           saveComic();
           renderAllPanels();
         });
@@ -1802,7 +2096,10 @@
         panelBindings.forEach(([id, field]) => {
           const ev = (id === 'edText' || id === 'edSfx') ? 'input' : 'change';
           document.getElementById(id).addEventListener(ev, e => {
-            comic.panels[selectedPanel][field] = e.target.value;
+            if (ev === 'change') pushUndo();
+            const val = field === 'text' ? e.target.value.slice(0, 180)
+              : (field === 'sfx' ? e.target.value.slice(0, 28) : e.target.value);
+            comic.panels[selectedPanel][field] = val;
             saveComic();
             renderAllPanels();
           });
@@ -1810,6 +2107,7 @@
 
         document.querySelectorAll('.chip').forEach(chip => {
           chip.addEventListener('click', () => {
+            pushUndo();
             comic.panels[selectedPanel].sfx = chip.dataset.sfx;
             document.getElementById('edSfx').value = chip.dataset.sfx;
             saveComic();
@@ -1817,26 +2115,81 @@
           });
         });
 
+        const ALLOWED_IMG_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
         document.getElementById('edImageUpload').addEventListener('change', e => {
           const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            comic.panels[selectedPanel].customImg = reader.result;
-            saveComic();
-            renderAllPanels();
-          };
-          reader.readAsDataURL(file);
           e.target.value = '';
+          if (!file) return;
+          if (!ALLOWED_IMG_TYPES.has(file.type) || file.size > 4 * 1024 * 1024) {
+            showToast(t('toastImgBad'));
+            return;
+          }
+          downscaleImageFile(file, 960, (dataUrl) => {
+            pushUndo();
+            comic.panels[selectedPanel].customImg = dataUrl;
+            const ok = saveComic();
+            renderAllPanels();
+            showToast(ok ? t('toastImgOk') : t('toastStorageFull'));
+          });
         });
 
         document.getElementById('clearImgBtn').addEventListener('click', () => {
+          if (!comic.panels[selectedPanel].customImg) return;
+          pushUndo();
           comic.panels[selectedPanel].customImg = '';
           saveComic();
           renderAllPanels();
         });
 
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ version: 1, comic }, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = (comic.title || 'infinite-webtoon').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(t('toastJsonOut'));
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (file.size > 524288 || (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json')) {
+            showToast(t('toastJsonErr'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              const rawComic = parsed && parsed.comic ? parsed.comic : parsed;
+              if (!rawComic || !Array.isArray(rawComic.panels) || rawComic.panels.length !== 4) throw new Error('Bad shape');
+              pushUndo();
+              comic = sanitizeComic(rawComic);
+              saveComic();
+              syncEditorFromPanel();
+              renderAllPanels();
+              showToast(t('toastJsonIn'));
+            } catch (err) {
+              showToast(t('toastJsonErr'));
+            }
+          };
+          reader.readAsText(file);
+        });
+
         document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          const btn = document.getElementById('resetDemoBtn');
+          if (!resetArmed) {
+            resetArmed = true;
+            btn.classList.add('btn-danger-arm');
+            btn.textContent = t('btnResetConfirm');
+            resetTimer = setTimeout(disarmReset, 3000);
+            return;
+          }
+          disarmReset();
+          pushUndo();
           comic = clone(DEMO_COMICS[lang] || DEMO_COMICS.en);
           saveComic();
           syncEditorFromPanel();
@@ -1848,16 +2201,20 @@
 
         // AI / Remix modal
         const modal = document.getElementById('aiModal');
-        document.getElementById('openAiBtn').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('openAiBtn').addEventListener('click', () => {
+          modal.classList.add('open');
+          setTimeout(() => document.getElementById('aiTopic').focus(), 40);
+        });
         document.getElementById('closeAiBtn').addEventListener('click', () => modal.classList.remove('open'));
         modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
         document.getElementById('localRemixBtn').addEventListener('click', () => {
-          const topic = document.getElementById('aiTopic').value.trim();
+          const topic = document.getElementById('aiTopic').value.trim().slice(0, 80);
           const tpl = LOCAL_SCRIPTS[localRemixIdx % LOCAL_SCRIPTS.length][lang];
           localRemixIdx++;
+          pushUndo();
           comic.title = topic || tpl.title;
-          comic.panels = tpl.panels.map(p => ({ ...clone(p), customImg: '' }));
+          comic.panels = tpl.panels.map(p => sanitizePanel({ ...clone(p), customImg: '' }));
           saveComic();
           syncEditorFromPanel();
           renderAllPanels();
@@ -1866,6 +2223,26 @@
         });
 
         document.getElementById('byokGenerateBtn').addEventListener('click', generateWithByok);
+
+        document.addEventListener('keydown', e => {
+          const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+          const inField = tag === 'input' || tag === 'textarea' || tag === 'select';
+          if (e.key === 'Escape') {
+            if (modal.classList.contains('open')) modal.classList.remove('open');
+            if (resetArmed) disarmReset();
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
+            e.preventDefault();
+            performUndo();
+            return;
+          }
+          if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
+            selectedPanel = Number(e.key) - 1;
+            syncEditorFromPanel();
+            updateSelectionHighlight();
+          }
+        });
 
         document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
         document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; applyLanguage(); });

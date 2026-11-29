@@ -10,24 +10,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #0E0B1D;
-      --bg-mid: #16112E;
-      --bg-card: rgba(31, 24, 61, 0.86);
-      --bg-card-solid: #1E173B;
-      --bg-soft: rgba(255, 255, 255, 0.055);
-      --border: rgba(235, 206, 255, 0.16);
-      --border-strong: rgba(247, 201, 126, 0.42);
-      --text: #F9F4EE;
-      --text-muted: #BFB6D6;
-      --gold: #F7C97E;
-      --gold-soft: rgba(247, 201, 126, 0.16);
-      --pink: #FFB8DE;
-      --lavender: #D8C6FA;
-      --mint: #6EE7B7;
-      --danger: #FDA4AF;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
+      --bg-deep: #131629;
+      --bg-mid: #191D35;
+      --bg-card: rgba(25, 29, 53, 0.92);
+      --bg-card-solid: #191D35;
+      --bg-soft: rgba(244, 201, 122, 0.06);
+      --border: rgba(244, 201, 122, 0.2);
+      --border-strong: rgba(244, 201, 122, 0.5);
+      --text: #FBF6EC;
+      --text-muted: #C2BDAE;
+      --gold: #F4C97A;
+      --gold-soft: rgba(244, 201, 122, 0.16);
+      --pink: #E8A87C;
+      --lavender: #D6C9B0;
+      --mint: #8AD1A8;
+      --danger: #F28B82;
+      --parchment: #FFF9EE;
+      --parchment-edge: #E5D6B8;
+      --parchment-ink: #231C17;
+      --parchment-muted: #6B5B4B;
+      --parchment-accent: #8C5319;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
@@ -36,7 +41,7 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(ellipse at 20% 0%, #24194A 0%, #120E24 52%, #0B0917 100%);
+      background: radial-gradient(circle at 18% 0%, #1F2544 0%, #131629 58%, #0C0E1C 100%);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
@@ -54,15 +59,16 @@
     }
     .star {
       position: absolute;
-      border-radius: 50%;
-      background: #FFF7DF;
-      opacity: 0.45;
+      color: #F4C97A;
+      opacity: 0.48;
+      line-height: 1;
+      font-family: Georgia, serif;
       animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
       animation-delay: var(--delay, 0s);
     }
     @keyframes twinkle {
       0% { opacity: 0.18; transform: scale(0.85); }
-      100% { opacity: 0.85; transform: scale(1.2); }
+      100% { opacity: 0.85; transform: scale(1.15); }
     }
 
     /* Challenge Top Bar */
@@ -111,7 +117,8 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s;
@@ -147,9 +154,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 184, 222, 0.14);
-      border: 1px solid rgba(255, 184, 222, 0.34);
-      color: var(--pink);
+      background: rgba(244, 201, 122, 0.12);
+      border: 1px solid rgba(244, 201, 122, 0.36);
+      color: var(--gold);
       padding: 5px 13px;
       border-radius: 999px;
       font-size: 12px;
@@ -181,12 +188,30 @@
     /* Main Grid */
     .studio-grid {
       display: grid;
-      grid-template-columns: minmax(310px, 410px) 1fr;
+      grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
       gap: 22px;
       align-items: start;
     }
     @media (max-width: 900px) {
       .studio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .app-shell { padding: 18px 12px 56px; }
+      .panel { padding: 16px; }
+      .card-grid-2 { grid-template-columns: 1fr; }
+      .btn-row { grid-template-columns: 1fr; }
+    }
+
+    /* Accessible Focus Rings */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .chapter:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .star, .nightlight-moon, .u30-heart.pop { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
 
     .panel {
@@ -250,9 +275,10 @@
       background: var(--bg-soft);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.16s;
@@ -345,11 +371,11 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
-      background: linear-gradient(135deg, #F7C97E 0%, #FFB8DE 100%);
-      color: #16112E;
-      box-shadow: 0 10px 26px rgba(247, 201, 126, 0.24);
+      background: var(--gold);
+      color: #131629;
+      box-shadow: 0 8px 22px rgba(244, 201, 122, 0.22);
     }
-    .btn-primary:hover { box-shadow: 0 12px 30px rgba(255, 184, 222, 0.34); }
+    .btn-primary:hover { background: #F7D492; box-shadow: 0 10px 26px rgba(244, 201, 122, 0.32); }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
@@ -363,8 +389,17 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-muted);
+      min-height: 40px;
       padding: 8px 13px;
       font-size: 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-weight: 600;
     }
     .btn-ghost:hover { color: var(--text); border-color: var(--gold); }
     .btn-row {
@@ -373,15 +408,28 @@
       gap: 10px;
       margin-top: 4px;
     }
+    .player-progress {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .player-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      transition: width 0.35s ease;
+    }
 
     /* Podcast Player Card */
     .player-bar {
-      background: linear-gradient(135deg, rgba(45, 34, 86, 0.92) 0%, rgba(28, 21, 56, 0.96) 100%);
+      background: #1A1F3A;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
       margin-bottom: 18px;
-      box-shadow: 0 16px 40px rgba(5, 3, 15, 0.45);
+      box-shadow: 0 14px 36px rgba(6, 8, 18, 0.45);
     }
     .player-top {
       display: flex;
@@ -454,9 +502,10 @@
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 9px;
+      min-height: 32px;
+      padding: 4px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -472,7 +521,7 @@
     }
     .timer-pills {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .timer-pill {
@@ -480,9 +529,10 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 8px;
+      min-height: 36px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -492,16 +542,19 @@
       color: var(--gold);
     }
 
-    /* Story Reader Card */
+    /* Story Reader Card — Vintage Parchment Storybook Page */
     .story-card {
-      background: linear-gradient(180deg, rgba(35, 28, 68, 0.9) 0%, rgba(23, 18, 46, 0.94) 100%);
-      border: 1px solid var(--border);
+      background: var(--parchment);
+      color: var(--parchment-ink);
+      border: 2px solid var(--parchment-edge);
+      outline: 1px solid rgba(244, 201, 122, 0.35);
+      outline-offset: 4px;
       border-radius: var(--radius-lg);
-      padding: 28px 30px;
-      box-shadow: 0 20px 55px rgba(5, 3, 16, 0.5);
+      padding: 30px 32px;
+      box-shadow: 0 22px 55px rgba(5, 6, 16, 0.55);
     }
     @media (max-width: 560px) {
-      .story-card { padding: 20px 18px; }
+      .story-card { padding: 20px 18px; outline-offset: 2px; }
     }
     .story-meta {
       display: flex;
@@ -510,6 +563,12 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--parchment-edge);
+    }
+    .story-meta #storyReadTime {
+      color: var(--parchment-muted) !important;
+      font-weight: 600;
     }
     .story-tags {
       display: flex;
@@ -518,31 +577,31 @@
     }
     .story-tag {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(216, 198, 250, 0.14);
-      border: 1px solid rgba(216, 198, 250, 0.25);
-      color: var(--lavender);
+      background: #F4EAD6;
+      border: 1px solid #DFC9A4;
+      color: #5A4228;
     }
     .story-tag.ai-tag {
-      background: rgba(110, 231, 183, 0.16);
-      border-color: rgba(110, 231, 183, 0.35);
-      color: var(--mint);
+      background: #E4F2EA;
+      border-color: #9CCBAE;
+      color: #1F5B3A;
     }
     .story-title {
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
       font-weight: 600;
-      line-height: 1.18;
-      color: #FFF8EE;
+      line-height: 1.16;
+      color: var(--parchment-ink);
       margin-bottom: 6px;
     }
     .story-subtitle {
       font-family: var(--font-display);
       font-style: italic;
-      color: var(--gold);
-      font-size: 15px;
+      color: var(--parchment-accent);
+      font-size: 15.5px;
       margin-bottom: 22px;
     }
 
@@ -550,37 +609,43 @@
       padding: 16px 18px;
       border-radius: var(--radius-md);
       margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid transparent;
+      background: rgba(140, 83, 25, 0.04);
+      border: 1px solid rgba(140, 83, 25, 0.14);
       transition: background 0.25s, border-color 0.25s;
     }
+    .chapter:hover {
+      border-color: rgba(140, 83, 25, 0.35);
+    }
     .chapter.reading {
-      background: rgba(247, 201, 126, 0.1);
-      border-color: rgba(247, 201, 126, 0.45);
+      background: #FFF0CC;
+      border-color: #C98A2E;
+      box-shadow: 0 4px 14px rgba(140, 83, 25, 0.12);
     }
     .chapter-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      gap: 8px;
     }
     .chapter-title {
       font-family: var(--font-display);
-      font-size: 1.08rem;
-      color: var(--pink);
-      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--parchment-accent);
+      font-weight: 700;
     }
     .chapter-num {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--text-muted);
+      color: var(--parchment-muted);
+      font-weight: 700;
     }
     .chapter p {
       font-family: var(--font-display);
-      font-size: 1.04rem;
-      line-height: 1.78;
-      color: #F4ECE4;
+      font-size: 1.07rem;
+      line-height: 1.82;
+      color: var(--parchment-ink);
       margin-bottom: 10px;
     }
     .chapter p:last-child { margin-bottom: 0; }
@@ -593,7 +658,27 @@
       flex-wrap: wrap;
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--parchment-edge);
+    }
+    .story-footer-actions .btn-secondary {
+      background: #131629;
+      color: #FFF9EE;
+      border-color: #131629;
+    }
+    .story-footer-actions .btn-secondary:hover {
+      background: #23284A;
+    }
+    .story-footer-actions .btn-ghost {
+      color: var(--parchment-ink);
+      border-color: #CBB99B;
+      background: #F7EFE0;
+    }
+    .story-footer-actions .btn-ghost:hover {
+      border-color: var(--parchment-accent);
+      color: var(--parchment-accent);
+    }
+    .story-footer-actions > span {
+      color: var(--parchment-muted) !important;
     }
 
     /* Saved Shelf */
@@ -659,11 +744,14 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       cursor: pointer;
       font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .privacy-note {
       font-size: 12px;
@@ -800,9 +888,10 @@
       border: 1px solid var(--border);
       background: rgba(255,255,255,0.04);
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
+      min-height: 34px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.16s;
@@ -849,7 +938,7 @@
       <div class="challenge-left">
         <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 16/30</a>
         <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener" data-i18n="barAuthor">by Salah Khenissi</a>
+        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
       </div>
       <div class="challenge-right">
         <button class="bar-btn" id="langToggle" type="button" aria-label="Switch language">FR</button>
@@ -964,15 +1053,16 @@
         <div class="player-bar">
           <div class="player-top">
             <div class="player-controls">
-              <button type="button" class="play-btn" id="playNarrateBtn" aria-label="Play narration">▶</button>
+              <button type="button" class="play-btn" id="playNarrateBtn" aria-label="Play or pause narration">▶</button>
               <button type="button" class="btn-ghost" id="stopNarrateBtn" data-i18n="stopBtn">■ Stop</button>
               <div class="player-status">
                 <strong id="playerEpisodeTitle">Episode Ready</strong>
-                <span id="playerStatusText" data-i18n="readyStatus">Tap play for slow bedtime narration</span>
+                <span id="playerStatusText" data-i18n="readyStatus">Tap play or press Space for slow bedtime narration</span>
               </div>
             </div>
             <div class="player-status" id="timerCountdownDisplay" style="text-align:right; color: var(--gold); font-weight: 700;"></div>
           </div>
+          <div class="player-progress" aria-hidden="true"><div class="player-progress-fill" id="playerProgressFill"></div></div>
 
           <div class="audio-grid">
             <!-- Narration speed -->
@@ -1029,9 +1119,10 @@
           <div class="story-footer-actions">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-secondary" id="saveFavoriteBtn">⭐ <span data-i18n="saveStory">Save Favorite</span></button>
+              <button type="button" class="btn btn-ghost" id="copyStoryBtn">📋 <span data-i18n="copyStory">Copy Text</span></button>
               <button type="button" class="btn btn-ghost" id="exportTxtBtn">📄 <span data-i18n="exportTxt">Export .txt</span></button>
             </div>
-            <span style="font-size:12px; color:var(--text-muted);" data-i18n="clickChapterHint">Tip: click any chapter to start reading from there</span>
+            <span style="font-size:12px; color:var(--text-muted);" data-i18n="clickChapterHint">Tip: click any chapter to start reading from there · Space = Play/Pause</span>
           </div>
         </article>
 
@@ -1039,6 +1130,11 @@
         <section class="panel shelf-section">
           <div class="panel-title">
             <span>⭐ <span data-i18n="savedTitle">Saved Bedtime Stories</span> (<span id="savedCount">0</span>)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-ghost" id="exportSavedJsonBtn" style="min-height:34px; padding:5px 10px; font-size:12px;">⬇ JSON</button>
+              <button type="button" class="btn-ghost" id="importSavedJsonBtn" style="min-height:34px; padding:5px 10px; font-size:12px;">⬆ JSON</button>
+              <input type="file" id="importSavedFileInput" accept=".json" style="display:none;" />
+            </div>
           </div>
           <div id="savedList" class="saved-list"></div>
           <p id="savedEmpty" style="font-size:13.5px; color:var(--text-muted);" data-i18n="savedEmpty">
@@ -1063,11 +1159,12 @@
   </main>
 
   <!-- Night-Light Bedtime Overlay -->
-  <div class="nightlight-overlay" id="nightLightOverlay" role="dialog" aria-label="Night-Light Mode">
+  <div class="nightlight-overlay" id="nightLightOverlay" role="dialog" aria-modal="true" aria-label="Night-Light Mode">
     <div class="nightlight-moon"></div>
     <div class="nightlight-clock" id="nightLightClock">21:30</div>
     <div class="nightlight-hint" id="nightLightTitle">DreamCast</div>
-    <div class="nightlight-hint" data-i18n="nightLightHint">Tap anywhere to wake screen</div>
+    <div class="nightlight-hint" id="nightLightStatus" style="color:rgba(247,201,126,0.75);"></div>
+    <div class="nightlight-hint" data-i18n="nightLightHint">Tap anywhere or press Esc to wake screen</div>
   </div>
 
   <!-- Connect Your AI (BYOK) Modal -->
@@ -1109,7 +1206,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     (function () {
@@ -1121,13 +1218,14 @@
           barTitle: 'The Unfinished 30 · Day 16/30',
           barAuthor: 'by Salah Khenissi',
           downloadHtml: '⬇ Download HTML',
-          badge: 'Cozy Night-Time Story Studio · 100% Local',
-          heroSub: 'Weave a gentle, multi-chapter bedtime story or kids podcast in seconds. Plays offline with warm chimes, slow narration, and a sleep fade-out timer.',
+          badge: 'Illustrated Nightlight Storybook · 100% Local',
+          heroSub: 'Spin up a calm, 4-chapter bedtime story in seconds. Works offline with soft chimes, slow narration, a nightlight clock, and optional AI when you want a brand-new plot.',
           byokBtn: 'Connect AI',
           nightLightBtn: 'Night-Light',
-          nightLightHint: 'Tap anywhere to wake screen',
+          nightLightHint: 'Tap anywhere or press Esc to wake screen',
           voiceLabel: 'Narrator Voice',
           cozyDetailLabel: 'Cozy Detail / Moral (Optional)',
+          cozyDetailPlaceholder: 'e.g. A blue plush bunny named Pip · Sharing',
           aiGenBtn: 'AI Story',
           builderTitle: "Tonight's Episode",
           surprise: '🎲 Surprise',
@@ -1153,7 +1251,7 @@
           thm_lettinggo: 'Letting Go',
           weaveBtn: 'Weave Bedtime Story',
           stopBtn: '■ Stop',
-          readyStatus: 'Tap play for slow bedtime narration',
+          readyStatus: 'Tap play or press Space for slow bedtime narration',
           playingStatus: 'Reading softly… Chapter',
           pausedStatus: 'Paused — tap play to resume',
           voicePace: 'Voice Pace',
@@ -1161,19 +1259,21 @@
           sleepTimer: 'Sleep Fade-Out',
           timerOff: 'Off',
           saveStory: 'Save Favorite',
+          copyStory: 'Copy Text',
           exportTxt: 'Export .txt',
-          clickChapterHint: 'Tip: click any chapter to start reading from there',
+          clickChapterHint: 'Tip: click any chapter to start reading from there · Space = Play/Pause',
           savedTitle: 'Saved Bedtime Stories',
           savedEmpty: "No favorite stories saved yet. Save tonight's episode to keep it on this device.",
           loadBtn: 'Open',
           delBtn: 'Delete',
+          delConfirm: 'Confirm?',
           unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: 'DreamCast is a single-file prototype built in one day for The Unfinished 30. It works completely offline, but a few magical touches are still missing:',
-          unfin1: 'Browser SpeechSynthesis voices vary wildly by OS (macOS & iOS sound warmest; some Linux browsers sound robotic). Real studio-grade neural voices would need a paid TTS API.',
-          unfin2: 'The offline story engine weaves modular scenes and dialogue, so after 10–15 nights you may recognize familiar story rhythms unless you use the AI Story Generator.',
-          unfin3: 'No real MP3 podcast export or background lock-screen audio session yet—Night-Light mode works best for now.',
+          unfinishedIntro: 'DreamCast is a Day-16 single-file prototype. Stories, narration, 5 Web Audio ambiences, Night-Light, and JSON backups all run locally—here is what is still missing:',
+          unfin1: 'Browser SpeechSynthesis voices vary wildly by OS (macOS & iOS sound warmest; some Linux browsers sound flat). Studio-grade voices would require a paid TTS API.',
+          unfin2: 'The offline engine mixes modular scenes, so after 10–15 nights your kid may spot familiar rhythms unless you use the optional AI Story button.',
+          unfin3: 'No MP3 podcast export or native lock-screen audio session yet—Night-Light mode with a dimmed screen works best for now.',
           byokModalTitle: 'Connect your AI',
-          byokPrivacy: "🔒 Your API key is stored only in your browser's localStorage and sent directly from your browser to the provider you choose.",
+          byokPrivacy: "🔒 Your API key stays strictly in your browser's localStorage and goes directly to the provider you choose.",
           endpointLabel: 'API Endpoint URL',
           modelLabel: 'Model',
           apiKeyLabel: 'API Key',
@@ -1184,22 +1284,25 @@
           readMin: 'min listen',
           offlineBadge: 'Offline Story Engine',
           aiBadge: 'AI Original Story',
-          savedToast: 'Story saved to this device ⭐',
+          savedToast: 'Story saved on this device ⭐',
+          copiedToast: 'Story copied to clipboard 📋',
           keyCleared: 'API key removed from localStorage',
           timerDone: 'Sweet dreams — audio gently faded out 🌙',
-          generatingAi: 'Weaving an original AI story…'
+          generatingAi: 'Writing an original AI bedtime story…',
+          storageWarn: 'Could not save to browser storage (private mode or full).'
         },
         fr: {
           barTitle: 'The Unfinished 30 · Jour 16/30',
           barAuthor: 'par Salah Khenissi',
           downloadHtml: '⬇ Télécharger HTML',
-          badge: 'Studio d’histoires du soir · 100% Local',
-          heroSub: 'Créez une douce histoire du soir ou un mini-podcast enfant en quelques secondes. Fonctionne hors-ligne avec carillons apaisants, narration lente et minuteur d’endormissement.',
+          badge: 'Livre du Soir & Veilleuse · 100% Local',
+          heroSub: 'Créez une histoire du soir en 4 chapitres en quelques secondes. Tourne hors-ligne avec carillons doux, narration lente, veilleuse et IA optionnelle pour inventer de nouveaux récits.',
           byokBtn: 'Connecter mon IA',
           nightLightBtn: 'Veilleuse',
-          nightLightHint: 'Touchez l’écran pour le réveiller',
+          nightLightHint: 'Touchez l’écran ou appuyez sur Échap pour réveiller',
           voiceLabel: 'Voix du conteur',
           cozyDetailLabel: 'Détail doux / Morale (Optionnel)',
+          cozyDetailPlaceholder: 'ex. Un lapin en peluche bleu nommé Pip · Partage',
           aiGenBtn: 'Histoire IA',
           builderTitle: 'L’épisode de ce soir',
           surprise: '🎲 Surprise',
@@ -1225,7 +1328,7 @@
           thm_lettinggo: 'Lâcher-prise',
           weaveBtn: 'Tisser l’histoire du soir',
           stopBtn: '■ Stop',
-          readyStatus: 'Appuyez sur lecture pour une narration douce',
+          readyStatus: 'Appuyez sur lecture ou Espace pour une narration douce',
           playingStatus: 'Lecture douce… Chapitre',
           pausedStatus: 'En pause — appuyez pour reprendre',
           voicePace: 'Rythme de la voix',
@@ -1233,17 +1336,19 @@
           sleepTimer: 'Extinction Douce',
           timerOff: 'Off',
           saveStory: 'Sauvegarder',
+          copyStory: 'Copier le texte',
           exportTxt: 'Exporter .txt',
-          clickChapterHint: 'Astuce : cliquez sur un chapitre pour lancer la lecture à partir de là',
+          clickChapterHint: 'Astuce : cliquez sur un chapitre pour lire à partir de là · Espace = Lecture/Pause',
           savedTitle: 'Histoires favorites sauvegardées',
           savedEmpty: 'Aucune histoire sauvegardée pour l’instant. Enregistrez l’épisode de ce soir sur cet appareil.',
           loadBtn: 'Ouvrir',
           delBtn: 'Supprimer',
+          delConfirm: 'Confirmer ?',
           unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'DreamCast est un prototype mono-fichier réalisé en un jour pour The Unfinished 30. Tout marche hors-ligne, mais quelques touches magiques manquent encore :',
-          unfin1: 'Les voix SpeechSynthesis du navigateur varient beaucoup selon l’OS (macOS et iOS sont plus chaleureux ; certains navigateurs Linux restent robotiques). De vraies voix neuronales demanderaient une API payante.',
-          unfin2: 'Le moteur hors-ligne assemble des scènes modulaires : après 10–15 soirs, vous reconnaîtrez certains rythmes narratifs sauf si vous utilisez le générateur IA.',
-          unfin3: 'Pas encore d’export MP3 ni de lecture écran verrouillé native : le mode Veilleuse reste la meilleure option.',
+          unfinishedIntro: 'DreamCast est un prototype mono-fichier du Jour 16. Histoires, narration, 5 ambiances Web Audio, Veilleuse et sauvegarde JSON tournent en local — voici ce qui manque encore :',
+          unfin1: 'Les voix SpeechSynthesis varient beaucoup selon l’OS (macOS et iOS sont plus chaleureux ; certains navigateurs Linux restent plats). De vraies voix studio demanderaient une API TTS payante.',
+          unfin2: 'Le moteur hors-ligne assemble des scènes modulaires : après 10–15 soirs, votre enfant repérera certains rythmes sauf avec le bouton Histoire IA.',
+          unfin3: 'Pas encore d’export MP3 ni de lecture écran verrouillé native : le mode Veilleuse avec luminosité basse reste le plus pratique.',
           byokModalTitle: 'Connecter votre IA',
           byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur choisi.',
           endpointLabel: 'URL de l’API',
@@ -1257,9 +1362,11 @@
           offlineBadge: 'Moteur hors-ligne',
           aiBadge: 'Histoire originale IA',
           savedToast: 'Histoire enregistrée sur cet appareil ⭐',
+          copiedToast: 'Histoire copiée dans le presse-papiers 📋',
           keyCleared: 'Clé API supprimée du localStorage',
           timerDone: 'Fais de beaux rêves — son estompé en douceur 🌙',
-          generatingAi: 'Création d’une histoire originale par l’IA…'
+          generatingAi: 'Écriture d’une histoire originale par l’IA…',
+          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).'
         }
       };
 
@@ -1369,6 +1476,21 @@
       const STORAGE_SAVED = 'dreamcast_saved_v1';
       const STORAGE_BYOK = 'dreamcast_byok_v1';
 
+      // ---------- Safe localStorage Wrapper ----------
+      const safeStore = {
+        get(key, fallback = null) {
+          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+          catch (_) { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, val); return true; }
+          catch (_) { showToast(I18N[state.lang].storageWarn); return false; }
+        },
+        remove(key) {
+          try { localStorage.removeItem(key); } catch (_) {}
+        }
+      };
+
       // ---------- DOM Refs ----------
       const $ = (id) => document.getElementById(id);
       const childNameInput = $('childNameInput');
@@ -1380,6 +1502,7 @@
       const playerEpisodeTitle = $('playerEpisodeTitle');
       const playerStatusText = $('playerStatusText');
       const playNarrateBtn = $('playNarrateBtn');
+      const playerProgressFill = $('playerProgressFill');
       const speedSlider = $('speedSlider');
       const speedVal = $('speedVal');
       const lullabyToggle = $('lullabyToggle');
@@ -1390,19 +1513,19 @@
       const savedCountEl = $('savedCount');
       const toastEl = $('toast');
 
-      // ---------- Starfield ----------
+      // ---------- Hand-Drawn Starfield ----------
       function initStars() {
         const sf = $('starfield');
         const frag = document.createDocumentFragment();
-        for (let i = 0; i < 64; i++) {
+        const glyphs = ['✦', '✧', '·', '⋆', '·'];
+        for (let i = 0; i < 48; i++) {
           const s = document.createElement('div');
           s.className = 'star';
-          const size = (Math.random() * 2.4 + 1).toFixed(1);
-          s.style.width = size + 'px';
-          s.style.height = size + 'px';
+          s.textContent = glyphs[i % glyphs.length];
+          s.style.fontSize = (Math.random() * 9 + 7).toFixed(1) + 'px';
           s.style.left = (Math.random() * 100).toFixed(2) + '%';
           s.style.top = (Math.random() * 100).toFixed(2) + '%';
-          s.style.setProperty('--dur', (2.6 + Math.random() * 4.2).toFixed(1) + 's');
+          s.style.setProperty('--dur', (3.2 + Math.random() * 4.5).toFixed(1) + 's');
           s.style.setProperty('--delay', (Math.random() * 4).toFixed(1) + 's');
           frag.appendChild(s);
         }
@@ -1422,7 +1545,8 @@
       function buildOfflineStory() {
         const lang = state.lang;
         const d = STORY_DATA[lang];
-        const child = (state.name || 'Lina').trim();
+        const child = (state.name || 'Lina').trim().slice(0, 28);
+        const cozyExtra = ($('cozyDetailInput')?.value || '').trim().slice(0, 80);
         const comp = d.companions[state.companion];
         const set = d.settings[state.setting];
         const thm = d.themes[state.theme];
@@ -1484,6 +1608,10 @@
               `Slowly, the lanterns dim to a honey-gold glow, guiding you smoothly back to your soft pillow. ${thm.lesson}`,
               `${comp.name.split(' ')[0]} tucks a final stardust wish beside your blanket. Close your eyes, ${child}—the night is kind, and sleep is already here.`
             ];
+          }
+
+          if (cozyExtra) {
+            ch2.push(`Right beside them appears a warm reminder from tonight: ${cozyExtra}. It fits into ${set.name} as if it had always belonged there.`);
           }
 
           return {
@@ -1563,6 +1691,10 @@
             ];
           }
 
+          if (cozyExtra) {
+            ch2.push(`Tout près d’eux apparaît un doux clin d’œil de ce soir : ${cozyExtra}. Ce détail trouve tout de suite sa place dans ${set.name}.`);
+          }
+
           return {
             id: 'story_' + Date.now(),
             lang: 'fr',
@@ -1616,19 +1748,25 @@
 
         // Chapters
         chaptersContainer.innerHTML = '';
+        const totalCh = story.chapters.length || 1;
         story.chapters.forEach((ch, idx) => {
           const div = document.createElement('div');
           div.className = 'chapter' + (idx === state.activeChapterIdx ? ' reading' : '');
           div.dataset.idx = idx;
+          div.tabIndex = 0;
+          div.setAttribute('role', 'button');
           div.style.cursor = 'pointer';
           div.addEventListener('click', () => startNarration(idx));
+          div.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startNarration(idx); }
+          });
 
           const head = document.createElement('div');
           head.className = 'chapter-head';
-          head.innerHTML = `<h3 class="chapter-title">${escapeHtml(ch.title)}</h3><span class="chapter-num">${t.chapterLabel} ${idx + 1}/4</span>`;
+          head.innerHTML = `<h3 class="chapter-title">${escapeHtml(ch.title)}</h3><span class="chapter-num">${escapeHtml(t.chapterLabel)} ${idx + 1}/${totalCh}</span>`;
           div.appendChild(head);
 
-          ch.paragraphs.forEach(pText => {
+          (ch.paragraphs || []).forEach(pText => {
             const p = document.createElement('p');
             p.textContent = pText;
             div.appendChild(p);
@@ -1643,9 +1781,14 @@
 
       function highlightChapter(idx) {
         state.activeChapterIdx = idx;
+        const total = state.currentStory ? (state.currentStory.chapters.length || 1) : 4;
+        if (playerProgressFill) {
+          playerProgressFill.style.width = idx >= 0 ? Math.round(((idx + 1) / total) * 100) + '%' : '0%';
+        }
         chaptersContainer.querySelectorAll('.chapter').forEach((el, i) => {
           el.classList.toggle('reading', i === idx);
         });
+        updateNlClock();
       }
 
       // ---------- Web SpeechSynthesis Narration ----------
@@ -1699,7 +1842,8 @@
           state.isPaused = false;
           highlightChapter(idx);
           playNarrateBtn.textContent = '⏸';
-          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${idx + 1}/4`;
+          const total = state.currentStory ? state.currentStory.chapters.length : 4;
+          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${idx + 1}/${total}`;
         };
         utter.onend = () => {
           if (state.isSpeaking && !state.isPaused) {
@@ -1737,7 +1881,8 @@
           window.speechSynthesis.resume();
           state.isPaused = false;
           playNarrateBtn.textContent = '⏸';
-          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${Math.max(1, state.activeChapterIdx + 1)}/4`;
+          const total = state.currentStory ? state.currentStory.chapters.length : 4;
+          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${Math.max(1, state.activeChapterIdx + 1)}/${total}`;
         } else {
           startNarration(0);
         }
@@ -1901,14 +2046,16 @@
         setSleepTimer(parseInt(btn.dataset.mins, 10));
       });
 
-      // ---------- Saved Stories (localStorage) ----------
+      // ---------- Saved Stories (safeStore) ----------
       function getSavedStories() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_SAVED) || '[]'); }
-        catch (_) { return []; }
+        try {
+          const parsed = JSON.parse(safeStore.get(STORAGE_SAVED, '[]') || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) { return []; }
       }
 
       function saveStoriesList(list) {
-        try { localStorage.setItem(STORAGE_SAVED, JSON.stringify(list)); } catch (_) {}
+        safeStore.set(STORAGE_SAVED, JSON.stringify(list));
       }
 
       function renderSavedList() {
@@ -1921,12 +2068,13 @@
         list.forEach((st) => {
           const item = document.createElement('div');
           item.className = 'saved-item';
+          const langCode = escapeHtml(String(st.lang || 'en').toUpperCase());
           item.innerHTML = `
-            <h4>${escapeHtml(st.title)}</h4>
-            <div class="saved-meta">${escapeHtml(st.child)} · ${escapeHtml(st.age)} · ${(st.lang || 'en').toUpperCase()}</div>
+            <h4>${escapeHtml(st.title || '')}</h4>
+            <div class="saved-meta">${escapeHtml(st.child || '')} · ${escapeHtml(st.age || '')} · ${langCode}</div>
             <div class="saved-actions">
-              <button type="button" class="btn-ghost" data-act="open">${t.loadBtn}</button>
-              <button type="button" class="btn-ghost" data-act="del" style="color:var(--danger);">${t.delBtn}</button>
+              <button type="button" class="btn-ghost" data-act="open">${escapeHtml(t.loadBtn)}</button>
+              <button type="button" class="btn-ghost" data-act="del" style="color:var(--danger);">${escapeHtml(t.delBtn)}</button>
             </div>
           `;
           item.querySelector('[data-act="open"]').addEventListener('click', () => {
@@ -1934,7 +2082,19 @@
             renderStory(st);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
-          item.querySelector('[data-act="del"]').addEventListener('click', () => {
+          const delBtn = item.querySelector('[data-act="del"]');
+          delBtn.addEventListener('click', () => {
+            if (delBtn.dataset.armed !== '1') {
+              delBtn.dataset.armed = '1';
+              delBtn.textContent = t.delConfirm;
+              setTimeout(() => {
+                if (delBtn.isConnected) {
+                  delBtn.dataset.armed = '0';
+                  delBtn.textContent = I18N[state.lang].delBtn;
+                }
+              }, 3000);
+              return;
+            }
             const next = getSavedStories().filter(x => x.id !== st.id);
             saveStoriesList(next);
             renderSavedList();
@@ -1952,21 +2112,81 @@
         showToast(I18N[state.lang].savedToast);
       });
 
-      $('exportTxtBtn').addEventListener('click', () => {
-        if (!state.currentStory) return;
-        const s = state.currentStory;
-        const content = [
+      function formatStoryPlainText(s) {
+        return [
           s.title,
           s.subtitle,
           '',
-          ...s.chapters.flatMap(ch => [ch.title, ...ch.paragraphs, ''])
+          ...(s.chapters || []).flatMap(ch => [ch.title, ...(ch.paragraphs || []), ''])
         ].join('\n');
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      }
+
+      $('copyStoryBtn').addEventListener('click', async () => {
+        if (!state.currentStory) return;
+        const text = formatStoryPlainText(state.currentStory);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(I18N[state.lang].copiedToast);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(I18N[state.lang].copiedToast);
+        }
+      });
+
+      $('exportTxtBtn').addEventListener('click', () => {
+        if (!state.currentStory) return;
+        const s = state.currentStory;
+        const blob = new Blob([formatStoryPlainText(s)], { type: 'text/plain;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `dreamcast-${s.child.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
+        a.download = `dreamcast-${(s.child || 'story').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
         a.click();
         URL.revokeObjectURL(a.href);
+      });
+
+      $('exportSavedJsonBtn').addEventListener('click', () => {
+        const list = getSavedStories();
+        const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'dreamcast-saved-stories.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      $('importSavedJsonBtn').addEventListener('click', () => $('importSavedFileInput').click());
+      $('importSavedFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (file.size > 512 * 1024) {
+          showToast(state.lang === 'fr' ? 'Fichier trop lourd (max 512 Ko).' : 'File too large (max 512 KB).');
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '[]'));
+            if (!Array.isArray(data)) throw new Error('Invalid');
+            const valid = data.filter(st =>
+              st && typeof st.title === 'string' && Array.isArray(st.chapters) && st.chapters.length > 0 &&
+              st.chapters.every(c => c && typeof c.title === 'string' && Array.isArray(c.paragraphs))
+            ).slice(0, 20);
+            if (!valid.length) throw new Error('Empty');
+            saveStoriesList(valid);
+            renderSavedList();
+            showToast(state.lang === 'fr' ? `${valid.length} histoire(s) importée(s) ⭐` : `Imported ${valid.length} story(ies) ⭐`);
+          } catch (_) {
+            showToast(state.lang === 'fr' ? 'JSON invalide ou incompatible.' : 'Invalid or incompatible JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
       });
 
       // ---------- Pink-Noise Ambience Engine (from Player.tsx) ----------
@@ -2019,16 +2239,22 @@
         const pill = e.target.closest('.amb-pill');
         if (!pill) return;
         ambMode = pill.dataset.amb;
-        $('ambPills').querySelectorAll('.amb-pill').forEach(p => p.classList.toggle('active', p === pill));
-        if (state.lullabyOn) {
-          if (ambMode === 'chimes') stopPinkNoise();
-          else startPinkNoise(ambMode);
+        $('ambPills').querySelectorAll('.amb-pill').forEach(p => {
+          const isAct = p === pill;
+          p.classList.toggle('active', isAct);
+          p.setAttribute('aria-pressed', String(isAct));
+        });
+        if (!state.lullabyOn) {
+          startLullaby();
         }
+        if (ambMode === 'chimes') stopPinkNoise();
+        else startPinkNoise(ambMode);
       });
 
       // Hook into lullabyToggle to also manage pink noise
       $('lullabyToggle').addEventListener('click', () => {
         setTimeout(() => {
+          lullabyToggle.setAttribute('aria-pressed', String(state.lullabyOn));
           if (state.lullabyOn && ambMode !== 'chimes') startPinkNoise(ambMode);
           else if (!state.lullabyOn) stopPinkNoise();
         }, 20);
@@ -2040,16 +2266,30 @@
         const now = new Date();
         $('nightLightClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (state.currentStory) $('nightLightTitle').textContent = state.currentStory.title;
+        const statusParts = [];
+        if (state.activeChapterIdx >= 0 && state.currentStory) {
+          statusParts.push(`${I18N[state.lang].chapterLabel} ${state.activeChapterIdx + 1}/${state.currentStory.chapters.length}`);
+        }
+        if (state.sleepTimerRemainingSec > 0) {
+          const m = Math.floor(state.sleepTimerRemainingSec / 60);
+          const s = String(state.sleepTimerRemainingSec % 60).padStart(2, '0');
+          statusParts.push(`🌙 ${m}:${s}`);
+        }
+        const nlStatus = $('nightLightStatus');
+        if (nlStatus) nlStatus.textContent = statusParts.join(' · ');
       }
-      $('nightLightBtn').addEventListener('click', () => {
+      function openNightLight() {
         updateNlClock();
         $('nightLightOverlay').classList.add('open');
-        nlClockInterval = setInterval(updateNlClock, 10000);
-      });
-      $('nightLightOverlay').addEventListener('click', () => {
+        clearInterval(nlClockInterval);
+        nlClockInterval = setInterval(updateNlClock, 5000);
+      }
+      function closeNightLight() {
         $('nightLightOverlay').classList.remove('open');
         if (nlClockInterval) { clearInterval(nlClockInterval); nlClockInterval = null; }
-      });
+      }
+      $('nightLightBtn').addEventListener('click', openNightLight);
+      $('nightLightOverlay').addEventListener('click', closeNightLight);
 
       // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
       const U30_PROVS = {
@@ -2072,7 +2312,7 @@
 
         loadConfig() {
           try {
-            const cfg = JSON.parse(localStorage.getItem(STORAGE_BYOK) || '{}');
+            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
             if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
             this.model = cfg.model || U30_PROVS[this.prov].model;
             this.endpoint = cfg.endpoint || '';
@@ -2081,14 +2321,12 @@
         },
 
         saveConfig() {
-          try {
-            localStorage.setItem(STORAGE_BYOK, JSON.stringify({
-              provider: this.prov,
-              model: this.model,
-              endpoint: this.endpoint,
-              key: this.key
-            }));
-          } catch (_) {}
+          safeStore.set(STORAGE_BYOK, JSON.stringify({
+            provider: this.prov,
+            model: this.model,
+            endpoint: this.endpoint,
+            key: this.key
+          }));
         },
 
         async fetchLives() {
@@ -2123,10 +2361,21 @@
             bar.innerHTML = `
               <span class="lives-lbl">AI CREDITS</span>
               <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${U30_PROVS[this.prov].name} · ${this.model}</span>
+              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
               <button type="button" class="btn btn-secondary" id="livesChangeKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
             `;
             $('livesChangeKeyBtn').addEventListener('click', openByokModal);
+            return;
+          }
+
+          if (this.offline) {
+            bar.className = 'lives-bar';
+            bar.innerHTML = `
+              <span class="lives-lbl">${isFr ? 'MODE LOCAL' : 'LOCAL MODE'}</span>
+              <span class="lives-msg">${isFr ? 'Le moteur d’histoires hors-ligne est prêt. Branchez votre clé pour l’IA illimitée.' : 'Offline story engine is ready. Plug in your own key for unlimited AI tales.'}</span>
+              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
+            `;
+            $('livesUseKeyBtn').addEventListener('click', openByokModal);
             return;
           }
 
@@ -2147,7 +2396,7 @@
               <span class="lives-lbl">GAME OVER</span>
               <div class="lives-hearts">${hearts}</div>
               <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Game over. Branchez votre propre clé pour continuer sans limite.' : 'Game over. Plug in your own key to keep playing, no limit.'}</span>
+              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Le moteur local reste actif, ou ajoutez votre clé.' : 'Out of free AI lives. Offline engine still works, or plug in your own key.'}</span>
               <button type="button" class="btn btn-primary" id="livesUseKeyBtn" style="padding:6px 14px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
             `;
             $('livesUseKeyBtn').addEventListener('click', openByokModal);
@@ -2184,9 +2433,14 @@
               if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
               return j.content?.map(c => c.text || '').join('') || '';
             }
-            const url = p === 'grok'
-              ? 'https://api.x.ai/v1/chat/completions'
-              : (p === 'custom' && this.endpoint ? this.endpoint : 'https://api.openai.com/v1/chat/completions');
+            let url = 'https://api.openai.com/v1/chat/completions';
+            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
+            else if (p === 'custom' && this.endpoint) {
+              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
+                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
+              }
+              url = this.endpoint;
+            }
             const r = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
@@ -2199,7 +2453,7 @@
 
           if (this.left <= 0) {
             openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Game over : ajoutez votre propre clé API.' : 'Game over: plug in your own API key.');
+            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour générer avec l’IA.' : 'Plug in your own API key to generate AI stories.');
           }
 
           const r = await fetch('/api/ai', {
@@ -2237,8 +2491,8 @@
         aiKeyInput.placeholder = info.placeholder;
         aiEndpointInput.value = U30AI.endpoint || '';
         const linkHtml = info.url
-          ? `<a class="key-link" href="${info.url}" target="_blank" rel="noopener">${isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →'}</a>`
-          : (isFr ? 'Utilisez n’importe quel endpoint compatible OpenAI' : 'Use any OpenAI-compatible endpoint');
+          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
+          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
         $('keyStepsBox').innerHTML = `
           <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
           <ol>
@@ -2280,7 +2534,7 @@
       });
 
       $('clearKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_BYOK);
+        safeStore.remove(STORAGE_BYOK);
         U30AI.key = '';
         aiKeyInput.value = '';
         U30AI.renderLives();
@@ -2433,6 +2687,8 @@ Return ONLY valid JSON with this exact shape:
           const key = el.dataset.i18n;
           if (t[key]) el.textContent = t[key];
         });
+        const cozyInput = $('cozyDetailInput');
+        if (cozyInput && t.cozyDetailPlaceholder) cozyInput.placeholder = t.cozyDetailPlaceholder;
         if (!state.currentStory || state.currentStory.source === 'offline') {
           stopNarration();
           renderStory(buildOfflineStory());
@@ -2446,6 +2702,26 @@ Return ONLY valid JSON with this exact shape:
       $('langToggle').addEventListener('click', () => {
         state.lang = state.lang === 'en' ? 'fr' : 'en';
         applyLanguage();
+      });
+
+      // ---------- Keyboard Shortcuts ----------
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === 'Escape') {
+          if ($('nightLightOverlay').classList.contains('open')) closeNightLight();
+          if (byokModal.classList.contains('open')) byokModal.classList.remove('open');
+          return;
+        }
+        if (typing) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          playNarrateBtn.click();
+        } else if (e.key.toLowerCase() === 'n') {
+          openNightLight();
+        } else if (e.key.toLowerCase() === 'r') {
+          $('surpriseBtn').click();
+        }
       });
 
       // ---------- Download Standalone HTML ----------

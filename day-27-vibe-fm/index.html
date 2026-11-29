@@ -9,20 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0D1119;
-      --chassis: #161C27;
-      --chassis-2: #1E2636;
-      --screen: #0A0F18;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
-      --text: #EEF4FF;
-      --muted: #8E9CB8;
-      --sky: #7CC4FF;
-      --sky-soft: rgba(124, 196, 255, 0.15);
-      --amber: #FFB84D;
-      --mint: #3FD0A0;
-      --topbar: #0E1638;
-      --radius: 18px;
+      --bg: #12100E;
+      --chassis: #181614;
+      --faceplate: #221E1A;
+      --metal: #2C2722;
+      --metal-hi: #3A342D;
+      --walnut: #5C3A21;
+      --dial-glass: #0B0A08;
+      --line: rgba(245, 226, 196, 0.12);
+      --line-strong: rgba(245, 226, 196, 0.24);
+      --text: #F5EFE6;
+      --muted: #B5AA9C;
+      --amber: #F5B041;
+      --amber-soft: rgba(245, 176, 65, 0.16);
+      --cyan: #4FD1C5;
+      --cyan-soft: rgba(79, 209, 197, 0.15);
+      --red-led: #E5534B;
+      --topbar: #141210;
+      --radius: 10px;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --display: 'Space Grotesk', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -32,11 +36,24 @@
 
     body {
       font-family: var(--sans);
-      background: radial-gradient(circle at 20% 0%, #162238 0%, var(--bg) 55%);
+      background: linear-gradient(180deg, #161310 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Challenge Top Bar */
@@ -45,9 +62,9 @@
       top: 0;
       z-index: 100;
       background: var(--topbar);
-      color: #E8EEFF;
+      color: var(--text);
       font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid var(--line-strong);
     }
     .u30-bar-inner {
       max-width: 1120px;
@@ -60,52 +77,52 @@
       flex-wrap: wrap;
     }
     .u30-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .u30-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    .u30-bar a { color: var(--text); text-decoration: none; font-weight: 600; }
     .u30-bar a:hover { text-decoration: underline; }
-    .u30-sep { opacity: 0.4; }
-    .u30-author { color: #B6C5F0; font-weight: 400 !important; }
+    .u30-sep { opacity: 0.45; }
+    .u30-author { color: var(--muted); font-weight: 400 !important; }
     .u30-actions { display: flex; align-items: center; gap: 8px; }
     .u30-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
+      background: var(--metal);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
       padding: 5px 12px;
       font-size: 12px;
       font-weight: 600;
-      font-family: var(--sans);
+      font-family: var(--mono);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease;
+      transition: background 0.14s ease;
     }
-    .u30-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .u30-btn:hover { background: var(--metal-hi); }
     .u30-lang {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
+      background: var(--dial-glass);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
       padding: 2px;
     }
     .u30-lang button {
       background: transparent;
       border: none;
-      color: #B6C5F0;
+      color: var(--muted);
       font-size: 11px;
       font-weight: 700;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 3px;
       cursor: pointer;
-      font-family: var(--sans);
+      font-family: var(--mono);
     }
-    .u30-lang button.active { background: #FFFFFF; color: var(--topbar); }
+    .u30-lang button.active { background: var(--amber); color: #16120C; }
 
     /* Main Container */
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 30px 20px 72px;
+      padding: 28px 20px 72px;
     }
 
     .header {
@@ -114,7 +131,7 @@
       align-items: flex-end;
       gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .eyebrow {
       display: inline-flex;
@@ -122,47 +139,71 @@
       gap: 8px;
       font-family: var(--mono);
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--sky);
-      background: var(--sky-soft);
-      border: 1px solid rgba(124, 196, 255, 0.28);
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 176, 65, 0.35);
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 3px;
       margin-bottom: 10px;
     }
     .header h1 {
       font-family: var(--display);
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.04em;
       line-height: 1.05;
     }
     .header p {
       color: var(--muted);
       font-size: 14.5px;
-      max-width: 540px;
+      max-width: 560px;
       margin-top: 6px;
     }
 
-    /* Radio Chassis */
+    /* 1970s Japanese Hi-Fi Receiver Chassis (Marantz / Sansui) */
     .radio-deck {
-      background: linear-gradient(180deg, #1B2230 0%, #141A24 100%);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 240, 214, 0.014) 0px,
+          rgba(255, 240, 214, 0.014) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(180deg, #24201C 0%, var(--chassis) 100%);
       border: 1px solid var(--line-strong);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-left: 6px solid var(--walnut);
+      border-right: 6px solid var(--walnut);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 214, 0.12);
       margin-bottom: 22px;
     }
+    .faceplate-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
 
-    /* VFD Screen + Visualizer */
+    /* Analog Illuminated Glass Dial + Visualizer */
     .vfd-screen {
-      background: var(--screen);
-      border: 1px solid rgba(124, 196, 255, 0.2);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.7);
-      margin-bottom: 20px;
+      background: linear-gradient(180deg, #0D0C0A 0%, #070605 100%);
+      border: 2px solid #38312A;
+      border-radius: 6px;
+      padding: 16px 18px;
+      box-shadow: inset 0 6px 26px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 240, 214, 0.08);
+      margin-bottom: 18px;
     }
     .vfd-top {
       display: flex;
@@ -170,7 +211,7 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .freq-block {
       display: flex;
@@ -182,16 +223,17 @@
       font-family: var(--mono);
       font-size: clamp(2.1rem, 5vw, 3.2rem);
       font-weight: 700;
-      color: var(--sky);
-      text-shadow: 0 0 22px rgba(124, 196, 255, 0.45);
+      color: var(--amber);
+      text-shadow: 0 0 18px rgba(245, 176, 65, 0.45);
       letter-spacing: -0.02em;
       line-height: 1;
     }
     .freq-unit {
       font-family: var(--mono);
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--cyan);
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
     .station-meta {
       display: flex;
@@ -202,7 +244,7 @@
       font-family: var(--display);
       font-size: 18px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
     .station-desc {
       font-size: 12.5px;
@@ -211,7 +253,8 @@
     .vfd-badges {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .on-air {
       display: inline-flex;
@@ -220,48 +263,51 @@
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 10px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
       border: 1px solid var(--line);
     }
     .on-air.live {
-      background: rgba(63, 208, 160, 0.16);
-      color: var(--mint);
-      border-color: rgba(63, 208, 160, 0.4);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(79, 209, 197, 0.45);
     }
     .on-air .led {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: currentColor;
+      box-shadow: 0 0 8px currentColor;
     }
     .viz-toggle {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line);
-      color: var(--muted);
+      background: var(--metal);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
       font-family: var(--mono);
       font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 3px;
       cursor: pointer;
     }
-    .viz-toggle:hover { color: #FFFFFF; border-color: var(--line-strong); }
+    .viz-toggle:hover { background: var(--metal-hi); border-color: var(--amber); }
 
     #vizCanvas {
       width: 100%;
-      height: 128px;
+      height: 124px;
       display: block;
-      border-radius: 10px;
-      background: rgba(124, 196, 255, 0.03);
+      border-radius: 4px;
+      background: rgba(245, 176, 65, 0.025);
+      border: 1px solid rgba(245, 226, 196, 0.08);
     }
 
     /* Tactile Tuner Dial */
     .tuner-box {
-      background: var(--chassis-2);
+      background: var(--faceplate);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 6px;
       padding: 16px 18px;
       margin-bottom: 18px;
     }
@@ -270,13 +316,14 @@
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--amber);
       margin-bottom: 8px;
       user-select: none;
     }
     .dial-slider {
       width: 100%;
-      accent-color: var(--sky);
+      accent-color: var(--amber);
       height: 8px;
       cursor: pointer;
     }
@@ -290,30 +337,33 @@
       .presets-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .preset-btn {
-      background: rgba(10, 15, 24, 0.55);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: linear-gradient(180deg, #2D2823 0%, #211D19 100%);
+      border: 1px solid var(--line-strong);
+      border-top-color: rgba(255, 240, 214, 0.28);
+      border-radius: 5px;
+      padding: 12px 13px;
       text-align: left;
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
       display: flex;
       flex-direction: column;
       gap: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
-    .preset-btn:hover { border-color: rgba(124, 196, 255, 0.45); transform: translateY(-1px); }
+    .preset-btn:hover { border-color: var(--amber); }
     .preset-btn.active {
-      background: var(--sky-soft);
-      border-color: var(--sky);
-      box-shadow: 0 0 0 1px rgba(124, 196, 255, 0.3);
+      background: linear-gradient(180deg, #332B21 0%, #241E17 100%);
+      border-color: var(--amber);
+      box-shadow: inset 0 1px 0 rgba(245, 176, 65, 0.35), 0 0 0 1px rgba(245, 176, 65, 0.35);
     }
     .preset-freq {
       font-family: var(--mono);
-      font-size: 12px;
-      color: var(--sky);
+      font-size: 11.5px;
+      color: var(--cyan);
       font-weight: 700;
     }
+    .preset-btn.active .preset-freq { color: var(--amber); }
     .preset-title {
       font-family: var(--display);
       font-size: 14.5px;
@@ -324,36 +374,67 @@
       color: var(--muted);
     }
 
-    /* Transport Row */
+    /* Metallic Transport Row */
     .transport-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .transport-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .power-btn {
       appearance: none;
-      border: none;
-      background: var(--sky);
-      color: #081220;
+      border: 1px solid rgba(255, 240, 214, 0.3);
+      background: linear-gradient(180deg, #F7BE5C 0%, #D99224 100%);
+      color: #161108;
       font-family: var(--display);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      padding: 13px 26px;
-      border-radius: 999px;
+      padding: 11px 22px;
+      min-height: 44px;
+      border-radius: 5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 24px rgba(124, 196, 255, 0.3);
-      transition: transform 0.14s ease, background 0.15s ease;
+      gap: 9px;
+      box-shadow: 0 4px 16px rgba(245, 176, 65, 0.25);
+      transition: transform 0.12s ease, filter 0.14s ease;
     }
-    .power-btn:hover { background: #A3D8FF; transform: translateY(-1px); }
+    .power-btn:hover { filter: brightness(1.07); }
     .power-btn.playing {
-      background: var(--mint);
-      box-shadow: 0 8px 24px rgba(63, 208, 160, 0.28);
+      background: linear-gradient(180deg, #62DFD3 0%, #31ABA0 100%);
+      box-shadow: 0 4px 16px rgba(79, 209, 197, 0.28);
     }
+    .metal-switch {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      border-top-color: rgba(255, 240, 214, 0.3);
+      background: linear-gradient(180deg, #322C26 0%, #221E1A 100%);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .metal-switch:hover { border-color: var(--amber); }
+    .metal-switch.active {
+      background: rgba(229, 83, 75, 0.18);
+      border-color: var(--red-led);
+      color: #FFB4AE;
+    }
+
     .vol-wrap {
       display: flex;
       align-items: center;
@@ -364,14 +445,78 @@
     }
     .vol-wrap label {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
+      text-transform: uppercase;
     }
     .vol-wrap input {
       flex: 1;
-      accent-color: var(--sky);
+      accent-color: var(--amber);
       cursor: pointer;
+    }
+
+    /* Mood Tuner & Keyboard Shortcuts */
+    .vibe-tuner {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vibe-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vibe-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--dial-glass);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .vibe-input:focus { outline: none; border-color: var(--amber); }
+    .vibe-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .vibe-chip {
+      background: var(--metal);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 6px 10px;
+      min-height: 36px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .vibe-chip:hover { border-color: var(--amber); background: var(--metal-hi); }
+    .narrator-line {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--amber);
+      background: var(--dial-glass);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      border-radius: 5px;
+      padding: 8px 12px;
+    }
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .kbd-hint kbd {
+      background: var(--metal);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 10px;
+      color: var(--text);
     }
 
     /* Lower Two-Column Deck: Texture Mixer + Pomodoro */
@@ -385,8 +530,8 @@
       .lower-grid { grid-template-columns: 1fr; }
     }
     .module-card {
-      background: var(--chassis);
-      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #211D19 0%, var(--chassis) 100%);
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius);
       padding: 20px 22px;
     }
@@ -394,46 +539,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
     .module-head h2 {
       font-family: var(--display);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
+      letter-spacing: 0.02em;
     }
     .module-head span {
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted);
+      color: var(--cyan);
     }
 
     /* Texture Sliders */
-    .mixer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .mixer-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mixer-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .mixer-val {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--sky);
-    }
-    .mixer-slider {
-      width: 100%;
-      accent-color: var(--sky);
-      cursor: pointer;
-    }
+    .mixer-list { display: flex; flex-direction: column; gap: 15px; }
+    .mixer-row { display: flex; flex-direction: column; gap: 6px; }
+    .mixer-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .mixer-val { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+    .mixer-slider { width: 100%; accent-color: var(--cyan); cursor: pointer; }
 
     /* Pomodoro Timer */
     .pomo-modes {
@@ -443,37 +572,37 @@
       margin-bottom: 16px;
     }
     .pomo-tab {
-      background: var(--chassis-2);
+      background: var(--metal);
       border: 1px solid var(--line);
       color: var(--muted);
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 6px;
-      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 6px;
+      min-height: 40px;
+      border-radius: 5px;
       cursor: pointer;
       transition: all 0.14s;
     }
     .pomo-tab.active {
-      background: rgba(255, 184, 77, 0.16);
+      background: var(--amber-soft);
       border-color: var(--amber);
       color: var(--amber);
     }
-    .pomo-display {
-      text-align: center;
-      padding: 12px 0 14px;
-    }
+    .pomo-display { text-align: center; padding: 10px 0 14px; }
     .pomo-time {
       font-family: var(--mono);
       font-size: 46px;
       font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-shadow: 0 0 16px rgba(245, 176, 65, 0.25);
+      letter-spacing: 0.03em;
       line-height: 1;
     }
     .pomo-bar-track {
       height: 6px;
-      background: var(--chassis-2);
+      background: var(--dial-glass);
+      border: 1px solid var(--line);
       border-radius: 999px;
       overflow: hidden;
       margin: 14px 0 16px;
@@ -481,39 +610,63 @@
     .pomo-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--sky), var(--amber));
-      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
       transition: width 0.35s linear;
     }
-    .pomo-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
+    .pomo-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .btn {
       appearance: none;
       border: 1px solid var(--line-strong);
-      background: var(--chassis-2);
+      background: var(--metal);
       color: var(--text);
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 18px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 5px;
       cursor: pointer;
       transition: all 0.14s;
     }
-    .btn:hover { background: #283348; }
+    .btn:hover { background: var(--metal-hi); border-color: var(--amber); }
     .btn-amber {
       background: var(--amber);
       border-color: var(--amber);
       color: #161108;
+      font-weight: 700;
     }
-    .btn-amber:hover { background: #FFCA7A; }
+    .btn-amber:hover { filter: brightness(1.07); }
+    .pomo-sync {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pomo-sync input { accent-color: var(--amber); width: 16px; height: 16px; }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stats-reset {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .stats-reset:hover { color: var(--text); border-color: var(--amber); }
 
     /* Unfinished */
     .unfinished {
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--line-strong);
       padding-top: 24px;
       color: var(--muted);
       font-size: 13.5px;
@@ -524,25 +677,38 @@
       color: var(--text);
       margin-bottom: 10px;
     }
-    .unfinished ul {
-      padding-left: 18px;
-      display: grid;
-      gap: 6px;
-    }
+    .unfinished ul { padding-left: 18px; display: grid; gap: 6px; }
 
-    /* Mood Tuner & Keyboard Shortcuts */
-    .vibe-tuner { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-    .vibe-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .vibe-input { flex: 1; min-width: 210px; background: rgba(0,0,0,0.32); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--text); font-size: 13px; font-family: inherit; }
-    .vibe-input:focus { outline: none; border-color: var(--amber); }
-    .vibe-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .vibe-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
-    .vibe-chip:hover { color: var(--text); border-color: var(--amber); }
-    .narrator-line { font-family: var(--mono); font-size: 11.5px; color: #FFD79A; background: rgba(247, 178, 80, 0.08); border: 1px solid rgba(247, 178, 80, 0.22); border-radius: 8px; padding: 7px 11px; }
-    .kbd-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .kbd-hint kbd { background: rgba(255,255,255,0.08); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 10px; color: var(--text); }
-    .pomo-sync { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 10px; cursor: pointer; user-select: none; }
-    .pomo-sync input { accent-color: var(--amber); }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--dial-glass);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 20px 14px 60px; }
+      .radio-deck { padding: 14px; border-left-width: 4px; border-right-width: 4px; }
+      .vfd-screen { padding: 12px; }
+      .tuner-box { padding: 12px; }
+      .vol-wrap { max-width: 100%; width: 100%; }
+      .power-btn, .metal-switch, .btn, .pomo-tab, .vibe-chip { min-height: 44px; }
+      .u30-bar-inner { padding: 8px 14px; }
+    }
   </style>
 </head>
 <body>
@@ -552,7 +718,7 @@
       <div class="u30-left">
         <a href="/">The Unfinished 30 · Day 27/30</a>
         <span class="u30-sep">·</span>
-        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+        <a class="u30-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
       </div>
       <div class="u30-actions">
         <div class="u30-lang" role="group" aria-label="Language">
@@ -567,14 +733,19 @@
   <main class="wrap">
     <section class="header">
       <div>
-        <div class="eyebrow">● <span data-i18n="eyebrow">100% Procedural Web Audio Radio</span></div>
+        <div class="eyebrow">● <span data-i18n="eyebrow">Offline Procedural FM Receiver</span></div>
         <h1>VIBE-FM</h1>
-        <p data-i18n="subtitle">Four live generative focus stations synthesized directly in your browser — zero external audio files, live FFT visualizer, ambient texture mixer, and integrated Pomodoro timer.</p>
+        <p data-i18n="subtitle">Four generative focus channels synthesized live in Web Audio — zero external tracks, warm analog dial, ambient texture mixer, and integrated Pomodoro deck.</p>
       </div>
     </section>
 
     <!-- Main Radio Console -->
     <section class="radio-deck">
+      <div class="faceplate-tag">
+        <span>VIBE-FM · MODEL 2700 STEREO RECEIVER</span>
+        <span>SOLID STATE · ZERO BACKEND</span>
+      </div>
+
       <div class="vfd-screen">
         <div class="vfd-top">
           <div class="freq-block">
@@ -594,7 +765,7 @@
       </div>
 
       <div class="tuner-box">
-        <div class="scale-ticks">
+        <div class="scale-ticks" aria-hidden="true">
           <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span>
         </div>
         <input type="range" id="dialSlider" class="dial-slider" min="880" max="1080" step="1" value="924" aria-label="FM Frequency Tuner" />
@@ -602,10 +773,15 @@
       </div>
 
       <div class="transport-row">
-        <button type="button" class="power-btn" id="powerBtn">
-          <span id="powerIcon">▶</span>
-          <span id="powerLabel" data-i18n="tuneIn">Tune In</span>
-        </button>
+        <div class="transport-left">
+          <button type="button" class="power-btn" id="powerBtn" aria-pressed="false">
+            <span id="powerIcon">▶</span>
+            <span id="powerLabel" data-i18n="tuneIn">Power On</span>
+          </button>
+          <button type="button" class="metal-switch" id="muteBtn" aria-pressed="false">
+            <span id="muteLabel" data-i18n="muteBtn">MUTE</span>
+          </button>
+        </div>
         <div class="vol-wrap">
           <label for="masterVol" data-i18n="masterVol">Master</label>
           <input type="range" id="masterVol" min="0" max="100" value="72" />
@@ -615,18 +791,18 @@
 
       <div class="vibe-tuner">
         <div class="vibe-row">
-          <input type="text" id="vibePromptInput" class="vibe-input" placeholder="Describe a mood (e.g. rainy midnight lofi, deep space focus, ocean zen)..." />
-          <button type="button" class="btn btn-amber" id="tuneVibeBtn" data-i18n="tuneVibe">✦ Tune Mood</button>
+          <input type="text" id="vibePromptInput" class="vibe-input" maxlength="80" placeholder="Type a mood (e.g. rainy midnight lofi, deep space focus, ocean zen)..." aria-label="Mood keyword" />
+          <button type="button" class="btn btn-amber" id="tuneVibeBtn" data-i18n="tuneVibe">Tune Mood</button>
         </div>
         <div class="vibe-chips">
-          <button type="button" class="vibe-chip" data-vibe="rainy midnight lofi">🌧 Rainy Midnight Lo-Fi</button>
-          <button type="button" class="vibe-chip" data-vibe="deep space focus">🛸 Deep Space Focus</button>
-          <button type="button" class="vibe-chip" data-vibe="solar pulse energy">⚡ Solar Pulse</button>
-          <button type="button" class="vibe-chip" data-vibe="zen ocean chimes">🌊 Zen Ocean</button>
+          <button type="button" class="vibe-chip" data-vibe="rainy midnight lofi">Rainy Midnight Lo-Fi</button>
+          <button type="button" class="vibe-chip" data-vibe="deep space focus">Deep Space Focus</button>
+          <button type="button" class="vibe-chip" data-vibe="solar pulse energy">Night Drive Pulse</button>
+          <button type="button" class="vibe-chip" data-vibe="zen ocean chimes">Zen Ocean Drift</button>
         </div>
-        <div class="narrator-line" id="narratorLine">VIBE-FM DJ · Ready on 92.4 MHz — press Space to tune in.</div>
+        <div class="narrator-line" id="narratorLine" role="status" aria-live="polite">VIBE-FM · Ready on 92.4 MHz — press Space to power on.</div>
         <div class="kbd-hint">
-          <span><kbd>Space</kbd> <span data-i18n="kbdPlay">Play/Pause</span></span>
+          <span><kbd>Space</kbd> <span data-i18n="kbdPlay">Power</span></span>
           <span><kbd>1</kbd>–<kbd>4</kbd> <span data-i18n="kbdChan">Channels</span></span>
           <span><kbd>M</kbd> <span data-i18n="kbdMute">Mute</span></span>
         </div>
@@ -639,26 +815,26 @@
       <div class="module-card">
         <div class="module-head">
           <h2 data-i18n="mixerTitle">Ambient Texture Mixer</h2>
-          <span data-i18n="mixerSub">Live DSP layers</span>
+          <span data-i18n="mixerSub">LIVE DSP LAYERS</span>
         </div>
         <div class="mixer-list">
           <div class="mixer-row">
             <div class="mixer-label">
-              <span data-i18n="texVinyl">Vinyl Crackle</span>
+              <label for="vinylSlider" data-i18n="texVinyl">Vinyl Crackle</label>
               <span class="mixer-val" id="vinylVal">22%</span>
             </div>
             <input type="range" id="vinylSlider" class="mixer-slider" min="0" max="100" value="22" />
           </div>
           <div class="mixer-row">
             <div class="mixer-label">
-              <span data-i18n="texRain">Soft Rain</span>
+              <label for="rainSlider" data-i18n="texRain">Soft Rain</label>
               <span class="mixer-val" id="rainVal">15%</span>
             </div>
             <input type="range" id="rainSlider" class="mixer-slider" min="0" max="100" value="15" />
           </div>
           <div class="mixer-row">
             <div class="mixer-label">
-              <span data-i18n="texBass">Sub Bass Warmth</span>
+              <label for="bassSlider" data-i18n="texBass">Sub Bass Warmth</label>
               <span class="mixer-val" id="bassVal">40%</span>
             </div>
             <input type="range" id="bassSlider" class="mixer-slider" min="0" max="100" value="40" />
@@ -670,12 +846,15 @@
       <div class="module-card">
         <div class="module-head">
           <h2 data-i18n="pomoTitle">Focus Timer</h2>
-          <span id="sessionsCount">0 sessions</span>
+          <div class="stats-bar">
+            <span id="sessionsCount">0 sessions · 0m</span>
+            <button type="button" class="stats-reset" id="resetStatsBtn" title="Reset session stats">↺</button>
+          </div>
         </div>
         <div class="pomo-modes">
-          <button type="button" class="pomo-tab active" data-mins="25" data-i18n="mode25">25m Focus</button>
-          <button type="button" class="pomo-tab" data-mins="50" data-i18n="mode50">50m Deep</button>
-          <button type="button" class="pomo-tab" data-mins="5" data-i18n="mode5">5m Break</button>
+          <button type="button" class="pomo-tab active" data-mins="25" aria-pressed="true" data-i18n="mode25">25m Focus</button>
+          <button type="button" class="pomo-tab" data-mins="50" aria-pressed="false" data-i18n="mode50">50m Deep</button>
+          <button type="button" class="pomo-tab" data-mins="5" aria-pressed="false" data-i18n="mode5">5m Break</button>
         </div>
         <div class="pomo-display">
           <div class="pomo-time" id="pomoTime">25:00</div>
@@ -694,18 +873,34 @@
 
     <!-- Honest What's Unfinished -->
     <section class="unfinished">
-      <h3 data-i18n="unfinishedTitle">What's unfinished</h3>
+      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="u1">All 4 stations are synthesized live using lightweight Web Audio oscillators and noise buffers — they are meditative loops rather than full human-produced studio tracks.</li>
-        <li data-i18n="u2">Mobile browsers may pause Web Audio when the screen locks or the tab is backgrounded due to OS power-saving policies.</li>
-        <li data-i18n="u3">No audio recording/export of your custom mix yet, and the Pomodoro session counter resets if you clear browser localStorage.</li>
+        <li data-i18n="u1">All 4 channels are synthesized live with Web Audio oscillators and filtered noise buffers — meditative procedural loops rather than human-recorded studio tracks.</li>
+        <li data-i18n="u2">Mobile OS power-saving policies may suspend Web Audio when the screen locks or the tab moves to the background.</li>
+        <li data-i18n="u3">No audio recording/export of your custom mix yet, and session stats live only in browser localStorage.</li>
       </ul>
     </section>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'u30_day27_vibefm_v1';
+      const LANG_KEY = 'u30_day27_lang';
+      const BASE_TITLE = 'VIBE-FM — Day 27 · The Unfinished 30';
+
+      function safeStorageGet(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function safeStorageSet(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+      function clamp(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, Math.round(n)));
+      }
 
       const STATIONS = [
         {
@@ -715,7 +910,7 @@
           frName: 'Deep Code',
           enDesc: 'Warm ambient pad & subtle rhythmic pulse',
           frDesc: 'Nappe ambiante chaude & pulsation discrète',
-          color: '#7CC4FF'
+          color: '#4FD1C5'
         },
         {
           id: 'night-drive',
@@ -724,7 +919,7 @@
           frName: 'Route de Nuit',
           enDesc: 'Soft synthwave chords & mellow bassline',
           frDesc: 'Accords synthwave doux & basse nocturne',
-          color: '#C792EA'
+          color: '#F5B041'
         },
         {
           id: 'warm-lofi',
@@ -733,7 +928,7 @@
           frName: 'Lo-Fi Chaleureux',
           enDesc: 'Gentle Rhodes chords & cozy vinyl crackle',
           frDesc: 'Accords Rhodes feutrés & grain vinyle',
-          color: '#FFB84D'
+          color: '#E89B48'
         },
         {
           id: 'zen-drift',
@@ -742,20 +937,22 @@
           frName: 'Dérive Zen',
           enDesc: 'Pentatonic wind chimes & ocean noise wash',
           frDesc: 'Carillons pentatoniques & ressac apaisant',
-          color: '#3FD0A0'
+          color: '#6BD4A8'
         }
       ];
 
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: '100% Procedural Web Audio Radio',
-          subtitle: 'Four live generative focus stations synthesized directly in your browser — zero external audio files, live FFT visualizer, ambient texture mixer, and integrated Pomodoro timer.',
-          tuneIn: 'Tune In',
+          eyebrow: 'Offline Procedural FM Receiver',
+          subtitle: 'Four generative focus channels synthesized live in Web Audio — zero external tracks, warm analog dial, ambient texture mixer, and integrated Pomodoro deck.',
+          tuneIn: 'Power On',
           muteRadio: 'Power Off',
+          muteBtn: 'MUTE',
+          unmuteBtn: 'MUTED',
           masterVol: 'Master',
           mixerTitle: 'Ambient Texture Mixer',
-          mixerSub: 'Live DSP layers',
+          mixerSub: 'LIVE DSP LAYERS',
           texVinyl: 'Vinyl Crackle',
           texRain: 'Soft Rain',
           texBass: 'Sub Bass Warmth',
@@ -767,30 +964,35 @@
           pomoPause: 'Pause',
           pomoResume: 'Resume',
           pomoReset: 'Reset',
-          onAir: 'ON AIR',
+          onAir: 'STEREO · ON AIR',
           standby: 'STANDBY',
           vizBars: 'FFT BARS',
           vizWave: 'OSCILLOSCOPE',
           sessionsWord: 'sessions',
-          unfinishedTitle: "What's unfinished",
-          u1: 'All 4 stations are synthesized live using lightweight Web Audio oscillators and noise buffers — they are meditative loops rather than full human-produced studio tracks.',
-          u2: 'Mobile browsers may pause Web Audio when the screen locks or the tab is backgrounded due to OS power-saving policies.',
-          u3: 'No audio recording/export of your custom mix yet, and the Pomodoro session counter resets if you clear browser localStorage.',
-          tuneVibe: '✦ Tune Mood',
-          kbdPlay: 'Play/Pause',
+          unfinishedTitle: "What's still unfinished",
+          u1: 'All 4 channels are synthesized live with Web Audio oscillators and filtered noise buffers — meditative procedural loops rather than human-recorded studio tracks.',
+          u2: 'Mobile OS power-saving policies may suspend Web Audio when the screen locks or the tab moves to the background.',
+          u3: 'No audio recording/export of your custom mix yet, and session stats live only in browser localStorage.',
+          tuneVibe: 'Tune Mood',
+          kbdPlay: 'Power',
           kbdChan: 'Channels',
           kbdMute: 'Mute',
-          pomoSync: 'Auto-tune radio when focus session starts'
+          pomoSync: 'Auto-tune radio when focus session starts',
+          toastAudioErr: 'Web Audio is unavailable in this browser.',
+          toastSessionDone: 'Focus session complete.',
+          toastStatsReset: 'Session stats cleared.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Radio Web Audio 100 % Procédurale',
-          subtitle: 'Quatre stations de concentration synthétisées en direct dans votre navigateur — zéro fichier audio externe, visualiseur FFT, mixeur d’ambiances et minuteur Pomodoro.',
-          tuneIn: 'Allumer la Radio',
+          eyebrow: 'Récepteur FM Procédural Hors-Ligne',
+          subtitle: 'Quatre stations de concentration synthétisées en direct en Web Audio — zéro fichier externe, cadran analogique, mixeur d’ambiances et minuteur Pomodoro.',
+          tuneIn: 'Allumer',
           muteRadio: 'Éteindre',
+          muteBtn: 'MUET',
+          unmuteBtn: 'COUPÉ',
           masterVol: 'Volume',
           mixerTitle: 'Mixeur de Textures',
-          mixerSub: 'Couches DSP en direct',
+          mixerSub: 'COUCHES DSP EN DIRECT',
           texVinyl: 'Craquement Vinyle',
           texRain: 'Pluie Douce',
           texBass: 'Chaleur Sub-Basse',
@@ -802,27 +1004,33 @@
           pomoPause: 'Pause',
           pomoResume: 'Reprendre',
           pomoReset: 'Réinitialiser',
-          onAir: 'EN ONDE',
+          onAir: 'STÉRÉO · EN ONDE',
           standby: 'VEILLE',
           vizBars: 'BARRES FFT',
           vizWave: 'OSCILLOSCOPE',
           sessionsWord: 'sessions',
           unfinishedTitle: 'Ce qui reste inachevé',
-          u1: 'Les 4 stations sont synthétisées en direct via des oscillateurs et filtres Web Audio — ce sont des boucles méditatives plutôt que des morceaux studio complets.',
-          u2: 'Les navigateurs mobiles peuvent mettre en pause Web Audio lorsque l’écran se verrouille à cause des politiques d’économie d’énergie.',
-          u3: 'Pas encore d’export audio de votre mix personnalisé, et le compteur de sessions Pomodoro dépend du localStorage du navigateur.',
-          tuneVibe: '✦ Régler l’ambiance',
-          kbdPlay: 'Lecture/Pause',
+          u1: 'Les 4 stations sont synthétisées en direct via des oscillateurs et filtres Web Audio — des boucles méditatives plutôt que des morceaux studio.',
+          u2: 'Les politiques d’économie d’énergie mobiles peuvent suspendre Web Audio lorsque l’écran se verrouille.',
+          u3: 'Pas encore d’export audio de votre mix personnalisé, et les statistiques restent dans le localStorage du navigateur.',
+          tuneVibe: 'Régler l’ambiance',
+          kbdPlay: 'Marche/Arrêt',
           kbdChan: 'Stations',
           kbdMute: 'Muet',
-          pomoSync: 'Allumer la radio au démarrage du minuteur'
+          pomoSync: 'Allumer la radio au démarrage du minuteur',
+          toastAudioErr: 'Web Audio est indisponible dans ce navigateur.',
+          toastSessionDone: 'Session de concentration terminée.',
+          toastStatsReset: 'Statistiques remises à zéro.'
         }
       };
 
-      let lang = localStorage.getItem('u30_day27_lang') || 'en';
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let lang = safeStorageGet(LANG_KEY) === 'fr' ? 'fr' : 'en';
       let prefs = loadPrefs();
-      let currentStationIdx = prefs.stationIdx || 0;
+      let currentStationIdx = prefs.stationIdx;
       let isPlaying = false;
+      let isMuted = false;
+      let savedVolBeforeMute = prefs.master || 72;
       let vizMode = 'bars';
 
       // Web Audio nodes
@@ -835,35 +1043,66 @@
       let stationBus = null;
       let activeTimers = [];
       let activeNodes = [];
+      let suspendTimeout = null;
+      let crossfadeTimeout = null;
 
       // Pomodoro state
       let pomoDuration = 25 * 60;
       let pomoRemaining = pomoDuration;
       let pomoRunning = false;
       let pomoInterval = null;
-      let completedSessions = prefs.sessions || 0;
 
       function loadPrefs() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (e) {}
-        return { stationIdx: 0, master: 72, vinyl: 22, rain: 15, bass: 40, sessions: 0 };
+        const raw = safeStorageGet(STORAGE_KEY);
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                stationIdx: clamp(p.stationIdx, 0, STATIONS.length - 1, 0),
+                master: clamp(p.master, 0, 100, 72),
+                vinyl: clamp(p.vinyl, 0, 100, 22),
+                rain: clamp(p.rain, 0, 100, 15),
+                bass: clamp(p.bass, 0, 100, 40),
+                sessions: clamp(p.sessions, 0, 99999, 0),
+                focusMins: clamp(p.focusMins, 0, 999999, 0),
+                pomoSync: p.pomoSync !== false
+              };
+            }
+          } catch (e) {}
+        }
+        return { stationIdx: 0, master: 72, vinyl: 22, rain: 15, bass: 40, sessions: 0, focusMins: 0, pomoSync: true };
       }
 
       function savePrefs() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch (e) {}
+        safeStorageSet(STORAGE_KEY, JSON.stringify(prefs));
       }
 
       function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
 
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function effectiveMasterGain() {
+        return isMuted ? 0.0001 : Math.max(0.0001, (prefs.master / 100) * 0.75);
+      }
+
       function initAudio() {
-        if (ctx) return;
+        if (ctx) return true;
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          showToast(t('toastAudioErr'));
+          return false;
+        }
         ctx = new AudioCtx();
 
         masterGain = ctx.createGain();
-        masterGain.gain.value = (prefs.master / 100) * 0.75;
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
 
         subFilter = ctx.createBiquadFilter();
         subFilter.type = 'lowshelf';
@@ -938,14 +1177,15 @@
         rainFilter.connect(rainGain);
         rainGain.connect(masterGain);
         rainSrc.start();
+        return true;
       }
 
       function playTuningStatic() {
-        if (!ctx || !isPlaying) return;
-        const dur = 0.16;
+        if (!ctx || !isPlaying || isMuted) return;
+        const dur = 0.15;
         const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
         const d = buf.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.25;
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.22;
         const src = ctx.createBufferSource();
         src.buffer = buf;
         const bp = ctx.createBiquadFilter();
@@ -954,7 +1194,7 @@
         const g = ctx.createGain();
         const now = ctx.currentTime;
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.18, now + 0.04);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.035);
         g.gain.exponentialRampToValueAtTime(0.001, now + dur);
         src.connect(bp); bp.connect(g); g.connect(masterGain);
         src.start(now);
@@ -975,24 +1215,43 @@
         return 440 * Math.pow(2, (m - 69) / 12);
       }
 
-      function startStation(idx) {
-        stopCurrentStation();
+      function startStation(idx, withCrossfade) {
+        clearTimeout(crossfadeTimeout);
         if (!ctx || !isPlaying) return;
 
-        const st = STATIONS[idx];
-        if (st.id === 'deep-code') startDeepCode();
-        else if (st.id === 'night-drive') startNightDrive();
-        else if (st.id === 'warm-lofi') startWarmLofi();
-        else if (st.id === 'zen-drift') startZenDrift();
+        const launch = () => {
+          stopCurrentStation();
+          if (!ctx || !isPlaying) return;
+          const st = STATIONS[idx];
+          if (st.id === 'deep-code') startDeepCode();
+          else if (st.id === 'night-drive') startNightDrive();
+          else if (st.id === 'warm-lofi') startWarmLofi();
+          else if (st.id === 'zen-drift') startZenDrift();
+          if (stationBus) {
+            stationBus.gain.cancelScheduledValues(ctx.currentTime);
+            stationBus.gain.setValueAtTime(0.001, ctx.currentTime);
+            stationBus.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 0.22);
+          }
+        };
+
+        if (withCrossfade && stationBus) {
+          const now = ctx.currentTime;
+          stationBus.gain.cancelScheduledValues(now);
+          stationBus.gain.setValueAtTime(Math.max(0.001, stationBus.gain.value), now);
+          stationBus.gain.linearRampToValueAtTime(0.001, now + 0.09);
+          crossfadeTimeout = setTimeout(launch, 95);
+        } else {
+          launch();
+        }
       }
 
-      // 1. 92.4 Deep Code: Warm ambient pad + subtle rhythmic sub-pulse
+      // 1. 92.4 Deep Code
       function startDeepCode() {
         const chords = [
-          [50, 57, 60, 64], // Dm9
-          [46, 53, 57, 62], // Bbmaj7
-          [43, 50, 55, 60], // Gm11
-          [45, 52, 57, 62]  // A7sus4
+          [50, 57, 60, 64],
+          [46, 53, 57, 62],
+          [43, 50, 55, 60],
+          [45, 52, 57, 62]
         ];
         let step = 0;
 
@@ -1045,13 +1304,13 @@
         activeTimers.push(setInterval(playPulse, 700));
       }
 
-      // 2. 98.1 Night Drive: Soft synthwave chords + mellow octave bassline
+      // 2. 98.1 Night Drive
       function startNightDrive() {
         const prog = [
-          { bass: 36, chord: [60, 63, 67, 70] }, // Cm7
-          { bass: 32, chord: [56, 60, 63, 67] }, // Abmaj7
-          { bass: 39, chord: [58, 63, 67, 70] }, // Eb
-          { bass: 34, chord: [58, 62, 65, 70] }  // Bb
+          { bass: 36, chord: [60, 63, 67, 70] },
+          { bass: 32, chord: [56, 60, 63, 67] },
+          { bass: 39, chord: [58, 63, 67, 70] },
+          { bass: 34, chord: [58, 62, 65, 70] }
         ];
         let beat = 0;
 
@@ -1062,7 +1321,6 @@
           const sub = beat % 8;
           const cur = prog[bar];
 
-          // Mellow driving bass on every eighth note
           const bOsc = ctx.createOscillator();
           bOsc.type = 'sawtooth';
           const oct = sub % 2 === 1 ? 12 : 0;
@@ -1078,7 +1336,6 @@
           bOsc.connect(bFilt); bFilt.connect(bGain); bGain.connect(stationBus);
           bOsc.start(now); bOsc.stop(now + 0.3);
 
-          // Soft synthwave chord pad on beat 0 of bar
           if (sub === 0) {
             const pFilt = ctx.createBiquadFilter();
             pFilt.type = 'lowpass';
@@ -1098,7 +1355,6 @@
             });
           }
 
-          // Gentle shimmer arp note
           const arpNote = cur.chord[sub % cur.chord.length] + 12;
           const aOsc = ctx.createOscillator();
           aOsc.type = 'sine';
@@ -1117,13 +1373,13 @@
         activeTimers.push(setInterval(tick, 310));
       }
 
-      // 3. 101.7 Warm Lo-Fi: Rhodes-like electric piano + soft beat
+      // 3. 101.7 Warm Lo-Fi
       function startWarmLofi() {
         const prog = [
-          [50, 57, 60, 64], // Dm7
-          [43, 53, 57, 62], // G9
-          [48, 55, 59, 64], // Cmaj7
-          [45, 52, 55, 60]  // Am7
+          [50, 57, 60, 64],
+          [43, 53, 57, 62],
+          [48, 55, 59, 64],
+          [45, 52, 55, 60]
         ];
         let step = 0;
 
@@ -1134,7 +1390,7 @@
           lp.connect(stationBus);
 
           notes.forEach((m, i) => {
-            const t0 = now + i * 0.032; // gentle strum
+            const t0 = now + i * 0.032;
             const osc = ctx.createOscillator();
             osc.type = 'sine';
             osc.frequency.value = midiToFreq(m);
@@ -1164,7 +1420,6 @@
           if (sub === 0) {
             playRhodes(prog[Math.floor(step / 8) % prog.length], now);
           }
-          // Soft lo-fi kick on 0 and 5
           if (sub === 0 || sub === 5) {
             const k = ctx.createOscillator();
             k.type = 'sine';
@@ -1176,7 +1431,6 @@
             k.connect(kg); kg.connect(stationBus);
             k.start(now); k.stop(now + 0.2);
           }
-          // Soft brushed snare on 2 and 6
           if (sub === 2 || sub === 6) {
             const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.09), ctx.sampleRate);
             const d = buf.getChannelData(0);
@@ -1199,11 +1453,10 @@
         activeTimers.push(setInterval(tick, 380));
       }
 
-      // 4. 106.3 Zen Drift: Pentatonic wind chimes + pink-noise ocean wash
+      // 4. 106.3 Zen Drift
       function startZenDrift() {
         const scale = [60, 62, 64, 67, 69, 72, 74, 76, 79];
 
-        // Ocean wave pink-noise wash with breathing LFO
         const buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
         const d = buf.getChannelData(0);
         let b0 = 0, b1 = 0, b2 = 0;
@@ -1272,9 +1525,8 @@
         }, 1650));
       }
 
-      // Gentle chime when Pomodoro completes
       function playTimerChime() {
-        initAudio();
+        if (!initAudio()) return;
         if (ctx.state === 'suspended') ctx.resume();
         const now = ctx.currentTime;
         [523.25, 659.25, 783.99].forEach((freq, i) => {
@@ -1291,7 +1543,10 @@
         });
       }
 
-      // Select Station
+      function getStationName(st) {
+        return lang === 'fr' ? st.frName : st.enName;
+      }
+
       function selectStation(idx, withStatic) {
         currentStationIdx = idx;
         prefs.stationIdx = idx;
@@ -1299,54 +1554,102 @@
         const st = STATIONS[idx];
         document.getElementById('freqReadout').textContent = st.freq.toFixed(1);
         document.getElementById('dialSlider').value = Math.round(st.freq * 10);
-        document.getElementById('stationName').textContent = lang === 'fr' ? st.frName : st.enName;
+        document.getElementById('stationName').textContent = getStationName(st);
         document.getElementById('stationDesc').textContent = lang === 'fr' ? st.frDesc : st.enDesc;
         renderPresets();
 
         if (isPlaying) {
           if (withStatic) playTuningStatic();
-          startStation(idx);
+          startStation(idx, true);
         }
       }
 
       function togglePower(forceOn) {
-        initAudio();
-        if (ctx.state === 'suspended') ctx.resume();
+        if (!initAudio()) return;
+        clearTimeout(suspendTimeout);
         isPlaying = typeof forceOn === 'boolean' ? forceOn : !isPlaying;
 
         if (isPlaying) {
-          masterGain.gain.setTargetAtTime((prefs.master / 100) * 0.75, ctx.currentTime, 0.06);
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.linearRampToValueAtTime(effectiveMasterGain(), now + 0.16);
           playTuningStatic();
-          startStation(currentStationIdx);
+          startStation(currentStationIdx, false);
         } else {
           stopCurrentStation();
-          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          suspendTimeout = setTimeout(() => {
+            if (!isPlaying && ctx && ctx.state === 'running') {
+              ctx.suspend().catch(() => {});
+            }
+          }, 220);
         }
         updatePowerUI();
+      }
+
+      function toggleMute() {
+        if (!isMuted) {
+          savedVolBeforeMute = prefs.master || 72;
+          isMuted = true;
+        } else {
+          isMuted = false;
+          if (prefs.master === 0) prefs.master = savedVolBeforeMute || 72;
+        }
+        if (masterGain && ctx && isPlaying) {
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setTargetAtTime(effectiveMasterGain(), now, 0.05);
+        }
+        updateMuteUI();
+      }
+
+      function updateMuteUI() {
+        const btn = document.getElementById('muteBtn');
+        btn.classList.toggle('active', isMuted);
+        btn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        document.getElementById('muteLabel').textContent = t(isMuted ? 'unmuteBtn' : 'muteBtn');
       }
 
       function updatePowerUI() {
         const btn = document.getElementById('powerBtn');
         const badge = document.getElementById('onAirBadge');
         btn.classList.toggle('playing', isPlaying);
+        btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
         badge.classList.toggle('live', isPlaying);
         document.getElementById('powerIcon').textContent = isPlaying ? '■' : '▶';
         document.getElementById('powerLabel').textContent = t(isPlaying ? 'muteRadio' : 'tuneIn');
         document.getElementById('onAirText').textContent = t(isPlaying ? 'onAir' : 'standby');
       }
 
+      // Zero innerHTML in preset rendering
       function renderPresets() {
         const grid = document.getElementById('presetsGrid');
-        grid.innerHTML = '';
+        grid.replaceChildren();
         STATIONS.forEach((st, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'preset-btn' + (idx === currentStationIdx ? ' active' : '');
-          btn.innerHTML = `
-            <span class="preset-freq">${st.freq.toFixed(1)} FM</span>
-            <span class="preset-title">${lang === 'fr' ? st.frName : st.enName}</span>
-            <span class="preset-sub">${lang === 'fr' ? st.frDesc : st.enDesc}</span>
-          `;
+          const active = idx === currentStationIdx;
+          btn.className = 'preset-btn' + (active ? ' active' : '');
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+          const fEl = document.createElement('span');
+          fEl.className = 'preset-freq';
+          fEl.textContent = `${st.freq.toFixed(1)} FM`;
+
+          const tEl = document.createElement('span');
+          tEl.className = 'preset-title';
+          tEl.textContent = getStationName(st);
+
+          const sEl = document.createElement('span');
+          sEl.className = 'preset-sub';
+          sEl.textContent = lang === 'fr' ? st.frDesc : st.enDesc;
+
+          btn.append(fEl, tEl, sEl);
           btn.addEventListener('click', () => {
             if (!isPlaying) {
               currentStationIdx = idx;
@@ -1370,7 +1673,7 @@
         vctx.clearRect(0, 0, W, H);
         const accent = STATIONS[currentStationIdx].color;
 
-        if (isPlaying && analyser) {
+        if (isPlaying && analyser && !prefersReducedMotion) {
           if (vizMode === 'bars') {
             const bins = new Uint8Array(analyser.frequencyBinCount);
             analyser.getByteFrequencyData(bins);
@@ -1382,18 +1685,16 @@
               const h = Math.max(6, v * (H - 20));
               const x = gap + i * (barW + gap);
               const y = H - h - 8;
-              vctx.fillStyle = accent;
+              vctx.fillStyle = i % 3 === 0 ? '#F5B041' : accent;
               vctx.globalAlpha = 0.35 + v * 0.65;
-              vctx.beginPath();
-              vctx.roundRect ? vctx.roundRect(x, y, barW, h, 4) : vctx.rect(x, y, barW, h);
-              vctx.fill();
+              vctx.fillRect(x, y, barW, h);
             }
             vctx.globalAlpha = 1;
           } else {
             const wave = new Uint8Array(analyser.fftSize);
             analyser.getByteTimeDomainData(wave);
             vctx.strokeStyle = accent;
-            vctx.lineWidth = 3;
+            vctx.lineWidth = 2.5;
             vctx.beginPath();
             for (let i = 0; i < wave.length; i++) {
               const x = (i / (wave.length - 1)) * W;
@@ -1403,14 +1704,14 @@
             vctx.stroke();
           }
         } else {
-          // Calm standby sine wave
-          idlePhase += 0.025;
+          if (!prefersReducedMotion) idlePhase += 0.022;
           vctx.strokeStyle = accent;
           vctx.globalAlpha = 0.35;
-          vctx.lineWidth = 2.5;
+          vctx.lineWidth = 2;
           vctx.beginPath();
           for (let x = 0; x <= W; x += 8) {
-            const y = H / 2 + Math.sin(x * 0.015 + idlePhase) * 14 * Math.sin((x / W) * Math.PI);
+            const amp = prefersReducedMotion ? 0 : 12;
+            const y = H / 2 + Math.sin(x * 0.015 + idlePhase) * amp * Math.sin((x / W) * Math.PI);
             if (x === 0) vctx.moveTo(x, y); else vctx.lineTo(x, y);
           }
           vctx.stroke();
@@ -1423,10 +1724,12 @@
       function renderPomo() {
         const m = Math.floor(pomoRemaining / 60);
         const s = pomoRemaining % 60;
-        document.getElementById('pomoTime').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        const clock = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        document.getElementById('pomoTime').textContent = clock;
+        document.title = pomoRunning ? `${clock} · VIBE-FM` : BASE_TITLE;
         const pct = ((pomoDuration - pomoRemaining) / pomoDuration) * 100;
         document.getElementById('pomoBar').style.width = `${pct.toFixed(1)}%`;
-        document.getElementById('sessionsCount').textContent = `${completedSessions} ${t('sessionsWord')}`;
+        document.getElementById('sessionsCount').textContent = `${prefs.sessions} ${t('sessionsWord')} · ${prefs.focusMins}m`;
         const startBtn = document.getElementById('pomoStartBtn');
         if (pomoRunning) startBtn.textContent = t('pomoPause');
         else if (pomoRemaining < pomoDuration) startBtn.textContent = t('pomoResume');
@@ -1439,6 +1742,9 @@
           pomoRunning = false;
         } else {
           pomoRunning = true;
+          if (document.getElementById('pomoSyncChk').checked && !isPlaying) {
+            togglePower(true);
+          }
           pomoInterval = setInterval(() => {
             if (pomoRemaining > 0) {
               pomoRemaining--;
@@ -1447,11 +1753,12 @@
               clearInterval(pomoInterval);
               pomoRunning = false;
               if (pomoDuration >= 25 * 60) {
-                completedSessions++;
-                prefs.sessions = completedSessions;
+                prefs.sessions++;
+                prefs.focusMins += Math.round(pomoDuration / 60);
                 savePrefs();
               }
               playTimerChime();
+              showToast(t('toastSessionDone'));
               pomoRemaining = pomoDuration;
               renderPomo();
             }
@@ -1469,6 +1776,7 @@
 
       // Bindings
       document.getElementById('powerBtn').addEventListener('click', () => togglePower());
+      document.getElementById('muteBtn').addEventListener('click', toggleMute);
 
       document.getElementById('dialSlider').addEventListener('input', e => {
         const f = Number(e.target.value) / 10;
@@ -1487,16 +1795,20 @@
       document.getElementById('masterVol').value = prefs.master;
       document.getElementById('masterVolVal').textContent = prefs.master + '%';
       document.getElementById('masterVol').addEventListener('input', e => {
-        prefs.master = Number(e.target.value);
+        prefs.master = clamp(e.target.value, 0, 100, 72);
+        if (prefs.master > 0 && isMuted) {
+          isMuted = false;
+          updateMuteUI();
+        }
         document.getElementById('masterVolVal').textContent = prefs.master + '%';
-        if (masterGain && isPlaying) masterGain.gain.setTargetAtTime((prefs.master / 100) * 0.75, ctx.currentTime, 0.04);
+        if (masterGain && isPlaying) masterGain.gain.setTargetAtTime(effectiveMasterGain(), ctx.currentTime, 0.04);
         savePrefs();
       });
 
       document.getElementById('vinylSlider').value = prefs.vinyl;
       document.getElementById('vinylVal').textContent = prefs.vinyl + '%';
       document.getElementById('vinylSlider').addEventListener('input', e => {
-        prefs.vinyl = Number(e.target.value);
+        prefs.vinyl = clamp(e.target.value, 0, 100, 22);
         document.getElementById('vinylVal').textContent = prefs.vinyl + '%';
         if (vinylGain) vinylGain.gain.setTargetAtTime((prefs.vinyl / 100) * 0.38, ctx.currentTime, 0.05);
         savePrefs();
@@ -1505,7 +1817,7 @@
       document.getElementById('rainSlider').value = prefs.rain;
       document.getElementById('rainVal').textContent = prefs.rain + '%';
       document.getElementById('rainSlider').addEventListener('input', e => {
-        prefs.rain = Number(e.target.value);
+        prefs.rain = clamp(e.target.value, 0, 100, 15);
         document.getElementById('rainVal').textContent = prefs.rain + '%';
         if (rainGain) rainGain.gain.setTargetAtTime((prefs.rain / 100) * 0.45, ctx.currentTime, 0.05);
         savePrefs();
@@ -1514,7 +1826,7 @@
       document.getElementById('bassSlider').value = prefs.bass;
       document.getElementById('bassVal').textContent = prefs.bass + '%';
       document.getElementById('bassSlider').addEventListener('input', e => {
-        prefs.bass = Number(e.target.value);
+        prefs.bass = clamp(e.target.value, 0, 100, 40);
         document.getElementById('bassVal').textContent = prefs.bass + '%';
         if (subFilter) subFilter.gain.setTargetAtTime((prefs.bass / 100) * 12, ctx.currentTime, 0.05);
         savePrefs();
@@ -1527,14 +1839,33 @@
 
       document.querySelectorAll('.pomo-tab').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.pomo-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.pomo-tab').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
           pomoDuration = Number(btn.dataset.mins) * 60;
           resetPomo();
         });
       });
       document.getElementById('pomoStartBtn').addEventListener('click', togglePomo);
       document.getElementById('pomoResetBtn').addEventListener('click', resetPomo);
+
+      const syncChk = document.getElementById('pomoSyncChk');
+      syncChk.checked = prefs.pomoSync;
+      syncChk.addEventListener('change', () => {
+        prefs.pomoSync = syncChk.checked;
+        savePrefs();
+      });
+
+      document.getElementById('resetStatsBtn').addEventListener('click', () => {
+        prefs.sessions = 0;
+        prefs.focusMins = 0;
+        savePrefs();
+        renderPomo();
+        showToast(t('toastStatsReset'));
+      });
 
       function applyI18n() {
         document.documentElement.lang = lang;
@@ -1546,11 +1877,12 @@
         document.getElementById('vizModeBtn').textContent = t(vizMode === 'bars' ? 'vizBars' : 'vizWave');
         selectStation(currentStationIdx, false);
         updatePowerUI();
+        updateMuteUI();
         renderPomo();
       }
 
-      document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; localStorage.setItem('u30_day27_lang', lang); applyI18n(); });
-      document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; localStorage.setItem('u30_day27_lang', lang); applyI18n(); });
+      document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; safeStorageSet(LANG_KEY, lang); applyI18n(); });
+      document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; safeStorageSet(LANG_KEY, lang); applyI18n(); });
 
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
         const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -1570,7 +1902,7 @@
           idx = 2; vinyl = 48; rain = 35; bass = 52;
         } else if (q.includes('zen') || q.includes('ocean') || q.includes('chime') || q.includes('calm') || q.includes('sleep')) {
           idx = 3; vinyl = 8; rain = 55; bass = 28;
-        } else if (q.includes('pulse') || q.includes('solar') || q.includes('energy') || q.includes('fast') || q.includes('work')) {
+        } else if (q.includes('pulse') || q.includes('solar') || q.includes('energy') || q.includes('fast') || q.includes('work') || q.includes('drive')) {
           idx = 1; vinyl = 12; rain = 5; bass = 68;
         } else {
           idx = 0; vinyl = 20; rain = q.includes('rain') || q.includes('pluie') ? 60 : 18; bass = 45;
@@ -1586,11 +1918,11 @@
         if (rainGain) rainGain.gain.setTargetAtTime((rain / 100) * 0.45, ctx.currentTime, 0.05);
         if (subFilter) subFilter.gain.setTargetAtTime((bass / 100) * 12, ctx.currentTime, 0.05);
         selectStation(idx, true);
-        if (!isPlaying) togglePower();
+        if (!isPlaying) togglePower(true);
         const st = STATIONS[idx];
         document.getElementById('narratorLine').textContent = lang === 'fr'
-          ? `VIBE-FM DJ · Calé sur ${st.freq} MHz (${st.name}) — Vinyle ${vinyl}%, Pluie ${rain}%, Sub ${bass}%`
-          : `VIBE-FM DJ · Locked onto ${st.freq} MHz (${st.name}) — Vinyl ${vinyl}%, Rain ${rain}%, Sub ${bass}%`;
+          ? `VIBE-FM · Calé sur ${st.freq.toFixed(1)} MHz (${getStationName(st)}) — Vinyle ${vinyl} %, Pluie ${rain} %, Sub ${bass} %`
+          : `VIBE-FM · Locked onto ${st.freq.toFixed(1)} MHz (${getStationName(st)}) — Vinyl ${vinyl}%, Rain ${rain}%, Sub ${bass}%`;
       }
 
       document.getElementById('tuneVibeBtn').addEventListener('click', () => {
@@ -1606,29 +1938,12 @@
         });
       });
 
-      const _origTogglePomo = togglePomo;
-      togglePomo = function () {
-        const wasRunning = pomoRunning;
-        _origTogglePomo();
-        if (!wasRunning && pomoRunning && document.getElementById('pomoSyncChk').checked && !isPlaying) {
-          togglePower();
-        }
-      };
-
-      let savedVolBeforeMute = prefs.master || 72;
       document.addEventListener('keydown', e => {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (e.code === 'Space') { e.preventDefault(); togglePower(); }
         else if (e.key >= '1' && e.key <= '4') { selectStation(Number(e.key) - 1, true); }
-        else if (e.key === 'm' || e.key === 'M') {
-          if (prefs.master > 0) { savedVolBeforeMute = prefs.master; prefs.master = 0; }
-          else { prefs.master = savedVolBeforeMute || 72; }
-          document.getElementById('masterVol').value = prefs.master;
-          document.getElementById('masterVolVal').textContent = prefs.master + '%';
-          if (masterGain && isPlaying) masterGain.gain.setTargetAtTime((prefs.master / 100) * 0.75, ctx.currentTime, 0.04);
-          savePrefs();
-        }
+        else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMute(); }
       });
 
       applyI18n();

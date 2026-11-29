@@ -15,28 +15,28 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root {
-  --topbar: #0E1638;
-  --topbar-text: #E6ECF8;
-  --topbar-muted: #9AA8C7;
-  --bg: #F5F1E8;
-  --bg-glow: #E2F3EA;
-  --surface: #FFFEFB;
-  --surface-soft: #F7F4EC;
-  --border: #E4DDD0;
-  --border-strong: #CFC5B4;
-  --ink: #172520;
-  --muted: #566860;
-  --accent: #228B6D;
-  --accent-bright: #3FD0A0;
-  --accent-soft: #E3F6EE;
-  --accent-deep: #155E49;
-  --amber: #D5942B;
-  --amber-soft: #FDF3DF;
-  --rose: #C86A6A;
-  --shadow-sm: 0 2px 8px rgba(23, 37, 32, 0.05);
-  --shadow-md: 0 12px 32px rgba(23, 37, 32, 0.08);
-  --radius: 20px;
-  --radius-sm: 12px;
+  --topbar: #181D1A;
+  --topbar-text: #F2EFE9;
+  --topbar-muted: #B8C0B8;
+  --bg: #F7F3EC;
+  --bg-glow: #ECE6DA;
+  --surface: #FCF9F4;
+  --surface-soft: #F2EDE4;
+  --border: rgba(28, 33, 29, 0.14);
+  --border-strong: rgba(28, 33, 29, 0.28);
+  --ink: #1C211D;
+  --muted: #4A554E;
+  --accent: #3B5E4B;
+  --accent-bright: #5B8A6F;
+  --accent-soft: #E8EFEA;
+  --accent-deep: #274233;
+  --amber: #B07A2E;
+  --amber-soft: #F5ECDC;
+  --rose: #A64D4D;
+  --shadow-sm: none;
+  --shadow-md: 0 6px 20px rgba(28, 33, 29, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
   --serif: "Fraunces", Georgia, serif;
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -45,12 +45,11 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  background:
-    radial-gradient(ellipse 80% 50% at 20% 0%, var(--bg-glow) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 45% at 88% 15%, #FBF0D9 0%, transparent 60%),
-    var(--bg);
+  background: var(--bg);
+  background-image: radial-gradient(rgba(28, 33, 29, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
   color: var(--ink);
-  font: 15px/1.55 var(--sans);
+  font: 15px/1.6 var(--sans);
   min-height: 100dvh;
   overflow-x: clip;
 }
@@ -304,11 +303,10 @@ h1 {
 /* Breathing Stage */
 .pacer-stage {
   position: relative;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(63, 208, 160, 0.17) 0%, rgba(246, 242, 233, 0.65) 62%, #F3EFE5 100%);
+  border-radius: 12px;
+  background: #F4EFE6;
   border: 1px solid var(--border);
-  padding: 24px 18px 22px;
+  padding: 28px 20px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -391,19 +389,30 @@ h1 {
   width: 148px;
   height: 148px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7CEAC4 0%, #31B58C 58%, #1C7C60 100%);
+  background: radial-gradient(circle at 38% 32%, #6E9B80 0%, #3B5E4B 62%, #253D30 100%);
   box-shadow:
-    0 18px 40px rgba(34, 139, 109, 0.28),
-    inset 0 4px 12px rgba(255, 255, 255, 0.45),
-    inset 0 -8px 18px rgba(15, 68, 52, 0.28);
+    0 12px 30px rgba(39, 66, 51, 0.22),
+    inset 0 2px 8px rgba(255, 255, 255, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
+  color: #FCF9F4;
   transform: scale(0.84);
   will-change: transform;
-  transition: box-shadow 0.4s ease;
+  transition: box-shadow 0.4s ease, background 0.6s ease;
+}
+.orb-core[data-phase="hold"] {
+  background: radial-gradient(circle at 38% 32%, #86A88D 0%, #486B55 62%, #2D4637 100%);
+}
+.orb-core[data-phase="exhale"], .orb-core[data-phase="holdOut"] {
+  background: radial-gradient(circle at 38% 32%, #5A7F6C 0%, #2F4F3E 62%, #1D3327 100%);
+}
+.orb-core.celebrate {
+  background: radial-gradient(circle at 38% 32%, #D4A95A 0%, #3B5E4B 64%, #253D30 100%);
+  box-shadow:
+    0 0 0 8px rgba(59, 94, 75, 0.18),
+    0 16px 36px rgba(39, 66, 51, 0.28);
 }
 .orb-shell:hover .orb-core {
   box-shadow:
@@ -1038,6 +1047,42 @@ kbd {
 }
 .u30-steps ol { padding-left: 18px; display: grid; gap: 4px; }
 .u30-steps a { color: var(--accent-deep); font-weight: 700; text-decoration: underline; }
+
+.byok-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.script-badge-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.script-clear-btn {
+  border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--ink);
+  border-radius: 999px; font-size: 11px; font-weight: 700; padding: 2px 8px; cursor: pointer;
+}
+.script-clear-btn:hover { border-color: var(--rose); color: var(--rose); }
+.complete-banner {
+  width: 100%; max-width: 520px; margin-top: 10px;
+  background: linear-gradient(135deg, #E3F6EE 0%, #FDF3DF 100%);
+  border: 1px solid rgba(34, 139, 109, 0.32); border-radius: 14px;
+  padding: 10px 14px; font-size: 13.5px; font-weight: 600; color: var(--accent-deep);
+}
+.toast { display: inline-flex; align-items: center; gap: 10px; pointer-events: auto; }
+.toast:not(.show) { pointer-events: none; }
+.toast-undo {
+  border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14);
+  color: #FFFFFF; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.toast-undo:hover { background: rgba(255,255,255,0.26); }
+
+@media (max-width: 520px) {
+  .page { padding: 18px 12px 54px; }
+  .card { padding: 16px; }
+  .byok-grid-2 { grid-template-columns: 1fr; }
+  .controls-row .btn-primary { width: 100%; }
+}
+@media (pointer: coarse) {
+  .btn-mini, .chip, .tag-btn, .lang-seg button, .mixer-test-btn { min-height: 40px; padding-top: 8px; padding-bottom: 8px; }
+  .log-del, .modal-close { min-width: 40px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1076,12 +1121,11 @@ kbd {
       <h1>ZenFlow</h1>
       <p class="hero-sub" data-i18n="heroSub">A serene, tactile breathing pacer and procedural soundscape studio for 2 to 15-minute workday resets — 100% offline in your browser.</p>
     </div>
-    <div class="hero-meta" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+    <div class="hero-meta">
       <button type="button" class="btn-ai-trigger" id="btnOpenAi">
         <span class="ai-pill-dot" id="aiStatusDot"></span>
         <span data-i18n="openAiBtn">Custom AI Script</span>
       </button>
-      <div class="u30-lives" id="u30LivesHero" hidden></div>
     </div>
   </section>
 
@@ -1092,7 +1136,10 @@ kbd {
       <section class="card">
         <div class="card-head">
           <span class="card-title" data-i18n="secMood">1 · Choose Your Moment</span>
-          <span style="font-size:12px;color:var(--muted)" id="activeScriptTag" data-i18n="scriptBuiltIn">Built-in guided script</span>
+          <span class="script-badge-wrap">
+            <span id="activeScriptTag" data-i18n="scriptBuiltIn">Built-in guided script</span>
+            <button type="button" class="script-clear-btn" id="btnClearCustomScript" hidden>× Reset</button>
+          </span>
         </div>
 
         <!-- Mood / Goal Presets -->
@@ -1123,6 +1170,8 @@ kbd {
             <div class="cue-step-label" id="cueStepLabel">Opening · Pre-Meeting Calm</div>
             <div class="cue-text" id="cueText">Drop your shoulders away from your ears and soften your jaw.</div>
           </div>
+
+          <div class="complete-banner" id="completeBanner" hidden aria-live="polite"></div>
 
           <!-- Primary Action Buttons -->
           <div class="controls-row">
@@ -1295,6 +1344,7 @@ kbd {
       <span><kbd>Space</kbd> <span data-i18n="scPlay">Play / Pause</span></span>
       <span><kbd>R</kbd> <span data-i18n="scReset">Reset</span></span>
       <span><kbd>M</kbd> <span data-i18n="scMute">Mute</span></span>
+      <span><kbd>B</kbd> <span data-i18n="scBowl">Ring Bowl</span></span>
     </div>
   </section>
 </main>
@@ -1350,7 +1400,7 @@ kbd {
       </ol>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="byok-grid-2">
       <div class="field">
         <label for="u30Endpoint" data-i18n="u30EndpointLbl">Endpoint</label>
         <input type="text" id="u30Endpoint" spellcheck="false" autocomplete="off">
@@ -1377,7 +1427,7 @@ kbd {
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" class="toast-undo" id="toastUndo" hidden>Undo</button></div>
 
 <script>
 (function () {
@@ -1390,7 +1440,7 @@ kbd {
       topAuthor: "by Salah Khenissi",
       downloadHtml: "Download HTML",
       eyebrow: "Workday Micro-Meditation Studio",
-      heroSub: "A serene, tactile breathing pacer and procedural soundscape studio for 2 to 15-minute workday resets — 100% offline in your browser.",
+      heroSub: "A quiet breathing pacer and procedural Web Audio soundscape for 2 to 15-minute workday pauses — works 100% offline.",
       openAiBtn: "Custom AI Script",
       secMood: "1 · Choose Your Moment",
       scriptBuiltIn: "Built-in guided script",
@@ -1438,16 +1488,17 @@ kbd {
       completed: "Complete",
       cycleWord: "Cycle",
       unfinTitle: "What’s still unfinished",
-      unfin1: "Web SpeechSynthesis voice quality varies widely across browsers and operating systems — some devices sound warm, others noticeably robotic.",
-      unfin2: "The soundscape mixer is 100% procedural Web Audio (zero external files, instant load), so it lacks the acoustic micro-texture of studio-recorded singing bowls or real rain.",
-      unfin3: "AI script generation includes 5 Free Lives via /api/ai plus direct browser BYOK for Gemini, Anthropic, OpenAI, Grok, or any OpenAI-compatible endpoint.",
-      unfin4: "Session history lives only in your browser’s localStorage (with JSON export/import backup) — no cloud sync or calendar reminders yet.",
+      unfin1: "Web SpeechSynthesis voice quality varies widely across browsers and OSes — warm on macOS, robotic on some Linux/Windows setups.",
+      unfin2: "The soundscape is 100% procedural Web Audio (zero external files, instant load), so it lacks the micro-texture of studio-recorded singing bowls.",
+      unfin3: "Core breathing + audio + local scripts run completely offline; optional AI script generation lives inside Custom Script Studio (5 Free Lives via /api/ai or your own BYOK key).",
+      unfin4: "Reflections live only in your browser’s localStorage (with validated JSON export/import) — no cloud sync or calendar reminders yet.",
       shortcutsLabel: "Shortcuts:",
       scPlay: "Play / Pause",
       scReset: "Reset",
       scMute: "Mute",
+      scBowl: "Ring Bowl",
       aiTitle: "Custom Guided Script Studio",
-      aiSubtitle: "Tailor a 4-stage micro-meditation script to your current stressor — with Free Lives, your own AI key, or offline.",
+      aiSubtitle: "Turn your current stressor into a 4-stage breathing script — with Free Lives, your own key, or the instant offline crafter.",
       aiStressorLbl: "What’s on your mind right now?",
       aiStressorPh: "e.g. Back-to-back stakeholder meetings, tight deadline, and my shoulders feel tense...",
       aiClearKey: "Clear Saved Key",
@@ -1455,7 +1506,7 @@ kbd {
       aiCraftByok: "Generate with AI",
       u30ConnectBtn: "Connect your AI",
       u30ByokTitle: "Connect your AI",
-      u30ByokSub: "Plug in your own API key to play with zero limits. Stored only in this browser.",
+      u30ByokSub: "Plug in your own API key to generate custom scripts with zero limits. Stored only in this browser.",
       u30Step2: "Paste your API key below — it stays in this browser’s localStorage only.",
       u30Step3: "Click Save Key to unlock unlimited direct browser-to-provider AI calls.",
       u30EndpointLbl: "Endpoint",
@@ -1464,7 +1515,7 @@ kbd {
       u30SaveKey: "Save Key",
       u30LivesLbl: "FREE LIVES",
       u30LivesOwn: "Your own key, no limit",
-      u30GameOver: "Game over. Plug in your own key to keep playing, no limit.",
+      u30GameOver: "Free lives used or offline. Plug in your own key, or use Craft Locally below.",
       u30UseOwnBtn: "Use my own key",
       stages: ["Opening", "Settling", "Deepening", "Returning"],
       phases: {
@@ -1476,14 +1527,18 @@ kbd {
       },
       tags: ["Calm", "Focused", "Grounded", "Lighter", "Rested"],
       toastSaved: "Reflection saved locally",
+      toastDeleted: "Reflection removed",
+      toastUndone: "Reflection restored",
       toastReset: "Demo history restored",
       toastExported: "Backup JSON downloaded",
       toastImported: "History imported",
-      toastInvalidJson: "Invalid JSON backup file",
+      toastInvalidJson: "Invalid or oversized JSON backup (max 500 KB)",
       toastDownloaded: "Standalone HTML downloaded",
       toastKeyCleared: "Saved API key cleared",
       toastLocalCrafted: "Tailored offline script applied!",
       toastAiCrafted: "Custom AI meditation script applied!",
+      toastBadUrl: "Endpoint must start with https:// (or http://localhost)",
+      confirmResetDemo: "Replace your reflection log with the 2 demo entries?",
       errNoStressor: "Write a short note about your current stressor first.",
       errNoKey: "Add an API key above, or click 'Craft Locally (No Key)'."
     },
@@ -1492,8 +1547,8 @@ kbd {
       topAuthor: "par Salah Khenissi",
       downloadHtml: "Télécharger HTML",
       eyebrow: "Studio de Micro-Méditation",
-      heroSub: "Un guide respiratoire tactile et un mixeur sonore procédural pour des pauses de 2 à 15 minutes au travail — 100 % hors ligne dans votre navigateur.",
-      openAiBtn: "Script IA sur mesure (BYOK)",
+      heroSub: "Un guide respiratoire sobre et un mixeur sonore Web Audio pour des pauses de 2 à 15 minutes au travail — 100 % hors ligne.",
+      openAiBtn: "Script IA sur mesure",
       secMood: "1 · Choisissez votre moment",
       scriptBuiltIn: "Script guidé intégré",
       scriptCustomAi: "Script IA personnalisé actif",
@@ -1540,16 +1595,17 @@ kbd {
       completed: "Terminé",
       cycleWord: "Cycle",
       unfinTitle: "Ce qui reste inachevé",
-      unfin1: "La qualité vocale de Web SpeechSynthesis varie beaucoup selon le navigateur et l’OS — chaleureuse sur certains appareils, robotique sur d’autres.",
-      unfin2: "Le mixeur est 100 % synthétisé via Web Audio (zéro fichier externe, chargement instantané), mais n’a pas encore la richesse acoustique d’enregistrements studio.",
-      unfin3: "La génération de script IA inclut 5 Vies Gratuites via /api/ai ainsi que le BYOK direct navigateur pour Gemini, Anthropic, OpenAI, Grok ou un endpoint personnalisé.",
-      unfin4: "L’historique reste uniquement dans le localStorage du navigateur (avec export/import JSON) — pas encore de synchronisation cloud ni de rappels calendrier.",
+      unfin1: "La qualité vocale de Web SpeechSynthesis varie selon le navigateur et l’OS — chaleureuse sur macOS, plus robotique ailleurs.",
+      unfin2: "Le mixeur est 100 % synthétisé via Web Audio (zéro fichier externe, chargement instantané), sans la texture d’un enregistrement studio.",
+      unfin3: "La respiration, l’audio et les scripts locaux tournent hors ligne ; la génération IA reste optionnelle dans le Studio de Script (5 Vies Gratuites ou clé BYOK).",
+      unfin4: "L’historique reste uniquement dans le localStorage (avec export/import JSON validé) — pas encore de sync cloud ni de rappels.",
       shortcutsLabel: "Raccourcis :",
       scPlay: "Démarrer / Pause",
       scReset: "Réinitialiser",
       scMute: "Muet",
+      scBowl: "Bol chantant",
       aiTitle: "Studio de Script Guidé",
-      aiSubtitle: "Créez une micro-méditation en 4 étapes adaptée à votre stress — avec vos Vies Gratuites, votre clé API ou hors ligne.",
+      aiSubtitle: "Transformez votre stress du moment en script de 4 étapes — avec vos Vies Gratuites, votre clé API ou le mode hors ligne.",
       aiStressorLbl: "Qu’est-ce qui occupe votre esprit en ce moment ?",
       aiStressorPh: "ex. Réunions enchaînées, délai serré, épaules tendues...",
       aiClearKey: "Effacer la clé",
@@ -1557,7 +1613,7 @@ kbd {
       aiCraftByok: "Générer avec l’IA",
       u30ConnectBtn: "Connecter votre IA",
       u30ByokTitle: "Connecter votre IA",
-      u30ByokSub: "Branchez votre propre clé API pour jouer sans limite. Stockée uniquement dans ce navigateur.",
+      u30ByokSub: "Branchez votre propre clé API pour générer sans limite. Stockée uniquement dans ce navigateur.",
       u30Step2: "Collez votre clé API ci-dessous — elle reste uniquement dans le localStorage de ce navigateur.",
       u30Step3: "Cliquez sur Enregistrer pour débloquer les appels directs illimités.",
       u30EndpointLbl: "Endpoint",
@@ -1566,7 +1622,7 @@ kbd {
       u30SaveKey: "Enregistrer",
       u30LivesLbl: "VIES GRATUITES",
       u30LivesOwn: "Votre propre clé, sans limite",
-      u30GameOver: "Game over. Branchez votre propre clé pour continuer sans limite.",
+      u30GameOver: "Vies épuisées ou hors ligne. Branchez votre clé ou utilisez le mode hors ligne.",
       u30UseOwnBtn: "Utiliser ma clé",
       stages: ["Ouverture", "Ancrage", "Approfondissement", "Retour"],
       phases: {
@@ -1578,14 +1634,18 @@ kbd {
       },
       tags: ["Calme", "Concentré", "Ancré", "Allégé", "Reposé"],
       toastSaved: "Réflexion enregistrée localement",
+      toastDeleted: "Réflexion supprimée",
+      toastUndone: "Réflexion restaurée",
       toastReset: "Historique de démo restauré",
       toastExported: "Sauvegarde JSON téléchargée",
       toastImported: "Historique importé",
-      toastInvalidJson: "Fichier JSON invalide",
+      toastInvalidJson: "Fichier JSON invalide ou trop volumineux (max 500 Ko)",
       toastDownloaded: "Fichier HTML autonome téléchargé",
       toastKeyCleared: "Clé API effacée",
       toastLocalCrafted: "Script hors ligne personnalisé appliqué !",
       toastAiCrafted: "Script IA personnalisé appliqué !",
+      toastBadUrl: "L’endpoint doit commencer par https:// (ou http://localhost)",
+      confirmResetDemo: "Remplacer votre journal par les 2 entrées de démo ?",
       errNoStressor: "Décrivez brièvement ce qui vous préoccupe d’abord.",
       errNoKey: "Ajoutez une clé API ci-dessus, ou cliquez sur « Créer hors ligne »."
     }
@@ -1746,9 +1806,21 @@ kbd {
     }
   ];
 
-  /* ==================== STATE & STORAGE ==================== */
+  /* ==================== STATE & SAFE STORAGE ==================== */
   const STORAGE_LOGS = "zenflow_logs_v1";
-  const STORAGE_BYOK = "zenflow_byok_v1";
+  const STORAGE_PREFS = "zenflow_prefs_v1";
+
+  const safeStorage = {
+    get(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    },
+    set(key, val) {
+      try { window.localStorage.setItem(key, val); return true; } catch (_) { return false; }
+    },
+    remove(key) {
+      try { window.localStorage.removeItem(key); } catch (_) {}
+    }
+  };
 
   const DEMO_LOGS = [
     {
@@ -1817,7 +1889,9 @@ kbd {
     progressArc: $("progressArc"),
     cueStepLabel: $("cueStepLabel"),
     cueText: $("cueText"),
+    completeBanner: $("completeBanner"),
     activeScriptTag: $("activeScriptTag"),
+    btnClearCustomScript: $("btnClearCustomScript"),
     btnPlayPause: $("btnPlayPause"),
     playIcon: $("playIcon"),
     playLabel: $("playLabel"),
@@ -1875,7 +1949,9 @@ kbd {
     u30CancelByok: $("u30CancelByok"),
     u30SaveByok: $("u30SaveByok"),
     u30ByokMsg: $("u30ByokMsg"),
-    toast: $("toast")
+    toast: $("toast"),
+    toastText: $("toastText"),
+    toastUndo: $("toastUndo")
   };
 
   /* ==================== PROCEDURAL WEB AUDIO ENGINE ==================== */
@@ -2071,15 +2147,26 @@ kbd {
       updateAudioIndicator();
     },
 
-    stopAmbient() {
+    stopAmbient(fadeSec = 0.65) {
       this.isAmbientOn = false;
       clearTimeout(this.chimeTimer);
       if (this.ctx && this.droneGain && this.rainGain) {
         const now = this.ctx.currentTime;
-        this.droneGain.gain.setTargetAtTime(0, now, 0.25);
-        this.rainGain.gain.setTargetAtTime(0, now, 0.25);
+        const tau = Math.max(0.15, fadeSec / 3);
+        this.droneGain.gain.cancelScheduledValues(now);
+        this.rainGain.gain.cancelScheduledValues(now);
+        this.droneGain.gain.setTargetAtTime(0, now, tau);
+        this.rainGain.gain.setTargetAtTime(0, now, tau);
       }
       updateAudioIndicator();
+    },
+
+    playCompletionChord() {
+      if (state.muted || state.vols.bowl <= 0) return;
+      const notes = [261.63, 329.63, 392.0]; // C4 - E4 - G4 warm triad
+      notes.forEach((freq, i) => {
+        setTimeout(() => this.playSingingBowl(freq), i * 260);
+      });
     },
 
     updateVolumes() {
@@ -2114,12 +2201,31 @@ kbd {
     return I18N[state.lang][key] || I18N.en[key] || key;
   }
 
-  function showToast(msg) {
-    el.toast.textContent = msg;
+  let undoAction = null;
+  function showToast(msg, onUndo = null) {
+    el.toastText.textContent = msg;
+    undoAction = typeof onUndo === "function" ? onUndo : null;
+    if (undoAction) {
+      el.toastUndo.textContent = state.lang === "fr" ? "Annuler" : "Undo";
+      el.toastUndo.hidden = false;
+    } else {
+      el.toastUndo.hidden = true;
+    }
     el.toast.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2500);
+    showToast._t = setTimeout(() => {
+      el.toast.classList.remove("show");
+      undoAction = null;
+    }, onUndo ? 5000 : 2500);
   }
+  el.toastUndo.addEventListener("click", () => {
+    if (undoAction) {
+      const fn = undoAction;
+      undoAction = null;
+      el.toast.classList.remove("show");
+      fn();
+    }
+  });
 
   function formatTime(sec) {
     const s = Math.max(0, Math.ceil(sec));
@@ -2195,10 +2301,15 @@ kbd {
       }
     }
 
-    el.orbCore.style.transform = `scale(${scale.toFixed(4)})`;
-    el.orbRipple1.style.transform = `scale(${(scale * 1.12).toFixed(4)})`;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const visualScale = prefersReduced ? (0.94 + (scale - 0.84) * 0.22) : scale;
+    el.orbCore.dataset.phase = state.running ? phase.type : "idle";
+    el.orbCore.style.transform = `scale(${visualScale.toFixed(4)})`;
+    el.orbRipple1.style.transform = `scale(${(visualScale * 1.12).toFixed(4)})`;
     el.orbRipple1.style.opacity = state.running ? (0.45 + (scale - 0.78) * 0.9).toFixed(3) : "0.5";
-    el.orbRipple2.style.transform = `scale(${(scale * 1.04).toFixed(4)}) rotate(${(state.elapsedSec * 4).toFixed(1)}deg)`;
+    el.orbRipple2.style.transform = prefersReduced
+      ? `scale(${(visualScale * 1.04).toFixed(4)})`
+      : `scale(${(visualScale * 1.04).toFixed(4)}) rotate(${(state.elapsedSec * 4).toFixed(1)}deg)`;
 
     // Progress SVG ring
     el.progressArc.style.strokeDashoffset = (ARC_CIRCUMFERENCE * (1 - progress)).toFixed(2);
@@ -2264,6 +2375,8 @@ kbd {
     if (state.previewingAudio) {
       state.previewingAudio = false;
     }
+    el.orbCore.classList.remove("celebrate");
+    el.completeBanner.hidden = true;
     if (!state.paused) {
       state.totalSec = state.durationMin * 60;
       state.elapsedSec = 0;
@@ -2287,7 +2400,7 @@ kbd {
     state.running = false;
     state.paused = true;
     cancelAnimationFrame(state.rafId);
-    AudioEngine.stopAmbient();
+    AudioEngine.stopAmbient(0.8);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     updatePlayButtons();
     updateStageVisuals();
@@ -2297,6 +2410,8 @@ kbd {
     state.running = false;
     state.paused = false;
     state.previewingAudio = false;
+    el.orbCore.classList.remove("celebrate");
+    el.completeBanner.hidden = true;
     cancelAnimationFrame(state.rafId);
     state.totalSec = state.durationMin * 60;
     state.elapsedSec = 0;
@@ -2304,7 +2419,7 @@ kbd {
     state.phaseElapsed = 0;
     state.cycles = 0;
     state.lastSpokenStage = -1;
-    AudioEngine.stopAmbient();
+    AudioEngine.stopAmbient(0.5);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     updatePlayButtons();
     updateStageVisuals();
@@ -2316,10 +2431,16 @@ kbd {
     cancelAnimationFrame(state.rafId);
     state.elapsedSec = state.totalSec;
     updateStageVisuals();
+    el.orbCore.classList.add("celebrate");
     el.orbPhase.textContent = t("completed");
     el.orbSec.textContent = "✦";
-    AudioEngine.playSingingBowl(329.63);
-    setTimeout(() => AudioEngine.stopAmbient(), 1600);
+    const summaryText = state.lang === "fr"
+      ? `✦ Séance terminée — ${state.durationMin} min · ${Math.max(1, state.cycles)} cycles de respiration.`
+      : `✦ Session complete — ${state.durationMin} min · ${Math.max(1, state.cycles)} breathing cycles.`;
+    el.completeBanner.textContent = summaryText;
+    el.completeBanner.hidden = false;
+    AudioEngine.playCompletionChord();
+    setTimeout(() => AudioEngine.stopAmbient(2.2), 1400);
     updatePlayButtons();
 
     // Open reflection form automatically
@@ -2415,9 +2536,35 @@ kbd {
     });
   }
 
+  function loadPrefs() {
+    try {
+      const raw = safeStorage.get(STORAGE_PREFS);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.lang === "en" || p.lang === "fr") state.lang = p.lang;
+      if (TECHNIQUES.some((x) => x.id === p.techId)) state.techId = p.techId;
+      if ([2, 5, 10, 15].includes(Number(p.durationMin))) state.durationMin = Number(p.durationMin);
+      if (p.vols && typeof p.vols === "object") {
+        ["bowl", "drone", "rain", "chimes"].forEach((k) => {
+          const v = Number(p.vols[k]);
+          if (Number.isFinite(v)) state.vols[k] = Math.max(0, Math.min(100, Math.round(v)));
+        });
+      }
+    } catch (_) {}
+  }
+
+  function savePrefs() {
+    safeStorage.set(STORAGE_PREFS, JSON.stringify({
+      lang: state.lang,
+      techId: state.techId,
+      durationMin: state.durationMin,
+      vols: state.vols
+    }));
+  }
+
   function loadLogs() {
     try {
-      const raw = localStorage.getItem(STORAGE_LOGS);
+      const raw = safeStorage.get(STORAGE_LOGS);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -2431,9 +2578,7 @@ kbd {
   }
 
   function saveLogs() {
-    try {
-      localStorage.setItem(STORAGE_LOGS, JSON.stringify(state.logs));
-    } catch (_) {}
+    safeStorage.set(STORAGE_LOGS, JSON.stringify(state.logs));
   }
 
   function computeStreak(logs) {
@@ -2484,23 +2629,40 @@ kbd {
 
       const top = document.createElement("div");
       top.className = "log-top";
-      top.innerHTML = `
-        <span><span class="log-tag">${tagLabel}</span> · ${item.min}m · ${techLabel}</span>
-        <span style="display:inline-flex;align-items:center;gap:4px">
-          <span>${dateStr}</span>
-        </span>
-      `;
+
+      const leftSpan = document.createElement("span");
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "log-tag";
+      tagSpan.textContent = tagLabel;
+      leftSpan.appendChild(tagSpan);
+      leftSpan.appendChild(document.createTextNode(` · ${Number(item.min) || 2}m · ${String(techLabel)}`));
+
+      const rightSpan = document.createElement("span");
+      rightSpan.style.cssText = "display:inline-flex;align-items:center;gap:4px";
+      const dateSpan = document.createElement("span");
+      dateSpan.textContent = dateStr;
       const del = document.createElement("button");
       del.type = "button";
       del.className = "log-del";
-      del.title = "Delete";
+      del.title = state.lang === "fr" ? "Supprimer" : "Delete";
+      del.setAttribute("aria-label", state.lang === "fr" ? "Supprimer la réflexion" : "Delete reflection");
       del.textContent = "×";
       del.addEventListener("click", () => {
+        const removed = { ...item };
         state.logs = state.logs.filter((x) => x.id !== item.id);
         saveLogs();
         renderLogs();
+        showToast(t("toastDeleted"), () => {
+          state.logs.unshift(removed);
+          saveLogs();
+          renderLogs();
+          showToast(t("toastUndone"));
+        });
       });
-      top.lastElementChild.appendChild(del);
+      rightSpan.appendChild(dateSpan);
+      rightSpan.appendChild(del);
+      top.appendChild(leftSpan);
+      top.appendChild(rightSpan);
 
       const txt = document.createElement("div");
       txt.className = "log-text";
@@ -2538,6 +2700,10 @@ kbd {
       : state.customScript.source === "ai"
       ? t("scriptCustomAi")
       : t("scriptCustomLocal");
+    if (el.btnClearCustomScript) {
+      el.btnClearCustomScript.hidden = !state.customScript;
+      el.btnClearCustomScript.textContent = state.lang === "fr" ? "× Par défaut" : "× Reset";
+    }
     if (window.U30AI && U30AI.render) U30AI.render();
   }
 
@@ -2555,15 +2721,17 @@ kbd {
 
   /* ==================== SLIDER STYLING ==================== */
   function bindSlider(inputEl, valEl, key) {
-    const sync = () => {
+    inputEl.value = String(state.vols[key]);
+    const sync = (persist = false) => {
       const v = Number(inputEl.value);
       state.vols[key] = v;
       valEl.textContent = v + "%";
       inputEl.style.setProperty("--val", v + "%");
       AudioEngine.updateVolumes();
+      if (persist) savePrefs();
     };
-    inputEl.addEventListener("input", sync);
-    sync();
+    inputEl.addEventListener("input", () => sync(true));
+    sync(false);
   }
 
   /* ==================== U30AI (FREE LIVES + 5-PROVIDER BYOK) & OFFLINE CRAFTER ==================== */
@@ -2591,7 +2759,7 @@ kbd {
 
     init() {
       try {
-        const saved = JSON.parse(localStorage.getItem(this.cfgKey) || "null");
+        const saved = JSON.parse(safeStorage.get(this.cfgKey) || "null");
         if (saved && U30_PROVS[saved.prov]) {
           this.prov = saved.prov;
           this.endpoint = saved.endpoint || U30_PROVS[saved.prov].url;
@@ -2605,14 +2773,12 @@ kbd {
     },
 
     saveCfg() {
-      try {
-        localStorage.setItem(this.cfgKey, JSON.stringify({
-          prov: this.prov,
-          endpoint: this.endpoint,
-          model: this.model,
-          key: this.key
-        }));
-      } catch (_) {}
+      safeStorage.set(this.cfgKey, JSON.stringify({
+        prov: this.prov,
+        endpoint: this.endpoint,
+        model: this.model,
+        key: this.key
+      }));
       this.render();
     },
 
@@ -2857,14 +3023,24 @@ kbd {
   /* ==================== EVENT LISTENERS ==================== */
   el.btnLangEn.addEventListener("click", () => {
     state.lang = "en";
+    savePrefs();
     if (!el.intentionInput.dataset.edited) el.intentionInput.value = getMood().intention.en;
     renderAll();
   });
   el.btnLangFr.addEventListener("click", () => {
     state.lang = "fr";
+    savePrefs();
     if (!el.intentionInput.dataset.edited) el.intentionInput.value = getMood().intention.fr;
     renderAll();
   });
+
+  if (el.btnClearCustomScript) {
+    el.btnClearCustomScript.addEventListener("click", () => {
+      state.customScript = null;
+      renderAll();
+      showToast(state.lang === "fr" ? "Script intégré restauré" : "Built-in script restored");
+    });
+  }
 
   el.intentionInput.addEventListener("input", () => {
     el.intentionInput.dataset.edited = "1";
@@ -2904,11 +3080,13 @@ kbd {
     const chip = e.target.closest(".chip");
     if (!chip) return;
     state.durationMin = Number(chip.dataset.min);
+    savePrefs();
     resetSession();
     renderDurationChips();
     updateStageVisuals();
   });
 
+  loadPrefs();
   bindSlider(el.volBowl, el.valBowl, "bowl");
   bindSlider(el.volDrone, el.valDrone, "drone");
   bindSlider(el.volRain, el.valRain, "rain");
@@ -2998,21 +3176,30 @@ kbd {
   el.importFileInput.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 512 * 1024 || (!file.name.toLowerCase().endsWith(".json") && file.type && file.type !== "application/json")) {
+      showToast(t("toastInvalidJson"));
+      el.importFileInput.value = "";
+      return;
+    }
+    const validTechIds = new Set(TECHNIQUES.map((x) => x.id));
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        const arr = Array.isArray(parsed) ? parsed : parsed.logs;
+        const arr = Array.isArray(parsed) ? parsed : parsed && parsed.logs;
         if (!Array.isArray(arr)) throw new Error("Invalid");
-        state.logs = arr.filter((x) => x && typeof x.text === "string").map((x, i) => ({
-          id: x.id || "imp-" + Date.now() + "-" + i,
-          ts: Number(x.ts) || Date.now(),
-          min: Number(x.min) || 2,
-          tech: x.tech || "box",
-          mood: x.mood || "pre-meeting",
-          tagIdx: Number(x.tagIdx) || 0,
-          text: x.text
-        }));
+        state.logs = arr
+          .filter((x) => x && typeof x.text === "string" && x.text.trim().length > 0)
+          .slice(0, 500)
+          .map((x, i) => ({
+            id: typeof x.id === "string" ? x.id.slice(0, 64) : "imp-" + Date.now() + "-" + i,
+            ts: Number.isFinite(Number(x.ts)) ? Number(x.ts) : Date.now(),
+            min: Math.max(1, Math.min(120, Math.round(Number(x.min) || 2))),
+            tech: validTechIds.has(x.tech) ? x.tech : "box",
+            mood: typeof x.mood === "string" ? x.mood.slice(0, 32) : "pre-meeting",
+            tagIdx: Math.max(0, Math.min(4, Math.floor(Number(x.tagIdx) || 0))),
+            text: x.text.trim().slice(0, 160)
+          }));
         saveLogs();
         renderLogs();
         showToast(t("toastImported"));
@@ -3025,6 +3212,7 @@ kbd {
   });
 
   el.btnResetDemo.addEventListener("click", () => {
+    if (!window.confirm(t("confirmResetDemo"))) return;
     state.logs = DEMO_LOGS.map((x) => ({ ...x }));
     saveLogs();
     renderLogs();
@@ -3051,7 +3239,14 @@ kbd {
     if (e.target === el.u30ByokModal) U30AI.closeModal();
   });
   el.u30SaveByok.addEventListener("click", () => {
-    U30AI.endpoint = el.u30Endpoint.value.trim();
+    const ep = el.u30Endpoint.value.trim();
+    if (ep && !/^https:\/\/|^http:\/\/localhost(?::\d+)?\//i.test(ep)) {
+      el.u30ByokMsg.textContent = t("toastBadUrl");
+      el.u30ByokMsg.className = "status-msg err";
+      el.u30ByokMsg.hidden = false;
+      return;
+    }
+    U30AI.endpoint = ep;
     U30AI.model = el.u30Model.value.trim();
     U30AI.key = el.u30ApiKey.value.trim();
     U30AI.saveCfg();
@@ -3090,7 +3285,6 @@ kbd {
     }
     if (!U30AI.key && (U30AI.free.left <= 0 || U30AI.free.offline)) {
       setAiMsg(t("u30GameOver"), "err");
-      U30AI.openModal();
       return;
     }
     el.btnCraftAi.disabled = true;
@@ -3106,7 +3300,10 @@ kbd {
       closeAiModal();
       showToast(t("toastAiCrafted"));
     } catch (err) {
-      setAiMsg((state.lang === "fr" ? "Erreur API : " : "API error: ") + (err?.message || "Request failed"), "err");
+      const fallbackHint = state.lang === "fr"
+        ? " — cliquez sur « Créer hors ligne » pour continuer instantanément."
+        : " — click 'Craft Locally' to continue offline right away.";
+      setAiMsg((state.lang === "fr" ? "Erreur API : " : "API error: ") + (err?.message || "Request failed") + fallbackHint, "err");
     } finally {
       el.btnCraftAi.disabled = false;
     }
@@ -3125,16 +3322,20 @@ kbd {
       return;
     }
     if (e.code === "Space") {
+      if (tag === "BUTTON" || tag === "A") return;
       e.preventDefault();
       togglePlay();
     } else if (e.key === "r" || e.key === "R") {
       resetSession();
     } else if (e.key === "m" || e.key === "M") {
       el.btnMute.click();
+    } else if (e.key === "b" || e.key === "B") {
+      el.btnTestBowl.click();
     }
   });
 
   /* ==================== INIT ==================== */
+  loadPrefs();
   loadLogs();
   U30AI.init();
   el.intentionInput.value = getMood().intention[state.lang];

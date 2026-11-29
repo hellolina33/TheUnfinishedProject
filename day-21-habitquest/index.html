@@ -6,38 +6,47 @@
   <title>HabitQuest — Day 21 · The Unfinished 30</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bar-bg: #0E1638;
-      --bg: #EEF6FF;
-      --parchment: #FFFDF8;
-      --card: #FFFFFF;
-      --ink: #171B2A;
-      --muted: #5A647B;
-      --sky: #A9D6FF;
-      --sky-deep: #2B7DE9;
-      --emerald: #10B981;
-      --emerald-soft: #DCFCE7;
-      --gold: #F59E0B;
-      --gold-soft: #FEF3C7;
-      --shield: #7C3AED;
-      --shield-soft: #EDE9FE;
-      --coral: #EF4444;
-      --border: #D9E4F2;
-      --shadow: 0 14px 34px rgba(23, 27, 42, 0.07);
+      --bar-bg: #1E2D24;
+      --bg: #EBE1C6;
+      --parchment: #F5EEDC;
+      --card: #FBF7EC;
+      --ink: #1E2D24;
+      --muted: #46574C;
+      --emerald: #2E8B57;
+      --emerald-soft: #DCEFE3;
+      --gold: #D49B27;
+      --gold-soft: #F7E8BD;
+      --shield: #3B6E8C;
+      --shield-soft: #DFEDF5;
+      --coral: #B83B2A;
+      --border: #1E2D24;
+      --soft-border: #C9BD9E;
+      --shadow: 3px 3px 0 #1E2D24;
       --serif: 'Fraunces', Georgia, serif;
       --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     body {
       font-family: var(--sans);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(169, 214, 255, 0.55), transparent 40%),
-        radial-gradient(circle at 90% 85%, rgba(196, 181, 253, 0.3), transparent 40%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(30, 45, 36, 0.03) 0px,
+          rgba(30, 45, 36, 0.03) 1px,
+          transparent 1px,
+          transparent 24px
+        );
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
@@ -47,10 +56,10 @@
     /* Challenge Top Bar */
     .challenge-bar {
       background: var(--bar-bg);
-      color: #E8ECF8;
+      color: #F5EEDC;
       padding: 10px 18px;
       font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 3px solid var(--gold);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -65,24 +74,25 @@
       flex-wrap: wrap;
     }
     .challenge-brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-brand a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .challenge-brand a:hover { color: var(--sky); }
-    .challenge-brand .sep { opacity: 0.4; }
-    .challenge-brand .author { color: #B6C2E2; font-weight: 500; }
+    .challenge-brand a { color: #FBF7EC; text-decoration: none; font-weight: 700; }
+    .challenge-brand a:hover { color: #F2C96B; }
+    .challenge-brand .sep { opacity: 0.45; }
+    .challenge-brand .author { color: #C9DACF; font-weight: 500; }
     .challenge-actions { display: flex; align-items: center; gap: 8px; }
     .bar-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #F4F7FF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-family: var(--sans);
+      background: rgba(245, 238, 220, 0.1);
+      color: #FBF7EC;
+      border: 1.5px solid rgba(245, 238, 220, 0.35);
+      border-radius: 4px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .bar-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .lang-pill span.active { color: var(--sky); }
+    .bar-btn:hover { background: rgba(245, 238, 220, 0.2); }
+    .lang-pill span.active { color: #F2C96B; }
 
     /* Shell */
     .shell {
@@ -98,31 +108,37 @@
       gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--soft-border);
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      color: var(--sky-deep);
-      font-size: 12px;
+      background: var(--gold-soft);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 4px;
       margin-bottom: 8px;
+      box-shadow: 2px 2px 0 var(--border);
     }
     h1 {
       font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 44px);
-      line-height: 1.06;
+      font-size: clamp(32px, 4.5vw, 46px);
+      line-height: 1.04;
       letter-spacing: -0.02em;
     }
     .subtitle {
       color: var(--muted);
       font-size: 15px;
       max-width: 560px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
     .hero-tools {
       display: flex;
@@ -130,7 +146,7 @@
       flex-wrap: wrap;
     }
 
-    /* Buttons */
+    /* Buttons (Pixel-Crisp Field Journal) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -139,34 +155,42 @@
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 700;
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
+      min-height: 44px;
+      border: 2px solid var(--border);
+      background: var(--card);
       color: var(--ink);
+      box-shadow: 2px 2px 0 var(--border);
       cursor: pointer;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.12s;
     }
-    .btn:hover { background: #F7FAFF; border-color: #B4C9E4; }
-    .btn:active { transform: translateY(1px); }
+    .btn:hover:not(:disabled) { background: #FFFDF6; }
+    .btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--border); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
-      background: var(--ink);
+      background: var(--emerald);
       color: #FFFFFF;
-      border-color: var(--ink);
+      border-color: var(--border);
     }
-    .btn-primary:hover { background: #262C42; border-color: #262C42; }
+    .btn-primary:hover:not(:disabled) { background: #257347; }
     .btn-shield {
       background: var(--shield-soft);
-      color: #5B21B6;
-      border-color: #C4B5FD;
+      color: #1B4259;
+      border-color: var(--border);
     }
-    .btn-shield:hover { background: #DDD6FE; }
+    .btn-shield:hover:not(:disabled) { background: #CCE3F0; }
     .btn-shield.active {
       background: var(--shield);
       color: #FFFFFF;
-      border-color: var(--shield);
+      border-color: var(--border);
     }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-danger-arm {
+      background: #FDE8E4;
+      color: var(--coral);
+      border-color: var(--coral);
+    }
+    .btn-sm { padding: 7px 11px; min-height: 38px; font-size: 12px; }
 
     /* Main Grid */
     .grid {
@@ -178,8 +202,8 @@
 
     .card {
       background: var(--parchment);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
       padding: 20px;
       box-shadow: var(--shadow);
     }
@@ -232,19 +256,22 @@
     }
     .level-pill {
       background: var(--ink);
-      color: #FFFFFF;
+      color: #F5EEDC;
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 4px;
     }
     .class-pill {
-      background: var(--sky);
-      color: #102A4C;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
     }
 
     /* XP Bar */
@@ -301,8 +328,8 @@
     /* Rest Day Shield Box */
     .shield-panel {
       background: var(--shield-soft);
-      border: 1.5px solid #C4B5FD;
-      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
       padding: 13px 14px;
     }
     .shield-head {
@@ -314,23 +341,25 @@
     }
     .shield-head strong {
       font-size: 13.5px;
-      color: #4C1D95;
+      color: #1B4259;
     }
     .shield-count {
-      font-size: 12px;
-      font-weight: 800;
-      color: #6D28D9;
-      background: #FFFFFF;
-      padding: 2px 9px;
-      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
     }
     .shield-panel p {
-      font-size: 12px;
-      color: #5B4B8A;
+      font-size: 12.5px;
+      color: #2B4C61;
       margin-bottom: 10px;
     }
 
-    /* Guild Coach Card */
+    /* Deterministic Momentum & Streak Insight Card */
     .coach-head {
       display: flex;
       align-items: center;
@@ -339,13 +368,39 @@
       margin-bottom: 10px;
     }
     .coach-head h3 { font-size: 15px; font-weight: 800; }
+    .insight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .insight-pill {
+      background: var(--card);
+      border: 1.5px solid var(--soft-border);
+      border-radius: 4px;
+      padding: 8px 9px;
+    }
+    .insight-pill span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .insight-pill strong {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
     .coach-bubble {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 6px;
       padding: 13px 14px;
       font-size: 13.5px;
-      color: #2B3347;
+      color: var(--ink);
       line-height: 1.55;
       margin-bottom: 12px;
     }
@@ -456,14 +511,17 @@
 
     .icon-btn {
       background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 5px 7px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      min-width: 38px;
+      min-height: 38px;
+      display: inline-grid;
+      place-items: center;
       cursor: pointer;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
     }
-    .icon-btn:hover { background: #F1F5FB; color: var(--ink); }
+    .icon-btn:hover { background: var(--parchment); border-color: var(--soft-border); color: var(--ink); }
 
     /* Add / Edit Quest Form */
     .quest-form {
@@ -529,24 +587,37 @@
     }
     .heat-cell {
       aspect-ratio: 1;
-      border-radius: 9px;
-      border: 1.5px solid #D9E4F2;
-      background: #FFFFFF;
+      border-radius: 4px;
+      border: 1.5px solid var(--soft-border);
+      background: var(--card);
       display: grid;
       place-items: center;
+      font-family: var(--mono);
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--muted);
       position: relative;
-      cursor: default;
+      cursor: pointer;
       transition: transform 0.12s;
     }
-    .heat-cell:hover { transform: scale(1.1); z-index: 5; }
-    .heat-cell.lv1 { background: #BBF7D0; border-color: #4ADE80; color: #14532D; }
-    .heat-cell.lv2 { background: #34D399; border-color: #059669; color: #FFFFFF; }
-    .heat-cell.lv3 { background: #059669; border-color: #065F46; color: #FFFFFF; }
-    .heat-cell.shield { background: #C4B5FD; border-color: #7C3AED; color: #3B0764; }
+    .heat-cell:hover { transform: scale(1.08); z-index: 5; }
+    .heat-cell.lv1 { background: #B8DFC6; border-color: #2E8B57; color: #163C27; }
+    .heat-cell.lv2 { background: #4FA974; border-color: #1E5D3B; color: #FFFFFF; }
+    .heat-cell.lv3 { background: #2E8B57; border-color: #1E2D24; color: #FFFFFF; }
+    .heat-cell.shield { background: #B6D7EA; border-color: #3B6E8C; color: #133144; }
     .heat-cell.today { box-shadow: 0 0 0 2.5px var(--ink); }
+    .heat-cell.selected { outline: 2.5px solid var(--gold); outline-offset: 1px; z-index: 6; }
+
+    .heat-inspect {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--card);
+      border: 1.5px solid var(--soft-border);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
 
     .heat-legend {
       display: flex;
@@ -566,8 +637,8 @@
     .legend-swatch {
       width: 12px;
       height: 12px;
-      border-radius: 4px;
-      border: 1px solid rgba(0,0,0,0.16);
+      border-radius: 3px;
+      border: 1.5px solid var(--border);
       display: inline-block;
     }
 
@@ -575,26 +646,27 @@
     .xp-pop {
       position: fixed;
       pointer-events: none;
-      font-weight: 800;
-      font-size: 15px;
-      color: #059669;
-      background: #DCFCE7;
-      border: 1.5px solid #10B981;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+      background: var(--emerald);
+      border: 2px solid var(--ink);
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 4px;
       z-index: 100;
       animation: xpFloat 0.9s ease-out forwards;
     }
     @keyframes xpFloat {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
-      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.08); }
-      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -54px) scale(0.95); }
     }
     .confetti-dot {
       position: fixed;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
       pointer-events: none;
       z-index: 99;
       animation: confettiBurst 0.7s ease-out forwards;
@@ -604,52 +676,19 @@
       100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.56);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #FFFFFF;
-      border: 2px solid var(--ink);
-      border-radius: 20px;
-      max-width: 450px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
-      font-family: var(--sans);
-      font-size: 13.5px;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-
     /* Unfinished */
     .unfinished {
       margin-top: 28px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
+      background: var(--parchment);
+      border: 2px solid var(--border);
+      border-radius: 6px;
       padding: 20px 22px;
+      box-shadow: var(--shadow);
     }
     .unfinished h2 {
-      font-size: 14px;
-      font-weight: 800;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 10px;
@@ -668,9 +707,10 @@
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: var(--ink);
-      color: #FFFFFF;
+      color: #F5EEDC;
+      border: 2px solid var(--gold);
       padding: 10px 18px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 13px;
       font-weight: 700;
       opacity: 0;
@@ -684,78 +724,18 @@
       .grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
+      .shell { padding: 0 12px; }
+      .card { padding: 15px; }
       .quest-form { grid-template-columns: 1fr; }
       .heatmap-grid { grid-template-columns: repeat(7, 1fr); }
+      .insight-stats { grid-template-columns: 1fr; }
     }
-
-    /* U30AI Free Lives Bar & BYOK Modal */
-    .u30-lives {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      background: #14192E;
-      color: #FAF6EE;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #10B981;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
-    .u30-lv-lbl {
-      font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: #6EE7B7;
-    }
-    .u30-hearts { display: flex; gap: 4px; align-items: center; }
-    .u30-heart { width: 20px; height: 18px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #F97316; }
-    .u30-heart.lost rect { fill: #4A4640; }
-    .u30-lv-msg { font-size: 11.5px; color: #D7DDF0; }
-    .u30-lv-btn {
-      background: #10B981;
-      color: #06281E;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .u30-lv-btn:hover { background: #34D399; }
-    .u30-own-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: #6EE7B7;
-      font-weight: 700;
-    }
-    .u30-steps {
-      background: #F4F1EA;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin: 10px 0 14px;
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-    .u30-steps ol { padding-left: 18px; }
-    .u30-key-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .u30-key-links a {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #0E1638;
-      background: #FFFFFF;
-      border: 1px solid #D9D5CA;
-      border-radius: 999px;
-      padding: 3px 9px;
-      text-decoration: none;
-    }
-    .u30-key-links a:hover { border-color: #10B981; color: #059669; }
   </style>
 </head>
 <body>
@@ -784,6 +764,7 @@
       </div>
       <div class="hero-tools">
         <button id="soundToggle" class="btn btn-sm" type="button">🔔 Chime: ON</button>
+        <button id="exportMdBtn" class="btn btn-sm" type="button" data-i18n="exportMd">Export Summary (.md)</button>
         <button id="exportJsonBtn" class="btn btn-sm" type="button" data-i18n="backupJson">Backup JSON</button>
         <label class="btn btn-sm" style="cursor:pointer;">
           <span data-i18n="restoreJson">Restore JSON</span>
@@ -839,14 +820,26 @@
 
         <div class="card">
           <div class="coach-head">
-            <h3 data-i18n="coachTitle">🦉 Guild Coach Debrief</h3>
-            <button id="byokBtn" class="btn btn-sm" type="button" data-i18n="byokBtn">Connect your AI</button>
+            <h3 data-i18n="coachTitle">🧭 Momentum & Streak Insights</h3>
+            <span id="trendBadge" class="class-pill">+0% 7d</span>
           </div>
-          <div id="u30LivesBar" class="u30-lives"></div>
-          <div id="coachBubble" class="coach-bubble"></div>
-          <div class="coach-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="askCoachTopBtn" class="btn btn-sm btn-primary" type="button" data-i18n="askCoach">✨ Ask Guild Coach</button>
-            <button id="refreshCoachBtn" class="btn btn-sm" type="button" data-i18n="refreshCoach">New Local Reflection</button>
+          <div class="insight-stats">
+            <div class="insight-pill">
+              <span data-i18n="streakLbl">Streak</span>
+              <strong id="streakVal">0d</strong>
+            </div>
+            <div class="insight-pill">
+              <span data-i18n="weekRateLbl">7-Day Rate</span>
+              <strong id="weekRateVal">0%</strong>
+            </div>
+            <div class="insight-pill">
+              <span data-i18n="nextLvlLbl">Next Level</span>
+              <strong id="nextLvlVal">120 XP</strong>
+            </div>
+          </div>
+          <div id="coachBubble" class="coach-bubble" aria-live="polite"></div>
+          <div class="coach-actions">
+            <button id="refreshCoachBtn" class="btn btn-sm btn-primary" type="button" data-i18n="refreshCoach">Next Insight</button>
           </div>
         </div>
       </div>
@@ -862,13 +855,16 @@
           <div id="questList" class="quest-list"></div>
 
           <form id="questForm" class="quest-form">
-            <input id="questTitleInput" type="text" placeholder="Add a small daily quest..." required />
+            <input id="questTitleInput" type="text" maxlength="90" placeholder="Add a small daily quest..." required />
             <select id="questWeightSelect" aria-label="XP weight">
               <option value="small">Small (+15 XP)</option>
               <option value="medium" selected>Medium (+25 XP)</option>
               <option value="boss">Boss (+40 XP)</option>
             </select>
-            <button id="questSubmitBtn" class="btn btn-primary" type="submit" data-i18n="addQuest">Add Quest</button>
+            <div style="display:flex;gap:6px;">
+              <button id="questSubmitBtn" class="btn btn-primary" type="submit" data-i18n="addQuest">Add Quest</button>
+              <button id="cancelEditBtn" class="btn btn-sm" type="button" style="display:none;" data-i18n="cancelEdit">Cancel</button>
+            </div>
           </form>
         </div>
 
@@ -877,7 +873,7 @@
             <h2 data-i18n="logHeading">1-Line Daily Log</h2>
           </div>
           <div class="log-row">
-            <input id="dailyLogInput" type="text" placeholder="One small win, lesson, or mood from today..." />
+            <input id="dailyLogInput" type="text" maxlength="180" placeholder="One small win, lesson, or mood from today..." />
             <button id="saveLogBtn" class="btn btn-primary" type="button" data-i18n="saveLog">Save</button>
           </div>
           <div id="recentLogs" class="recent-logs"></div>
@@ -890,235 +886,158 @@
           </div>
           <div id="heatmapGrid" class="heatmap-grid"></div>
           <div class="heat-legend">
-            <span data-i18n="heatHint">Hover any day to inspect XP & log</span>
+            <span data-i18n="heatHint">Tap or hover any day to inspect XP & log · [1-9] toggle quests · [S] Shield</span>
             <div class="legend-items">
-              <span class="legend-dot"><span class="legend-swatch" style="background:#FFFFFF;"></span><span data-i18n="legRest">Quiet</span></span>
-              <span class="legend-dot"><span class="legend-swatch" style="background:#BBF7D0;"></span>1+</span>
-              <span class="legend-dot"><span class="legend-swatch" style="background:#34D399;"></span>50%+</span>
-              <span class="legend-dot"><span class="legend-swatch" style="background:#059669;"></span>100%</span>
-              <span class="legend-dot"><span class="legend-swatch" style="background:#C4B5FD;"></span><span data-i18n="legShield">Shield</span></span>
+              <span class="legend-dot"><span class="legend-swatch" style="background:#FBF7EC;"></span><span data-i18n="legRest">Quiet</span></span>
+              <span class="legend-dot"><span class="legend-swatch" style="background:#B8DFC6;"></span>1+</span>
+              <span class="legend-dot"><span class="legend-swatch" style="background:#4FA974;"></span>50%+</span>
+              <span class="legend-dot"><span class="legend-swatch" style="background:#2E8B57;"></span>100%</span>
+              <span class="legend-dot"><span class="legend-swatch" style="background:#B6D7EA;"></span><span data-i18n="legShield">Shield</span></span>
             </div>
           </div>
+          <div id="heatInspect" class="heat-inspect" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <section class="unfinished">
-      <h2 data-i18n="unfinishedTitle">What's unfinished</h2>
+      <h2 data-i18n="unfinishedTitle">What's still unfinished</h2>
       <ul>
-        <li data-i18n="u1">All quest history lives in your browser’s localStorage (no cloud sync or push reminders) — use Backup JSON occasionally if you switch devices.</li>
+        <li data-i18n="u1">All quest history lives in your browser’s localStorage (no cloud sync or push reminders) — use Backup JSON when switching devices.</li>
         <li data-i18n="u2">No multi-week boss campaigns, custom weekday schedules (e.g., Mon/Wed/Fri only), or shared party quests yet.</li>
-        <li data-i18n="u3">The offline Guild Coach uses deterministic heuristics; connecting a BYOK Gemini/OpenAI/Anthropic key unlocks genuinely tailored reflections.</li>
+        <li data-i18n="u3">Insights run 100% locally from your completion history — zero servers, zero API keys, zero accounts.</li>
       </ul>
     </section>
   </main>
-
-  <!-- Connect your AI (BYOK) Modal -->
-  <div id="aiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-    <div class="modal">
-      <h3 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h3>
-      <div class="u30-steps">
-        <ol>
-          <li data-i18n="byokStep1">Pick a provider below and grab a free/personal API key:</li>
-          <li data-i18n="byokStep2">Paste your key below and click Save Key (stored only in your browser's localStorage).</li>
-          <li data-i18n="byokStep3">Enjoy unlimited AI Guild Coach debriefs directly from your browser.</li>
-        </ol>
-        <div class="u30-key-links">
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini Key ↗</a>
-          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Key ↗</a>
-          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Key ↗</a>
-          <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI) Key ↗</a>
-        </div>
-      </div>
-      <div class="field">
-        <label for="aiProvider" data-i18n="lblProvider">Provider</label>
-        <select id="aiProvider">
-          <option value="gemini">Gemini (gemini-2.5-flash)</option>
-          <option value="anthropic">Anthropic (claude-sonnet-4-20250514)</option>
-          <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="grok">Grok (grok-3-mini)</option>
-          <option value="custom">Custom (OpenAI-compatible)</option>
-        </select>
-      </div>
-      <div id="u30CustomFields" style="display:none;">
-        <div class="field">
-          <label for="u30CustomUrl" data-i18n="byokCustomUrl">Custom Endpoint URL</label>
-          <input id="u30CustomUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
-        </div>
-        <div class="field">
-          <label for="u30CustomModel" data-i18n="byokCustomModel">Model ID</label>
-          <input id="u30CustomModel" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="aiKeyInput" data-i18n="lblApiKey">API Key (local browser only)</label>
-        <input id="aiKeyInput" type="password" placeholder="Paste your API key..." />
-      </div>
-      <div class="modal-actions">
-        <button id="clearKeyBtn" class="btn btn-sm" type="button" data-i18n="clearKey">Clear Key</button>
-        <button id="closeModalBtn" class="btn btn-sm" type="button" data-i18n="closeBtn">Close</button>
-        <button id="saveKeyBtn" class="btn btn-sm" type="button" data-i18n="saveKey">Save Key</button>
-        <button id="runCoachAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="askCoach">✨ Ask Guild Coach</button>
-      </div>
-    </div>
-  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'unfinished30_day21_habitquest_v1';
-      const AI_KEY_STORAGE = 'unfinished30_day21_byok_v1';
       const CRESTS = ['🧭', '🪶', '🌱', '🏮', '🛡️', '⚡'];
       const XP_MAP = { small: 15, medium: 25, boss: 40 };
+      const ALLOWED_WEIGHTS = ['small', 'medium', 'boss'];
 
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: 'Guilt-Free Minimalist RPG Habit Tracker',
+          eyebrow: 'Field Journal · Guilt-Free RPG Habit Tracker',
           title: 'HabitQuest',
-          subtitle: 'Turn 3–5 daily habits into rewarding quests, level up your character class, and use Rest Day Shields so real life never wipes your progress.',
+          subtitle: 'Turn 3–5 daily habits into small winnable quests, level up your class, and use Rest Day Shields so real life never wipes your momentum.',
+          exportMd: 'Export Summary (.md)',
           backupJson: 'Backup JSON',
           restoreJson: 'Restore JSON',
           resetDemo: 'Reset Demo',
+          resetConfirm: 'Confirm Reset?',
           totalXp: 'Total XP',
           momentum14: '14-Day Momentum',
           shieldTitle: '🛡️ Rest Day Shield',
           shieldDesc: 'Need a quiet recovery day? Activate a shield for today so your momentum stays protected without guilt. Earn +1 shield every 5 active days.',
-          activateShield: 'Use Rest Shield for Today',
+          activateShield: 'Use Rest Shield for Today [S]',
           shieldActiveBtn: '🛡️ Rest Shield Active Today (Undo)',
-          noShieldsLeft: 'No Shields Left (Complete 5 active days to earn +1)',
-          coachTitle: '🦉 Guild Coach Debrief',
-          byokBtn: 'Connect your AI',
-          refreshCoach: 'New Local Reflection',
+          noShieldsLeft: 'No Shields Left (5 active days = +1)',
+          coachTitle: '🧭 Momentum & Streak Insights',
+          streakLbl: 'Streak',
+          weekRateLbl: '7-Day Rate',
+          nextLvlLbl: 'Next Level',
+          refreshCoach: 'Next Insight',
           questsHeading: "Today's Quests",
           addQuest: 'Add Quest',
           updateQuest: 'Save Quest',
+          cancelEdit: 'Cancel',
           questPlaceholder: 'Add a small daily quest...',
           logHeading: '1-Line Daily Log',
           logPlaceholder: 'One small win, lesson, or mood from today...',
           saveLog: 'Save',
           heatmapHeading: '28-Day Momentum Map',
-          heatHint: 'Hover any day to inspect XP & log',
+          heatHint: 'Tap or hover any day to inspect XP & log · [1-9] toggle quests · [S] Shield',
           legRest: 'Quiet',
           legShield: 'Shield',
-          unfinishedTitle: "What's unfinished",
-          u1: 'All quest history lives in your browser’s localStorage (no cloud sync or push reminders) — use Backup JSON occasionally if you switch devices.',
+          unfinishedTitle: "What's still unfinished",
+          u1: 'All quest history lives in your browser’s localStorage (no cloud sync or push reminders) — use Backup JSON when switching devices.',
           u2: 'No multi-week boss campaigns, custom weekday schedules (e.g., Mon/Wed/Fri only), or shared party quests yet.',
-          u3: 'The offline Guild Coach uses deterministic heuristics; Free Lives or a BYOK Gemini/Anthropic/OpenAI/Grok key unlocks tailored RPG debriefs.',
-          modalTitle: 'Connect your AI',
-          byokStep1: 'Pick a provider below and grab a free/personal API key:',
-          byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
-          byokStep3: 'Enjoy unlimited AI Guild Coach debriefs directly from your browser.',
-          byokCustomUrl: 'Custom Endpoint URL',
-          byokCustomModel: 'Model ID',
-          lblProvider: 'Provider',
-          lblApiKey: 'API Key (local browser only)',
-          clearKey: 'Clear Key',
-          closeBtn: 'Close',
-          saveKey: 'Save Key',
-          askCoach: '✨ Ask Guild Coach',
-          thinking: 'Consulting Guild...',
-          livesLbl: 'Free lives',
-          livesLeft: '{n}/{m} left',
-          livesOver: 'Game over. Plug in your own key to keep playing, no limit.',
-          livesOwn: '∞ Your own key, no limit',
-          livesBtn: 'Use my own key',
+          u3: 'Insights run 100% locally from your completion history — zero servers, zero API keys, zero accounts.',
           chimeOn: '🔔 Chime: ON',
           chimeOff: '🔕 Chime: OFF',
           classes: { apprentice: 'Apprentice', builder: 'Builder', strategist: 'Strategist', sage: 'Sage' },
           weights: { small: 'Small', medium: 'Medium', boss: 'Boss' },
           leftSuffix: 'left',
           activeDaysSuffix: 'active days',
-          toastSavedLog: 'Daily log saved!',
-          toastBackup: 'JSON backup downloaded!',
-          toastRestored: 'Quest journal restored!',
-          toastBadJson: 'Invalid backup file.',
+          toastSavedLog: 'Daily log saved.',
+          toastMdExported: 'Weekly Markdown summary downloaded.',
+          toastBackup: 'JSON backup downloaded.',
+          toastRestored: 'Quest journal restored.',
+          toastBadJson: 'Invalid or oversized backup file (max 512 KB).',
+          toastResetArm: 'Click Reset Demo again within 4s to confirm.',
           toastReset: 'Demo journal restored.',
-          toastShieldOn: 'Rest Day Shield activated. Take a breather!',
+          toastShieldOn: 'Rest Day Shield activated. Take a breather.',
           toastShieldOff: 'Rest Day Shield removed for today.',
-          toastNoKey: 'Free lives over or offline. Connect your own AI key to continue.',
-          toastKeySaved: 'API key saved locally!',
-          toastKeyCleared: 'API key cleared.',
-          toastAiErr: 'AI call failed. Showing local reflection instead.',
-          toastHtmlDown: 'Standalone HTML downloaded!'
+          toastHtmlDown: 'Standalone HTML downloaded.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Tracker d’habitudes RPG minimaliste & sans culpabilité',
+          eyebrow: 'Carnet de terrain · Tracker d’habitudes RPG',
           title: 'HabitQuest',
-          subtitle: 'Transformez 3 à 5 habitudes en quêtes motivantes, faites évoluer votre classe et utilisez des Boucliers Repos pour protéger votre élan.',
+          subtitle: 'Transformez 3 à 5 habitudes en quêtes accessibles, montez de classe et utilisez des Boucliers Repos pour protéger votre élan sans culpabilité.',
+          exportMd: 'Résumé (.md)',
           backupJson: 'Sauvegarde JSON',
           restoreJson: 'Restaurer JSON',
           resetDemo: 'Réinit. Démo',
+          resetConfirm: 'Confirmer ?',
           totalXp: 'XP Total',
           momentum14: 'Élan 14 jours',
           shieldTitle: '🛡️ Bouclier Jour de Repos',
           shieldDesc: 'Besoin d’une journée calme ? Activez un bouclier aujourd’hui pour protéger votre élan sans culpabilité. +1 bouclier tous les 5 jours actifs.',
-          activateShield: 'Activer le Bouclier aujourd’hui',
+          activateShield: 'Activer le Bouclier [S]',
           shieldActiveBtn: '🛡️ Bouclier actif aujourd’hui (Annuler)',
-          noShieldsLeft: 'Aucun bouclier dispo (+1 tous les 5 jours actifs)',
-          coachTitle: '🦉 Débrief du Coach de Guilde',
-          byokBtn: 'Connecter votre IA',
-          refreshCoach: 'Nouvelle réflexion locale',
+          noShieldsLeft: 'Aucun bouclier dispo (5 jours actifs = +1)',
+          coachTitle: '🧭 Élan & Analyse de Série',
+          streakLbl: 'Série',
+          weekRateLbl: 'Taux 7j',
+          nextLvlLbl: 'Prochain niv.',
+          refreshCoach: 'Autre insight',
           questsHeading: 'Quêtes du jour',
           addQuest: 'Ajouter',
           updateQuest: 'Enregistrer',
+          cancelEdit: 'Annuler',
           questPlaceholder: 'Ajouter une petite quête quotidienne...',
           logHeading: 'Journal en 1 ligne',
           logPlaceholder: 'Une petite victoire, note ou humeur du jour...',
           saveLog: 'Enregistrer',
           heatmapHeading: 'Carte d’élan (28 jours)',
-          heatHint: 'Survolez un jour pour voir l’XP et la note',
+          heatHint: 'Touchez un jour pour voir l’XP & la note · [1-9] cocher · [S] Bouclier',
           legRest: 'Calme',
           legShield: 'Bouclier',
           unfinishedTitle: 'Ce qui reste inachevé',
           u1: 'Tout l’historique reste dans le localStorage de votre navigateur (pas de synchro cloud ni rappels push) — exportez en JSON de temps en temps.',
           u2: 'Pas encore de campagnes multi-semaines, de jours personnalisés (ex: Lun/Mer/Ven) ni de quêtes en équipe.',
-          u3: 'Le Coach hors-ligne utilise des règles locales ; les Vies gratuites ou une clé BYOK débloquent un débrief RPG sur mesure.',
-          modalTitle: 'Connecter votre IA',
-          byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
-          byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
-          byokStep3: 'Profitez de débriefs IA illimités directement depuis votre navigateur.',
-          byokCustomUrl: 'URL de l’endpoint personnalisé',
-          byokCustomModel: 'ID du modèle',
-          lblProvider: 'Fournisseur',
-          lblApiKey: 'Clé API (navigateur local uniquement)',
-          clearKey: 'Effacer clé',
-          closeBtn: 'Fermer',
-          saveKey: 'Enregistrer la clé',
-          askCoach: '✨ Consulter le Coach',
-          thinking: 'Consultation...',
-          livesLbl: 'Vies gratuites',
-          livesLeft: '{n}/{m} restantes',
-          livesOver: 'Game over. Branchez votre propre clé pour continuer, sans limite.',
-          livesOwn: '∞ Votre propre clé, sans limite',
-          livesBtn: 'Utiliser ma clé',
+          u3: 'Les analyses tournent 100% en local sur votre historique — zéro serveur, zéro clé API, zéro compte.',
           chimeOn: '🔔 Son : ON',
           chimeOff: '🔕 Son : OFF',
           classes: { apprentice: 'Apprenti', builder: 'Bâtisseur', strategist: 'Stratège', sage: 'Sage' },
           weights: { small: 'Petit', medium: 'Moyen', boss: 'Boss' },
           leftSuffix: 'dispo',
           activeDaysSuffix: 'jours actifs',
-          toastSavedLog: 'Journal du jour enregistré !',
-          toastBackup: 'Sauvegarde JSON téléchargée !',
-          toastRestored: 'Journal restauré !',
-          toastBadJson: 'Fichier de sauvegarde invalide.',
+          toastSavedLog: 'Journal du jour enregistré.',
+          toastMdExported: 'Résumé hebdomadaire (.md) téléchargé.',
+          toastBackup: 'Sauvegarde JSON téléchargée.',
+          toastRestored: 'Journal restauré.',
+          toastBadJson: 'Fichier JSON invalide ou trop lourd (max 512 Ko).',
+          toastResetArm: 'Cliquez encore sur Réinit. Démo (4s) pour confirmer.',
           toastReset: 'Journal démo réinitialisé.',
-          toastShieldOn: 'Bouclier Repos activé. Reposez-vous bien !',
+          toastShieldOn: 'Bouclier Repos activé. Reposez-vous bien.',
           toastShieldOff: 'Bouclier Repos retiré pour aujourd’hui.',
-          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre propre clé IA.',
-          toastKeySaved: 'Clé API enregistrée localement !',
-          toastKeyCleared: 'Clé API supprimée.',
-          toastAiErr: 'Appel IA échoué. Réflexion locale affichée.',
-          toastHtmlDown: 'HTML autonome téléchargé !'
+          toastHtmlDown: 'HTML autonome téléchargé.'
         }
       };
 
       let lang = 'en';
       let editingQuestId = null;
       let coachVariant = 0;
-      let aiCoachMessage = null;
+      let selectedHeatDate = null;
+      let resetArmed = false;
+      let resetArmTimer = null;
       let state = null;
       let chimeCtx = null;
 
@@ -1128,6 +1047,7 @@
         langFr: document.getElementById('langFr'),
         downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
         soundToggle: document.getElementById('soundToggle'),
+        exportMdBtn: document.getElementById('exportMdBtn'),
         exportJsonBtn: document.getElementById('exportJsonBtn'),
         importJsonInput: document.getElementById('importJsonInput'),
         resetDemoBtn: document.getElementById('resetDemoBtn'),
@@ -1141,7 +1061,10 @@
         momentumVal: document.getElementById('momentumVal'),
         shieldCountBadge: document.getElementById('shieldCountBadge'),
         shieldBtn: document.getElementById('shieldBtn'),
-        byokBtn: document.getElementById('byokBtn'),
+        trendBadge: document.getElementById('trendBadge'),
+        streakVal: document.getElementById('streakVal'),
+        weekRateVal: document.getElementById('weekRateVal'),
+        nextLvlVal: document.getElementById('nextLvlVal'),
         coachBubble: document.getElementById('coachBubble'),
         refreshCoachBtn: document.getElementById('refreshCoachBtn'),
         todayDatePill: document.getElementById('todayDatePill'),
@@ -1150,23 +1073,24 @@
         questTitleInput: document.getElementById('questTitleInput'),
         questWeightSelect: document.getElementById('questWeightSelect'),
         questSubmitBtn: document.getElementById('questSubmitBtn'),
+        cancelEditBtn: document.getElementById('cancelEditBtn'),
         dailyLogInput: document.getElementById('dailyLogInput'),
         saveLogBtn: document.getElementById('saveLogBtn'),
         recentLogs: document.getElementById('recentLogs'),
         heatmapSummary: document.getElementById('heatmapSummary'),
         heatmapGrid: document.getElementById('heatmapGrid'),
-        aiModal: document.getElementById('aiModal'),
-        aiProvider: document.getElementById('aiProvider'),
-        aiKeyInput: document.getElementById('aiKeyInput'),
-        clearKeyBtn: document.getElementById('clearKeyBtn'),
-        closeModalBtn: document.getElementById('closeModalBtn'),
-        runCoachAiBtn: document.getElementById('runCoachAiBtn'),
+        heatInspect: document.getElementById('heatInspect'),
         toast: document.getElementById('toast')
       };
 
       function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
       function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function showToast(msg) {
@@ -1210,6 +1134,7 @@
         });
 
         return {
+          lang: 'en',
           heroName: 'Salah',
           crestIdx: 0,
           soundOn: true,
@@ -1223,7 +1148,43 @@
         };
       }
 
+      function sanitizeImportedState(raw) {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.quests) || !raw.history || typeof raw.history !== 'object') {
+          return null;
+        }
+        const quests = raw.quests
+          .filter((q) => q && typeof q.title === 'string' && q.title.trim())
+          .slice(0, 20)
+          .map((q, idx) => ({
+            id: String(q.id || ('q_' + idx)).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || ('q_' + idx),
+            title: q.title.trim().slice(0, 90),
+            weight: ALLOWED_WEIGHTS.includes(q.weight) ? q.weight : 'medium'
+          }));
+        if (!quests.length) return null;
+
+        const history = {};
+        Object.entries(raw.history).slice(0, 400).forEach(([k, v]) => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') return;
+          history[k] = {
+            done: Array.isArray(v.done) ? v.done.map((id) => String(id).slice(0, 32)).slice(0, 30) : [],
+            xp: Math.max(0, Math.min(2000, Number(v.xp) || 0)),
+            shield: Boolean(v.shield),
+            log: typeof v.log === 'string' ? v.log.trim().slice(0, 180) : ''
+          };
+        });
+
+        return {
+          lang: raw.lang === 'fr' ? 'fr' : 'en',
+          heroName: typeof raw.heroName === 'string' && raw.heroName.trim() ? raw.heroName.trim().slice(0, 40) : 'Maker',
+          crestIdx: Math.max(0, Math.min(CRESTS.length - 1, Number(raw.crestIdx) || 0)),
+          soundOn: typeof raw.soundOn === 'boolean' ? raw.soundOn : true,
+          quests,
+          history
+        };
+      }
+
       function saveState() {
+        state.lang = lang;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
 
@@ -1231,9 +1192,10 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.quests) && parsed.history) {
-              state = parsed;
+            const cleaned = sanitizeImportedState(JSON.parse(raw));
+            if (cleaned) {
+              state = cleaned;
+              lang = state.lang;
               return;
             }
           }
@@ -1257,11 +1219,10 @@
 
         Object.values(state.history).forEach((entry) => {
           totalXp += Number(entry.xp || 0);
-          if ((entry.done && entry.done.length > 0)) activeDaysTotal++;
+          if (entry.done && entry.done.length > 0) activeDaysTotal++;
           if (entry.shield) shieldsUsed++;
         });
 
-        // Level curve: 120 XP per level initially, gently scaling
         let level = 1;
         let xpPool = totalXp;
         let nextReq = 120;
@@ -1275,21 +1236,70 @@
         const shieldsEarned = 2 + Math.floor(activeDaysTotal / 5);
         const shieldsLeft = Math.max(0, shieldsEarned - shieldsUsed);
 
-        // 14-day momentum (active OR shielded days in last 14 days)
         let momentum14 = 0;
         for (let i = -13; i <= 0; i++) {
           const e = state.history[dateKey(i)];
           if (e && ((e.done && e.done.length > 0) || e.shield)) momentum14++;
         }
 
-        // 28-day active count
         let active28 = 0;
         for (let i = -27; i <= 0; i++) {
           const e = state.history[dateKey(i)];
           if (e && ((e.done && e.done.length > 0) || e.shield)) active28++;
         }
 
-        return { totalXp, level, xpInLevel: xpPool, nextReq, classKey, shieldsLeft, momentum14, active28 };
+        // Current unbroken active/shielded streak (counting back from today or yesterday)
+        let streak = 0;
+        const todayEntry = state.history[dateKey(0)];
+        const startOffset = (todayEntry && ((todayEntry.done && todayEntry.done.length > 0) || todayEntry.shield)) ? 0 : -1;
+        for (let i = startOffset; i >= -60; i--) {
+          const e = state.history[dateKey(i)];
+          if (e && ((e.done && e.done.length > 0) || e.shield)) streak++;
+          else break;
+        }
+
+        // Last 7 days vs previous 7 days trend
+        let thisWeekActive = 0;
+        let prevWeekActive = 0;
+        const questCounts = {};
+        for (let i = -6; i <= 0; i++) {
+          const e = state.history[dateKey(i)];
+          if (e && ((e.done && e.done.length > 0) || e.shield)) thisWeekActive++;
+          if (e && Array.isArray(e.done)) {
+            e.done.forEach((id) => { questCounts[id] = (questCounts[id] || 0) + 1; });
+          }
+        }
+        for (let i = -13; i <= -7; i++) {
+          const e = state.history[dateKey(i)];
+          if (e && ((e.done && e.done.length > 0) || e.shield)) prevWeekActive++;
+        }
+        const weekRate = Math.round((thisWeekActive / 7) * 100);
+        const prevRate = Math.round((prevWeekActive / 7) * 100);
+        const weekDelta = weekRate - prevRate;
+
+        let topQuest = null;
+        let topCount = 0;
+        state.quests.forEach((q) => {
+          const c = questCounts[q.id] || 0;
+          if (c > topCount) { topCount = c; topQuest = q; }
+        });
+
+        return {
+          totalXp,
+          level,
+          xpInLevel: xpPool,
+          nextReq,
+          xpToNext: Math.max(0, nextReq - xpPool),
+          classKey,
+          shieldsLeft,
+          momentum14,
+          active28,
+          streak,
+          weekRate,
+          weekDelta,
+          topQuest,
+          topCount
+        };
       }
 
       // Gentle RPG chime via Web Audio
@@ -1316,6 +1326,7 @@
       }
 
       function spawnCelebration(x, y, xpVal) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const pop = document.createElement('div');
         pop.className = 'xp-pop';
         pop.textContent = `+${xpVal} XP`;
@@ -1324,12 +1335,12 @@
         document.body.appendChild(pop);
         setTimeout(() => pop.remove(), 950);
 
-        const colors = ['#10B981', '#F59E0B', '#3B82F6', '#A78BFA', '#F472B6'];
-        for (let i = 0; i < 10; i++) {
+        const colors = ['#2E8B57', '#D49B27', '#3B6E8C', '#1E2D24'];
+        for (let i = 0; i < 8; i++) {
           const dot = document.createElement('div');
           dot.className = 'confetti-dot';
-          const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
-          const dist = 28 + Math.random() * 36;
+          const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+          const dist = 26 + Math.random() * 30;
           dot.style.left = `${x}px`;
           dot.style.top = `${y}px`;
           dot.style.background = colors[i % colors.length];
@@ -1340,40 +1351,59 @@
         }
       }
 
-      function buildLocalCoachMessage(stats) {
+      // Deterministic Momentum & Streak Insight Engine (Zero API, Real Stats)
+      function buildInsights(stats) {
         const today = getTodayEntry();
         const doneToday = today.done ? today.done.length : 0;
         const totalQ = state.quests.length;
         const cls = t('classes')[stats.classKey];
+        const trendStr = stats.weekDelta >= 0 ? `+${stats.weekDelta}%` : `${stats.weekDelta}%`;
 
         if (lang === 'fr') {
-          const msgs = [
-            today.shield
-              ? `Bien joué ${state.heroName} : activer un Bouclier Repos est une vraie décision de ${cls}. La récupération fait partie du jeu — reprenez avec une petite quête demain.`
-              : doneToday === totalQ && totalQ > 0
-                ? `Journée complète (${doneToday}/${totalQ}) ! Votre élan est à ${stats.momentum14}/14 jours. Profitez de la victoire sans rajouter de pression.`
-                : `Élan actuel : ${stats.momentum14}/14 jours en tant que ${cls} (Niv. ${stats.level}). Si l’énergie est basse aujourd’hui, validez juste une quête "Petit" (+15 XP) pour garder le rythme.`,
-            `Votre régularité bat la perfection : ${stats.active28} jours actifs sur les 4 dernières semaines. Gardez entre 3 et 5 quêtes max pour rester léger.`,
-            `Astuce de Guilde : notez une seule phrase dans votre journal du jour. C’est souvent ce petit rituel qui transforme une routine en vrai plaisir.`
-          ];
-          return msgs[coachVariant % msgs.length];
+          const list = [];
+          if (today.shield) {
+            list.push(`Bouclier Repos actif : votre série de ${stats.streak}j reste intacte en tant que ${cls}. Reprenez demain par une quête "Petit" (+15 XP).`);
+          } else if (doneToday === totalQ && totalQ > 0) {
+            list.push(`Carton plein aujourd’hui (${doneToday}/${totalQ}) ! Série en cours : ${stats.streak}j · Élan 14j : ${stats.momentum14}/14. Plus que ${stats.xpToNext} XP avant le Niv. ${stats.level + 1}.`);
+          } else {
+            list.push(`Élan 7j : ${stats.weekRate}% (${trendStr} vs semaine précédente). Il vous manque ${stats.xpToNext} XP pour atteindre le Niv. ${stats.level + 1} — validez une quête aujourd’hui pour prolonger votre série de ${stats.streak}j.`);
+          }
+          if (stats.topQuest && stats.topCount > 0) {
+            list.push(`Habitude pilier cette semaine : « ${stats.topQuest.title} » (${stats.topCount}/7 jours). Accrochez une quête plus difficile juste après elle.`);
+          }
+          list.push(`Vue 28 jours : ${stats.active28}/28 jours actifs ou protégés. Gardez 3 à 5 quêtes max pour que chaque journée reste gagnable.`);
+          return list;
         }
 
-        const msgs = [
-          today.shield
-            ? `Smart move, ${state.heroName}: using a Rest Day Shield is classic ${cls} wisdom. Recovery protects long-term consistency — pick one tiny quest tomorrow.`
-            : doneToday === totalQ && totalQ > 0
-              ? `Full quest clear (${doneToday}/${totalQ})! You're sitting at ${stats.momentum14}/14 momentum days. Celebrate the win and close the loop for tonight.`
-              : `Solid momentum (${stats.momentum14}/14 days) as a Level ${stats.level} ${cls}. If energy feels low today, just knock out one Small (+15 XP) quest to keep the flywheel turning.`,
-          `Consistency beats streaks: you've logged ${stats.active28} active or shielded days in the past 4 weeks. Keep your quest board to 3–5 habits so it always feels winnable.`,
-          `Guild tip: jot down a 1-line daily log before wrapping up. Looking back at tiny wins makes the next quiet week way easier to navigate.`
-        ];
-        return msgs[coachVariant % msgs.length];
+        const list = [];
+        if (today.shield) {
+          list.push(`Rest Day Shield active: your ${stats.streak}-day streak stays protected as a ${cls}. Resume tomorrow with one Small (+15 XP) quest.`);
+        } else if (doneToday === totalQ && totalQ > 0) {
+          list.push(`Full quest clear today (${doneToday}/${totalQ})! Current streak: ${stats.streak}d · 14-day momentum: ${stats.momentum14}/14. Only ${stats.xpToNext} XP left to Level ${stats.level + 1}.`);
+        } else {
+          list.push(`7-day pace: ${stats.weekRate}% (${trendStr} vs last week). You're ${stats.xpToNext} XP away from Level ${stats.level + 1} — clear one quest today to extend your ${stats.streak}d streak.`);
+        }
+        if (stats.topQuest && stats.topCount > 0) {
+          list.push(`Anchor habit this week: "${stats.topQuest.title}" (${stats.topCount}/7 days). Stack a harder quest right after it while momentum is warm.`);
+        }
+        list.push(`28-day field view: ${stats.active28}/28 active or shielded days. Keeping your board to 3–5 quests makes every day winnable.`);
+        return list;
+      }
+
+      function formatDayInspect(dk) {
+        const entry = state.history[dk];
+        if (!entry) return `${dk} · 0 XP · ${t('legRest')}`;
+        if (entry.shield) {
+          return `${dk} · 🛡️ ${t('legShield')}${entry.log ? ' — ' + entry.log : ''}`;
+        }
+        const count = Array.isArray(entry.done) ? entry.done.length : 0;
+        return `${dk} · +${entry.xp || 0} XP (${count}/${state.quests.length})${entry.log ? ' — ' + entry.log : ''}`;
       }
 
       function renderAll() {
         const stats = calcStats();
         const today = getTodayEntry();
+        if (!selectedHeatDate) selectedHeatDate = dateKey(0);
 
         // Character card
         els.crestBtn.textContent = CRESTS[state.crestIdx % CRESTS.length];
@@ -1387,6 +1417,7 @@
         els.shieldCountBadge.textContent = `${stats.shieldsLeft} ${t('leftSuffix')}`;
 
         els.shieldBtn.classList.toggle('active', !!today.shield);
+        els.shieldBtn.setAttribute('aria-pressed', String(!!today.shield));
         if (today.shield) {
           els.shieldBtn.disabled = false;
           els.shieldBtn.textContent = t('shieldActiveBtn');
@@ -1399,31 +1430,40 @@
         }
 
         els.soundToggle.textContent = state.soundOn ? t('chimeOn') : t('chimeOff');
-        els.coachBubble.textContent = aiCoachMessage || buildLocalCoachMessage(stats);
+
+        // Deterministic Momentum & Streak Insight Card
+        els.trendBadge.textContent = `${stats.weekDelta >= 0 ? '+' : ''}${stats.weekDelta}% 7d`;
+        els.streakVal.textContent = `${stats.streak}d`;
+        els.weekRateVal.textContent = `${stats.weekRate}%`;
+        els.nextLvlVal.textContent = `${stats.xpToNext} XP`;
+        const insights = buildInsights(stats);
+        els.coachBubble.textContent = insights[coachVariant % insights.length];
 
         // Today pill
         const nowStr = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-        els.todayDatePill.textContent = nowStr;
+        els.todayDatePill.textContent = `${nowStr} · ${today.done.length}/${state.quests.length}`;
 
         // Quests
         els.questTitleInput.placeholder = t('questPlaceholder');
         els.dailyLogInput.placeholder = t('logPlaceholder');
         els.questSubmitBtn.textContent = editingQuestId ? t('updateQuest') : t('addQuest');
+        els.cancelEditBtn.style.display = editingQuestId ? 'inline-flex' : 'none';
 
-        els.questList.innerHTML = state.quests.map((q) => {
+        els.questList.innerHTML = state.quests.map((q, idx) => {
           const isDone = today.done.includes(q.id);
-          const xp = XP_MAP[q.weight] || 25;
-          const wLabel = t('weights')[q.weight] || q.weight;
+          const safeWeight = ALLOWED_WEIGHTS.includes(q.weight) ? q.weight : 'medium';
+          const xp = XP_MAP[safeWeight] || 25;
+          const wLabel = t('weights')[safeWeight] || safeWeight;
           return `
-            <div class="quest-item ${isDone ? 'done' : ''}" data-qid="${q.id}">
-              <div class="quest-left" data-action="toggle">
-                <div class="quest-check">${isDone ? '✓' : ''}</div>
+            <div class="quest-item ${isDone ? 'done' : ''}" data-qid="${esc(q.id)}">
+              <div class="quest-left" data-action="toggle" role="button" tabindex="0" aria-pressed="${isDone}">
+                <div class="quest-check">${isDone ? '✓' : (idx + 1)}</div>
                 <div class="quest-title">${esc(q.title)}</div>
               </div>
               <div class="quest-right">
-                <span class="xp-tag xp-${q.weight}">${esc(wLabel)} · +${xp} XP</span>
-                <button class="icon-btn" type="button" data-action="edit" title="Edit">✎</button>
-                <button class="icon-btn" type="button" data-action="delete" title="Delete">✕</button>
+                <span class="xp-tag xp-${safeWeight}">${esc(wLabel)} · +${xp} XP</span>
+                <button class="icon-btn" type="button" data-action="edit" aria-label="Edit quest" title="Edit">✎</button>
+                <button class="icon-btn" type="button" data-action="delete" aria-label="Delete quest" title="Delete">✕</button>
               </div>
             </div>
           `;
@@ -1444,7 +1484,7 @@
           </div>
         `).join('');
 
-        // 28-Day Heatmap
+        // 28-Day Heatmap (clickable/tappable for mobile inspection)
         els.heatmapSummary.textContent = `${stats.active28} ${t('activeDaysSuffix')}`;
         const totalQ = Math.max(1, state.quests.length);
         const cells = [];
@@ -1453,21 +1493,21 @@
           const entry = state.history[dk];
           let cls = 'heat-cell';
           let label = dk.slice(8);
-          let tip = `${dk} · 0 XP`;
 
           if (entry && entry.shield) {
             cls += ' shield';
             label = '🛡️';
-            tip = `${dk} · Rest Day Shield${entry.log ? ' — ' + entry.log : ''}`;
           } else if (entry && entry.done && entry.done.length > 0) {
             const ratio = entry.done.length / totalQ;
             cls += ratio >= 0.99 ? ' lv3' : ratio >= 0.5 ? ' lv2' : ' lv1';
-            tip = `${dk} · +${entry.xp || 0} XP (${entry.done.length} quests)${entry.log ? ' — ' + entry.log : ''}`;
           }
           if (i === 0) cls += ' today';
-          cells.push(`<div class="${cls}" title="${esc(tip)}">${label}</div>`);
+          if (dk === selectedHeatDate) cls += ' selected';
+          const tip = formatDayInspect(dk);
+          cells.push(`<button type="button" class="${cls}" data-date="${esc(dk)}" title="${esc(tip)}" aria-label="${esc(tip)}">${label}</button>`);
         }
         els.heatmapGrid.innerHTML = cells.join('');
+        els.heatInspect.textContent = formatDayInspect(selectedHeatDate);
       }
 
       function applyI18n() {
@@ -1478,6 +1518,29 @@
           const k = node.getAttribute('data-i18n');
           if (I18N[lang][k]) node.textContent = I18N[lang][k];
         });
+        renderAll();
+      }
+
+      function toggleQuestById(qid, anchorEl) {
+        const quest = state.quests.find((q) => q.id === qid);
+        if (!quest) return;
+        const today = getTodayEntry();
+        const xpVal = XP_MAP[quest.weight] || 25;
+        const idx = today.done.indexOf(qid);
+        if (idx === -1) {
+          today.done.push(qid);
+          today.xp = (today.xp || 0) + xpVal;
+          today.shield = false;
+          playChime();
+          if (anchorEl) {
+            const rect = anchorEl.getBoundingClientRect();
+            spawnCelebration(rect.left + rect.width * 0.5, rect.top + 12, xpVal);
+          }
+        } else {
+          today.done.splice(idx, 1);
+          today.xp = Math.max(0, (today.xp || 0) - xpVal);
+        }
+        saveState();
         renderAll();
       }
 
@@ -1492,23 +1555,7 @@
         if (!quest) return;
 
         if (action === 'toggle') {
-          const today = getTodayEntry();
-          const xpVal = XP_MAP[quest.weight] || 25;
-          const idx = today.done.indexOf(qid);
-          if (idx === -1) {
-            today.done.push(qid);
-            today.xp = (today.xp || 0) + xpVal;
-            today.shield = false; // completing a quest turns off rest shield
-            playChime();
-            const rect = item.getBoundingClientRect();
-            spawnCelebration(rect.left + rect.width * 0.5, rect.top + 12, xpVal);
-          } else {
-            today.done.splice(idx, 1);
-            today.xp = Math.max(0, (today.xp || 0) - xpVal);
-          }
-          aiCoachMessage = null;
-          saveState();
-          renderAll();
+          toggleQuestById(qid, item);
         } else if (action === 'edit') {
           editingQuestId = qid;
           els.questTitleInput.value = quest.title;
@@ -1523,10 +1570,27 @@
         }
       });
 
+      els.questList.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const left = e.target.closest('.quest-left');
+          const item = e.target.closest('.quest-item');
+          if (left && item) {
+            e.preventDefault();
+            toggleQuestById(item.dataset.qid, item);
+          }
+        }
+      });
+
+      els.cancelEditBtn.addEventListener('click', () => {
+        editingQuestId = null;
+        els.questTitleInput.value = '';
+        renderAll();
+      });
+
       els.questForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const title = els.questTitleInput.value.trim();
-        const weight = els.questWeightSelect.value;
+        const title = els.questTitleInput.value.trim().slice(0, 90);
+        const weight = ALLOWED_WEIGHTS.includes(els.questWeightSelect.value) ? els.questWeightSelect.value : 'medium';
         if (!title) return;
 
         if (editingQuestId) {
@@ -1544,9 +1608,17 @@
         renderAll();
       });
 
+      // Heatmap tap/click inspection
+      els.heatmapGrid.addEventListener('click', (e) => {
+        const cell = e.target.closest('.heat-cell');
+        if (!cell || !cell.dataset.date) return;
+        selectedHeatDate = cell.dataset.date;
+        renderAll();
+      });
+
       // Hero Name, Crest, Rest Shield, Sound
       els.heroNameInput.addEventListener('input', () => {
-        state.heroName = els.heroNameInput.value;
+        state.heroName = els.heroNameInput.value.slice(0, 40);
         saveState();
       });
       els.crestBtn.addEventListener('click', () => {
@@ -1554,14 +1626,16 @@
         saveState();
         renderAll();
       });
-      els.shieldBtn.addEventListener('click', () => {
+      function toggleShield() {
+        const stats = calcStats();
         const today = getTodayEntry();
+        if (!today.shield && stats.shieldsLeft <= 0) return;
         today.shield = !today.shield;
-        aiCoachMessage = null;
         saveState();
         renderAll();
         showToast(today.shield ? t('toastShieldOn') : t('toastShieldOff'));
-      });
+      }
+      els.shieldBtn.addEventListener('click', toggleShield);
       els.soundToggle.addEventListener('click', () => {
         state.soundOn = !state.soundOn;
         saveState();
@@ -1571,7 +1645,7 @@
       // Daily Log
       function saveDailyLog() {
         const today = getTodayEntry();
-        today.log = els.dailyLogInput.value.trim();
+        today.log = els.dailyLogInput.value.trim().slice(0, 180);
         saveState();
         renderAll();
         showToast(t('toastSavedLog'));
@@ -1581,257 +1655,42 @@
         if (e.key === 'Enter') saveDailyLog();
       });
 
-      // Local Coach Refresh
+      // Cycle Deterministic Momentum Insights
       els.refreshCoachBtn.addEventListener('click', () => {
-        aiCoachMessage = null;
         coachVariant++;
         renderAll();
       });
 
-      // =========================================================================
-      // U30AI — Free Lives + BYOK System (app: "day-21-habitquest")
-      // =========================================================================
-      const U30AI = (() => {
-        const APP_SLUG = 'day-21-habitquest';
-        const STORE_KEY = 'u30_byok_config_v1';
-        const PROVIDERS = {
-          gemini: { model: 'gemini-2.5-flash' },
-          anthropic: { model: 'claude-sonnet-4-20250514' },
-          openai: { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
-          grok: { model: 'grok-3-mini', url: 'https://api.x.ai/v1/chat/completions' },
-          custom: { model: '', url: '' }
-        };
-
-        let left = 5;
-        let total = 5;
-        let serverOffline = false;
-
-        const barEl = document.getElementById('u30LivesBar');
-        const customFieldsEl = document.getElementById('u30CustomFields');
-        const customUrlEl = document.getElementById('u30CustomUrl');
-        const customModelEl = document.getElementById('u30CustomModel');
-
-        function loadConfig() {
-          try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; }
-        }
-        function saveConfig(cfg) {
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
-        }
-        function hasOwnKey() {
-          const cfg = loadConfig();
-          return Boolean(cfg.key && cfg.key.trim());
-        }
-
-        function heartSvg(full) {
-          return `<svg class="u30-heart ${full ? 'full' : 'lost'}" viewBox="0 0 9 8" aria-hidden="true">` +
-            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
-            '<rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>' +
-            '<rect x="0" y="2" width="9" height="2"/>' +
-            '<rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/>' +
-            '<rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/>' +
-            '</svg>';
-        }
-
-        function renderLives() {
-          if (!barEl) return;
-          if (hasOwnKey()) {
-            barEl.innerHTML = `<span class="u30-own-pill">${t('livesOwn')}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          } else if (serverOffline || left <= 0) {
-            let hearts = '';
-            for (let i = 0; i < total; i++) hearts += heartSvg(false);
-            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
-              `<div class="u30-hearts">${hearts}</div>` +
-              `<span class="u30-lv-msg">${t('livesOver')}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          } else {
-            let hearts = '';
-            for (let i = 0; i < total; i++) hearts += heartSvg(i < left);
-            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
-              `<div class="u30-hearts">${hearts}</div>` +
-              `<span class="u30-lv-msg">${t('livesLeft').replace('{n}', left).replace('{m}', total)}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          }
-          const btn = document.getElementById('u30OpenByok');
-          if (btn) btn.addEventListener('click', openModal);
-        }
-
-        function openModal() {
-          const cfg = loadConfig();
-          els.aiProvider.value = cfg.provider || 'gemini';
-          els.aiKeyInput.value = cfg.key || '';
-          customUrlEl.value = cfg.customUrl || '';
-          customModelEl.value = cfg.customModel || '';
-          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
-          els.aiModal.classList.add('open');
-        }
-
-        els.aiProvider.addEventListener('change', () => {
-          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
-        });
-
-        async function fetchLives() {
-          try {
-            const res = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`);
-            if (!res.ok) { serverOffline = true; left = 0; renderLives(); return; }
-            const j = await res.json();
-            left = typeof j.left === 'number' ? j.left : 0;
-            total = typeof j.total === 'number' ? j.total : 5;
-            serverOffline = false;
-          } catch (e) {
-            serverOffline = true;
-            left = 0;
-          }
-          renderLives();
-        }
-
-        async function ask(prompt, systemPrompt) {
-          const cfg = loadConfig();
-          if (cfg.key && cfg.key.trim()) {
-            const prov = cfg.provider || 'gemini';
-            const key = cfg.key.trim();
-            if (prov === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemPrompt }] },
-                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                  generationConfig: { maxOutputTokens: 500, temperature: 0.7 }
-                })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok || !j) throw new Error('Gemini error (' + r.status + ')');
-              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || '').join('');
-            }
-            if (prov === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({
-                  model: PROVIDERS.anthropic.model,
-                  max_tokens: 500,
-                  system: systemPrompt,
-                  messages: [{ role: 'user', content: prompt }]
-                })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok || !j) throw new Error('Anthropic error (' + r.status + ')');
-              return (j.content || []).map((c) => c.text || '').join('');
-            }
-            const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
-            const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
-            if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-              body: JSON.stringify({
-                model,
-                messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
-                max_tokens: 500,
-                temperature: 0.7
-              })
-            });
-            const j = await r.json().catch(() => null);
-            if (!r.ok || !j) throw new Error('Provider error (' + r.status + ')');
-            return (((j.choices || [])[0] || {}).message || {}).content || '';
-          }
-
-          if (serverOffline || left <= 0) {
-            return null;
-          }
-
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (typeof j.left === 'number') left = j.left;
-          if (typeof j.total === 'number') total = j.total;
-          if (r.status === 503 || r.status === 429) {
-            if (r.status === 503) serverOffline = true;
-            renderLives();
-            return null;
-          }
-          renderLives();
-          if (!r.ok) throw new Error(j.error || 'AI error');
-          return j.text || '';
-        }
-
-        fetchLives();
-        return { ask, renderLives, openModal, saveConfig, loadConfig, hasOwnKey };
-      })();
-
-      // AI Guild Coach Debrief
-      async function runCoachAi() {
-        const topBtn = document.getElementById('askCoachTopBtn');
-        els.runCoachAiBtn.disabled = true;
-        if (topBtn) topBtn.disabled = true;
-        els.runCoachAiBtn.textContent = t('thinking');
-        if (topBtn) topBtn.textContent = t('thinking');
-
+      // Markdown Weekly Summary Export
+      els.exportMdBtn.addEventListener('click', () => {
         const stats = calcStats();
-        const recent = [];
+        const lines = [
+          `# HabitQuest Field Summary — ${state.heroName}`,
+          '',
+          `- **Level:** ${stats.level} (${t('classes')[stats.classKey]})`,
+          `- **Total XP:** ${stats.totalXp} XP (${stats.xpToNext} XP to Level ${stats.level + 1})`,
+          `- **Current Streak:** ${stats.streak} days`,
+          `- **7-Day Rate:** ${stats.weekRate}% (${stats.weekDelta >= 0 ? '+' : ''}${stats.weekDelta}% vs prior 7d)`,
+          `- **14-Day Momentum:** ${stats.momentum14}/14 days`,
+          '',
+          '## Last 7 Days'
+        ];
         for (let i = -6; i <= 0; i++) {
-          const dk = dateKey(i);
-          const e = state.history[dk];
-          if (e) recent.push(`${dk}: ${e.shield ? 'REST SHIELD' : (e.done.length + ' quests, ' + e.xp + ' XP')}${e.log ? ' | log: ' + e.log : ''}`);
+          lines.push(`- ${formatDayInspect(dateKey(i))}`);
         }
-        const sys = 'You are a supportive Guild Coach for habit building. Given the user\'s quests and completion log, give a brief, encouraging RPG-themed debrief and 1 small quest tweak for tomorrow in the requested language (en or fr).';
-        const prompt = `Language: ${lang === 'fr' ? 'fr' : 'en'}. Hero: ${state.heroName} (Level ${stats.level} ${stats.classKey}, ${stats.momentum14}/14 momentum days, ${state.shieldsLeft} rest shields left). Quests: ${state.quests.map((q) => q.title).join(', ')}. Recent 7 days:\n${recent.join('\n')}`;
-
-        try {
-          const text = await U30AI.ask(prompt, sys);
-          if (text === null) {
-            showToast(t('toastNoKey'));
-            U30AI.openModal();
-            return;
-          }
-          aiCoachMessage = text.trim();
-          els.aiModal.classList.remove('open');
-          renderAll();
-        } catch (err) {
-          console.error(err);
-          showToast(t('toastAiErr'));
-        } finally {
-          els.runCoachAiBtn.disabled = false;
-          if (topBtn) topBtn.disabled = false;
-          els.runCoachAiBtn.textContent = t('askCoach');
-          if (topBtn) topBtn.textContent = t('askCoach');
-        }
-      }
-
-      els.byokBtn.addEventListener('click', () => U30AI.openModal());
-      els.closeModalBtn.addEventListener('click', () => els.aiModal.classList.remove('open'));
-      els.aiModal.addEventListener('click', (e) => { if (e.target === els.aiModal) els.aiModal.classList.remove('open'); });
-      document.getElementById('saveKeyBtn').addEventListener('click', () => {
-        U30AI.saveConfig({
-          provider: els.aiProvider.value,
-          key: els.aiKeyInput.value.trim(),
-          customUrl: document.getElementById('u30CustomUrl').value.trim(),
-          customModel: document.getElementById('u30CustomModel').value.trim()
-        });
-        U30AI.renderLives();
-        els.aiModal.classList.remove('open');
-        showToast(t('toastKeySaved'));
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `habitquest-summary-${dateKey(0)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(t('toastMdExported'));
       });
-      els.clearKeyBtn.addEventListener('click', () => {
-        els.aiKeyInput.value = '';
-        U30AI.saveConfig({ provider: els.aiProvider.value, key: '' });
-        U30AI.renderLives();
-        showToast(t('toastKeyCleared'));
-      });
-      els.runCoachAiBtn.addEventListener('click', runCoachAi);
-      const askCoachTopBtn = document.getElementById('askCoachTopBtn');
-      if (askCoachTopBtn) askCoachTopBtn.addEventListener('click', runCoachAi);
 
-      // JSON Backup / Restore / Reset
+      // JSON Backup / Safe Restore / Two-Step Reset
       els.exportJsonBtn.addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1847,36 +1706,84 @@
 
       els.importJsonInput.addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
+        els.importJsonInput.value = '';
         if (!file) return;
+        if (file.size > 512 * 1024) {
+          showToast(t('toastBadJson'));
+          return;
+        }
         try {
-          const parsed = JSON.parse(await file.text());
-          if (!parsed || !Array.isArray(parsed.quests) || !parsed.history) throw new Error('bad shape');
-          state = parsed;
-          aiCoachMessage = null;
+          const cleaned = sanitizeImportedState(JSON.parse(await file.text()));
+          if (!cleaned) throw new Error('Invalid journal format');
+          state = cleaned;
+          lang = state.lang;
+          editingQuestId = null;
           saveState();
-          renderAll();
+          applyI18n();
           showToast(t('toastRestored'));
         } catch (_) {
           showToast(t('toastBadJson'));
         }
-        els.importJsonInput.value = '';
       });
 
       els.resetDemoBtn.addEventListener('click', () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          els.resetDemoBtn.classList.add('btn-danger-arm');
+          els.resetDemoBtn.textContent = t('resetConfirm');
+          showToast(t('toastResetArm'));
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(() => {
+            resetArmed = false;
+            els.resetDemoBtn.classList.remove('btn-danger-arm');
+            els.resetDemoBtn.textContent = t('resetDemo');
+          }, 4000);
+          return;
+        }
+        resetArmed = false;
+        clearTimeout(resetArmTimer);
+        els.resetDemoBtn.classList.remove('btn-danger-arm');
+        els.resetDemoBtn.textContent = t('resetDemo');
         state = createDefaultState();
-        aiCoachMessage = null;
+        state.lang = lang;
         editingQuestId = null;
+        selectedHeatDate = dateKey(0);
         saveState();
         renderAll();
         showToast(t('toastReset'));
       });
 
+      // Keyboard shortcuts: 1-9 toggle quests, S Rest Shield, N new quest, Escape cancel edit
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && editingQuestId) {
+          editingQuestId = null;
+          els.questTitleInput.value = '';
+          renderAll();
+          return;
+        }
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+        if (/^[1-9]$/.test(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (state.quests[idx]) {
+            e.preventDefault();
+            const item = els.questList.querySelectorAll('.quest-item')[idx];
+            toggleQuestById(state.quests[idx].id, item);
+          }
+        } else if (e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          toggleShield();
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          els.questTitleInput.focus();
+        }
+      });
+
       // Top bar: EN/FR & Download HTML
       els.langToggle.addEventListener('click', () => {
         lang = lang === 'en' ? 'fr' : 'en';
-        aiCoachMessage = null;
+        saveState();
         applyI18n();
-        U30AI.renderLives();
       });
 
       els.downloadHtmlBtn.addEventListener('click', () => {

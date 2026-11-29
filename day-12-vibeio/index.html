@@ -9,22 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0D0F16;
-      --surface: #151926;
-      --surface-2: #1C2133;
-      --border: #282F47;
-      --border-strong: #394364;
-      --ink: #F1F5F9;
-      --ink-muted: #94A3B8;
-      --peach: #FFB894;
-      --coral: #FF7B54;
-      --coral-dark: #E8623B;
-      --tag-edit: #60A5FA;
-      --tag-audio: #C084FC;
-      --tag-text: #FBBF24;
-      --tag-bug: #F87171;
-      --tag-approved: #34D399;
-      --radius: 14px;
+      --bg: #161616;
+      --surface: #1D1D1D;
+      --surface-2: #252525;
+      --border: #333333;
+      --border-strong: #4A4A4A;
+      --ink: #ECEAE4;
+      --ink-muted: #A6A29A;
+      --amber: #F5A623;
+      --amber-dark: #D48A12;
+      --amber-dim: rgba(245, 166, 35, 0.16);
+      --tag-edit: #7CB5EC;
+      --tag-audio: #C89CE8;
+      --tag-text: #F5A623;
+      --tag-bug: #E86A58;
+      --tag-approved: #63C795;
+      --radius: 2px;
       --font-display: 'Syne', system-ui, sans-serif;
       --font-sans: 'Inter', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -37,12 +37,15 @@
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
+      overflow-x: clip;
     }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    [hidden] { display: none !important; }
 
     /* Challenge Top Bar */
     .u30-bar {
-      background: #080A10;
-      color: #E2E8F0;
+      background: #101010;
+      color: #ECEAE4;
       padding: 10px 20px;
       display: flex;
       align-items: center;
@@ -53,536 +56,281 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--amber);
     }
     .u30-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .u30-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .u30-bar a:hover { opacity: 0.85; text-decoration: underline; }
+    .u30-bar a { color: #ECEAE4; text-decoration: none; font-weight: 600; }
+    .u30-bar a:hover { color: var(--amber); text-decoration: underline; }
     .u30-sep { opacity: 0.35; }
     .u30-bar-right { display: flex; align-items: center; gap: 8px; }
     .u30-pill {
-      display: inline-flex;
-      background: rgba(255,255,255,0.08);
-      border-radius: 999px;
-      padding: 2px;
-      border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex; background: #1E1E1E;
+      border-radius: var(--radius); padding: 2px; border: 1px solid var(--border-strong);
     }
     .u30-lang-btn {
-      background: transparent;
-      border: none;
-      color: #94A3B8;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+      background: transparent; border: none; color: var(--ink-muted);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 1px; cursor: pointer;
     }
-    .u30-lang-btn.active { background: #FFFFFF; color: #080A10; }
+    .u30-lang-btn.active { background: var(--amber); color: #161616; }
     .u30-dl-btn {
-      background: rgba(255, 184, 148, 0.14);
-      color: var(--peach);
-      border: 1px solid rgba(255, 184, 148, 0.35);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: transparent; color: var(--amber);
+      border: 1px solid var(--amber); border-radius: var(--radius);
+      padding: 5px 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-    .u30-dl-btn:hover { background: var(--peach); color: #080A10; }
+    .u30-dl-btn:hover { background: var(--amber); color: #161616; }
 
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 22px 20px 60px;
-    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 22px 20px 60px; }
 
     /* Header */
     .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .bay-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber);
+      margin-bottom: 4px;
     }
     .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+      font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase;
     }
-    .hero h1 span { color: var(--peach); }
-    .hero-sub {
-      color: var(--ink-muted);
-      font-size: 13.5px;
-      margin-top: 2px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .hero h1 span { color: var(--amber); }
+    .hero-sub { color: var(--ink-muted); font-size: 13.5px; margin-top: 3px; max-width: 560px; }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Buttons */
     .btn {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      border-radius: 10px;
-      padding: 8px 13px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s;
-      white-space: nowrap;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      border-radius: var(--radius); padding: 8px 12px;
+      border: 1px solid var(--border-strong); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; transition: background 0.12s, color 0.12s, border-color 0.12s; white-space: nowrap;
     }
-    .btn-peach { background: var(--coral); color: #FFFFFF; }
-    .btn-peach:hover { background: var(--coral-dark); }
-    .btn-ghost { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--peach); color: var(--peach); }
-    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
+    .btn-amber { background: var(--amber); color: #161616; border-color: var(--amber); }
+    .btn-amber:hover { background: var(--amber-dark); border-color: var(--amber-dark); }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
 
     /* Main Workspace Grid */
     .workspace {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 18px;
-      align-items: start;
-      margin-bottom: 26px;
+      display: grid; grid-template-columns: 1.45fr 0.85fr;
+      gap: 16px; align-items: start; margin-bottom: 20px;
     }
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
 
     /* Player Panel */
     .player-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
     }
     .stage-wrap {
-      position: relative;
-      background: #05060A;
-      aspect-ratio: 16 / 9;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: relative; background: #0C0C0C; aspect-ratio: 16 / 9;
+      width: 100%; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-bottom: 1px solid var(--border);
     }
-    .stage-wrap.dragover {
-      outline: 3px dashed var(--peach);
-      outline-offset: -8px;
-    }
-    #videoEl, #demoCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-    }
+    .stage-wrap.dragover { outline: 2px dashed var(--amber); outline-offset: -6px; }
+    #videoEl, #demoCanvas { width: 100%; height: 100%; display: block; object-fit: contain; }
     .stage-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(8, 10, 16, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--peach);
-      pointer-events: none;
+      position: absolute; top: 10px; left: 10px; background: rgba(16, 16, 16, 0.88);
+      border: 1px solid var(--border-strong); padding: 3px 9px; border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 11px; color: var(--amber); pointer-events: none;
     }
     .stage-hint {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(8, 10, 16, 0.72);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      pointer-events: none;
+      position: absolute; bottom: 10px; right: 10px; background: rgba(16, 16, 16, 0.85);
+      border: 1px solid var(--border); padding: 3px 8px; border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); pointer-events: none;
     }
 
-    /* Timeline & Controls */
-    .controls-wrap {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Timeline & Analog Ruler */
+    .controls-wrap { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .ruler-ticks {
+      height: 10px; width: 100%; border-bottom: 1px solid var(--border);
+      background-image:
+        repeating-linear-gradient(to right, var(--border-strong) 0 1px, transparent 1px 10%),
+        repeating-linear-gradient(to right, rgba(255,255,255,0.12) 0 1px, transparent 1px 2%);
+      background-size: 100% 10px, 100% 5px;
+      background-position: bottom left;
+      background-repeat: no-repeat;
     }
     .timeline-container {
-      position: relative;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
+      position: relative; height: 34px; display: flex; align-items: center;
+      cursor: pointer; user-select: none; touch-action: none;
     }
     .timeline-track {
-      position: relative;
-      width: 100%;
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      position: relative; width: 100%; height: 6px;
+      background: #101010; border: 1px solid var(--border-strong);
     }
     .timeline-progress {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: linear-gradient(90deg, var(--coral), var(--peach));
-      border-radius: 999px;
-      width: 0%;
-      pointer-events: none;
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: var(--amber); width: 0%; pointer-events: none;
     }
     .timeline-playhead {
-      position: absolute;
-      top: 50%;
-      width: 14px;
-      height: 14px;
-      background: #FFFFFF;
-      border: 2.5px solid var(--coral);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      position: absolute; top: -8px; bottom: -8px; width: 2px;
+      background: #ECEAE4; transform: translateX(-50%); pointer-events: none;
+    }
+    .timeline-playhead::before {
+      content: ''; position: absolute; top: -4px; left: -4px;
+      width: 10px; height: 5px; background: var(--amber);
     }
     .timeline-marker {
-      position: absolute;
-      top: -13px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      border: 1.5px solid #0D0F16;
-      cursor: pointer;
-      z-index: 4;
-      transition: transform 0.12s;
+      position: absolute; top: -15px; width: 10px; height: 10px;
+      border-radius: 1px; transform: translateX(-50%);
+      border: 1px solid #161616; cursor: pointer; z-index: 4; padding: 0;
     }
-    .timeline-marker:hover { transform: translateX(-50%) scale(1.45); z-index: 8; }
-    .timeline-marker.resolved { opacity: 0.4; }
+    .timeline-marker:hover { transform: translateX(-50%) scale(1.35); z-index: 8; }
+    .timeline-marker.resolved { opacity: 0.38; }
 
-    .transport-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .transport-left, .transport-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .transport-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .transport-left, .transport-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .timecode {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--peach);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      color: var(--amber); background: #101010; border: 1px solid var(--border-strong);
+      padding: 5px 10px; border-radius: var(--radius); letter-spacing: 0.04em;
     }
 
     /* Composer */
     .composer {
-      border-top: 1px solid var(--border);
-      padding: 14px 16px 16px;
-      background: #121622;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-top: 1px solid var(--border); padding: 13px 14px 15px;
+      background: #181818; display: flex; flex-direction: column; gap: 9px;
     }
-    .composer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .composer-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .composer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .composer-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .input, .select {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      color: var(--ink);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 11px;
-      outline: none;
+      font-family: var(--font-sans); font-size: 13px; color: var(--ink);
+      background: #121212; border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: 7px 10px; outline: none;
     }
-    .input:focus, .select:focus { border-color: var(--peach); }
+    .input:focus, .select:focus { border-color: var(--amber); }
     .composer-input { flex: 1; min-width: 180px; }
 
     /* Comments Sidebar */
     .comments-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      max-height: 690px;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); display: flex; flex-direction: column;
+      max-height: 710px; overflow: hidden;
     }
     .comments-head {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .comments-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .comments-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .comments-title { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .progress-wrap { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+    .progress-bar { flex: 1; height: 4px; background: #101010; border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--amber); width: 0%; transition: width 0.2s; }
+
     .filter-bar {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: #121622;
+      padding: 9px 14px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px; background: #181818;
     }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .filter-chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink-muted);
-      cursor: pointer;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      text-transform: uppercase; padding: 4px 8px; border-radius: var(--radius);
+      border: 1px solid var(--border-strong); background: var(--surface-2);
+      color: var(--ink-muted); cursor: pointer;
     }
-    .filter-chip.active {
-      background: var(--peach);
-      color: #0D0F16;
-      border-color: var(--peach);
-    }
+    .filter-chip.active { background: var(--amber); color: #161616; border-color: var(--amber); }
 
     .comments-list {
-      padding: 12px 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      padding: 11px 13px; overflow-y: auto; display: flex;
+      flex-direction: column; gap: 9px; flex: 1;
     }
     .comment-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.15s, opacity 0.15s;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 10px 11px; display: flex;
+      flex-direction: column; gap: 6px;
     }
     .comment-item:hover { border-color: var(--border-strong); }
-    .comment-item.active-near { border-color: var(--peach); box-shadow: 0 0 0 2px rgba(255,184,148,0.18); }
-    .comment-item.resolved { opacity: 0.55; }
+    .comment-item.active-near { border-color: var(--amber); background: #2A261E; }
+    .comment-item.resolved { opacity: 0.52; }
     .comment-item.resolved .comment-text { text-decoration: line-through; }
 
-    .comment-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .comment-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .comment-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .comment-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .tc-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(255, 184, 148, 0.15);
-      color: var(--peach);
-      border: 1px solid rgba(255, 184, 148, 0.35);
-      cursor: pointer;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 2px 6px; border-radius: var(--radius); background: var(--amber-dim);
+      color: var(--amber); border: 1px solid var(--amber); cursor: pointer;
     }
-    .tc-pill:hover { background: var(--peach); color: #0D0F16; }
+    .tc-pill:hover { background: var(--amber); color: #161616; }
     .tag-pill {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      color: #0D0F16;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 6px; border-radius: var(--radius); color: #161616;
     }
-    .comment-author { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .comment-author { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
     .comment-text { font-size: 13px; color: var(--ink); word-break: break-word; }
 
-    .comment-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      cursor: pointer;
-    }
+    .comment-actions { display: flex; align-items: center; gap: 6px; }
+    .check-label { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); cursor: pointer; }
     .del-btn {
-      background: transparent;
-      border: none;
-      color: #64748B;
-      cursor: pointer;
-      font-size: 15px;
-      line-height: 1;
-      padding: 2px 4px;
+      background: transparent; border: none; color: var(--ink-muted);
+      cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 5px;
     }
     .del-btn:hover { color: var(--tag-bug); }
 
     .export-footer {
-      padding: 12px 14px;
-      border-top: 1px solid var(--border);
-      background: #121622;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      padding: 10px 13px; border-top: 1px solid var(--border);
+      background: #181818; display: flex; gap: 6px; flex-wrap: wrap;
+    }
+
+    /* Deterministic Editor Punch-List Builder */
+    .punch-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px;
+    }
+    .punch-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .punch-output {
+      background: #101010; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px 15px;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      white-space: pre-wrap; color: var(--ink);
     }
 
     /* Unfinished */
     .unfinished {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      color: #FDE68A;
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius); padding: 16px 20px; color: var(--ink);
     }
-    .unfinished h3 { font-size: 14.5px; font-weight: 800; margin-bottom: 8px; }
-    .unfinished ul { padding-left: 18px; font-size: 13px; color: #FCD34D; display: flex; flex-direction: column; gap: 4px; }
+    .unfinished h3 { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    .unfinished ul { padding-left: 18px; font-size: 13px; color: var(--ink-muted); display: flex; flex-direction: column; gap: 4px; }
+    .kbd-hint { margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    kbd { background: #101010; color: var(--amber); border: 1px solid var(--border-strong); padding: 1px 6px; border-radius: 2px; font-weight: 700; }
 
     .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--peach);
-      color: #0D0F16;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 200;
+      position: fixed; bottom: 22px; right: 22px; background: #101010; color: var(--ink);
+      border: 1px solid var(--amber); padding: 10px 15px; border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s; z-index: 200;
+      display: inline-flex; align-items: center; gap: 10px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: var(--amber); color: #161616; border: none;
+      padding: 2px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
-    /* U30AI Free Lives, Editor Punch-List & BYOK Modal (Dark Studio) */
-    .punch-card {
-      background: #151822;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 18px;
+    @media (max-width: 520px) {
+      .container { padding: 16px 12px 48px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { flex: 1 1 130px; }
     }
-    .punch-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;
+    @media (pointer: coarse) {
+      .btn, .filter-chip, .input, .select, .u30-lang-btn { min-height: 40px; }
+      .del-btn { min-width: 36px; min-height: 36px; }
     }
-    .punch-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .punch-output {
-      margin-top: 12px;
-      background: #0D0F16;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      color: #E2E8F0;
-    }
-    .u30-lives {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
-      padding: 9px 14px; background: #0E1638; color: #FAF6EE;
-      border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
-    }
-    .u30-lv-lbl { font: 700 11px/1 ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #FDBA74; }
-    .u30-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 22px; height: 19px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF5A1F; }
-    .u30-heart.lost rect { fill: #3E4566; }
-    .u30-heart.pop { animation: u30hp 0.65s ease-out; }
-    @keyframes u30hp { 0% { transform: scale(1); } 30% { transform: scale(1.4) rotate(-8deg); } 65% { transform: scale(0.85) rotate(6deg); } 100% { transform: scale(1); } }
-    .u30-lv-count { font: 700 15px/1 ui-monospace, monospace; color: #FFFFFF; }
-    .u30-lv-count small { font-size: 12px; color: #94A3B8; font-weight: 600; }
-    .u30-lv-own { font: 700 13.5px/1.2 ui-monospace, monospace; color: #86EFAC; }
-    .u30-lv-msg { flex-basis: 100%; font-size: 12.5px; color: #E2E8F0; margin: 2px 0 0; }
-    .u30-lv-btn {
-      border: 1px solid rgba(255,255,255,0.22); background: #FF5A1F; color: #FFFFFF;
-      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; margin-left: auto;
-    }
-    .u30-lv-btn.ghost { background: rgba(255,255,255,0.1); color: #FAF6EE; }
-    .u30-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(6, 8, 16, 0.72); backdrop-filter: blur(4px);
-      display: grid; place-items: center; padding: 16px; z-index: 300;
-    }
-    .u30-modal-backdrop[hidden] { display: none !important; }
-    .u30-modal-card {
-      width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto;
-      background: #151822; color: #F1F5F9; border-radius: 20px; border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); padding: 22px;
-    }
-    .u30-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-    .u30-modal-head h2 { font-size: 20px; font-weight: 800; color: #FFFFFF; }
-    .u30-close { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; }
-    .u30-provs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .u30-prov-btn {
-      border: 1px solid rgba(255,255,255,0.16); background: #0D0F16; color: #CBD5E1;
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .u30-prov-btn.on { background: var(--peach); color: #0D0F16; border-color: var(--peach); }
-    .u30-steps {
-      background: #0D0F16; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 14px; font-size: 12.5px; color: #94A3B8;
-    }
-    .u30-steps ol { padding-left: 18px; display: grid; gap: 4px; }
-    .u30-steps a { color: var(--peach); font-weight: 700; text-decoration: underline; }
-    .u30-field { margin-bottom: 12px; }
-    .u30-field label { display: block; font-size: 12px; font-weight: 700; color: #94A3B8; margin-bottom: 4px; }
-    .u30-field input {
-      width: 100%; border: 1px solid rgba(255,255,255,0.16); background: #0D0F16; color: #FFFFFF;
-      border-radius: 10px; padding: 9px 11px; font-size: 13.5px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -593,15 +341,15 @@
     <div class="u30-bar-left">
       <a href="/">The Unfinished 30 · Day 12/30</a>
       <span class="u30-sep">·</span>
-      <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="u30-bar-right">
       <div class="u30-pill" role="group" aria-label="Language">
-        <button class="u30-lang-btn active" data-lang="en" id="btnLangEn">EN</button>
-        <button class="u30-lang-btn" data-lang="fr" id="btnLangFr">FR</button>
+        <button type="button" class="u30-lang-btn active" data-lang="en" id="btnLangEn" aria-pressed="true">EN</button>
+        <button type="button" class="u30-lang-btn" data-lang="fr" id="btnLangFr" aria-pressed="false">FR</button>
       </div>
-      <button class="u30-dl-btn" id="btnDownloadHtml">
-        <span>⬇</span>
+      <button type="button" class="u30-dl-btn" id="btnDownloadHtml">
+        <span>↓</span>
         <span data-i18n="downloadHtml">Download HTML</span>
       </button>
     </div>
@@ -610,14 +358,15 @@
   <main class="container">
     <section class="hero">
       <div>
+        <div class="bay-kicker" data-i18n="kicker">16MM EDITING BAY · LOCAL FRAME REVIEW</div>
         <h1>Vibe<span>IO</span></h1>
-        <p class="hero-sub" data-i18n="subtitle">Minimalist local Frame.io alternative. Drop any video or run the built-in demo reel, pin timestamped notes, and export your review.</p>
+        <p class="hero-sub" data-i18n="subtitle">Zero-upload Frame.io alternative. Drop any local cut or scrub the built-in 16mm test reel, pin frame-accurate notes, and copy a grouped editor punch-list.</p>
       </div>
       <div class="hero-actions">
-        <button class="btn btn-peach" id="btnPickVideo">🎬 <span data-i18n="loadLocalBtn">Open Local Video</span></button>
+        <button type="button" class="btn btn-amber" id="btnPickVideo" data-i18n="loadLocalBtn">Open Local Video</button>
         <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/*" style="display:none" />
-        <button class="btn btn-ghost" id="btnLoadDemo">✨ <span data-i18n="loadDemoBtn">Load Demo Video</span></button>
-        <button class="btn btn-ghost" id="btnImportJson">📂 <span data-i18n="importJson">Import JSON</span></button>
+        <button type="button" class="btn btn-ghost" id="btnLoadDemo" data-i18n="loadDemoBtn">Demo Reel</button>
+        <button type="button" class="btn btn-ghost" id="btnImportJson" data-i18n="importJson">Import JSON</button>
         <input type="file" id="jsonFileInput" accept="application/json,.json" style="display:none" />
       </div>
     </section>
@@ -628,13 +377,13 @@
         <div class="stage-wrap" id="stageWrap">
           <video id="videoEl" playsinline style="display:none"></video>
           <canvas id="demoCanvas" width="960" height="540"></canvas>
-          <div class="stage-badge" id="mediaBadge">DEMO REEL · 24.0s</div>
-          <div class="stage-hint" data-i18n="dropHint">Drop MP4 / WebM / MOV here · Space to Play</div>
+          <div class="stage-badge" id="mediaBadge">REEL 01 · 24.0s</div>
+          <div class="stage-hint" data-i18n="dropHint">Drop MP4 / WebM / MOV · J/K/L Transport</div>
         </div>
 
         <div class="controls-wrap">
-          <!-- Scrubber Timeline with Markers -->
-          <div class="timeline-container" id="timelineContainer">
+          <div class="ruler-ticks" aria-hidden="true"></div>
+          <div class="timeline-container" id="timelineContainer" role="slider" aria-label="Video timeline scrubber" tabindex="0" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
             <div class="timeline-track" id="timelineTrack">
               <div class="timeline-progress" id="timelineProgress"></div>
               <div class="timeline-playhead" id="timelinePlayhead"></div>
@@ -644,10 +393,12 @@
 
           <div class="transport-row">
             <div class="transport-left">
-              <button class="btn btn-peach btn-sm" id="btnPlayPause">▶ Play</button>
-              <button class="btn btn-ghost btn-sm" id="btnStepBack">-1s</button>
-              <button class="btn btn-ghost btn-sm" id="btnStepFwd">+1s</button>
-              <button class="btn btn-ghost btn-sm" id="btnSpeed">1.0x</button>
+              <button type="button" class="btn btn-amber btn-sm" id="btnPlayPause">▶ Play</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnStepBack" title="Back 1s (-1s)">-1s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnFrameBack" title="Previous frame (,)">-1f</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnFrameFwd" title="Next frame (.)">+1f</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnStepFwd" title="Forward 1s (+1s)">+1s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnSpeed">1.0x</button>
             </div>
             <div class="transport-right">
               <div class="timecode" id="timecodeDisplay">00:00.0 / 00:24.0</div>
@@ -658,21 +409,21 @@
         <!-- Pin Comment Composer -->
         <form class="composer" id="commentForm">
           <div class="composer-top">
-            <span style="font-size:12px;font-weight:700;color:var(--peach);">
-              📌 <span data-i18n="pinAtLabel">Pin comment at</span> <span class="tc-pill" id="composerTc">00:00.0</span>
+            <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--amber);">
+              <span data-i18n="pinAtLabel">PIN NOTE AT</span> <span class="tc-pill" id="composerTc">00:00.0</span>
             </span>
-            <input type="text" id="authorInput" class="input" style="padding:4px 9px;font-size:12px;width:140px;" value="Salah" data-i18n-placeholder="authorPlaceholder" />
+            <input type="text" id="authorInput" class="input" maxlength="32" style="padding:4px 9px;font-size:12px;width:140px;" value="Salah" data-i18n-placeholder="authorPlaceholder" aria-label="Reviewer name" />
           </div>
           <div class="composer-row">
-            <select id="tagSelect" class="select">
+            <select id="tagSelect" class="select" aria-label="Note category">
               <option value="Edit">Edit</option>
               <option value="Audio">Audio</option>
               <option value="Text">Text</option>
               <option value="Bug">Bug</option>
               <option value="Approved">Approved</option>
             </select>
-            <input type="text" id="commentInput" class="input composer-input" data-i18n-placeholder="commentPlaceholder" placeholder="Write timestamped feedback..." required />
-            <button type="submit" class="btn btn-peach" data-i18n="pinBtn">Pin Comment</button>
+            <input type="text" id="commentInput" class="input composer-input" maxlength="240" data-i18n-placeholder="commentPlaceholder" placeholder="Write timestamped feedback..." required />
+            <button type="submit" class="btn btn-amber" data-i18n="pinBtn">Pin Note</button>
           </div>
         </form>
       </div>
@@ -680,116 +431,91 @@
       <!-- Right: Comments Sidebar -->
       <aside class="comments-card">
         <div class="comments-head">
-          <div class="comments-title">💬 <span data-i18n="commentsTitle">Review Notes</span> (<span id="commentCount">0</span>)</div>
-          <button class="btn btn-ghost btn-sm" id="btnResetDemoNotes" data-i18n="resetNotes">Reset Demo</button>
+          <div class="comments-head-row">
+            <div class="comments-title"><span data-i18n="commentsTitle">Review Notes</span> (<span id="commentCount">0</span>)</div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetDemoNotes" data-i18n="resetNotes">Reset</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="resolvedFill"></div></div>
+            <span id="resolvedRatio">0/0</span>
+          </div>
         </div>
 
         <div class="filter-bar" id="statusFilterBar">
-          <button class="filter-chip active" data-status="all" data-i18n="fAll">All</button>
-          <button class="filter-chip" data-status="open" data-i18n="fOpen">Open</button>
-          <button class="filter-chip" data-status="resolved" data-i18n="fResolved">Resolved</button>
-          <select id="tagFilterSelect" class="select" style="padding:3px 8px;font-size:11px;margin-left:auto;">
-            <option value="all">All tags</option>
-            <option value="Edit">Edit</option>
-            <option value="Audio">Audio</option>
-            <option value="Text">Text</option>
-            <option value="Bug">Bug</option>
-            <option value="Approved">Approved</option>
-          </select>
+          <div class="filter-row">
+            <button type="button" class="filter-chip active" data-status="all" data-i18n="fAll">All</button>
+            <button type="button" class="filter-chip" data-status="open" data-i18n="fOpen">Open</button>
+            <button type="button" class="filter-chip" data-status="resolved" data-i18n="fResolved">Resolved</button>
+            <select id="tagFilterSelect" class="select" style="padding:3px 7px;font-size:11px;margin-left:auto;" aria-label="Filter by tag">
+              <option value="all">All tags</option>
+              <option value="Edit">Edit</option>
+              <option value="Audio">Audio</option>
+              <option value="Text">Text</option>
+              <option value="Bug">Bug</option>
+              <option value="Approved">Approved</option>
+            </select>
+          </div>
+          <input type="search" id="searchInput" class="input" style="padding:6px 9px;font-size:12px;" data-i18n-placeholder="searchPh" placeholder="Search notes or author..." aria-label="Search review notes" />
         </div>
 
         <div class="comments-list" id="commentsList"></div>
 
         <div class="export-footer">
-          <button class="btn btn-ghost btn-sm" id="btnExportMd" style="flex:1;">⬇ Markdown</button>
-          <button class="btn btn-ghost btn-sm" id="btnExportCsv" style="flex:1;">⬇ CSV</button>
-          <button class="btn btn-ghost btn-sm" id="btnExportJson" style="flex:1;">⬇ JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportMd" style="flex:1;">↓ MD</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv" style="flex:1;">↓ CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" style="flex:1;">↓ JSON</button>
         </div>
       </aside>
     </section>
 
-    <!-- AI Editor Punch-List -->
+    <!-- Instant Deterministic Editor Punch-List Builder (Zero AI, Live Markdown) -->
     <section class="punch-card">
       <div class="punch-head">
         <div>
-          <div style="font-weight:800;font-size:15px;color:#FFFFFF">🎬 <span data-i18n="punchTitle">AI Editor Punch-List</span></div>
-          <p style="font-size:12.5px;color:#94A3B8;margin-top:2px" data-i18n="punchSub">Turn raw timestamped review comments into a prioritized post-production brief grouped by Edit, Audio, Text &amp; Bug.</p>
+          <div class="comments-title" style="color:var(--amber)" data-i18n="punchTitle">Editor Punch-List Builder</div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-top:3px" data-i18n="punchSub">Live post-production brief grouped deterministically by Bug, Edit, Audio &amp; Text in timecode order.</p>
         </div>
-        <div class="u30-lives" id="u30LivesBar"></div>
+        <button type="button" class="btn btn-amber btn-sm" id="btnCopyPunch" data-i18n="copyPunchBtn">Copy Markdown Brief</button>
       </div>
-      <div class="punch-actions">
-        <button class="btn btn-peach btn-sm" id="btnPunchAi">✨ <span data-i18n="punchBtn">Generate Editor Punch-List</span></button>
-        <button class="btn btn-ghost btn-sm" id="btnPunchLocal">⚡ <span data-i18n="punchLocalBtn">Instant Local Brief</span></button>
-        <button class="btn btn-ghost btn-sm" id="btnOpenByok">🔑 <span data-i18n="u30ConnectBtn">Connect your AI</span></button>
-        <button class="btn btn-ghost btn-sm" id="btnCopyPunch" hidden>📋 <span data-i18n="copyPunchBtn">Copy Brief</span></button>
-      </div>
-      <div class="punch-output" id="punchOutput" hidden></div>
+      <div class="punch-output" id="punchOutput"></div>
     </section>
 
     <!-- Honest What's Unfinished -->
     <section class="unfinished">
-      <h3>🚧 <span data-i18n="unfinishedTitle">What's unfinished</span></h3>
+      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="unf1">No cloud storage or multiplayer live sync — videos stay 100% on your machine, and review sessions are shared by exporting/importing JSON or Markdown.</li>
+        <li data-i18n="unf1">No cloud storage or multiplayer live sync — videos stay 100% on your machine, and sessions are shared via JSON or Markdown export/import.</li>
         <li data-i18n="unf2">On-frame drawing annotations (arrows/circles directly over video pixels) aren't built yet; feedback is anchored to timestamps and category tags.</li>
-        <li data-i18n="unf3">Browser codec support varies for `.mov` files (HEVC/ProRes); standard H.264 `.mp4` and `.webm` work reliably everywhere.</li>
+        <li data-i18n="unf3">Browser codec support varies for .mov files (HEVC/ProRes); standard H.264 .mp4 and .webm play reliably everywhere.</li>
       </ul>
+      <div class="kbd-hint">
+        <span data-i18n="shortcutsLabel">Transport:</span>
+        <span><kbd>Space</kbd>/<kbd>K</kbd> <span data-i18n="scPlay">Play/Pause</span></span>
+        <span><kbd>J</kbd>/<kbd>L</kbd> <span data-i18n="scSkip">±2s</span></span>
+        <span><kbd>,</kbd>/<kbd>.</kbd> <span data-i18n="scFrame">±1 Frame</span></span>
+        <span><kbd>C</kbd> <span data-i18n="scComment">Pin note</span></span>
+      </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- Connect your AI (BYOK) Modal -->
-  <div class="u30-modal-backdrop" id="u30ByokModal" hidden>
-    <div class="u30-modal-card" role="dialog" aria-modal="true" aria-labelledby="u30ByokTitle">
-      <div class="u30-modal-head">
-        <div>
-          <h2 id="u30ByokTitle" data-i18n="u30ByokTitle">Connect your AI</h2>
-          <p style="font-size:13px;color:#94A3B8;margin-top:3px" data-i18n="u30ByokSub">Plug in your own API key to play with zero limits. Stored only in this browser.</p>
-        </div>
-        <button type="button" class="u30-close" id="u30ByokClose" aria-label="Close">×</button>
-      </div>
-      <div class="u30-provs" id="u30ProvList"></div>
-      <div class="u30-steps">
-        <ol>
-          <li id="u30Step1"></li>
-          <li data-i18n="u30Step2">Paste your API key below — it stays in this browser’s localStorage only.</li>
-          <li data-i18n="u30Step3">Click Save Key to unlock unlimited direct browser-to-provider AI calls.</li>
-        </ol>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="u30-field">
-          <label for="u30Endpoint" data-i18n="u30EndpointLbl">Endpoint</label>
-          <input type="text" id="u30Endpoint" spellcheck="false" autocomplete="off">
-        </div>
-        <div class="u30-field">
-          <label for="u30Model" data-i18n="u30ModelLbl">Model</label>
-          <input type="text" id="u30Model" spellcheck="false" autocomplete="off">
-        </div>
-      </div>
-      <div class="u30-field">
-        <label for="u30ApiKey" data-i18n="u30KeyLbl">Your API Key</label>
-        <input type="password" id="u30ApiKey" placeholder="Paste your API key here" autocomplete="off">
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
-        <button type="button" class="btn btn-ghost btn-sm" id="u30ClearKey" data-i18n="u30ClearKey">Clear Saved Key</button>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn btn-ghost btn-sm" id="u30CancelByok" data-i18n="u30Cancel">Cancel</button>
-          <button type="button" class="btn btn-peach btn-sm" id="u30SaveByok" data-i18n="u30SaveKey">Save Key</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" class="toast-undo" id="toastUndo" hidden>Undo</button></div>
 
   <script>
     (function () {
+      'use strict';
       const STORAGE_KEY = 'u30_day12_vibeio_v1';
+      const VALID_TAGS = new Set(['Edit', 'Audio', 'Text', 'Bug', 'Approved']);
       const TAG_COLORS = {
-        Edit: '#60A5FA',
-        Audio: '#C084FC',
-        Text: '#FBBF24',
-        Bug: '#F87171',
-        Approved: '#34D399'
+        Edit: '#7CB5EC',
+        Audio: '#C89CE8',
+        Text: '#F5A623',
+        Bug: '#E86A58',
+        Approved: '#63C795'
+      };
+
+      const safeStorage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (_) { return false; } }
       };
 
       const DEMO_COMMENTS = [
@@ -802,61 +528,59 @@
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          subtitle: 'Minimalist local Frame.io alternative. Drop any video or run the built-in demo reel, pin timestamped notes, and export your review.',
+          kicker: '16MM EDITING BAY · LOCAL FRAME REVIEW',
+          subtitle: 'Zero-upload Frame.io alternative. Drop any local cut or scrub the built-in 16mm test reel, pin frame-accurate notes, and copy a grouped editor punch-list.',
           loadLocalBtn: 'Open Local Video',
-          loadDemoBtn: 'Load Demo Video',
+          loadDemoBtn: 'Demo Reel',
           importJson: 'Import JSON',
-          dropHint: 'Drop MP4 / WebM / MOV here · Space to Play',
-          pinAtLabel: 'Pin comment at',
+          dropHint: 'Drop MP4 / WebM / MOV · J/K/L Transport',
+          pinAtLabel: 'PIN NOTE AT',
           authorPlaceholder: 'Your name',
           commentPlaceholder: 'Write timestamped feedback...',
-          pinBtn: 'Pin Comment',
+          pinBtn: 'Pin Note',
           commentsTitle: 'Review Notes',
-          resetNotes: 'Reset Demo',
+          resetNotes: 'Reset',
           fAll: 'All',
           fOpen: 'Open',
           fResolved: 'Resolved',
-          unfinishedTitle: "What's unfinished",
-          unf1: "No cloud storage or multiplayer live sync — videos stay 100% on your machine, and review sessions are shared by exporting/importing JSON or Markdown.",
+          searchPh: 'Search notes or author...',
+          punchTitle: 'Editor Punch-List Builder',
+          punchSub: 'Live post-production brief grouped deterministically by Bug, Edit, Audio & Text in timecode order.',
+          copyPunchBtn: 'Copy Markdown Brief',
+          unfinishedTitle: "What's still unfinished",
+          unf1: 'No cloud storage or multiplayer live sync — videos stay 100% on your machine, and sessions are shared via JSON or Markdown export/import.',
           unf2: "On-frame drawing annotations (arrows/circles directly over video pixels) aren't built yet; feedback is anchored to timestamps and category tags.",
-          unf3: "Browser codec support varies for .mov files (HEVC/ProRes); standard H.264 .mp4 and .webm work reliably everywhere.",
+          unf3: 'Browser codec support varies for .mov files (HEVC/ProRes); standard H.264 .mp4 and .webm play reliably everywhere.',
+          shortcutsLabel: 'Transport:',
+          scPlay: 'Play/Pause',
+          scSkip: '±2s',
+          scFrame: '±1 Frame',
+          scComment: 'Pin note',
           play: '▶ Play',
           pause: '⏸ Pause',
-          resolvedLbl: 'Resolved',
-          emptyNotes: 'No comments match this filter. Pin your first note below the player!',
-          pinnedToast: 'Comment pinned!',
-          importedToast: 'Review session imported!',
-          exportedToast: 'Exported review file!',
-          videoLoadedToast: 'Local video loaded!',
-          punchTitle: 'AI Editor Punch-List',
-          punchSub: 'Turn raw timestamped review comments into a prioritized post-production brief grouped by Edit, Audio, Text & Bug.',
-          punchBtn: 'Generate Editor Punch-List',
-          punchLocalBtn: 'Instant Local Brief',
-          copyPunchBtn: 'Copy Brief',
-          u30ConnectBtn: 'Connect your AI',
-          u30ByokTitle: 'Connect your AI',
-          u30ByokSub: 'Plug in your own API key to play with zero limits. Stored only in this browser.',
-          u30Step2: 'Paste your API key below — it stays in this browser’s localStorage only.',
-          u30Step3: 'Click Save Key to unlock unlimited direct browser-to-provider AI calls.',
-          u30EndpointLbl: 'Endpoint',
-          u30ModelLbl: 'Model',
-          u30KeyLbl: 'Your API Key',
-          u30ClearKey: 'Clear Saved Key',
-          u30Cancel: 'Cancel',
-          u30SaveKey: 'Save Key',
-          u30LivesLbl: 'FREE LIVES',
-          u30LivesOwn: 'Your own key, no limit',
-          u30GameOver: 'Game over. Plug in your own key to keep playing, no limit.',
-          u30UseOwnBtn: 'Use my own key'
+          resolvedLbl: 'Done',
+          emptyNotes: 'No notes match this filter. Press C to pin a note at the current frame.',
+          pinnedToast: 'Note pinned at frame',
+          deletedToast: 'Note removed',
+          undoneToast: 'Note restored',
+          importedToast: 'Review session imported',
+          invalidJsonToast: 'Invalid or oversized JSON file (max 500 KB)',
+          badVideoToast: 'Please select a valid video file (MP4, WebM, MOV)',
+          exportedToast: 'Review file exported',
+          copiedToast: 'Markdown punch-list copied',
+          videoLoadedToast: 'Local video loaded',
+          confirmReset: 'Replace current review notes with the 4 demo notes?',
+          allClearPunch: 'All review notes are resolved — cut is ready for export.'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          subtitle: 'Alternative minimaliste et locale à Frame.io. Déposez une vidéo ou lancez la démo, épinglez des retours horodatés et exportez vos notes.',
+          kicker: 'BANC DE MONTAGE 16MM · REVUE LOCALE',
+          subtitle: 'Alternative locale à Frame.io sans upload. Déposez votre montage ou parcourez la bobine démo, épinglez des retours à l’image près et copiez la punch-list.',
           loadLocalBtn: 'Ouvrir une Vidéo',
-          loadDemoBtn: 'Vidéo Démo',
+          loadDemoBtn: 'Bobine Démo',
           importJson: 'Importer JSON',
-          dropHint: 'Glissez MP4 / WebM / MOV ici · Espace = Lecture',
-          pinAtLabel: 'Épingler à',
+          dropHint: 'Glissez MP4 / WebM / MOV · Transport J/K/L',
+          pinAtLabel: 'ÉPINGLER À',
           authorPlaceholder: 'Votre prénom',
           commentPlaceholder: 'Écrivez votre retour horodaté...',
           pinBtn: 'Épingler',
@@ -865,97 +589,123 @@
           fAll: 'Tous',
           fOpen: 'Ouverts',
           fResolved: 'Résolus',
+          searchPh: 'Rechercher une note ou un auteur...',
+          punchTitle: 'Punch-List Monteur',
+          punchSub: 'Brief de post-production généré en direct, regroupé par Bug, Edit, Audio & Text dans l’ordre chronologique.',
+          copyPunchBtn: 'Copier le Brief Markdown',
           unfinishedTitle: 'Ce qui reste inachevé',
-          unf1: "Pas de cloud ni de synchronisation temps réel — vos vidéos restent 100% locales et les sessions se partagent par export/import JSON ou Markdown.",
+          unf1: 'Pas de cloud ni de sync temps réel — vos vidéos restent 100 % locales et les sessions se partagent en JSON ou Markdown.',
           unf2: "Le dessin directement sur l'image vidéo (flèches/cercles) n'est pas encore implémenté ; les retours sont ancrés aux timecodes et tags.",
-          unf3: "La prise en charge des fichiers .mov dépend des codecs du navigateur ; les .mp4 (H.264) et .webm fonctionnent partout.",
+          unf3: 'La lecture des fichiers .mov dépend des codecs du navigateur ; les .mp4 (H.264) et .webm fonctionnent partout.',
+          shortcutsLabel: 'Transport :',
+          scPlay: 'Lecture/Pause',
+          scSkip: '±2s',
+          scFrame: '±1 Image',
+          scComment: 'Épingler',
           play: '▶ Lire',
           pause: '⏸ Pause',
-          resolvedLbl: 'Résolu',
-          emptyNotes: 'Aucune note pour ce filtre. Épinglez votre premier commentaire sous le lecteur !',
-          pinnedToast: 'Commentaire épinglé !',
-          importedToast: 'Session importée !',
-          exportedToast: 'Fichier exporté !',
-          videoLoadedToast: 'Vidéo locale chargée !',
-          punchTitle: 'Punch-List IA Monteur',
-          punchSub: 'Transformez les retours horodatés en un brief de post-production priorisé par Montage, Audio, Texte & Bug.',
-          punchBtn: 'Générer la Punch-List IA',
-          punchLocalBtn: 'Brief local instantané',
-          copyPunchBtn: 'Copier le brief',
-          u30ConnectBtn: 'Connecter votre IA',
-          u30ByokTitle: 'Connecter votre IA',
-          u30ByokSub: 'Branchez votre propre clé API pour jouer sans limite. Stockée uniquement dans ce navigateur.',
-          u30Step2: 'Collez votre clé API ci-dessous — elle reste uniquement dans le localStorage de ce navigateur.',
-          u30Step3: 'Cliquez sur Enregistrer pour débloquer les appels directs illimités.',
-          u30EndpointLbl: 'Endpoint',
-          u30ModelLbl: 'Modèle',
-          u30KeyLbl: 'Votre clé API',
-          u30ClearKey: 'Effacer la clé',
-          u30Cancel: 'Annuler',
-          u30SaveKey: 'Enregistrer',
-          u30LivesLbl: 'VIES GRATUITES',
-          u30LivesOwn: 'Votre propre clé, sans limite',
-          u30GameOver: 'Game over. Branchez votre propre clé pour continuer sans limite.',
-          u30UseOwnBtn: 'Utiliser ma clé'
+          resolvedLbl: 'Fait',
+          emptyNotes: 'Aucune note pour ce filtre. Appuyez sur C pour épingler un retour.',
+          pinnedToast: 'Note épinglée au timecode',
+          deletedToast: 'Note supprimée',
+          undoneToast: 'Note restaurée',
+          importedToast: 'Session importée',
+          invalidJsonToast: 'Fichier JSON invalide ou trop volumineux (max 500 Ko)',
+          badVideoToast: 'Sélectionnez un fichier vidéo valide (MP4, WebM, MOV)',
+          exportedToast: 'Fichier exporté',
+          copiedToast: 'Punch-list Markdown copiée',
+          videoLoadedToast: 'Vidéo locale chargée',
+          confirmReset: 'Remplacer les notes actuelles par les 4 notes de démo ?',
+          allClearPunch: 'Toutes les notes sont résolues — le montage est prêt pour l’export.'
         }
       };
 
       let lang = 'en';
       let mode = 'demo'; // 'demo' | 'video'
-      let mediaName = 'demo-launch-cut.mp4';
-      let demoDuration = 24.0;
+      let mediaName = 'reel-01-launch-cut.mp4';
+      const demoDuration = 24.0;
       let demoTime = 0;
       let demoPlaying = false;
       let playbackRate = 1.0;
       let lastRaf = null;
       let statusFilter = 'all';
       let tagFilter = 'all';
-      let comments = loadComments();
+      let searchQuery = '';
       let videoObjUrl = null;
 
+      function sanitizeComments(arr) {
+        return arr
+          .filter((c) => c && typeof c.text === 'string' && c.text.trim().length > 0)
+          .slice(0, 500)
+          .map((c, i) => ({
+            id: typeof c.id === 'string' ? c.id.slice(0, 48) : 'imp-' + Date.now() + '-' + i,
+            time: Math.max(0, Math.min(86400, Number.isFinite(Number(c.time)) ? Number(Number(c.time).toFixed(2)) : 0)),
+            tag: VALID_TAGS.has(c.tag) ? c.tag : 'Edit',
+            author: (typeof c.author === 'string' ? c.author.trim() : 'Reviewer').slice(0, 32) || 'Reviewer',
+            text: c.text.trim().slice(0, 240),
+            resolved: Boolean(c.resolved)
+          }));
+      }
+
+      function loadState() {
+        try {
+          const raw = safeStorage.get(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p.lang === 'fr' || p.lang === 'en') lang = p.lang;
+            if (Array.isArray(p.comments)) return sanitizeComments(p.comments);
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(DEMO_COMMENTS));
+      }
+
+      let comments = loadState();
       const videoEl = document.getElementById('videoEl');
       const demoCanvas = document.getElementById('demoCanvas');
       const ctx = demoCanvas.getContext('2d');
 
-      function t(key) {
-        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
-      function showToast(msg) {
+      let undoFn = null;
+      function showToast(msg, onUndo = null) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        const txt = document.getElementById('toastText');
+        const btn = document.getElementById('toastUndo');
+        txt.textContent = msg;
+        undoFn = typeof onUndo === 'function' ? onUndo : null;
+        if (undoFn) {
+          btn.textContent = lang === 'fr' ? 'Annuler' : 'Undo';
+          btn.hidden = false;
+        } else {
+          btn.hidden = true;
+        }
         el.classList.add('show');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
+        showToast._timer = setTimeout(() => { el.classList.remove('show'); undoFn = null; }, onUndo ? 5000 : 2400);
       }
-
-      function loadComments() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.comments)) return parsed.comments;
-          }
-        } catch (e) {}
-        return JSON.parse(JSON.stringify(DEMO_COMMENTS));
-      }
+      document.getElementById('toastUndo').addEventListener('click', () => {
+        if (undoFn) {
+          const fn = undoFn; undoFn = null;
+          document.getElementById('toast').classList.remove('show');
+          fn();
+        }
+      });
 
       function saveComments() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ mediaName, comments }));
-        } catch (e) {}
+        safeStorage.set(STORAGE_KEY, JSON.stringify({ lang, mediaName, comments }));
       }
 
-      function getCurrentTime() {
-        return mode === 'video' ? (videoEl.currentTime || 0) : demoTime;
-      }
+      function getCurrentTime() { return mode === 'video' ? (videoEl.currentTime || 0) : demoTime; }
+      function getDuration() { return mode === 'video' ? (videoEl.duration || 1) : demoDuration; }
+      function isPlaying() { return mode === 'video' ? !videoEl.paused : demoPlaying; }
 
-      function getDuration() {
-        return mode === 'video' ? (videoEl.duration || 1) : demoDuration;
-      }
-
-      function isPlaying() {
-        return mode === 'video' ? !videoEl.paused : demoPlaying;
+      function pausePlayback() {
+        if (mode === 'video') videoEl.pause();
+        else demoPlaying = false;
+        updatePlayButton();
       }
 
       function seekTo(sec) {
@@ -972,7 +722,7 @@
 
       function togglePlay() {
         if (mode === 'video') {
-          if (videoEl.paused) videoEl.play();
+          if (videoEl.paused) videoEl.play().catch(() => {});
           else videoEl.pause();
         } else {
           demoPlaying = !demoPlaying;
@@ -1003,7 +753,10 @@
         document.getElementById('timecodeDisplay').textContent = `${fmtTc(cur)} / ${fmtTc(dur)}`;
         document.getElementById('composerTc').textContent = fmtTc(cur);
 
-        // Highlight comments within 1.2s of playhead
+        const slider = document.getElementById('timelineContainer');
+        slider.setAttribute('aria-valuemax', String(Math.round(dur)));
+        slider.setAttribute('aria-valuenow', String(cur.toFixed(1)));
+
         document.querySelectorAll('.comment-item').forEach((el) => {
           const ct = parseFloat(el.getAttribute('data-time'));
           el.classList.toggle('active-near', Math.abs(ct - cur) <= 1.2);
@@ -1016,109 +769,131 @@
         const scene = Math.min(3, Math.floor(timeSec / 6));
         const localT = (timeSec % 6) / 6;
 
-        // Animated cinematic background per scene
-        const palettes = [
-          ['#111827', '#1E293B', '#FFB894'],
-          ['#0F172A', '#1E1B4B', '#60A5FA'],
-          ['#18181B', '#312E81', '#C084FC'],
-          ['#0B132B', '#1C2541', '#34D399']
-        ];
-        const [c1, c2, accent] = palettes[scene];
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, c1);
-        grad.addColorStop(1, c2);
-        ctx.fillStyle = grad;
+        // Matte 16mm Editing Bay Slate
+        ctx.fillStyle = '#121212';
         ctx.fillRect(0, 0, w, h);
 
-        // Subtle animated grid
-        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        // Film sprocket edge rails
+        ctx.fillStyle = '#1B1B1B';
+        ctx.fillRect(0, 0, 44, h);
+        ctx.fillRect(w - 44, 0, 44, h);
+        ctx.fillStyle = '#0A0A0A';
+        const sprocketShift = (timeSec * 90) % 44;
+        for (let y = -44 + sprocketShift; y < h; y += 44) {
+          ctx.fillRect(11, y, 22, 16);
+          ctx.fillRect(w - 33, y, 22, 16);
+        }
+
+        // 1px registration frame & crosshair
+        ctx.strokeStyle = 'rgba(236, 234, 228, 0.14)';
         ctx.lineWidth = 1;
-        const offset = (timeSec * 30) % 48;
-        for (let x = offset; x < w; x += 48) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-        }
-        for (let y = offset; y < h; y += 48) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-        }
+        ctx.strokeRect(64, 34, w - 128, h - 68);
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 14, h / 2); ctx.lineTo(w / 2 + 14, h / 2);
+        ctx.moveTo(w / 2, h / 2 - 14); ctx.lineTo(w / 2, h / 2 + 14);
+        ctx.stroke();
 
-        // Floating orb
-        const orbX = w * 0.72 + Math.sin(timeSec * 1.4) * 55;
-        const orbY = h * 0.42 + Math.cos(timeSec * 1.1) * 35;
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.22;
-        ctx.beginPath(); ctx.arc(orbX, orbY, 120, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // Scene copy
+        // Scene slate
         const titles = [
-          ['SCENE 01 · INTRO TITLE', 'The Unfinished 30 — Launch Cut'],
-          ['SCENE 02 · PRODUCT WALKTHROUGH', 'Zero-Upload Local Video Review'],
-          ['SCENE 03 · AUDIO & MIXING', 'Waveform Sync & Stakeholder Notes'],
-          ['SCENE 04 · FINAL CALL TO ACTION', 'Export Markdown, CSV & JSON']
+          ['REEL 01 · SHOT 01A', 'The Unfinished 30 — Rough Cut'],
+          ['REEL 01 · SHOT 02B', 'Local Frame-Accurate Review'],
+          ['REEL 01 · SHOT 03C', 'Audio Mix & Level Check'],
+          ['REEL 01 · SHOT 04D', 'Final Picture Lock & Export']
         ];
         const [kicker, headline] = titles[scene];
-        const slideX = 72 + Math.min(1, localT * 5) * 12;
+        const slideX = 96 + Math.min(1, localT * 6) * 8;
 
-        ctx.fillStyle = accent;
-        ctx.font = '700 18px "JetBrains Mono", monospace';
-        ctx.fillText(kicker, slideX, 200);
+        ctx.fillStyle = '#F5A623';
+        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText(kicker, slideX, 178);
 
-        ctx.fillStyle = '#F8FAFC';
-        ctx.font = '800 42px "Syne", sans-serif';
-        ctx.fillText(headline, slideX, 258);
+        ctx.fillStyle = '#ECEAE4';
+        ctx.font = '800 38px "Syne", sans-serif';
+        ctx.fillText(headline, slideX, 232);
 
-        // Animated audio bars at bottom
-        const barCount = 32;
-        const barW = 14;
+        // Analog VU audio level meter bars
+        const barCount = 34;
+        const barW = 12;
         for (let i = 0; i < barCount; i++) {
-          const amp = 14 + Math.abs(Math.sin(timeSec * 5 + i * 0.45)) * 46;
-          ctx.fillStyle = i % 3 === 0 ? accent : 'rgba(241,245,249,0.28)';
-          ctx.fillRect(84 + i * (barW + 8), h - 90 - amp, barW, amp);
+          const amp = 10 + Math.abs(Math.sin(timeSec * 5.2 + i * 0.42)) * 42;
+          ctx.fillStyle = i > 26 ? '#E86A58' : (i % 4 === 0 ? '#F5A623' : 'rgba(236,234,228,0.24)');
+          ctx.fillRect(96 + i * (barW + 10), h - 98 - amp, barW, amp);
         }
 
-        // Frame counter overlay
+        // Frame counter & burn-in timecode
         const frameNum = Math.floor(timeSec * 30);
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.font = '600 15px "JetBrains Mono", monospace';
-        ctx.fillText(`TC ${fmtTc(timeSec)}  |  FRM ${String(frameNum).padStart(4, '0')}  |  30fps`, 84, h - 36);
+        ctx.fillStyle = '#F5A623';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText(`TC ${fmtTc(timeSec)}  |  FRM ${String(frameNum).padStart(4, '0')}  |  30FPS  |  16MM BAY`, 96, h - 54);
       }
 
       function renderMarkers() {
         const layer = document.getElementById('markersLayer');
-        layer.innerHTML = '';
+        layer.replaceChildren();
         const dur = getDuration();
         comments.forEach((c) => {
           const pct = Math.max(0, Math.min(100, (c.time / dur) * 100));
-          const m = document.createElement('div');
+          const m = document.createElement('button');
+          m.type = 'button';
           m.className = 'timeline-marker' + (c.resolved ? ' resolved' : '');
           m.style.left = `${pct}%`;
-          m.style.background = TAG_COLORS[c.tag] || '#FFB894';
+          m.style.background = TAG_COLORS[c.tag] || '#F5A623';
           m.title = `${fmtTc(c.time)} [${c.tag}] ${c.author}: ${c.text}`;
-          m.addEventListener('click', (e) => {
-            e.stopPropagation();
-            seekTo(c.time);
-          });
+          m.setAttribute('aria-label', `Jump to ${fmtTc(c.time)} ${c.tag} note by ${c.author}`);
+          m.addEventListener('click', (e) => { e.stopPropagation(); seekTo(c.time); });
           layer.appendChild(m);
         });
       }
 
+      function buildPunchListMarkdown() {
+        const open = comments.filter((c) => !c.resolved).sort((a, b) => a.time - b.time);
+        const groups = { Bug: [], Edit: [], Audio: [], Text: [] };
+        open.forEach((c) => {
+          const g = groups[c.tag] ? c.tag : 'Edit';
+          groups[g].push(`- [ ] **${fmtTc(c.time)}** _(${c.author})_ — ${c.text}`);
+        });
+        const header = lang === 'fr'
+          ? `## Punch-List Post-Prod · ${mediaName} (${open.length} ouverts)`
+          : `## Editor Punch-List · ${mediaName} (${open.length} open)`;
+        if (!open.length) return `${header}\n\n${t('allClearPunch')}`;
+        const lines = [header];
+        Object.keys(groups).forEach((k) => {
+          if (groups[k].length) lines.push('', `### ${k.toUpperCase()} (${groups[k].length})`, ...groups[k]);
+        });
+        return lines.join('\n');
+      }
+
+      function renderPunchList() {
+        document.getElementById('punchOutput').textContent = buildPunchListMarkdown();
+      }
+
       function renderComments() {
         const list = document.getElementById('commentsList');
+        const q = searchQuery.trim().toLowerCase();
         const filtered = comments
           .filter((c) => {
             if (statusFilter === 'open' && c.resolved) return false;
             if (statusFilter === 'resolved' && !c.resolved) return false;
             if (tagFilter !== 'all' && c.tag !== tagFilter) return false;
+            if (q && !c.text.toLowerCase().includes(q) && !c.author.toLowerCase().includes(q) && !c.tag.toLowerCase().includes(q)) return false;
             return true;
           })
           .sort((a, b) => a.time - b.time);
 
+        const resolvedCount = comments.filter((c) => c.resolved).length;
+        const pct = comments.length ? Math.round((resolvedCount / comments.length) * 100) : 0;
+        document.getElementById('resolvedFill').style.width = `${pct}%`;
+        document.getElementById('resolvedRatio').textContent = `${resolvedCount}/${comments.length} ${t('resolvedLbl')}`;
         document.getElementById('commentCount').textContent = String(filtered.length);
-        list.innerHTML = '';
 
-        if (filtered.length === 0) {
-          list.innerHTML = `<div style="text-align:center;color:var(--ink-muted);font-size:12.5px;padding:28px 10px;">${escapeHtml(t('emptyNotes'))}</div>`;
+        list.replaceChildren();
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'text-align:center;color:var(--ink-muted);font-size:12.5px;padding:28px 10px;';
+          empty.textContent = t('emptyNotes');
+          list.appendChild(empty);
           renderMarkers();
+          renderPunchList();
           return;
         }
 
@@ -1126,7 +901,7 @@
           const item = document.createElement('div');
           item.className = 'comment-item' + (c.resolved ? ' resolved' : '');
           item.setAttribute('data-time', String(c.time));
-          const tagBg = TAG_COLORS[c.tag] || '#FFB894';
+          const tagBg = TAG_COLORS[c.tag] || '#F5A623';
 
           item.innerHTML = `
             <div class="comment-top">
@@ -1140,7 +915,7 @@
                   <input type="checkbox" ${c.resolved ? 'checked' : ''} />
                   <span>${escapeHtml(t('resolvedLbl'))}</span>
                 </label>
-                <button type="button" class="del-btn" title="Delete">&times;</button>
+                <button type="button" class="del-btn" title="Delete" aria-label="Delete note">&times;</button>
               </div>
             </div>
             <div class="comment-text">${escapeHtml(c.text)}</div>
@@ -1153,20 +928,32 @@
             renderComments();
           });
           item.querySelector('.del-btn').addEventListener('click', () => {
-            comments = comments.filter(x => x.id !== c.id);
+            const removed = { ...c };
+            comments = comments.filter((x) => x.id !== c.id);
             saveComments();
             renderComments();
+            showToast(t('deletedToast'), () => {
+              comments.push(removed);
+              saveComments();
+              renderComments();
+              showToast(t('undoneToast'));
+            });
           });
-
           list.appendChild(item);
         });
 
         renderMarkers();
+        renderPunchList();
         updateTimelineUI();
       }
 
       function loadLocalVideo(file) {
         if (!file) return;
+        const okExt = /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name);
+        if (!okExt && (!file.type || !file.type.startsWith('video/'))) {
+          showToast(t('badVideoToast'));
+          return;
+        }
         if (videoObjUrl) URL.revokeObjectURL(videoObjUrl);
         videoObjUrl = URL.createObjectURL(file);
         mode = 'video';
@@ -1179,6 +966,7 @@
         videoEl.load();
         document.getElementById('mediaBadge').textContent = `LOCAL · ${file.name}`;
         updatePlayButton();
+        renderPunchList();
         showToast(t('videoLoadedToast'));
       }
 
@@ -1187,28 +975,23 @@
         videoEl.pause();
         videoEl.style.display = 'none';
         demoCanvas.style.display = 'block';
-        mediaName = 'demo-launch-cut.mp4';
+        mediaName = 'reel-01-launch-cut.mp4';
         demoTime = 0;
         demoPlaying = true;
         lastRaf = performance.now();
-        document.getElementById('mediaBadge').textContent = 'DEMO REEL · 24.0s';
+        document.getElementById('mediaBadge').textContent = 'REEL 01 · 24.0s';
         drawDemoFrame(0);
         updatePlayButton();
         renderMarkers();
+        renderPunchList();
         updateTimelineUI();
-      }
-
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
       function downloadFile(content, filename, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        a.click();
+        a.href = url; a.download = filename; a.click();
         URL.revokeObjectURL(url);
         showToast(t('exportedToast'));
       }
@@ -1217,55 +1000,49 @@
         document.documentElement.lang = lang;
         document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
         document.getElementById('btnLangFr').classList.toggle('active', lang === 'fr');
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          el.textContent = t(el.getAttribute('data-i18n'));
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-          el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
-        });
+        document.getElementById('btnLangEn').setAttribute('aria-pressed', String(lang === 'en'));
+        document.getElementById('btnLangFr').setAttribute('aria-pressed', String(lang === 'fr'));
+        document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
         updatePlayButton();
         renderComments();
       }
 
-      // Animation loop for demo canvas & smooth UI updates
       function tick(now) {
         if (mode === 'demo' && demoPlaying) {
           if (lastRaf !== null) {
             const dt = (now - lastRaf) / 1000;
             demoTime += dt * playbackRate;
-            if (demoTime >= demoDuration) {
-              demoTime = 0; // loop smoothly
-            }
+            if (demoTime >= demoDuration) demoTime = 0;
           }
           lastRaf = now;
           drawDemoFrame(demoTime);
           updateTimelineUI();
         } else {
           lastRaf = now;
-          if (mode === 'video' && !videoEl.paused) {
-            updateTimelineUI();
-          }
+          if (mode === 'video' && !videoEl.paused) updateTimelineUI();
         }
         requestAnimationFrame(tick);
       }
 
       // Events
-      document.getElementById('btnLangEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
-      document.getElementById('btnLangFr').addEventListener('click', () => { lang = 'fr'; applyLanguage(); });
+      document.getElementById('btnLangEn').addEventListener('click', () => { lang = 'en'; saveComments(); applyLanguage(); });
+      document.getElementById('btnLangFr').addEventListener('click', () => { lang = 'fr'; saveComments(); applyLanguage(); });
 
       document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
       document.getElementById('btnStepBack').addEventListener('click', () => seekTo(getCurrentTime() - 1));
       document.getElementById('btnStepFwd').addEventListener('click', () => seekTo(getCurrentTime() + 1));
+      document.getElementById('btnFrameBack').addEventListener('click', () => { pausePlayback(); seekTo(getCurrentTime() - 1 / 30); });
+      document.getElementById('btnFrameFwd').addEventListener('click', () => { pausePlayback(); seekTo(getCurrentTime() + 1 / 30); });
 
       const speeds = [0.5, 1.0, 1.5, 2.0];
       document.getElementById('btnSpeed').addEventListener('click', () => {
-        const nextIdx = (speeds.indexOf(playbackRate) + 1) % speeds.length;
-        playbackRate = speeds[nextIdx];
+        playbackRate = speeds[(speeds.indexOf(playbackRate) + 1) % speeds.length];
         videoEl.playbackRate = playbackRate;
         document.getElementById('btnSpeed').textContent = `${playbackRate.toFixed(1)}x`;
       });
 
-      // Timeline click / scrub
+      // Pointer scrubbing (mouse + touch)
       const timelineContainer = document.getElementById('timelineContainer');
       let scrubbing = false;
       function scrubFromEvent(e) {
@@ -1273,26 +1050,26 @@
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         seekTo(ratio * getDuration());
       }
-      timelineContainer.addEventListener('mousedown', (e) => { scrubbing = true; scrubFromEvent(e); });
-      window.addEventListener('mousemove', (e) => { if (scrubbing) scrubFromEvent(e); });
-      window.addEventListener('mouseup', () => { scrubbing = false; });
+      timelineContainer.addEventListener('pointerdown', (e) => {
+        scrubbing = true;
+        timelineContainer.setPointerCapture(e.pointerId);
+        scrubFromEvent(e);
+      });
+      timelineContainer.addEventListener('pointermove', (e) => { if (scrubbing) scrubFromEvent(e); });
+      timelineContainer.addEventListener('pointerup', () => { scrubbing = false; });
+      timelineContainer.addEventListener('pointercancel', () => { scrubbing = false; });
 
-      // Video events
       videoEl.addEventListener('loadedmetadata', () => { renderMarkers(); updateTimelineUI(); });
       videoEl.addEventListener('play', updatePlayButton);
       videoEl.addEventListener('pause', updatePlayButton);
       videoEl.addEventListener('timeupdate', updateTimelineUI);
 
-      // Drag & drop video onto stage
       const stageWrap = document.getElementById('stageWrap');
       stageWrap.addEventListener('dragover', (e) => { e.preventDefault(); stageWrap.classList.add('dragover'); });
       stageWrap.addEventListener('dragleave', () => stageWrap.classList.remove('dragover'));
       stageWrap.addEventListener('drop', (e) => {
-        e.preventDefault();
-        stageWrap.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          loadLocalVideo(e.dataTransfer.files[0]);
-        }
+        e.preventDefault(); stageWrap.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) loadLocalVideo(e.dataTransfer.files[0]);
       });
 
       document.getElementById('btnPickVideo').addEventListener('click', () => document.getElementById('videoFileInput').click());
@@ -1302,21 +1079,17 @@
       });
       document.getElementById('btnLoadDemo').addEventListener('click', switchToDemo);
 
-      // Pin comment form
       document.getElementById('commentForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const textEl = document.getElementById('commentInput');
-        const text = textEl.value.trim();
+        const text = textEl.value.trim().slice(0, 240);
         if (!text) return;
-        const author = document.getElementById('authorInput').value.trim() || 'Reviewer';
-        const tag = document.getElementById('tagSelect').value;
+        const author = document.getElementById('authorInput').value.trim().slice(0, 32) || 'Reviewer';
+        const tag = VALID_TAGS.has(document.getElementById('tagSelect').value) ? document.getElementById('tagSelect').value : 'Edit';
         comments.push({
           id: 'c' + Date.now(),
-          time: Number(getCurrentTime().toFixed(1)),
-          tag,
-          author,
-          text,
-          resolved: false
+          time: Number(getCurrentTime().toFixed(2)),
+          tag, author, text, resolved: false
         });
         textEl.value = '';
         saveComments();
@@ -1324,26 +1097,23 @@
         showToast(t('pinnedToast'));
       });
 
-      // Filters
       document.querySelectorAll('#statusFilterBar .filter-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
           statusFilter = btn.getAttribute('data-status');
-          document.querySelectorAll('#statusFilterBar .filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#statusFilterBar .filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
           renderComments();
         });
       });
-      document.getElementById('tagFilterSelect').addEventListener('change', (e) => {
-        tagFilter = e.target.value;
-        renderComments();
-      });
+      document.getElementById('tagFilterSelect').addEventListener('change', (e) => { tagFilter = e.target.value; renderComments(); });
+      document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderComments(); });
 
       document.getElementById('btnResetDemoNotes').addEventListener('click', () => {
+        if (!window.confirm(t('confirmReset'))) return;
         comments = JSON.parse(JSON.stringify(DEMO_COMMENTS));
         saveComments();
         renderComments();
       });
 
-      // Exports & JSON Import
       document.getElementById('btnExportMd').addEventListener('click', () => {
         const sorted = [...comments].sort((a, b) => a.time - b.time);
         const lines = [`# VibeIO Review · ${mediaName}`, ''];
@@ -1355,16 +1125,20 @@
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
         const sorted = [...comments].sort((a, b) => a.time - b.time);
-        const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        const safeCsv = (v) => {
+          const s = String(v);
+          const guarded = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+          return `"${guarded.replace(/"/g, '""')}"`;
+        };
         const rows = [['Timecode', 'Seconds', 'Tag', 'Author', 'Status', 'Comment'].join(',')];
         sorted.forEach((c) => {
-          rows.push([fmtTc(c.time), c.time, c.tag, c.author, c.resolved ? 'Resolved' : 'Open', c.text].map(esc).join(','));
+          rows.push([fmtTc(c.time), c.time, c.tag, c.author, c.resolved ? 'Resolved' : 'Open', c.text].map(safeCsv).join(','));
         });
         downloadFile(rows.join('\n'), 'vibeio-review.csv', 'text/csv;charset=utf-8');
       });
 
       document.getElementById('btnExportJson').addEventListener('click', () => {
-        const payload = JSON.stringify({ app: 'VibeIO', mediaName, exportedAt: new Date().toISOString(), comments }, null, 2);
+        const payload = JSON.stringify({ app: 'VibeIO · Day 12', mediaName, exportedAt: new Date().toISOString(), comments }, null, 2);
         downloadFile(payload, 'vibeio-session.json', 'application/json;charset=utf-8');
       });
 
@@ -1372,317 +1146,70 @@
       document.getElementById('jsonFileInput').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
+        if (file.size > 512 * 1024 || (!file.name.toLowerCase().endsWith('.json') && file.type && file.type !== 'application/json')) {
+          showToast(t('invalidJsonToast')); e.target.value = ''; return;
+        }
         try {
           const parsed = JSON.parse(await file.text());
-          if (Array.isArray(parsed.comments)) {
-            comments = parsed.comments;
-            saveComments();
-            renderComments();
-            showToast(t('importedToast'));
-          }
-        } catch (err) {
-          showToast('Invalid JSON file');
+          const arr = Array.isArray(parsed) ? parsed : parsed && parsed.comments;
+          if (!Array.isArray(arr)) throw new Error('Invalid');
+          comments = sanitizeComments(arr);
+          saveComments();
+          renderComments();
+          showToast(t('importedToast'));
+        } catch (_) {
+          showToast(t('invalidJsonToast'));
         }
         e.target.value = '';
       });
 
-      // Spacebar play/pause shortcut
+      document.getElementById('btnCopyPunch').addEventListener('click', async () => {
+        const text = buildPunchListMarkdown();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        showToast(t('copiedToast'));
+      });
+
+      // Steenbeck / NLE Transport Shortcuts (J/K/L, Space, ,/., Arrows, C)
       window.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (e.code === 'Space') {
-          e.preventDefault();
-          togglePlay();
+          if (tag === 'BUTTON' || tag === 'A') return;
+          e.preventDefault(); togglePlay();
+        } else if (e.key === 'k' || e.key === 'K') {
+          e.preventDefault(); togglePlay();
+        } else if (e.key === 'j' || e.key === 'J') {
+          e.preventDefault(); seekTo(getCurrentTime() - 2);
+        } else if (e.key === 'l' || e.key === 'L') {
+          e.preventDefault(); seekTo(getCurrentTime() + 2);
+        } else if (e.key === ',') {
+          e.preventDefault(); pausePlayback(); seekTo(getCurrentTime() - 1 / 30);
+        } else if (e.key === '.') {
+          e.preventDefault(); pausePlayback(); seekTo(getCurrentTime() + 1 / 30);
         } else if (e.code === 'ArrowLeft') {
-          seekTo(getCurrentTime() - 1);
+          e.preventDefault(); seekTo(getCurrentTime() - 1);
         } else if (e.code === 'ArrowRight') {
-          seekTo(getCurrentTime() + 1);
+          e.preventDefault(); seekTo(getCurrentTime() + 1);
+        } else if (e.key === 'c' || e.key === 'C') {
+          e.preventDefault(); pausePlayback();
+          document.getElementById('commentInput').focus();
         }
       });
 
       document.getElementById('btnDownloadHtml').addEventListener('click', () => {
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'day-12-vibeio.html';
-        a.click();
+        const a = document.createElement('a'); a.href = url; a.download = 'day-12-vibeio.html'; a.click();
         URL.revokeObjectURL(url);
       });
 
-      /* ==================== U30AI (FREE LIVES + 5-PROVIDER BYOK) & EDITOR PUNCH-LIST ==================== */
-      const U30_PROVS = {
-        gemini:    { n: 'Gemini',    fmt: 'gemini',    model: 'gemini-2.5-flash',         url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', keyUrl: 'https://aistudio.google.com/apikey' },
-        anthropic: { n: 'Anthropic', fmt: 'anthropic', model: 'claude-sonnet-4-20250514', url: 'https://api.anthropic.com/v1/messages',                                           keyUrl: 'https://console.anthropic.com/settings/keys' },
-        openai:    { n: 'OpenAI',    fmt: 'openai',    model: 'gpt-4o-mini',              url: 'https://api.openai.com/v1/chat/completions',                                      keyUrl: 'https://platform.openai.com/api-keys' },
-        grok:      { n: 'Grok',      fmt: 'openai',    model: 'grok-3-mini',              url: 'https://api.x.ai/v1/chat/completions',                                            keyUrl: 'https://console.x.ai/' },
-        custom:    { n: 'Custom',    fmt: 'openai',    model: '',                         url: '',                                                                                keyUrl: '' }
-      };
-      const U30_HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
-      function u30HeartSvg(cls) {
-        return '<svg class="u30-heart ' + cls + '" viewBox="0 0 7 6" aria-hidden="true">' + U30_HEART.map(c => `<rect x="${c[0]}" y="${c[1]}" width="1" height="1"/>`).join('') + '</svg>';
-      }
-
-      const U30AI = {
-        app: 'day-12-vibeio',
-        cfgKey: 'u30_byok_day12_v1',
-        prov: 'gemini',
-        endpoint: U30_PROVS.gemini.url,
-        model: U30_PROVS.gemini.model,
-        key: '',
-        free: { left: 5, total: 5, offline: false },
-        prevLeft: null,
-
-        init() {
-          try {
-            const saved = JSON.parse(localStorage.getItem(this.cfgKey) || 'null');
-            if (saved && U30_PROVS[saved.prov]) {
-              this.prov = saved.prov;
-              this.endpoint = saved.endpoint || U30_PROVS[saved.prov].url;
-              this.model = saved.model || U30_PROVS[saved.prov].model;
-              this.key = saved.key || '';
-            }
-          } catch (_) {}
-          this.render();
-          this.fetchLives();
-        },
-        saveCfg() {
-          try { localStorage.setItem(this.cfgKey, JSON.stringify({ prov: this.prov, endpoint: this.endpoint, model: this.model, key: this.key })); } catch (_) {}
-          this.render();
-        },
-        async fetchLives() {
-          if (!window.fetch) return;
-          try {
-            const r = await fetch('/api/ai?app=' + encodeURIComponent(this.app), { cache: 'no-store' });
-            if (!r.ok) throw new Error('offline');
-            const j = await r.json();
-            if (typeof j.left === 'number') {
-              this.free = { left: j.left, total: j.total || 5, offline: false };
-              this.render();
-            }
-          } catch (_) {
-            this.free = { left: 0, total: 5, offline: true };
-            this.render();
-          }
-        },
-        render() {
-          const bar = document.getElementById('u30LivesBar');
-          if (!bar) return;
-          bar.replaceChildren();
-          const lbl = document.createElement('span');
-          lbl.className = 'u30-lv-lbl';
-          lbl.textContent = t('u30LivesLbl');
-          if (this.key) {
-            const own = document.createElement('span');
-            own.className = 'u30-lv-own';
-            own.textContent = '∞ ' + t('u30LivesOwn');
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'u30-lv-btn ghost';
-            btn.textContent = t('u30ConnectBtn');
-            btn.addEventListener('click', () => this.openModal());
-            bar.append(lbl, own, btn);
-            return;
-          }
-          const f = this.free;
-          const hs = document.createElement('span');
-          hs.className = 'u30-hearts';
-          let html = '';
-          for (let i = 0; i < f.total; i++) {
-            const full = i < f.left;
-            const popped = this.prevLeft != null && this.prevLeft > f.left && i >= f.left && i < this.prevLeft;
-            html += u30HeartSvg(full ? 'full' : 'lost' + (popped ? ' pop' : ''));
-          }
-          hs.innerHTML = html;
-          const cnt = document.createElement('span');
-          cnt.className = 'u30-lv-count';
-          cnt.innerHTML = `${f.left}<small>/${f.total}</small>`;
-          bar.append(lbl, hs, cnt);
-          if (f.left <= 0 || f.offline) {
-            const msg = document.createElement('p');
-            msg.className = 'u30-lv-msg';
-            msg.textContent = t('u30GameOver');
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'u30-lv-btn';
-            btn.textContent = t('u30UseOwnBtn');
-            btn.addEventListener('click', () => this.openModal());
-            bar.append(msg, btn);
-          }
-          this.prevLeft = f.left;
-          this.renderProvs();
-        },
-        renderProvs() {
-          const list = document.getElementById('u30ProvList');
-          if (!list) return;
-          list.replaceChildren();
-          Object.keys(U30_PROVS).forEach(id => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'u30-prov-btn' + (this.prov === id ? ' on' : '');
-            b.textContent = U30_PROVS[id].n;
-            b.addEventListener('click', () => {
-              this.prov = id;
-              this.endpoint = U30_PROVS[id].url;
-              this.model = U30_PROVS[id].model;
-              this.syncInputs();
-              this.renderProvs();
-            });
-            list.appendChild(b);
-          });
-          const step1 = document.getElementById('u30Step1');
-          if (step1) {
-            const p = U30_PROVS[this.prov];
-            if (p.keyUrl) {
-              step1.innerHTML = (lang === 'fr' ? '1. Récupérez une clé sur ' : '1. Get a key at ') +
-                `<a href="${p.keyUrl}" target="_blank" rel="noopener noreferrer">${p.n} Console ↗</a>.`;
-            } else {
-              step1.textContent = lang === 'fr'
-                ? '1. Saisissez votre endpoint OpenAI-compatible et votre modèle.'
-                : '1. Enter your OpenAI-compatible endpoint and model.';
-            }
-          }
-        },
-        syncInputs() {
-          document.getElementById('u30Endpoint').value = this.endpoint;
-          document.getElementById('u30Model').value = this.model;
-          document.getElementById('u30ApiKey').value = this.key;
-        },
-        openModal() {
-          this.syncInputs();
-          this.renderProvs();
-          document.getElementById('u30ByokModal').hidden = false;
-          document.getElementById('u30ApiKey').focus();
-        },
-        closeModal() {
-          document.getElementById('u30ByokModal').hidden = true;
-        },
-        async ask(system, prompt) {
-          if (this.key) {
-            const p = U30_PROVS[this.prov];
-            let url = (this.endpoint || p.url).trim();
-            const model = (this.model || p.model).trim();
-            const headers = { 'Content-Type': 'application/json' };
-            let body, pick;
-            if (p.fmt === 'anthropic') {
-              Object.assign(headers, {
-                'x-api-key': this.key,
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-              });
-              body = { model, max_tokens: 900, system, messages: [{ role: 'user', content: prompt }] };
-              pick = j => (j.content || []).map(c => c.text || '').join('');
-            } else if (p.fmt === 'gemini') {
-              url = url.replace('{model}', encodeURIComponent(model));
-              headers['x-goog-api-key'] = this.key;
-              body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] };
-              pick = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-            } else {
-              headers.Authorization = 'Bearer ' + this.key;
-              body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] };
-              pick = j => (((j.choices || [])[0] || {}).message || {}).content || '';
-            }
-            const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
-            if (!res.ok) throw new Error(p.n + ' HTTP ' + res.status);
-            const data = await res.json();
-            return pick(data);
-          }
-          if (this.free.left <= 0 || this.free.offline) throw new Error(t('u30GameOver'));
-          const res = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: this.app, prompt })
-          });
-          const j = await res.json().catch(() => null);
-          if (j && typeof j.left === 'number') {
-            this.free.left = j.left;
-            this.render();
-          }
-          if (!res.ok) {
-            if (res.status === 429) { this.free.left = 0; this.render(); }
-            throw new Error((j && j.error) || ('HTTP ' + res.status));
-          }
-          return (j && j.text) || '';
-        }
-      };
-      window.U30AI = U30AI;
-
-      function buildLocalPunchList() {
-        const open = comments.filter(c => !c.resolved).sort((a, b) => a.time - b.time);
-        const groups = { Bug: [], Edit: [], Audio: [], Text: [] };
-        open.forEach(c => {
-          const g = groups[c.tag] ? c.tag : 'Edit';
-          groups[g].push(`• [${fmtTc(c.time)}] (${c.author}) ${c.text}`);
-        });
-        const lines = [lang === 'fr' ? `🎬 Punch-List Post-Prod — ${mediaName} (${open.length} ouverts)` : `🎬 Post-Prod Punch-List — ${mediaName} (${open.length} open)`];
-        Object.keys(groups).forEach(k => {
-          if (groups[k].length) lines.push('', `${k.toUpperCase()}:`, ...groups[k]);
-        });
-        return lines.join('\n');
-      }
-
-      document.getElementById('btnOpenByok').addEventListener('click', () => U30AI.openModal());
-      document.getElementById('u30ByokClose').addEventListener('click', () => U30AI.closeModal());
-      document.getElementById('u30CancelByok').addEventListener('click', () => U30AI.closeModal());
-      document.getElementById('u30ByokModal').addEventListener('click', (e) => {
-        if (e.target.id === 'u30ByokModal') U30AI.closeModal();
-      });
-      document.getElementById('u30SaveByok').addEventListener('click', () => {
-        U30AI.endpoint = document.getElementById('u30Endpoint').value.trim();
-        U30AI.model = document.getElementById('u30Model').value.trim();
-        U30AI.key = document.getElementById('u30ApiKey').value.trim();
-        U30AI.saveCfg();
-        U30AI.closeModal();
-        showToast(U30AI.key ? (lang === 'fr' ? 'Clé API enregistrée !' : 'API key saved!') : t('u30ClearKey'));
-      });
-      document.getElementById('u30ClearKey').addEventListener('click', () => {
-        document.getElementById('u30ApiKey').value = '';
-        U30AI.key = '';
-        U30AI.saveCfg();
-      });
-
-      document.getElementById('btnPunchLocal').addEventListener('click', () => {
-        const out = document.getElementById('punchOutput');
-        out.textContent = buildLocalPunchList();
-        out.hidden = false;
-        document.getElementById('btnCopyPunch').hidden = false;
-      });
-
-      document.getElementById('btnPunchAi').addEventListener('click', async () => {
-        const out = document.getElementById('punchOutput');
-        if (!U30AI.key && (U30AI.free.left <= 0 || U30AI.free.offline)) {
-          U30AI.openModal();
-          return;
-        }
-        const btn = document.getElementById('btnPunchAi');
-        btn.disabled = true;
-        out.hidden = false;
-        out.textContent = lang === 'fr' ? 'Génération du brief monteur…' : 'Building prioritized editor punch-list…';
-        try {
-          const open = comments.filter(c => !c.resolved).sort((a, b) => a.time - b.time);
-          const raw = open.map(c => `[${fmtTc(c.time)}] [${c.tag}] ${c.author}: ${c.text}`).join('\n');
-          const prompt = `Language: ${lang === 'fr' ? 'French' : 'English'}\nVideo: ${mediaName}\nOpen review comments:\n${raw || 'No open comments.'}\n\nTurn these into a prioritized, actionable editor punch-list grouped by Edit, Audio, Text, and Bug.`;
-          const system = 'You are a crisp video post-production lead. Turn raw timestamped review comments into a prioritized, actionable editor punch-list grouped by Edit, Audio, Text, and Bug.';
-          const reply = await U30AI.ask(system, prompt);
-          out.textContent = reply.trim();
-          document.getElementById('btnCopyPunch').hidden = false;
-        } catch (err) {
-          out.textContent = (lang === 'fr' ? 'Erreur : ' : 'Error: ') + (err?.message || 'Request failed');
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      document.getElementById('btnCopyPunch').addEventListener('click', async () => {
-        const text = document.getElementById('punchOutput').textContent;
-        try { await navigator.clipboard.writeText(text); } catch (_) {}
-        showToast(lang === 'fr' ? 'Brief copié !' : 'Brief copied!');
-      });
-
-      // Init
       drawDemoFrame(0);
-      U30AI.init();
       applyLanguage();
       requestAnimationFrame(tick);
     })();

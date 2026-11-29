@@ -9,49 +9,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF8F4;
-      --surface: #FFFFFF;
-      --surface-alt: #F3EFE8;
-      --ink: #121A26;
-      --ink-muted: #526071;
-      --border: #E3DDD2;
-      --border-strong: #C9C0B1;
-      --accent: #0F9F72;
-      --accent-soft: #E6F8F1;
-      --accent-dark: #0A7553;
-      --mint: #3FD0A0;
-      --topbar: #0E1638;
+      --bg: #F4EFE6;
+      --surface: #FFFDF8;
+      --surface-alt: #EAE2D3;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --border: #1C1917;
+      --border-soft: #D6CCBA;
+      --border-strong: #1C1917;
+      --accent: #1C1917;
+      --accent-soft: #FEF9C3;
+      --accent-dark: #14532D;
+      --butter: #FDE047;
+      --coral: #FB7185;
+      --sage: #86EFAC;
+      --mint: #86EFAC;
+      --topbar: #1C1917;
 
-      --type-energizer-bg: #FFF3D1;
-      --type-energizer-fg: #9A5B00;
-      --type-energizer-dot: #F59E0B;
+      --type-energizer-bg: #FDE047;
+      --type-energizer-fg: #1C1917;
+      --type-energizer-dot: #EAB308;
 
-      --type-solo-bg: #E6F2FF;
-      --type-solo-fg: #0F4C81;
-      --type-solo-dot: #3B82F6;
+      --type-solo-bg: #E0F2FE;
+      --type-solo-fg: #0C4A6E;
+      --type-solo-dot: #0284C7;
 
-      --type-breakout-bg: #E6F8F1;
-      --type-breakout-fg: #0A6E4E;
-      --type-breakout-dot: #10B981;
+      --type-breakout-bg: #86EFAC;
+      --type-breakout-fg: #14532D;
+      --type-breakout-dot: #16A34A;
 
-      --type-plenary-bg: #F3E8FF;
-      --type-plenary-fg: #6B21A8;
-      --type-plenary-dot: #8B5CF6;
+      --type-plenary-bg: #FED7AA;
+      --type-plenary-fg: #7C2D12;
+      --type-plenary-dot: #EA580C;
 
-      --type-break-bg: #FFEAE4;
-      --type-break-fg: #A63319;
-      --type-break-dot: #F97316;
+      --type-break-bg: #FECDD3;
+      --type-break-fg: #881337;
+      --type-break-dot: #FB7185;
 
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(18, 26, 38, 0.05);
-      --shadow-md: 0 8px 24px rgba(18, 26, 38, 0.08);
+      --radius: 10px;
+      --shadow-sm: 3px 3px 0 #1C1917;
+      --shadow-md: 4px 4px 0 #1C1917;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
@@ -127,27 +133,30 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      color: var(--ink);
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 11px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
     h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      font-size: clamp(30px, 4.4vw, 44px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
       color: var(--ink);
     }
     .hero-sub {
       color: var(--ink-muted);
       font-size: 15px;
-      margin-top: 6px;
+      margin-top: 8px;
       max-width: 580px;
     }
     .hero-actions {
@@ -163,47 +172,49 @@
       justify-content: center;
       gap: 7px;
       padding: 10px 16px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
+      border: 2px solid var(--ink);
       background: var(--surface);
       color: var(--ink);
-      transition: all 0.15s ease;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
     }
-    .btn:hover { background: var(--surface-alt); border-color: #B4A997; }
+    .btn:hover { background: var(--surface-alt); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
     .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(15, 159, 114, 0.25);
+      background: var(--butter);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
     }
-    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-primary:hover { background: #FACC15; }
     .btn-dark {
       background: var(--ink);
-      color: #FFFFFF;
+      color: #FFFDF8;
       border-color: var(--ink);
     }
-    .btn-dark:hover { background: #1F2B3E; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-dark:hover { background: #292524; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 7px; }
     .btn-icon {
       padding: 6px;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid var(--ink);
       background: var(--surface);
-      color: var(--ink-muted);
+      color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
-    .btn-icon:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--border-strong); }
-    .btn-icon.danger:hover { background: #FEE2E2; color: #B91C1C; border-color: #FCA5A5; }
+    .btn-icon:hover { background: var(--butter); color: var(--ink); }
+    .btn-icon.danger:hover { background: var(--coral); color: var(--ink); }
 
     /* Template Strip */
     .template-bar {
@@ -214,13 +225,13 @@
       margin-bottom: 20px;
       padding: 12px 14px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
     }
     .template-label {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
@@ -228,27 +239,27 @@
     }
     .tpl-chip {
       padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      border-radius: 7px;
+      border: 1.5px solid var(--ink);
       background: var(--bg);
       color: var(--ink);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
-    .tpl-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .tpl-chip:hover { background: var(--sage); }
     .tpl-chip.active {
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--butter);
       border-color: var(--ink);
     }
 
     /* Workshop Meta Bar */
     .meta-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius);
       padding: 18px 20px;
       margin-bottom: 20px;
@@ -374,14 +385,14 @@
 
     .block-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .block-card:hover {
-      border-color: var(--border-strong);
+      transform: translate(-1px, -1px);
       box-shadow: var(--shadow-md);
     }
     .block-top {
@@ -714,7 +725,7 @@
       gap: 5px;
     }
 
-    /* Toast */
+    /* Toast with optional Undo action */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -731,12 +742,41 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: var(--mint);
+      color: #0B1220;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .toast-undo:hover { background: #5AE0B4; }
 
-    /* Print Styles */
-    @media print {
-      .challenge-bar, .hero-actions, .template-bar, .utility-bar, .unfinished-box, .live-overlay, .block-top-right .btn-icon, #addBlockBtn {
+    /* Focus-visible & Reduced Motion */
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .live-overlay :focus-visible {
+      outline-color: var(--mint);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* Studio View Tabs */
     .studio-tabs {
       display: flex;
@@ -948,31 +988,33 @@
       margin-bottom: 24px;
     }
     .advice-hero {
-      background: linear-gradient(135deg, #0E1638 0%, #172554 100%);
-      color: #F8FAFC;
-      border-radius: 16px;
+      background: #1C1917;
+      color: #FAF6EE;
+      border: 2px solid #1C1917;
+      box-shadow: 4px 4px 0 #78716C;
+      border-radius: var(--radius);
       padding: 24px;
     }
     .advice-hero h2 {
       font-family: 'Fraunces', serif;
       font-size: 24px;
       margin-bottom: 10px;
-      color: #3FD0A0;
+      color: var(--butter);
     }
-    .advice-hero p { font-size: 14px; color: #CBD5E1; line-height: 1.6; margin-bottom: 8px; }
+    .advice-hero p { font-size: 14px; color: #E7E5E4; line-height: 1.6; margin-bottom: 8px; }
     .advice-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow-sm);
     }
     .advice-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
     .advice-quote {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-left: 4px solid var(--ink);
       padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 6px 6px 0;
       font-size: 13px;
       color: var(--ink);
       margin: 8px 0;
@@ -982,9 +1024,9 @@
     /* U30AI Card & Free Lives & BYOK Modal */
     .u30-ai-card {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 18px 20px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 18px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
     }
@@ -1127,8 +1169,60 @@
       font-size: 13px;
       font-family: inherit;
     }
+    .u30-ai-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .u30-ai-details > summary::-webkit-details-marker { display: none; }
+    .u30-ai-details[open] .u30-ai-chevron { transform: rotate(180deg); }
+    .u30-ai-chevron {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      transition: transform 0.15s ease;
+    }
+    .u30-ai-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .block-count-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+    .live-shortcuts-hint {
+      font-size: 11.5px;
+      color: #94A3B8;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .live-shortcuts-hint kbd {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #E2E8F0;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 18px 12px 48px; }
+      .btn, .studio-tab, .tpl-chip, .live-btn { min-height: 44px; }
+      .btn-icon { width: 38px; height: 38px; }
+      .bar-btn { min-height: 36px; padding: 6px 10px; }
+      .block-card { padding: 14px 12px; }
+      .block-top-left { min-width: 0; width: 100%; }
+      .live-overlay { padding: 14px 12px; }
+    }
     @media print {
-      .challenge-bar, .hero-actions, .template-bar, .utility-bar, .block-actions, .add-block-wrap, .unfinished-box, .live-overlay, .studio-tabs, .u30-ai-card, .u30-modal-backdrop {
+      .challenge-bar, .hero-actions, .template-bar, .utility-bar, .block-top-right .btn-icon, #addBlockBtn, .unfinished-box, .live-overlay, .studio-tabs, .u30-ai-card, .u30-modal-backdrop, .toast {
         display: none !important;
       }
       body { background: #FFFFFF; }
@@ -1144,7 +1238,7 @@
     <div class="challenge-bar-left">
       <a href="/">The Unfinished 30 · Day 13/30</a>
       <span style="opacity:0.4">|</span>
-      <a class="muted-link" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+      <a class="muted-link" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
     </div>
     <div class="challenge-bar-right">
       <button class="bar-btn" id="langToggle" type="button">FR</button>
@@ -1156,9 +1250,9 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="hero-eyebrow" data-i18n="eyebrow">Facilitation Studio · Local &amp; Offline</div>
+        <div class="hero-eyebrow" data-i18n="eyebrow">Tactile Facilitation Wall · Works Offline</div>
         <h1 data-i18n="title">Workshop Facilitator</h1>
-        <p class="hero-sub" data-i18n="subtitle">Plan minute-by-minute team workshops, script facilitator prompts, and run the room with a calm live timer.</p>
+        <p class="hero-sub" data-i18n="subtitle">No slides, no fluff — build a timed run-of-show, pin sticky-note prompts, and hold the room with a calm live timer.</p>
       </div>
       <div class="hero-actions">
         <button class="btn btn-primary" id="launchLiveBtn" type="button">
@@ -1170,35 +1264,9 @@
     <!-- Studio View Tabs -->
     <nav class="studio-tabs" role="tablist" aria-label="Workspace views">
       <button class="studio-tab active" data-view="plan" type="button" role="tab" aria-selected="true">📋 <span data-i18n="tabPlan">Run of Show &amp; Timer</span></button>
-      <button class="studio-tab" data-view="miro" type="button" role="tab" aria-selected="false">🟨 <span data-i18n="tabMiro">Miro Board Canvas</span></button>
-      <button class="studio-tab" data-view="advice" type="button" role="tab" aria-selected="false">🧭 <span data-i18n="tabAdvice">Strategic Advice</span></button>
+      <button class="studio-tab" data-view="miro" type="button" role="tab" aria-selected="false">🟨 <span data-i18n="tabMiro">Sticky Board Canvas</span></button>
+      <button class="studio-tab" data-view="advice" type="button" role="tab" aria-selected="false">🧭 <span data-i18n="tabAdvice">Facilitator Field Notes</span></button>
     </nav>
-
-    <!-- AI Facilitation Script & Icebreaker Generator -->
-    <section class="u30-ai-card" aria-label="AI Facilitation Assistant">
-      <div class="u30-ai-head">
-        <div class="u30-ai-title">
-          <span>✨</span>
-          <span data-i18n="aiTitle">AI Facilitation Script &amp; Icebreaker Generator</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="u30-lives-bar" id="u30LivesBar"></div>
-          <button class="btn btn-sm" id="u30OpenKeyBtn" type="button" data-i18n="aiConnectBtn">Connect your AI</button>
-        </div>
-      </div>
-      <div class="u30-ai-form">
-        <input class="u30-ai-input" id="u30AiTopic" type="text" data-i18n-ph="aiTopicPh" placeholder="Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, remote + in-room)..." />
-        <button class="btn btn-primary btn-sm" id="u30AiRunBtn" type="button">✨ <span data-i18n="aiGenBtn">Generate Script &amp; Icebreaker</span></button>
-      </div>
-      <div class="u30-gameover" id="u30GameOver" hidden>
-        <span data-i18n="aiGameOver">Game over. Plug in your own key to keep playing, no limit.</span>
-        <button class="btn btn-sm btn-dark" id="u30UseKeyBtn" type="button" data-i18n="aiUseOwnKey">Use my own key</button>
-      </div>
-      <div class="u30-ai-output" id="u30AiOutput" hidden></div>
-      <div id="u30AiOutputActions" style="margin-top:8px;display:none;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-dark" id="u30InsertBlockBtn" type="button">+ <span data-i18n="aiInsertBlock">Insert into Run of Show</span></button>
-      </div>
-    </section>
 
     <div id="viewPlan">
     <!-- Templates -->
@@ -1208,6 +1276,37 @@
       <button class="tpl-chip" data-tpl="aiSprint" type="button" data-i18n="tplAiSprint">60-min AI Use-Case Sprint</button>
       <button class="tpl-chip" data-tpl="teamRetro" type="button" data-i18n="tplTeamRetro">90-min Team Retro</button>
       <button class="tpl-chip" data-tpl="problemFraming" type="button" data-i18n="tplProblemFraming">45-min Problem Framing</button>
+    </section>
+
+    <!-- Optional AI Enhancer (Collapsed by default so 80% offline flow is instant) -->
+    <section class="u30-ai-card" aria-label="Optional AI Facilitation Assistant">
+      <details class="u30-ai-details" id="u30AiDetails">
+        <summary>
+          <div class="u30-ai-title">
+            <span>✦</span>
+            <span data-i18n="aiTitle">Optional AI · Custom Prompt &amp; Icebreaker</span>
+            <span class="u30-ai-chevron" aria-hidden="true">▼</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="u30-lives-bar" id="u30LivesBar"></div>
+            <button class="btn btn-sm" id="u30OpenKeyBtn" type="button" data-i18n="aiConnectBtn">Connect your AI</button>
+          </div>
+        </summary>
+        <div class="u30-ai-body">
+          <div class="u30-ai-form">
+            <input class="u30-ai-input" id="u30AiTopic" type="text" data-i18n-ph="aiTopicPh" placeholder="Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, hybrid)..." />
+            <button class="btn btn-primary btn-sm" id="u30AiRunBtn" type="button">✦ <span data-i18n="aiGenBtn">Draft Prompt &amp; Icebreaker</span></button>
+          </div>
+          <div class="u30-gameover" id="u30GameOver" hidden>
+            <span id="u30GameOverText" data-i18n="aiGameOver">Free AI lives used (or offline). Plug in your own key anytime — the planner, board, and timer work 100% offline.</span>
+            <button class="btn btn-sm btn-dark" id="u30UseKeyBtn" type="button" data-i18n="aiUseOwnKey">Use my own key</button>
+          </div>
+          <div class="u30-ai-output" id="u30AiOutput" hidden></div>
+          <div id="u30AiOutputActions" style="margin-top:8px;display:none;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-dark" id="u30InsertBlockBtn" type="button">+ <span data-i18n="aiInsertBlock">Insert into Run of Show</span></button>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Workshop Meta -->
@@ -1243,7 +1342,10 @@
     <!-- Blocks -->
     <section>
       <div class="blocks-header">
-        <h2 data-i18n="runOfShowHeading">Run of Show</h2>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;">
+          <h2 data-i18n="runOfShowHeading">Run of Show</h2>
+          <span class="block-count-badge" id="blockCountBadge">6 blocks</span>
+        </div>
         <button class="btn btn-dark btn-sm" id="addBlockBtn" type="button">+ <span data-i18n="addBlock">Add Block</span></button>
       </div>
       <div class="blocks-list" id="blocksList"></div>
@@ -1259,7 +1361,7 @@
       <div class="utility-group">
         <button class="btn btn-sm" id="exportJsonBtn" type="button" data-i18n="exportJson">Export JSON</button>
         <button class="btn btn-sm" id="importJsonBtn" type="button" data-i18n="importJson">Import JSON</button>
-        <input id="importJsonInput" type="file" accept="application/json" style="display:none" />
+        <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none" />
         <button class="btn btn-sm" id="resetBtn" type="button" data-i18n="resetDemo">Reset Template</button>
       </div>
     </section>
@@ -1267,11 +1369,14 @@
 
     <!-- Miro Board Canvas View -->
     <section id="viewMiro" class="miro-canvas-wrap" hidden>
-      <div class="miro-frame-nav" id="miroFrameNav">
-        <button class="miro-frame-btn active" data-frame="1" type="button" data-i18n="miroF1">1. Welcome &amp; Ground Rules</button>
-        <button class="miro-frame-btn" data-frame="2" type="button" data-i18n="miroF2">2. Keep / Stop / Start</button>
-        <button class="miro-frame-btn" data-frame="3" type="button" data-i18n="miroF3">3. Rules of Engagement</button>
-        <button class="miro-frame-btn" data-frame="4" type="button" data-i18n="miroF4">4. Charter &amp; Next Steps</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div class="miro-frame-nav" id="miroFrameNav" style="margin-bottom:0;">
+          <button class="miro-frame-btn active" data-frame="1" type="button" data-i18n="miroF1">1. Welcome &amp; Ground Rules</button>
+          <button class="miro-frame-btn" data-frame="2" type="button" data-i18n="miroF2">2. Keep / Stop / Start</button>
+          <button class="miro-frame-btn" data-frame="3" type="button" data-i18n="miroF3">3. Rules of Engagement</button>
+          <button class="miro-frame-btn" data-frame="4" type="button" data-i18n="miroF4">4. Charter &amp; Next Steps</button>
+        </div>
+        <button class="btn btn-sm" id="exportMiroMdBtn" type="button" data-i18n="exportMiroMd">Export Board (.md)</button>
       </div>
       <div class="miro-frame" id="miroFrameBody"></div>
     </section>
@@ -1283,9 +1388,9 @@
     <section class="unfinished-box">
       <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
       <ul>
-        <li data-i18n="unfinished1">No real-time multi-device sync — the live timer runs only in this browser tab (best shared on a room screen or Zoom share).</li>
-        <li data-i18n="unfinished2">No built-in Miro/FigJam board auto-generation — board layout notes stay as text prompts for you to prep manually.</li>
-        <li data-i18n="unfinished3">Browser tabs throttled in the background may slightly drift the chime; keep the Live Run tab active during sessions.</li>
+        <li data-i18n="unfinished1">No multi-device sync yet — the room timer and sticky board live in this browser tab (share your screen for remote folks).</li>
+        <li data-i18n="unfinished2">Sticky notes stay local to your browser; you can export the board to Markdown, but there is no live Miro/FigJam API push yet.</li>
+        <li data-i18n="unfinished3">Optional AI prompts need either a free life or your own API key; every template, board, and timer works 100% offline.</li>
       </ul>
     </section>
   </main>
@@ -1341,15 +1446,19 @@
 
       <div class="live-next-pill" id="liveNextPreview">
         <div>
-          <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#3FD0A0;font-weight:700;" data-i18n="upNext">Up Next</span>
+          <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#86EFAC;font-weight:700;" data-i18n="upNext">Up Next</span>
           <div id="liveNextTitle" style="font-weight:600;color:#F8FAFC;margin-top:2px;">—</div>
         </div>
         <div id="liveNextDur" style="font-family:'JetBrains Mono',monospace;color:#94A3B8;font-size:13px;">—</div>
       </div>
+
+      <div class="live-shortcuts-hint" aria-hidden="true">
+        <kbd>Space</kbd> Start/Pause · <kbd>←</kbd>/<kbd>→</kbd> Prev/Next · <kbd>R</kbd> Reset · <kbd>M</kbd> Mute · <kbd>F</kbd> Fullscreen · <kbd>Esc</kbd> Exit
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Connect Your AI (BYOK) Modal -->
   <div class="u30-modal-backdrop" id="u30AiModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
@@ -1383,12 +1492,18 @@
     (function () {
       const STORAGE_KEY = 'u30_day13_workshop_v1';
 
+      const safeStorage = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+      };
+      const VALID_TYPES = ['energizer', 'solo', 'breakout', 'plenary', 'break'];
+
       const I18N = {
         en: {
           downloadHtml: 'Download HTML',
-          eyebrow: 'Facilitation Studio · Local & Offline',
+          eyebrow: 'Tactile Facilitation Wall · Works Offline',
           title: 'Workshop Facilitator',
-          subtitle: 'Plan minute-by-minute team workshops, script facilitator prompts, and run the room with a calm live timer.',
+          subtitle: 'No slides, no fluff — build a timed run-of-show, pin sticky-note prompts, and hold the room with a calm live timer.',
           launchLive: 'Launch Live Room Timer',
           templatesLabel: 'Templates',
           tplAiSprint: '60-min AI Use-Case Sprint',
@@ -1405,11 +1520,12 @@
           printSheet: 'Print Facilitator Sheet',
           exportJson: 'Export JSON',
           importJson: 'Import JSON',
+          exportMiroMd: 'Export Board (.md)',
           resetDemo: 'Reset Template',
           unfinishedTitle: "What's still unfinished",
-          unfinished1: 'No real-time multi-device sync — the live timer runs only in this browser tab (best shared on a room screen or video call).',
-          unfinished2: 'No built-in Miro/FigJam board auto-generation — board layout notes stay as text prompts for you to prep manually.',
-          unfinished3: 'Browser tabs throttled in the background may slightly drift the chime; keep the Live Run tab active during sessions.',
+          unfinished1: 'No multi-device sync yet — the room timer and sticky board live in this browser tab (share your screen for remote folks).',
+          unfinished2: 'Sticky notes stay local to your browser; you can export the board to Markdown, but there is no live Miro/FigJam API push yet.',
+          unfinished3: 'Optional AI prompts need either a free life or your own API key; every template, board, and timer works 100% offline.',
           chimeOn: 'Chime: ON',
           chimeOff: 'Chime: OFF',
           testChime: 'Test Chime',
@@ -1424,7 +1540,7 @@
           facilitatorPrompt: 'Facilitator Prompt / Script',
           boardLayout: 'Board Layout & Materials',
           upNext: 'Up Next',
-          lastBlock: 'Final block of the workshop 🎉',
+          lastBlock: 'Final block of the workshop',
           type_energizer: 'Energizer',
           type_solo: 'Solo',
           type_breakout: 'Breakout',
@@ -1435,24 +1551,30 @@
           newBlockTitle: 'New Activity Block',
           blockOf: 'Block {i} of {n}',
           copiedToast: 'Markdown copied to clipboard',
-          exportedToast: 'Run-of-show exported',
-          savedToast: 'Template loaded',
+          exportedToast: 'Exported cleanly',
+          savedToast: 'Saved',
           importedToast: 'Workshop imported',
-          invalidJsonToast: 'Invalid JSON file',
+          invalidJsonToast: 'Invalid or oversized JSON file (max 512 KB)',
+          deletedToast: 'Block removed',
+          undoLabel: 'Undo',
+          duplicatedToast: 'Block duplicated',
+          resetConfirm: 'Reset this workshop to the default template? Unsaved changes will be replaced.',
+          invalidUrlToast: 'Endpoint URL must start with https://',
           minUnit: 'min',
+          blocksCount: '{n} blocks',
           tabPlan: 'Run of Show & Timer',
-          tabMiro: 'Miro Board Canvas',
-          tabAdvice: 'Strategic Advice',
+          tabMiro: 'Sticky Board Canvas',
+          tabAdvice: 'Facilitator Field Notes',
           tplTeamCharter: '90-min LEC Team Charter',
           miroF1: '1. Welcome & Ground Rules',
           miroF2: '2. Keep / Stop / Start',
           miroF3: '3. Rules of Engagement',
           miroF4: '4. Charter & Next Steps',
-          aiTitle: 'AI Facilitation Script & Icebreaker Generator',
+          aiTitle: 'Optional AI · Custom Prompt & Icebreaker',
           aiConnectBtn: 'Connect your AI',
-          aiTopicPh: 'Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, remote + in-room)...',
-          aiGenBtn: 'Generate Script & Icebreaker',
-          aiGameOver: 'Game over. Plug in your own key to keep playing, no limit.',
+          aiTopicPh: 'Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, hybrid)...',
+          aiGenBtn: 'Draft Prompt & Icebreaker',
+          aiGameOver: 'Free AI lives used (or offline). Plug in your own key anytime — the planner, board, and timer work 100% offline.',
           aiUseOwnKey: 'Use my own key',
           aiInsertBlock: 'Insert into Run of Show',
           modalTitle: 'Connect your AI',
@@ -1461,14 +1583,15 @@
           lblKey: 'API Key (stored locally in your browser)',
           clearKey: 'Clear Key',
           saveKey: 'Save & Use Unlimited',
-          aiUnlimited: '∞ Your own key, no limit',
-          aiLivesLeft: 'Free lives'
+          aiUnlimited: '∞ Your own key',
+          aiLivesLeft: 'Free lives',
+          aiOfflineBadge: 'Offline · Planner works locally'
         },
         fr: {
           downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Studio de Facilitation · Local & Hors-ligne',
+          eyebrow: 'Mur de Facilitation · 100% Hors-ligne',
           title: 'Facilitateur d’Atelier',
-          subtitle: 'Planifiez vos ateliers minute par minute, préparez vos consignes et animez la salle avec un minuteur clair.',
+          subtitle: 'Zéro slide inutile — préparez un déroulé minuté, posez vos post-its et tenez la salle avec un minuteur clair.',
           launchLive: 'Lancer le Minuteur Live',
           templatesLabel: 'Modèles',
           tplAiSprint: 'Sprint Cas d’Usage IA (60 min)',
@@ -1485,11 +1608,12 @@
           printSheet: 'Imprimer la fiche',
           exportJson: 'Exporter JSON',
           importJson: 'Importer JSON',
+          exportMiroMd: 'Exporter Tableau (.md)',
           resetDemo: 'Réinitialiser le modèle',
           unfinishedTitle: 'Ce qui reste inachevé',
-          unfinished1: 'Pas de synchronisation multi-appareils — le minuteur tourne uniquement dans cet onglet (idéal sur écran de salle ou partage Visio).',
-          unfinished2: 'Pas de génération automatique de tableau Miro/FigJam — les notes de tableau restent des guides manuels.',
-          unfinished3: 'Les onglets en arrière-plan peuvent légèrement décaler la clochette ; gardez l’onglet Live actif pendant la séance.',
+          unfinished1: 'Pas encore de synchro multi-appareils — le minuteur et les post-its vivent dans cet onglet (partagez votre écran en visio).',
+          unfinished2: 'Les post-its restent locaux ; vous pouvez exporter le tableau en Markdown, mais pas encore le pousser vers Miro/FigJam.',
+          unfinished3: 'Les suggestions IA optionnelles demandent une vie gratuite ou votre clé API ; les modèles, le tableau et le minuteur fonctionnent 100% hors-ligne.',
           chimeOn: 'Clochette : ON',
           chimeOff: 'Clochette : OFF',
           testChime: 'Tester le son',
@@ -1504,7 +1628,7 @@
           facilitatorPrompt: 'Consigne & Script Animateur',
           boardLayout: 'Disposition du tableau & Matériel',
           upNext: 'À suivre',
-          lastBlock: 'Dernier bloc de l’atelier 🎉',
+          lastBlock: 'Dernier bloc de l’atelier',
           type_energizer: 'Energizer',
           type_solo: 'Solo',
           type_breakout: 'Sous-groupes',
@@ -1515,24 +1639,30 @@
           newBlockTitle: 'Nouveau bloc d’activité',
           blockOf: 'Bloc {i} sur {n}',
           copiedToast: 'Markdown copié dans le presse-papiers',
-          exportedToast: 'Déroulé exporté',
-          savedToast: 'Modèle chargé',
+          exportedToast: 'Export réussi',
+          savedToast: 'Enregistré',
           importedToast: 'Atelier importé',
-          invalidJsonToast: 'Fichier JSON invalide',
+          invalidJsonToast: 'Fichier JSON invalide ou trop lourd (max 512 Ko)',
+          deletedToast: 'Bloc supprimé',
+          undoLabel: 'Annuler',
+          duplicatedToast: 'Bloc dupliqué',
+          resetConfirm: 'Réinitialiser cet atelier au modèle par défaut ? Vos modifications non exportées seront remplacées.',
+          invalidUrlToast: 'L’URL de l’endpoint doit commencer par https://',
           minUnit: 'min',
+          blocksCount: '{n} blocs',
           tabPlan: 'Déroulé & Minuteur',
-          tabMiro: 'Tableau Miro',
-          tabAdvice: 'Conseils Stratégiques',
+          tabMiro: 'Tableau Post-its',
+          tabAdvice: 'Notes de Terrain',
           tplTeamCharter: 'Charte d’Équipe LEC (90 min)',
           miroF1: '1. Accueil & Règles',
           miroF2: '2. Keep / Stop / Start',
           miroF3: '3. Règles d’Engagement',
           miroF4: '4. Charte & Prochaines Étapes',
-          aiTitle: 'Générateur IA de Script & Icebreaker',
+          aiTitle: 'IA Optionnelle · Script & Icebreaker sur-mesure',
           aiConnectBtn: 'Connecter votre IA',
           aiTopicPh: 'Sujet, tension d’équipe ou objectif (ex. alignement T3 avec 10 devs, hybride)...',
-          aiGenBtn: 'Générer Script & Icebreaker',
-          aiGameOver: 'Game over. Branchez votre propre clé pour continuer sans limite.',
+          aiGenBtn: 'Rédiger Script & Icebreaker',
+          aiGameOver: 'Vies IA épuisées (ou hors-ligne). Branchez votre clé à tout moment — le déroulé, le tableau et le minuteur marchent 100% hors-ligne.',
           aiUseOwnKey: 'Utiliser ma propre clé',
           aiInsertBlock: 'Insérer dans le déroulé',
           modalTitle: 'Connecter votre IA',
@@ -1541,17 +1671,18 @@
           lblKey: 'Clé API (stockée localement dans votre navigateur)',
           clearKey: 'Effacer la clé',
           saveKey: 'Enregistrer (sans limite)',
-          aiUnlimited: '∞ Votre clé, sans limite',
-          aiLivesLeft: 'Vies gratuites'
+          aiUnlimited: '∞ Votre clé',
+          aiLivesLeft: 'Vies gratuites',
+          aiOfflineBadge: 'Hors-ligne · Outil local actif'
         }
       };
 
       const TYPE_COLORS = {
-        energizer: '#F59E0B',
-        solo: '#3B82F6',
-        breakout: '#10B981',
-        plenary: '#8B5CF6',
-        break: '#F97316'
+        energizer: '#EAB308',
+        solo: '#0284C7',
+        breakout: '#16A34A',
+        plenary: '#EA580C',
+        break: '#FB7185'
       };
 
       const TEMPLATES = {
@@ -1719,18 +1850,43 @@
         return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
       }
 
-      function showToast(msg) {
+      let lastDeleted = null;
+
+      function showToast(msg, undoCb) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        el.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+        if (typeof undoCb === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-undo';
+          btn.textContent = t('undoLabel');
+          btn.addEventListener('click', () => {
+            el.classList.remove('show');
+            undoCb();
+          });
+          el.appendChild(btn);
+        }
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+        showToast._t = setTimeout(() => el.classList.remove('show'), undoCb ? 5000 : 2400);
+      }
+
+      function sanitizeBlock(b, idx) {
+        return {
+          id: String((b && b.id) || ('b_' + Date.now() + '_' + idx)).slice(0, 64),
+          title: String((b && b.title) || t('newBlockTitle')).slice(0, 140),
+          duration: Math.max(1, Math.min(180, parseInt(b && b.duration, 10) || 10)),
+          type: VALID_TYPES.includes(b && b.type) ? b.type : 'plenary',
+          prompt: String((b && b.prompt) || '').slice(0, 2000),
+          board: String((b && b.board) || '').slice(0, 1000)
+        };
       }
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        safeStorage.set(STORAGE_KEY, JSON.stringify(state));
       }
 
       function loadTemplate(tplKey, silent) {
@@ -1738,7 +1894,7 @@
         state.activeTemplate = tplKey;
         state.title = tpl.title;
         state.participants = tpl.participants;
-        state.blocks = tpl.blocks.map(b => ({ ...b }));
+        state.blocks = tpl.blocks.map((b, i) => sanitizeBlock(b, i));
         saveState();
         renderAll();
         if (!silent) showToast(t('savedToast'));
@@ -1746,11 +1902,19 @@
 
       function initState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeStorage.get(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.blocks) && parsed.blocks.length > 0) {
-              state = { ...state, ...parsed };
+              state = {
+                ...state,
+                lang: parsed.lang === 'fr' ? 'fr' : 'en',
+                activeTemplate: typeof parsed.activeTemplate === 'string' ? parsed.activeTemplate : 'aiSprint',
+                title: String(parsed.title || '').slice(0, 140),
+                startTime: /^\d{2}:\d{2}$/.test(parsed.startTime || '') ? parsed.startTime : '09:00',
+                participants: Math.max(1, Math.min(200, parseInt(parsed.participants, 10) || 12)),
+                blocks: parsed.blocks.slice(0, 50).map((b, i) => sanitizeBlock(b, i))
+              };
               return;
             }
           }
@@ -1785,7 +1949,8 @@
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function applyI18n() {
@@ -1852,9 +2017,12 @@
       function renderBlocks() {
         const list = document.getElementById('blocksList');
         list.innerHTML = '';
+        const countBadge = document.getElementById('blockCountBadge');
+        if (countBadge) countBadge.textContent = t('blocksCount').replace('{n}', state.blocks.length);
         let cursorMin = parseStartMinutes(state.startTime);
 
         state.blocks.forEach((block, idx) => {
+          const safeType = VALID_TYPES.includes(block.type) ? block.type : 'plenary';
           const dur = Math.max(1, Number(block.duration) || 1);
           const startStr = formatClock(cursorMin);
           const endStr = formatClock(cursorMin + dur);
@@ -1871,21 +2039,22 @@
                 <input class="block-title-input" type="text" value="${escapeHtml(block.title)}" aria-label="Block title" />
               </div>
               <div class="block-top-right">
-                <select class="type-select type-${block.type}" aria-label="Block type">
-                  <option value="energizer" ${block.type === 'energizer' ? 'selected' : ''}>${t('type_energizer')}</option>
-                  <option value="solo" ${block.type === 'solo' ? 'selected' : ''}>${t('type_solo')}</option>
-                  <option value="breakout" ${block.type === 'breakout' ? 'selected' : ''}>${t('type_breakout')}</option>
-                  <option value="plenary" ${block.type === 'plenary' ? 'selected' : ''}>${t('type_plenary')}</option>
-                  <option value="break" ${block.type === 'break' ? 'selected' : ''}>${t('type_break')}</option>
+                <select class="type-select type-${safeType}" aria-label="Block type">
+                  <option value="energizer" ${safeType === 'energizer' ? 'selected' : ''}>${t('type_energizer')}</option>
+                  <option value="solo" ${safeType === 'solo' ? 'selected' : ''}>${t('type_solo')}</option>
+                  <option value="breakout" ${safeType === 'breakout' ? 'selected' : ''}>${t('type_breakout')}</option>
+                  <option value="plenary" ${safeType === 'plenary' ? 'selected' : ''}>${t('type_plenary')}</option>
+                  <option value="break" ${safeType === 'break' ? 'selected' : ''}>${t('type_break')}</option>
                 </select>
                 <div class="dur-stepper">
-                  <button type="button" class="dur-dec" aria-label="Decrease duration">−</button>
+                  <button type="button" class="dur-dec" aria-label="Decrease duration" title="-1 min (Shift: -5)">−</button>
                   <input type="number" min="1" max="180" value="${dur}" class="dur-input" aria-label="Duration in minutes" />
                   <span class="dur-unit">${t('minUnit')}</span>
-                  <button type="button" class="dur-inc" aria-label="Increase duration">+</button>
+                  <button type="button" class="dur-inc" aria-label="Increase duration" title="+1 min (Shift: +5)">+</button>
                 </div>
                 <button type="button" class="btn-icon move-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↑</button>
                 <button type="button" class="btn-icon move-down" title="Move down" ${idx === state.blocks.length - 1 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↓</button>
+                <button type="button" class="btn-icon dup-block" title="Duplicate block">⧉</button>
                 <button type="button" class="btn-icon play-from" title="Run from here">▶</button>
                 <button type="button" class="btn-icon danger delete-block" title="Delete">✕</button>
               </div>
@@ -1910,8 +2079,9 @@
           });
 
           card.querySelector('.type-select').addEventListener('change', e => {
-            state.blocks[idx].type = e.target.value;
-            e.target.className = 'type-select type-' + e.target.value;
+            const nextType = VALID_TYPES.includes(e.target.value) ? e.target.value : 'plenary';
+            state.blocks[idx].type = nextType;
+            e.target.className = 'type-select type-' + nextType;
             saveState();
             renderMetaAndTimeline();
           });
@@ -1922,8 +2092,8 @@
             saveState();
             renderAll();
           };
-          card.querySelector('.dur-dec').addEventListener('click', () => updateDur(dur - 1));
-          card.querySelector('.dur-inc').addEventListener('click', () => updateDur(dur + 5));
+          card.querySelector('.dur-dec').addEventListener('click', e => updateDur(dur - (e.shiftKey ? 5 : 1)));
+          card.querySelector('.dur-inc').addEventListener('click', e => updateDur(dur + (e.shiftKey ? 5 : 1)));
           card.querySelector('.dur-input').addEventListener('change', e => updateDur(e.target.value));
 
           card.querySelector('.prompt-input').addEventListener('input', e => {
@@ -1951,12 +2121,28 @@
             saveState();
             renderAll();
           });
+          card.querySelector('.dup-block').addEventListener('click', () => {
+            if (state.blocks.length >= 50) return;
+            const clone = { ...state.blocks[idx], id: 'b_' + Date.now() };
+            state.blocks.splice(idx + 1, 0, clone);
+            saveState();
+            renderAll();
+            showToast(t('duplicatedToast'));
+          });
           card.querySelector('.play-from').addEventListener('click', () => openLiveMode(idx));
           card.querySelector('.delete-block').addEventListener('click', () => {
             if (state.blocks.length <= 1) return;
-            state.blocks.splice(idx, 1);
+            const removed = state.blocks.splice(idx, 1)[0];
+            lastDeleted = { block: removed, idx };
             saveState();
             renderAll();
+            showToast(t('deletedToast'), () => {
+              if (!lastDeleted) return;
+              state.blocks.splice(Math.min(lastDeleted.idx, state.blocks.length), 0, lastDeleted.block);
+              lastDeleted = null;
+              saveState();
+              renderAll();
+            });
           });
 
           list.appendChild(card);
@@ -2015,19 +2201,20 @@
         const shouldRun = typeof forceStart === 'boolean' ? forceStart : !live.running;
         if (shouldRun) {
           live.running = true;
+          live.endAtMs = Date.now() + live.remainingSec * 1000;
           clearInterval(live.intervalId);
           live.intervalId = setInterval(() => {
-            live.remainingSec -= 1;
-            if (live.remainingSec === 60 && !live.warned1Min) {
+            live.remainingSec = Math.round((live.endAtMs - Date.now()) / 1000);
+            if (live.remainingSec <= 60 && live.remainingSec > 0 && !live.warned1Min) {
               live.warned1Min = true;
               playChime('warn');
             }
-            if (live.remainingSec === 0 && !live.warnedZero) {
+            if (live.remainingSec <= 0 && !live.warnedZero) {
               live.warnedZero = true;
               playChime('end');
             }
             renderLiveTimerOnly();
-          }, 1000);
+          }, 250);
         } else {
           stopLiveInterval();
         }
@@ -2152,7 +2339,11 @@
       });
 
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        const keyInput = document.getElementById('u30ApiKey');
+        const prevVal = keyInput ? keyInput.value : '';
+        if (keyInput) keyInput.value = '';
         const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        if (keyInput) keyInput.value = prevVal;
         downloadFile('workshop-facilitator-day13.html', html, 'text/html;charset=utf-8');
       });
 
@@ -2170,21 +2361,29 @@
         renderAll();
       });
       document.getElementById('participants').addEventListener('change', e => {
-        state.participants = Math.max(1, parseInt(e.target.value, 10) || 1);
+        state.participants = Math.max(1, Math.min(200, parseInt(e.target.value, 10) || 1));
         saveState();
       });
 
       document.getElementById('addBlockBtn').addEventListener('click', () => {
-        state.blocks.push({
+        if (state.blocks.length >= 50) return;
+        state.blocks.push(sanitizeBlock({
           id: 'b_' + Date.now(),
           title: t('newBlockTitle'),
           duration: 10,
           type: 'plenary',
           prompt: '',
           board: ''
-        });
+        }, state.blocks.length));
         saveState();
         renderAll();
+        const cards = document.querySelectorAll('#blocksList .block-card');
+        const last = cards[cards.length - 1];
+        if (last) {
+          last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const inp = last.querySelector('.block-title-input');
+          if (inp) { inp.focus(); inp.select(); }
+        }
       });
 
       document.getElementById('launchLiveBtn').addEventListener('click', () => openLiveMode(0));
@@ -2192,6 +2391,7 @@
       document.getElementById('livePlayPauseBtn').addEventListener('click', () => toggleLiveRun());
       document.getElementById('livePlus2Btn').addEventListener('click', () => {
         live.remainingSec += 120;
+        if (live.running && live.endAtMs) live.endAtMs += 120000;
         live.totalSec = Math.max(live.totalSec, live.remainingSec);
         live.warned1Min = live.remainingSec <= 60;
         live.warnedZero = live.remainingSec <= 0;
@@ -2219,10 +2419,18 @@
       });
 
       document.addEventListener('keydown', e => {
+        const modal = document.getElementById('u30AiModal');
+        if (e.code === 'Escape' && modal && modal.classList.contains('open')) {
+          modal.classList.remove('open');
+          return;
+        }
         if (!live.open) return;
         if (e.code === 'Space') { e.preventDefault(); toggleLiveRun(); }
         else if (e.code === 'ArrowRight') { if (live.blockIdx < state.blocks.length - 1) loadLiveBlock(live.blockIdx + 1, false); }
         else if (e.code === 'ArrowLeft') { if (live.blockIdx > 0) loadLiveBlock(live.blockIdx - 1, false); }
+        else if (e.code === 'KeyR') { loadLiveBlock(live.blockIdx, false); }
+        else if (e.code === 'KeyM') { live.soundOn = !live.soundOn; renderLiveView(); }
+        else if (e.code === 'KeyF') { document.getElementById('liveFullscreenBtn').click(); }
         else if (e.code === 'Escape') { closeLiveMode(); }
       });
 
@@ -2235,7 +2443,7 @@
       document.getElementById('copyMdBtn').addEventListener('click', () => {
         const md = buildMarkdown();
         if (navigator.clipboard) {
-          navigator.clipboard.writeText(md).then(() => showToast(t('copiedToast')));
+          navigator.clipboard.writeText(md).then(() => showToast(t('copiedToast'))).catch(() => showToast(t('copiedToast')));
         } else {
           showToast(t('copiedToast'));
         }
@@ -2255,12 +2463,25 @@
       document.getElementById('importJsonInput').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
+        if (file.size > 512 * 1024) {
+          showToast(t('invalidJsonToast'));
+          e.target.value = '';
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            if (!parsed || !Array.isArray(parsed.blocks) || !parsed.blocks.length) throw new Error();
-            state = { ...state, ...parsed };
+            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.blocks) || !parsed.blocks.length) throw new Error();
+            state = {
+              ...state,
+              lang: parsed.lang === 'fr' ? 'fr' : state.lang,
+              activeTemplate: typeof parsed.activeTemplate === 'string' ? parsed.activeTemplate : state.activeTemplate,
+              title: String(parsed.title || '').slice(0, 140),
+              startTime: /^\d{2}:\d{2}$/.test(parsed.startTime || '') ? parsed.startTime : state.startTime,
+              participants: Math.max(1, Math.min(200, parseInt(parsed.participants, 10) || state.participants)),
+              blocks: parsed.blocks.slice(0, 50).map((b, i) => sanitizeBlock(b, i))
+            };
             saveState();
             renderAll();
             showToast(t('importedToast'));
@@ -2273,6 +2494,7 @@
       });
 
       document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!window.confirm(t('resetConfirm'))) return;
         loadTemplate(state.activeTemplate || 'aiSprint', false);
       });
 
@@ -2379,15 +2601,22 @@
             });
           });
           body.querySelectorAll('[data-addcol]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            const addNote = () => {
               const col = btn.dataset.addcol;
               const inp = document.getElementById('addSticky_' + col);
-              const val = inp && inp.value.trim();
+              const val = inp && inp.value.trim().slice(0, 300);
               if (!val) return;
               miroState.stickies[col].push(val);
               saveMiro();
               renderMiroFrame();
-            });
+            };
+            btn.addEventListener('click', addNote);
+            const inp = document.getElementById('addSticky_' + btn.dataset.addcol);
+            if (inp) {
+              inp.addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); addNote(); }
+              });
+            }
           });
         } else if (miroState.frame === 3) {
           body.innerHTML = `
@@ -2507,6 +2736,17 @@
         });
       });
 
+      document.getElementById('exportMiroMdBtn').addEventListener('click', () => {
+        let md = `# ${state.title || 'Workshop'} — Sticky Board\n\n`;
+        md += `## Keep\n${miroState.stickies.keep.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
+        md += `## Stop\n${miroState.stickies.stop.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
+        md += `## Start\n${miroState.stickies.start.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
+        md += `## Rules of Engagement\n- **Clarity & Ownership:** ${miroState.pillars.clarity}\n- **Communication & Feedback:** ${miroState.pillars.comm}\n- **Team Cadence & Support:** ${miroState.pillars.cadence}\n\n`;
+        if (miroState.charter) md += `## Team Charter V1.0\n${miroState.charter}\n`;
+        downloadFile('workshop-board.md', md, 'text/markdown;charset=utf-8');
+        showToast(t('exportedToast'));
+      });
+
       /* ================= U30AI FREE LIVES & BYOK ================= */
       const U30AI = {
         app: 'day-13-workshop-facilitator',
@@ -2537,13 +2777,18 @@
           if (!bar) return;
           const cfg = this.loadCfg();
           if (cfg.key) {
-            bar.innerHTML = `<span>${t('aiUnlimited')}</span>`;
+            bar.innerHTML = `<span>${escapeHtml(t('aiUnlimited'))}</span>`;
             if (go) go.hidden = true;
             return;
           }
+          if (this.free.offline) {
+            bar.innerHTML = `<span>${escapeHtml(t('aiOfflineBadge'))}</span>`;
+            if (go) go.hidden = false;
+            return;
+          }
           const hearts = Array.from({ length: this.free.total }, (_, i) => this.heartSvg(i < this.free.left)).join('');
-          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${t('aiLivesLeft')}</span>`;
-          if (go) go.hidden = !(this.free.left === 0 || this.free.offline);
+          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${escapeHtml(t('aiLivesLeft'))}</span>`;
+          if (go) go.hidden = !(this.free.left === 0);
         },
         async fetchLives() {
           try {
@@ -2570,6 +2815,7 @@
           }
           const p = this.providers[cfg.prov] || this.providers.custom;
           let url = (cfg.endpoint || p.url).replace('{model}', encodeURIComponent(cfg.model || p.model));
+          if (!/^https:\/\//i.test(url)) throw new Error(t('invalidUrlToast'));
           const headers = { 'content-type': 'application/json' };
           let body;
           if (p.fmt === 'gemini') {
@@ -2593,7 +2839,9 @@
         }
       };
 
-      function openU30Modal() {
+      function openU30Modal(e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (e && e.preventDefault) e.preventDefault();
         const modal = document.getElementById('u30AiModal');
         const cfg = U30AI.loadCfg();
         U30AI.prov = cfg.prov;
@@ -2616,7 +2864,7 @@
         document.getElementById('u30Endpoint').value = cfg.endpoint || p.url;
         document.getElementById('u30Model').value = cfg.model || p.model;
         document.getElementById('u30ApiKey').value = cfg.key || '';
-        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${p.link}</a>` : 'your provider dashboard';
+        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.link}</a>` : 'your provider dashboard';
         document.getElementById('u30Steps').innerHTML = state.lang === 'fr'
           ? `1. Ouvrez ${linkHtml} et créez une clé API.<br>2. Copiez-la et collez-la ci-dessous.<br>3. Enregistrez : elle reste uniquement dans votre <code>localStorage</code>.`
           : `1. Open ${linkHtml} and create an API key.<br>2. Copy and paste it below.<br>3. Save — your key stays strictly in your browser <code>localStorage</code>.`;
@@ -2624,12 +2872,21 @@
       document.getElementById('u30OpenKeyBtn').addEventListener('click', openU30Modal);
       document.getElementById('u30UseKeyBtn').addEventListener('click', openU30Modal);
       document.getElementById('u30ModalClose').addEventListener('click', () => document.getElementById('u30AiModal').classList.remove('open'));
+      document.getElementById('u30AiModal').addEventListener('click', e => {
+        if (e.target.id === 'u30AiModal') e.target.classList.remove('open');
+      });
       document.getElementById('u30SaveKeyBtn').addEventListener('click', () => {
+        const endpoint = document.getElementById('u30Endpoint').value.trim();
+        const key = document.getElementById('u30ApiKey').value.trim();
+        if (key && endpoint && !/^https:\/\//i.test(endpoint)) {
+          showToast(t('invalidUrlToast'));
+          return;
+        }
         U30AI.saveCfg({
           prov: U30AI.prov,
-          endpoint: document.getElementById('u30Endpoint').value.trim(),
+          endpoint,
           model: document.getElementById('u30Model').value.trim(),
-          key: document.getElementById('u30ApiKey').value.trim()
+          key
         });
         document.getElementById('u30AiModal').classList.remove('open');
         U30AI.renderLives();
@@ -2639,6 +2896,10 @@
         U30AI.saveCfg({ prov: 'gemini', endpoint: U30AI.providers.gemini.url, model: U30AI.providers.gemini.model, key: '' });
         document.getElementById('u30ApiKey').value = '';
         U30AI.renderLives();
+      });
+
+      document.getElementById('u30AiTopic').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('u30AiRunBtn').click(); }
       });
 
       let lastAiText = '';
