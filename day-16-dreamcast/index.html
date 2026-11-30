@@ -1,2746 +1,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DreamCast — Bedtime Story &amp; Kids Podcast Creator | The Unfinished 30 · Day 16</title>
-  <meta name="description" content="A cozy, offline-first bedtime story & kids podcast creator with soothing narration, gentle Web Audio lullaby chimes, sleep timer, and optional BYOK AI." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #131629;
-      --bg-mid: #191D35;
-      --bg-card: rgba(25, 29, 53, 0.92);
-      --bg-card-solid: #191D35;
-      --bg-soft: rgba(244, 201, 122, 0.06);
-      --border: rgba(244, 201, 122, 0.2);
-      --border-strong: rgba(244, 201, 122, 0.5);
-      --text: #FBF6EC;
-      --text-muted: #C2BDAE;
-      --gold: #F4C97A;
-      --gold-soft: rgba(244, 201, 122, 0.16);
-      --pink: #E8A87C;
-      --lavender: #D6C9B0;
-      --mint: #8AD1A8;
-      --danger: #F28B82;
-      --parchment: #FFF9EE;
-      --parchment-edge: #E5D6B8;
-      --parchment-ink: #231C17;
-      --parchment-muted: #6B5B4B;
-      --parchment-accent: #8C5319;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DreamCast · Day 16/30 · The Unfinished 30</title>
+<meta name="description" content="A new bedtime story in 20 seconds, with your child's name and the small worry of the day: the dark, a new baby, the first day of school. Read it, or let it be read in a slow, calm voice.">
+<meta name="theme-color" content="#101531">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101531'/%3E%3Cpath d='M21 7a10 10 0 1 0 4 15A8 8 0 0 1 21 7z' fill='%23F6CD6B'/%3E%3Ccircle cx='9' cy='9' r='1.3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101531;--bg2:#171E44;--card:#1E2756;--line:#2E3A75;--ink:#F5F0E6;--muted:#AEB4D6;--gold:#F6CD6B;--rose:#F7A6B9;--mint:#9EE6C9;
+--serif:"Fraunces",Georgia,serif;--f:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);min-height:100vh;
+ background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 72% 9%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 42% 34%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 40%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 25% 62%,#fff5 50%,transparent 51%);background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:700}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:800;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 18px;text-align:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,8vw,88px);line-height:.95;letter-spacing:-.02em;margin-top:8px}
+h1 span{color:var(--gold)}
+.lede{font-family:var(--serif);font-size:21px;margin:12px auto 0;max-width:34ch}
+.story{color:var(--muted);margin:10px auto 0;max-width:58ch}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.maker{background:var(--bg2);border:1.5px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);display:grid;gap:18px;margin-top:18px}
+.q{display:grid;gap:8px}
+.q>label,.q>span{font-weight:800;font-size:15px}
+.q small{color:var(--muted);font-weight:500;margin-left:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+input.name{height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:20px;font-weight:800;width:100%}
+input.name:focus{border-color:var(--gold);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.opt .e{font-size:20px}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#3A3320;color:#FFF3CF}
+.opt.big{flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;text-align:left}
+.opt.big small{font-weight:500;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.opt.big{flex:1 1 45%;min-width:0}}
+.opt.big[aria-pressed=true] small{color:#E8D9A8}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding-top:4px}
+.btn{height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1B1A10}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ai{font-size:13px;color:var(--muted);text-align:center}
+.ai b{color:var(--ink)}
+.ai button{background:none;border:0;text-decoration:underline;color:var(--ink);font-size:13px}
 
-    html, body {
-      min-height: 100%;
-      background: radial-gradient(circle at 18% 0%, #1F2544 0%, #131629 58%, #0C0E1C 100%);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+.result{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.result{grid-template-columns:1fr}}
+.book{background:#FFF8EA;color:#2A2433;border-radius:22px;padding:clamp(18px,4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.book h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.1}
+.book .sub{color:#7B7286;font-size:14px;margin:6px 0 18px}
+.book p{font-family:var(--serif);font-size:20px;line-height:1.7;margin-bottom:14px}
+.book p.ref{font-style:italic;color:#8A5A12}
+.book .bacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.book .bacts .btn{background:#fff;border-color:#E3D8C3;color:#2A2433}
+.book .bacts .btn.gold{background:#2A2433;color:#FFF8EA;border-color:#2A2433}
+.shelf{background:var(--bg2);border:1.5px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:8px}
+.shelf h3{font-size:15px}
+.shelf button.it{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.shelf button.it small{display:block;color:var(--muted);font-size:12px}
+.shelf .none{color:var(--muted);font-size:14px}
 
-    /* Animated subtle starfield */
-    .starfield {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .star {
-      position: absolute;
-      color: #F4C97A;
-      opacity: 0.48;
-      line-height: 1;
-      font-family: Georgia, serif;
-      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
-      animation-delay: var(--delay, 0s);
-    }
-    @keyframes twinkle {
-      0% { opacity: 0.18; transform: scale(0.85); }
-      100% { opacity: 0.85; transform: scale(1.15); }
-    }
+/* night reader */
+.night{position:fixed;inset:0;background:#0A0D1F;color:#F3E7CF;z-index:80;display:grid;grid-template-rows:auto 1fr auto}
+.night header,.night footer{display:flex;gap:8px;align-items:center;padding:12px max(14px,env(safe-area-inset-left))}
+.night header .sp,.night footer .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.night .nb{height:46px;min-width:46px;padding:0 14px;border-radius:999px;border:1.5px solid #2A2F55;background:#12163A;color:#F3E7CF;font-weight:800}
+.night .nb[aria-pressed=true]{background:#3A3320;border-color:var(--gold)}
+.night select{height:46px;border-radius:999px;border:1.5px solid #2A2F55;background:#12163A;color:#F3E7CF;padding:0 12px;font-weight:700}
+.page{display:flex;align-items:center;justify-content:center;padding:20px clamp(20px,8vw,120px);text-align:center;overflow:auto;cursor:pointer}
+.page p{font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);line-height:1.55;max-width:30ch;transition:opacity .6s}
+.page p.fade{opacity:0}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:#2A2F55}
+.dots i.on{background:var(--gold)}
+.dim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:85;opacity:0;transition:opacity 2s}
 
-    /* Challenge Top Bar */
-    .challenge-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #0E1638;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 10px 18px;
-    }
-    .challenge-bar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .challenge-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .challenge-left a {
-      color: #F7F4FF;
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.18s;
-    }
-    .challenge-left a:hover { color: var(--gold); }
-    .challenge-sep { color: rgba(255, 255, 255, 0.35); }
-    .challenge-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bar-btn {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
-      color: #F9F4EE;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .bar-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(247, 201, 126, 0.12);
-    }
-
-    /* Main Layout */
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-
-    /* Hero Header */
-    .hero {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(244, 201, 122, 0.12);
-      border: 1px solid rgba(244, 201, 122, 0.36);
-      color: var(--gold);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: #FFF8EE;
-    }
-    .hero h1 span { color: var(--gold); font-style: italic; }
-    .hero-sub {
-      color: var(--text-muted);
-      max-width: 560px;
-      margin-top: 8px;
-      font-size: 15px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Main Grid */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 420px) {
-      .app-shell { padding: 18px 12px 56px; }
-      .panel { padding: 16px; }
-      .card-grid-2 { grid-template-columns: 1fr; }
-      .btn-row { grid-template-columns: 1fr; }
-    }
-
-    /* Accessible Focus Rings */
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .chapter:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    /* Reduced Motion */
-    @media (prefers-reduced-motion: reduce) {
-      .star, .nightlight-moon, .u30-heart.pop { animation: none !important; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(6, 4, 18, 0.45);
-    }
-
-    .panel-title {
-      font-family: var(--font-display);
-      font-size: 1.22rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .field-group { margin-bottom: 18px; }
-    .field-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .text-input, .select-input {
-      width: 100%;
-      background: rgba(12, 9, 27, 0.72);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 15px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .text-input:focus, .select-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(247, 201, 126, 0.16);
-    }
-
-    .demo-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .demo-pill {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .demo-pill:hover, .demo-pill.active {
-      border-color: var(--pink);
-      color: #16112E;
-      background: var(--pink);
-    }
-
-    /* Age segmented control */
-    .age-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .choice-chip {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.18s;
-      text-align: center;
-    }
-    .choice-chip:hover { border-color: rgba(247, 201, 126, 0.5); }
-    .choice-chip.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(247, 201, 126, 0.35);
-    }
-
-    /* 2x2 Option Cards */
-    .card-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .option-card {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-family: inherit;
-      padding: 10px 11px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-align: left;
-      transition: all 0.18s;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .option-card .opt-emoji {
-      font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .option-card:hover {
-      border-color: rgba(255, 184, 222, 0.45);
-      transform: translateY(-1px);
-    }
-    .option-card.active {
-      background: rgba(255, 184, 222, 0.16);
-      border-color: var(--pink);
-      color: #FFF8EE;
-    }
-
-    /* Primary & Secondary Buttons */
-    .btn {
-      appearance: none;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 18px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s, box-shadow 0.2s, background 0.2s, opacity 0.2s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--gold);
-      color: #131629;
-      box-shadow: 0 8px 22px rgba(244, 201, 122, 0.22);
-    }
-    .btn-primary:hover { background: #F7D492; box-shadow: 0 10px 26px rgba(244, 201, 122, 0.32); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-secondary:hover {
-      border-color: var(--lavender);
-      background: rgba(216, 198, 250, 0.14);
-    }
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      min-height: 40px;
-      padding: 8px 13px;
-      font-size: 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    .btn-ghost:hover { color: var(--text); border-color: var(--gold); }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .player-progress {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .player-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--pink));
-      transition: width 0.35s ease;
-    }
-
-    /* Podcast Player Card */
-    .player-bar {
-      background: #1A1F3A;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 14px 36px rgba(6, 8, 18, 0.45);
-    }
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .player-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .play-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: none;
-      background: var(--gold);
-      color: #16112E;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(247, 201, 126, 0.35);
-      transition: transform 0.15s;
-    }
-    .play-btn:hover { transform: scale(1.06); }
-    .player-status {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .player-status strong {
-      display: block;
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .audio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    @media (max-width: 680px) {
-      .audio-grid { grid-template-columns: 1fr; }
-    }
-    .audio-box {
-      background: rgba(12, 9, 27, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .audio-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .toggle-pill {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      min-height: 32px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .toggle-pill.on {
-      background: rgba(110, 231, 183, 0.2);
-      border-color: var(--mint);
-      color: var(--mint);
-    }
-    .range-slider {
-      width: 100%;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-    .timer-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .timer-pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .timer-pill.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* Story Reader Card — Vintage Parchment Storybook Page */
-    .story-card {
-      background: var(--parchment);
-      color: var(--parchment-ink);
-      border: 2px solid var(--parchment-edge);
-      outline: 1px solid rgba(244, 201, 122, 0.35);
-      outline-offset: 4px;
-      border-radius: var(--radius-lg);
-      padding: 30px 32px;
-      box-shadow: 0 22px 55px rgba(5, 6, 16, 0.55);
-    }
-    @media (max-width: 560px) {
-      .story-card { padding: 20px 18px; outline-offset: 2px; }
-    }
-    .story-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--parchment-edge);
-    }
-    .story-meta #storyReadTime {
-      color: var(--parchment-muted) !important;
-      font-weight: 600;
-    }
-    .story-tags {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .story-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #F4EAD6;
-      border: 1px solid #DFC9A4;
-      color: #5A4228;
-    }
-    .story-tag.ai-tag {
-      background: #E4F2EA;
-      border-color: #9CCBAE;
-      color: #1F5B3A;
-    }
-    .story-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.16;
-      color: var(--parchment-ink);
-      margin-bottom: 6px;
-    }
-    .story-subtitle {
-      font-family: var(--font-display);
-      font-style: italic;
-      color: var(--parchment-accent);
-      font-size: 15.5px;
-      margin-bottom: 22px;
-    }
-
-    .chapter {
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
-      background: rgba(140, 83, 25, 0.04);
-      border: 1px solid rgba(140, 83, 25, 0.14);
-      transition: background 0.25s, border-color 0.25s;
-    }
-    .chapter:hover {
-      border-color: rgba(140, 83, 25, 0.35);
-    }
-    .chapter.reading {
-      background: #FFF0CC;
-      border-color: #C98A2E;
-      box-shadow: 0 4px 14px rgba(140, 83, 25, 0.12);
-    }
-    .chapter-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-    .chapter-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      color: var(--parchment-accent);
-      font-weight: 700;
-    }
-    .chapter-num {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--parchment-muted);
-      font-weight: 700;
-    }
-    .chapter p {
-      font-family: var(--font-display);
-      font-size: 1.07rem;
-      line-height: 1.82;
-      color: var(--parchment-ink);
-      margin-bottom: 10px;
-    }
-    .chapter p:last-child { margin-bottom: 0; }
-
-    .story-footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--parchment-edge);
-    }
-    .story-footer-actions .btn-secondary {
-      background: #131629;
-      color: #FFF9EE;
-      border-color: #131629;
-    }
-    .story-footer-actions .btn-secondary:hover {
-      background: #23284A;
-    }
-    .story-footer-actions .btn-ghost {
-      color: var(--parchment-ink);
-      border-color: #CBB99B;
-      background: #F7EFE0;
-    }
-    .story-footer-actions .btn-ghost:hover {
-      border-color: var(--parchment-accent);
-      color: var(--parchment-accent);
-    }
-    .story-footer-actions > span {
-      color: var(--parchment-muted) !important;
-    }
-
-    /* Saved Shelf */
-    .shelf-section {
-      margin-top: 26px;
-    }
-    .saved-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .saved-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .saved-item h4 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      color: #FFF8EE;
-    }
-    .saved-meta { font-size: 12px; color: var(--text-muted); }
-    .saved-actions { display: flex; gap: 8px; margin-top: auto; }
-
-    /* Modal (BYOK AI) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 6, 18, 0.78);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: #1C1536;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-    }
-    .icon-close {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .privacy-note {
-      font-size: 12px;
-      color: var(--mint);
-      background: rgba(110, 231, 183, 0.1);
-      border: 1px solid rgba(110, 231, 183, 0.26);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-    .ai-error {
-      font-size: 13px;
-      color: var(--danger);
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    /* Honest Unfinished Section */
-    .unfinished-box {
-      margin-top: 40px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(247, 201, 126, 0.34);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-    }
-    .unfinished-box h3 {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .unfinished-box p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .unfinished-box ul {
-      padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 120;
-      background: #271E4A;
-      border: 1px solid var(--gold);
-      color: #FFF8EE;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.25s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* U30AI Free Lives Bar */
-    .lives-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      margin: 0 0 20px;
-      padding: 11px 16px;
-      background: rgba(14, 22, 56, 0.85);
-      border: 1px solid rgba(247, 201, 126, 0.35);
-      border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-    .lives-lbl {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .lives-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF6B6B; }
-    .u30-heart.lost rect { fill: rgba(255,255,255,0.14); }
-    .u30-heart.pop { animation: u30pop 0.65s ease-out; }
-    @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
-    .lives-count { font-weight: 800; font-size: 14px; color: #FFF8EE; font-variant-numeric: tabular-nums; }
-    .lives-msg { font-size: 13px; color: var(--text-muted); flex: 1; min-width: 180px; }
-    .lives-bar.over { border-color: rgba(253, 164, 175, 0.55); }
-    .lives-bar.over .lives-msg { color: #FECDD3; font-weight: 600; }
-    .lives-own { font-size: 13.5px; font-weight: 700; color: var(--mint); }
-
-    /* Provider Pills & 3-Step Guide in Modal */
-    .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .prov-pill.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .key-steps {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
-    .key-link { color: var(--gold); font-weight: 700; text-decoration: underline; }
-
-    /* Ambience & Night-Light */
-    .amb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .amb-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 34px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .amb-pill.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .nightlight-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: #04030A;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      text-align: center;
-      padding: 24px;
-      cursor: pointer;
-    }
-    .nightlight-overlay.open { display: flex; }
-    .nightlight-moon {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFF7DF, #F7C97E 60%, #9E7332);
-      box-shadow: 0 0 60px rgba(247, 201, 126, 0.28);
-      animation: breatheMoon 6s ease-in-out infinite alternate;
-    }
-    @keyframes breatheMoon { 0%{transform:scale(0.95);opacity:0.75} 100%{transform:scale(1.06);opacity:1} }
-    .nightlight-clock { font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 4rem); color: rgba(247, 201, 126, 0.72); letter-spacing: 0.04em; }
-    .nightlight-hint { font-size: 13px; color: rgba(191, 182, 214, 0.55); }
-  </style>
+.unf{border:1.5px dashed var(--line);border-radius:18px;padding:18px;margin:30px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer.pg{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer.pg a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--gold);color:#1B1A10;padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .25s;z-index:95;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media print{body{background:#fff;color:#000}.bar,.hero,.maker,.shelf,.unf,footer.pg,.bacts,.toast{display:none!important}.result{display:block}.book{box-shadow:none;padding:0;background:#fff}.book p{page-break-inside:avoid;font-size:22px;margin:0 0 1.2em}.book p.pb{page-break-before:always}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="starfield" id="starfield" aria-hidden="true"></div>
-
-  <!-- Challenge Top Bar -->
-  <header class="challenge-bar">
-    <div class="challenge-bar-inner">
-      <div class="challenge-left">
-        <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 16/30</a>
-        <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
-      </div>
-      <div class="challenge-right">
-        <button class="bar-btn" id="langToggle" type="button" aria-label="Switch language">FR</button>
-        <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">⬇ Download HTML</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="app-shell">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="brand-badge">🌙 <span data-i18n="badge">Cozy Night-Time Story Studio · 100% Local</span></div>
-        <h1>Dream<span>Cast</span></h1>
-        <p class="hero-sub" data-i18n="heroSub">
-          Weave a gentle, multi-chapter bedtime story or kids podcast in seconds. Plays offline with warm chimes, slow narration, and a sleep fade-out timer.
-        </p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-secondary" id="nightLightBtn" type="button">🌙 <span data-i18n="nightLightBtn">Night-Light</span></button>
-        <button class="btn btn-secondary" id="openByokBtn" type="button">✨ <span data-i18n="byokBtn">Connect AI</span></button>
-      </div>
-    </section>
-
-    <!-- U30AI Free Lives Bar -->
-    <div class="lives-bar" id="u30LivesBar"></div>
-
-    <div class="studio-grid">
-      <!-- Left: Story Builder -->
-      <aside class="panel">
-        <div class="panel-title">
-          <span data-i18n="builderTitle">Tonight's Episode</span>
-          <button class="btn-ghost" id="surpriseBtn" type="button" data-i18n="surprise">🎲 Surprise</button>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="childNameInput">
-            <span data-i18n="childNameLabel">Child's Name</span>
-          </label>
-          <input id="childNameInput" class="text-input" type="text" value="Lina" maxlength="28" autocomplete="off" />
-          <div class="demo-pills" id="demoPills">
-            <button type="button" class="demo-pill active" data-name="Lina">Lina</button>
-            <button type="button" class="demo-pill" data-name="Milo">Milo</button>
-            <button type="button" class="demo-pill" data-name="Noor">Noor</button>
-            <button type="button" class="demo-pill" data-name="Sami">Sami</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label"><span data-i18n="ageLabel">Age Group</span></div>
-          <div class="age-grid" id="ageGrid">
-            <button type="button" class="choice-chip" data-age="3-5" data-i18n="age35">3–5 yrs</button>
-            <button type="button" class="choice-chip active" data-age="6-8" data-i18n="age68">6–8 yrs</button>
-            <button type="button" class="choice-chip" data-age="9-11" data-i18n="age911">9–11 yrs</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label"><span data-i18n="companionLabel">Companion</span></div>
-          <div class="card-grid-2" id="companionGrid">
-            <button type="button" class="option-card active" data-val="fox"><span class="opt-emoji">🦊</span><span data-i18n="comp_fox">Sleepy Fox</span></button>
-            <button type="button" class="option-card" data-val="dragon"><span class="opt-emoji">🐉</span><span data-i18n="comp_dragon">Cloud Dragon</span></button>
-            <button type="button" class="option-card" data-val="astronaut"><span class="opt-emoji">👩‍🚀</span><span data-i18n="comp_astronaut">Tiny Astronaut</span></button>
-            <button type="button" class="option-card" data-val="turtle"><span class="opt-emoji">🐢</span><span data-i18n="comp_turtle">Wise Turtle</span></button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label"><span data-i18n="settingLabel">Setting</span></div>
-          <div class="card-grid-2" id="settingGrid">
-            <button type="button" class="option-card active" data-val="forest"><span class="opt-emoji">🏮</span><span data-i18n="set_forest">Lantern Forest</span></button>
-            <button type="button" class="option-card" data-val="library"><span class="opt-emoji">📚</span><span data-i18n="set_library">Floating Library</span></button>
-            <button type="button" class="option-card" data-val="train"><span class="opt-emoji">🚂</span><span data-i18n="set_train">Starlight Train</span></button>
-            <button type="button" class="option-card" data-val="coral"><span class="opt-emoji">🐚</span><span data-i18n="set_coral">Coral Kingdom</span></button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label"><span data-i18n="themeLabel">Gentle Theme</span></div>
-          <div class="card-grid-2" id="themeGrid">
-            <button type="button" class="option-card active" data-val="curiosity"><span class="opt-emoji">🔭</span><span data-i18n="thm_curiosity">Curiosity</span></button>
-            <button type="button" class="option-card" data-val="courage"><span class="opt-emoji">🌟</span><span data-i18n="thm_courage">Courage</span></button>
-            <button type="button" class="option-card" data-val="kindness"><span class="opt-emoji">💛</span><span data-i18n="thm_kindness">Kindness</span></button>
-            <button type="button" class="option-card" data-val="lettinggo"><span class="opt-emoji">🍃</span><span data-i18n="thm_lettinggo">Letting Go</span></button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label"><span data-i18n="voiceLabel">Narrator Voice</span></div>
-          <select id="voicePersonaSelect" class="select-input">
-            <option value="leda">🌙 Douceur Lunaire (Leda · Calm)</option>
-            <option value="puck">🧚 Lutin Joyeux (Puck · Playful)</option>
-            <option value="charon">🦉 Le Sage (Charon · Deep)</option>
-            <option value="enceladus">🌬️ Esprit du Vent (Enceladus · Whisper)</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="cozyDetailInput"><span data-i18n="cozyDetailLabel">Cozy Detail / Moral (Optional)</span></label>
-          <input id="cozyDetailInput" class="text-input" type="text" maxlength="80" placeholder="e.g. A blue plush bunny named Pip · Kindness" />
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="generateBtn">✨ <span data-i18n="weaveBtn">Weave Bedtime Story</span></button>
-          <button type="button" class="btn btn-secondary" id="aiGenerateBtn" title="Generate Original AI Story">🤖 <span data-i18n="aiGenBtn">AI Story</span></button>
-        </div>
-      </aside>
-
-      <!-- Right: Player + Story Reader -->
-      <section>
-        <!-- Podcast & Sleep Player -->
-        <div class="player-bar">
-          <div class="player-top">
-            <div class="player-controls">
-              <button type="button" class="play-btn" id="playNarrateBtn" aria-label="Play or pause narration">▶</button>
-              <button type="button" class="btn-ghost" id="stopNarrateBtn" data-i18n="stopBtn">■ Stop</button>
-              <div class="player-status">
-                <strong id="playerEpisodeTitle">Episode Ready</strong>
-                <span id="playerStatusText" data-i18n="readyStatus">Tap play or press Space for slow bedtime narration</span>
-              </div>
-            </div>
-            <div class="player-status" id="timerCountdownDisplay" style="text-align:right; color: var(--gold); font-weight: 700;"></div>
-          </div>
-          <div class="player-progress" aria-hidden="true"><div class="player-progress-fill" id="playerProgressFill"></div></div>
-
-          <div class="audio-grid">
-            <!-- Narration speed -->
-            <div class="audio-box">
-              <div class="audio-box-head">
-                <span data-i18n="voicePace">Voice Pace</span>
-                <span id="speedVal">0.84×</span>
-              </div>
-              <input type="range" id="speedSlider" class="range-slider" min="0.65" max="1.05" step="0.03" value="0.84" />
-            </div>
-
-            <!-- Lullaby Chimes + Pink-Noise Ambience -->
-            <div class="audio-box">
-              <div class="audio-box-head">
-                <span data-i18n="lullabyLabel">Lullaby &amp; Ambience</span>
-                <button type="button" class="toggle-pill" id="lullabyToggle">OFF</button>
-              </div>
-              <input type="range" id="lullabyVol" class="range-slider" min="0.05" max="0.6" step="0.05" value="0.25" />
-              <div class="amb-pills" id="ambPills">
-                <button type="button" class="amb-pill active" data-amb="chimes">✨ Chimes</button>
-                <button type="button" class="amb-pill" data-amb="rain">🌧 Rain</button>
-                <button type="button" class="amb-pill" data-amb="ocean">🌊 Ocean</button>
-                <button type="button" class="amb-pill" data-amb="wind">🍃 Wind</button>
-                <button type="button" class="amb-pill" data-amb="fire">🔥 Fire</button>
-              </div>
-            </div>
-
-            <!-- Sleep Fade-Out Timer -->
-            <div class="audio-box">
-              <div class="audio-box-head">
-                <span data-i18n="sleepTimer">Sleep Fade-Out</span>
-              </div>
-              <div class="timer-pills" id="timerPills">
-                <button type="button" class="timer-pill active" data-mins="0" data-i18n="timerOff">Off</button>
-                <button type="button" class="timer-pill" data-mins="5">5m</button>
-                <button type="button" class="timer-pill" data-mins="10">10m</button>
-                <button type="button" class="timer-pill" data-mins="15">15m</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Story Reader -->
-        <article class="story-card" id="storyCard">
-          <div class="story-meta">
-            <div class="story-tags" id="storyTags"></div>
-            <div style="font-size:12px; color:var(--text-muted);" id="storyReadTime"></div>
-          </div>
-          <h2 class="story-title" id="storyTitle"></h2>
-          <p class="story-subtitle" id="storySubtitle"></p>
-
-          <div id="chaptersContainer"></div>
-
-          <div class="story-footer-actions">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary" id="saveFavoriteBtn">⭐ <span data-i18n="saveStory">Save Favorite</span></button>
-              <button type="button" class="btn btn-ghost" id="copyStoryBtn">📋 <span data-i18n="copyStory">Copy Text</span></button>
-              <button type="button" class="btn btn-ghost" id="exportTxtBtn">📄 <span data-i18n="exportTxt">Export .txt</span></button>
-            </div>
-            <span style="font-size:12px; color:var(--text-muted);" data-i18n="clickChapterHint">Tip: click any chapter to start reading from there · Space = Play/Pause</span>
-          </div>
-        </article>
-
-        <!-- Saved Stories Shelf -->
-        <section class="panel shelf-section">
-          <div class="panel-title">
-            <span>⭐ <span data-i18n="savedTitle">Saved Bedtime Stories</span> (<span id="savedCount">0</span>)</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-ghost" id="exportSavedJsonBtn" style="min-height:34px; padding:5px 10px; font-size:12px;">⬇ JSON</button>
-              <button type="button" class="btn-ghost" id="importSavedJsonBtn" style="min-height:34px; padding:5px 10px; font-size:12px;">⬆ JSON</button>
-              <input type="file" id="importSavedFileInput" accept=".json" style="display:none;" />
-            </div>
-          </div>
-          <div id="savedList" class="saved-list"></div>
-          <p id="savedEmpty" style="font-size:13.5px; color:var(--text-muted);" data-i18n="savedEmpty">
-            No favorite stories saved yet. Save tonight's episode to keep it on this device.
-          </p>
-        </section>
-      </section>
-    </div>
-
-    <!-- Honest "What's unfinished" Section -->
-    <section class="unfinished-box">
-      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
-      <p data-i18n="unfinishedIntro">
-        DreamCast is a single-file prototype built in one day for The Unfinished 30. It works completely offline, but a few magical touches are still missing:
-      </p>
-      <ul>
-        <li data-i18n="unfin1">Browser SpeechSynthesis voices vary wildly by OS (macOS &amp; iOS sound warmest; some Linux browsers sound robotic). Real studio-grade neural voices would need a paid TTS API.</li>
-        <li data-i18n="unfin2">The offline story engine weaves modular scenes and dialogue, so after 10–15 nights you may recognize familiar story rhythms unless you plug in a BYOK AI key.</li>
-        <li data-i18n="unfin3">No real MP3 podcast export or background lock-screen audio session yet—keeping the screen dimmed works best for now.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Night-Light Bedtime Overlay -->
-  <div class="nightlight-overlay" id="nightLightOverlay" role="dialog" aria-modal="true" aria-label="Night-Light Mode">
-    <div class="nightlight-moon"></div>
-    <div class="nightlight-clock" id="nightLightClock">21:30</div>
-    <div class="nightlight-hint" id="nightLightTitle">DreamCast</div>
-    <div class="nightlight-hint" id="nightLightStatus" style="color:rgba(247,201,126,0.75);"></div>
-    <div class="nightlight-hint" data-i18n="nightLightHint">Tap anywhere or press Esc to wake screen</div>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 16/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
   </div>
+</header>
 
-  <!-- Connect Your AI (BYOK) Modal -->
-  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="byokTitle" data-i18n="byokModalTitle">Connect your AI</h3>
-        <button type="button" class="icon-close" id="closeByokBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="privacy-note" data-i18n="byokPrivacy">
-        🔒 Your API key is stored only in your browser's localStorage and sent directly from your browser to the provider you choose.
-      </div>
-      <div class="prov-pills" id="provPills">
-        <button type="button" class="prov-pill active" data-prov="gemini">Gemini</button>
-        <button type="button" class="prov-pill" data-prov="anthropic">Anthropic</button>
-        <button type="button" class="prov-pill" data-prov="openai">OpenAI</button>
-        <button type="button" class="prov-pill" data-prov="grok">Grok</button>
-        <button type="button" class="prov-pill" data-prov="custom">Custom</button>
-      </div>
-      <div class="key-steps" id="keyStepsBox"></div>
-      <div class="field-group" id="customEndpointGroup" style="display:none;">
-        <label class="field-label" for="aiEndpointInput" data-i18n="endpointLabel">API Endpoint URL</label>
-        <input id="aiEndpointInput" class="text-input" type="text" placeholder="https://api.example.com/v1/chat/completions" autocomplete="off" />
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="aiModelInput" data-i18n="modelLabel">Model</label>
-        <input id="aiModelInput" class="text-input" type="text" autocomplete="off" />
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="aiKeyInput" data-i18n="apiKeyLabel">API Key</label>
-        <input id="aiKeyInput" class="text-input" type="password" placeholder="AIza... / sk-ant-... / sk-..." autocomplete="off" />
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" class="btn btn-primary" id="saveAndGenAiBtn" data-i18n="saveGenAi">Save Key &amp; Generate AI Story</button>
-        <button type="button" class="btn btn-secondary" id="saveKeyOnlyBtn" data-i18n="saveKeyOnly">Save Key</button>
-        <button type="button" class="btn btn-ghost" id="clearKeyBtn" data-i18n="clearKey">Clear Key</button>
-      </div>
-      <div class="ai-error" id="aiErrorMsg"></div>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 16 · DREAMCAST</p>
+    <h1>Dream<span>Cast</span></h1>
+    <p class="lede" data-i18n="lede">A new bedtime story in 20 seconds, about tonight's little worry.</p>
+    <p class="story" data-i18n="story">At 8 p.m. the request is always the same: a new story, with my name in it. My imagination is gone by then. And some nights there's something behind the request: the dark, a new school, a parent away. This makes the story, and quietly helps with the worry.</p>
+  </section>
+
+  <section class="maker" aria-label="Story settings">
+    <div class="two">
+      <div class="q"><label for="nm" data-i18n="qName">Who is the story for?</label><input class="name" id="nm" maxlength="24" autocomplete="off" data-i18n-ph="namePh" placeholder="First name"></div>
+      <div class="q"><span data-i18n="qPron">Says</span><div class="opts" id="pron"></div></div>
     </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      // ---------- Translations ----------
-      const I18N = {
-        en: {
-          barTitle: 'The Unfinished 30 · Day 16/30',
-          barAuthor: 'by Salah Khenissi',
-          downloadHtml: '⬇ Download HTML',
-          badge: 'Illustrated Nightlight Storybook · 100% Local',
-          heroSub: 'Spin up a calm, 4-chapter bedtime story in seconds. Works offline with soft chimes, slow narration, a nightlight clock, and optional AI when you want a brand-new plot.',
-          byokBtn: 'Connect AI',
-          nightLightBtn: 'Night-Light',
-          nightLightHint: 'Tap anywhere or press Esc to wake screen',
-          voiceLabel: 'Narrator Voice',
-          cozyDetailLabel: 'Cozy Detail / Moral (Optional)',
-          cozyDetailPlaceholder: 'e.g. A blue plush bunny named Pip · Sharing',
-          aiGenBtn: 'AI Story',
-          builderTitle: "Tonight's Episode",
-          surprise: '🎲 Surprise',
-          childNameLabel: "Child's Name",
-          ageLabel: 'Age Group',
-          age35: '3–5 yrs',
-          age68: '6–8 yrs',
-          age911: '9–11 yrs',
-          companionLabel: 'Companion',
-          comp_fox: 'Sleepy Fox',
-          comp_dragon: 'Cloud Dragon',
-          comp_astronaut: 'Tiny Astronaut',
-          comp_turtle: 'Wise Turtle',
-          settingLabel: 'Setting',
-          set_forest: 'Lantern Forest',
-          set_library: 'Floating Library',
-          set_train: 'Starlight Train',
-          set_coral: 'Coral Kingdom',
-          themeLabel: 'Gentle Theme',
-          thm_curiosity: 'Curiosity',
-          thm_courage: 'Courage',
-          thm_kindness: 'Kindness',
-          thm_lettinggo: 'Letting Go',
-          weaveBtn: 'Weave Bedtime Story',
-          stopBtn: '■ Stop',
-          readyStatus: 'Tap play or press Space for slow bedtime narration',
-          playingStatus: 'Reading softly… Chapter',
-          pausedStatus: 'Paused — tap play to resume',
-          voicePace: 'Voice Pace',
-          lullabyLabel: 'Lullaby & Ambience',
-          sleepTimer: 'Sleep Fade-Out',
-          timerOff: 'Off',
-          saveStory: 'Save Favorite',
-          copyStory: 'Copy Text',
-          exportTxt: 'Export .txt',
-          clickChapterHint: 'Tip: click any chapter to start reading from there · Space = Play/Pause',
-          savedTitle: 'Saved Bedtime Stories',
-          savedEmpty: "No favorite stories saved yet. Save tonight's episode to keep it on this device.",
-          loadBtn: 'Open',
-          delBtn: 'Delete',
-          delConfirm: 'Confirm?',
-          unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: 'DreamCast is a Day-16 single-file prototype. Stories, narration, 5 Web Audio ambiences, Night-Light, and JSON backups all run locally—here is what is still missing:',
-          unfin1: 'Browser SpeechSynthesis voices vary wildly by OS (macOS & iOS sound warmest; some Linux browsers sound flat). Studio-grade voices would require a paid TTS API.',
-          unfin2: 'The offline engine mixes modular scenes, so after 10–15 nights your kid may spot familiar rhythms unless you use the optional AI Story button.',
-          unfin3: 'No MP3 podcast export or native lock-screen audio session yet—Night-Light mode with a dimmed screen works best for now.',
-          byokModalTitle: 'Connect your AI',
-          byokPrivacy: "🔒 Your API key stays strictly in your browser's localStorage and goes directly to the provider you choose.",
-          endpointLabel: 'API Endpoint URL',
-          modelLabel: 'Model',
-          apiKeyLabel: 'API Key',
-          saveGenAi: 'Save Key & Generate AI Story',
-          saveKeyOnly: 'Save Key',
-          clearKey: 'Clear Key',
-          chapterLabel: 'Chapter',
-          readMin: 'min listen',
-          offlineBadge: 'Offline Story Engine',
-          aiBadge: 'AI Original Story',
-          savedToast: 'Story saved on this device ⭐',
-          copiedToast: 'Story copied to clipboard 📋',
-          keyCleared: 'API key removed from localStorage',
-          timerDone: 'Sweet dreams — audio gently faded out 🌙',
-          generatingAi: 'Writing an original AI bedtime story…',
-          storageWarn: 'Could not save to browser storage (private mode or full).'
-        },
-        fr: {
-          barTitle: 'The Unfinished 30 · Jour 16/30',
-          barAuthor: 'par Salah Khenissi',
-          downloadHtml: '⬇ Télécharger HTML',
-          badge: 'Livre du Soir & Veilleuse · 100% Local',
-          heroSub: 'Créez une histoire du soir en 4 chapitres en quelques secondes. Tourne hors-ligne avec carillons doux, narration lente, veilleuse et IA optionnelle pour inventer de nouveaux récits.',
-          byokBtn: 'Connecter mon IA',
-          nightLightBtn: 'Veilleuse',
-          nightLightHint: 'Touchez l’écran ou appuyez sur Échap pour réveiller',
-          voiceLabel: 'Voix du conteur',
-          cozyDetailLabel: 'Détail doux / Morale (Optionnel)',
-          cozyDetailPlaceholder: 'ex. Un lapin en peluche bleu nommé Pip · Partage',
-          aiGenBtn: 'Histoire IA',
-          builderTitle: 'L’épisode de ce soir',
-          surprise: '🎲 Surprise',
-          childNameLabel: 'Prénom de l’enfant',
-          ageLabel: 'Tranche d’âge',
-          age35: '3–5 ans',
-          age68: '6–8 ans',
-          age911: '9–11 ans',
-          companionLabel: 'Compagnon',
-          comp_fox: 'Renard Somnolent',
-          comp_dragon: 'Dragon Nuage',
-          comp_astronaut: 'Petit Astronaute',
-          comp_turtle: 'Tortue Sage',
-          settingLabel: 'Décor',
-          set_forest: 'Forêt des Lanternes',
-          set_library: 'Bibliothèque Flottante',
-          set_train: 'Train des Étoiles',
-          set_coral: 'Royaume Corail',
-          themeLabel: 'Thème Doux',
-          thm_curiosity: 'Curiosité',
-          thm_courage: 'Courage',
-          thm_kindness: 'Bienveillance',
-          thm_lettinggo: 'Lâcher-prise',
-          weaveBtn: 'Tisser l’histoire du soir',
-          stopBtn: '■ Stop',
-          readyStatus: 'Appuyez sur lecture ou Espace pour une narration douce',
-          playingStatus: 'Lecture douce… Chapitre',
-          pausedStatus: 'En pause — appuyez pour reprendre',
-          voicePace: 'Rythme de la voix',
-          lullabyLabel: 'Berceuse & Ambiance',
-          sleepTimer: 'Extinction Douce',
-          timerOff: 'Off',
-          saveStory: 'Sauvegarder',
-          copyStory: 'Copier le texte',
-          exportTxt: 'Exporter .txt',
-          clickChapterHint: 'Astuce : cliquez sur un chapitre pour lire à partir de là · Espace = Lecture/Pause',
-          savedTitle: 'Histoires favorites sauvegardées',
-          savedEmpty: 'Aucune histoire sauvegardée pour l’instant. Enregistrez l’épisode de ce soir sur cet appareil.',
-          loadBtn: 'Ouvrir',
-          delBtn: 'Supprimer',
-          delConfirm: 'Confirmer ?',
-          unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'DreamCast est un prototype mono-fichier du Jour 16. Histoires, narration, 5 ambiances Web Audio, Veilleuse et sauvegarde JSON tournent en local — voici ce qui manque encore :',
-          unfin1: 'Les voix SpeechSynthesis varient beaucoup selon l’OS (macOS et iOS sont plus chaleureux ; certains navigateurs Linux restent plats). De vraies voix studio demanderaient une API TTS payante.',
-          unfin2: 'Le moteur hors-ligne assemble des scènes modulaires : après 10–15 soirs, votre enfant repérera certains rythmes sauf avec le bouton Histoire IA.',
-          unfin3: 'Pas encore d’export MP3 ni de lecture écran verrouillé native : le mode Veilleuse avec luminosité basse reste le plus pratique.',
-          byokModalTitle: 'Connecter votre IA',
-          byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur choisi.',
-          endpointLabel: 'URL de l’API',
-          modelLabel: 'Modèle',
-          apiKeyLabel: 'Clé API',
-          saveGenAi: 'Enregistrer & Générer avec l’IA',
-          saveKeyOnly: 'Enregistrer la clé',
-          clearKey: 'Effacer la clé',
-          chapterLabel: 'Chapitre',
-          readMin: 'min d’écoute',
-          offlineBadge: 'Moteur hors-ligne',
-          aiBadge: 'Histoire originale IA',
-          savedToast: 'Histoire enregistrée sur cet appareil ⭐',
-          copiedToast: 'Histoire copiée dans le presse-papiers 📋',
-          keyCleared: 'Clé API supprimée du localStorage',
-          timerDone: 'Fais de beaux rêves — son estompé en douceur 🌙',
-          generatingAi: 'Écriture d’une histoire originale par l’IA…',
-          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).'
-        }
-      };
-
-      // ---------- Rich Offline Story Data ----------
-      const STORY_DATA = {
-        en: {
-          companions: {
-            fox: { name: 'Pip the Sleepy Fox', short: 'Sleepy Fox', trait: 'a scarf woven from dandelion fluff and a tail warm as toasted bread', sound: 'a soft, whistling yawn' },
-            dragon: { name: 'Nimbus the Cloud Dragon', short: 'Cloud Dragon', trait: 'scales that shimmered like silver mist and sneezes that puffed tiny marshmallows', sound: 'a gentle rumble like distant summer thunder' },
-            astronaut: { name: 'Nova the Tiny Astronaut', short: 'Tiny Astronaut', trait: 'boots that bounced on moonbeams and a helmet full of humming fireflies', sound: 'a cheerful little radio chime' },
-            turtle: { name: 'Barnaby the Wise Turtle', short: 'Wise Turtle', trait: 'a mossy shell painted with constellations and a pocket watch that only measured cozy moments', sound: 'a calm, reassuring sigh' }
-          },
-          settings: {
-            forest: { name: 'the Lantern Forest', arrival: 'tall pine trees hung with amber paper lanterns swaying in a lavender breeze', discovery: 'a clearing where glowing moss hummed a lullaby beneath silver ferns', detail: 'fireflies drifting like slow golden snow' },
-            library: { name: 'the Floating Library', arrival: 'velvet staircases drifting between clouds of cream and bookshelves whispering softly', discovery: 'a round reading nook suspended inside a giant glass teacup', detail: 'paper cranes folding themselves into quiet constellations' },
-            train: { name: 'the Starlight Train', arrival: 'brass sleeper cars gliding silently across ribbons of midnight stardust', discovery: 'the observation dome where warm cocoa floated in tiny glowing droplets', detail: 'the rhythmic hush-hush of wheels over soft cloud tracks' },
-            coral: { name: 'the Coral Kingdom', arrival: 'rose-pink reefs glowing gently beneath an ocean as calm as warm milk', discovery: 'a pearl garden where seahorses rocked inside hammock-shaped shells', detail: 'tiny silver bubbles rising slowly toward the moonlit surface' }
-          },
-          themes: {
-            curiosity: {
-              titleWord: 'Secret',
-              spark: 'a small glowing compass that did not point north—it pointed toward whatever was most wondrous nearby',
-              turn: 'Instead of rushing to find an answer, they listened closely. A whisper inside the glow reminded them that the best questions are not puzzles to solve fast, but lanterns to carry slowly.',
-              lesson: 'Wonder never runs out, and tomorrow will always hold another gentle discovery.'
-            },
-            courage: {
-              titleWord: 'Brave Glow',
-              spark: 'a shadow-bridge that looked a little wobbly at first, humming with quiet nighttime unknowns',
-              turn: 'Taking one small step together, they noticed the bridge lit up softly under every footfall. Courage, they realized, does not mean having zero butterflies—it means letting the butterflies fly in formation.',
-              lesson: 'Even the smallest lantern is enough to light the very next step.'
-            },
-            kindness: {
-              titleWord: 'Warm Gift',
-              spark: 'a tiny lost starling who had dropped its lullaby note somewhere in the twilight',
-              turn: 'Together they shared their quietest hum until the little creature felt safe enough to sing again. Warmth doubled the very moment they gave a piece of it away.',
-              lesson: 'A gentle word or a shared blanket can turn any wide night into home.'
-            },
-            lettinggo: {
-              titleWord: 'Feather Drift',
-              spark: 'a woven basket where travelers placed any heavy thoughts or busy wiggles left over from the day',
-              turn: 'One by one, they placed the day’s unfinished puzzles into the basket and watched it float effortlessly up to the crescent moon for safekeeping until morning.',
-              lesson: 'You do not have to hold everything tonight; the night sky is happy to hold it for you.'
-            }
-          }
-        },
-        fr: {
-          companions: {
-            fox: { name: 'Pip le Renard Somnolent', short: 'Renard Somnolent', trait: 'une écharpe tissée de duvet de pissenlit et une queue chaude comme du pain grillé', sound: 'un petit bâillement tout doux' },
-            dragon: { name: 'Nimbus le Dragon Nuage', short: 'Dragon Nuage', trait: 'des écailles argentées comme la brume et des éternuements qui soufflent des nuages de coton', sound: 'un ronronnement léger comme un orage d’été très lointain' },
-            astronaut: { name: 'Nova le Petit Astronaute', short: 'Petit Astronaute', trait: 'des bottes qui rebondissent sur les rayons de lune et un casque rempli de lucioles', sound: 'un petit carillon radio tout joyeux' },
-            turtle: { name: 'Barnabé la Tortue Sage', short: 'Tortue Sage', trait: 'une carapace ornée de constellations et une montre qui ne mesure que les instants câlins', sound: 'un soupir calme et rassurant' }
-          },
-          settings: {
-            forest: { name: 'la Forêt des Lanternes', arrival: 'de grands pins habillés de lanternes ambrées qui se balancent dans une brise lavande', discovery: 'une clairière où la mousse lumineuse fredonne une berceuse sous les fougères', detail: 'des lucioles flottant comme une neige dorée au ralenti' },
-            library: { name: 'la Bibliothèque Flottante', arrival: 'des escaliers de velours glissant entre des nuages crème et des livres qui chuchotent', discovery: 'un coin lecture rond suspendu dans une immense tasse de verre étoilée', detail: 'des grues en papier se pliant doucement vers les étoiles' },
-            train: { name: 'le Train des Étoiles', arrival: 'des wagons de laiton glissant sans bruit sur des rubans de poussière d’étoiles', discovery: 'le wagon panoramique où le chocolat chaud sent la vanille et la cannelle', detail: 'le doux chuintement régulier des roues sur des rails de nuages' },
-            coral: { name: 'le Royaume Corail', arrival: 'des récifs rose tendre brillant sous un océan calme comme du lait tiède', discovery: 'un jardin de perles où les hippocampes se bercent dans des coquillages-hamacs', detail: 'de minuscules bulles d’argent montant lentement vers la lune' }
-          },
-          themes: {
-            curiosity: {
-              titleWord: 'Secret',
-              spark: 'une petite boussole lumineuse qui n’indiquait pas le nord, mais ce qu’il y avait de plus merveilleux tout près',
-              turn: 'Au lieu de se presser pour tout comprendre, ils prirent le temps d’écouter. Les plus belles questions ne sont pas des devoirs à finir vite, mais des lanternes qu’on porte doucement.',
-              lesson: 'L’émerveillement ne s’épuise jamais, et demain garde déjà une nouvelle surprise.'
-            },
-            courage: {
-              titleWord: 'Lueur Courageuse',
-              spark: 'un pont d’ombres qui semblait un peu tremblant au premier regard, bercé par le silence de la nuit',
-              turn: 'En faisant un tout petit pas ensemble, le pont s’illumina sous leurs pieds. Le courage, comprirent-ils, ce n’est pas de n’avoir aucun papillon dans le ventre : c’est de les faire voler ensemble.',
-              lesson: 'Même la plus petite lanterne suffit pour éclairer le tout prochain pas.'
-            },
-            kindness: {
-              titleWord: 'Doux Présent',
-              spark: 'un tout petit oiseau égaré qui avait perdu la note la plus douce de sa berceuse',
-              turn: 'Ensemble, ils fredonnèrent tout bas jusqu’à ce que le petit visiteur retrouve confiance. La chaleur grandit toujours au moment exact où on la partage.',
-              lesson: 'Un mot tendre ou une couverture partagée transforme n’importe quelle nuit en maison.'
-            },
-            lettinggo: {
-              titleWord: 'Plume Légère',
-              spark: 'un panier tressé où les voyageurs déposaient les petites inquiétudes et l’agitation de la journée',
-              turn: 'Une à une, ils confièrent les pensées trop lourdes au panier, qui s’éleva tranquillement vers le croissant de lune pour être gardé en sécurité jusqu’au matin.',
-              lesson: 'Tu n’as pas besoin de tout porter cette nuit : le ciel étoilé veille sur tout pour toi.'
-            }
-          }
-        }
-      };
-
-      // ---------- State ----------
-      const state = {
-        lang: 'en',
-        name: 'Lina',
-        age: '6-8',
-        companion: 'fox',
-        setting: 'forest',
-        theme: 'curiosity',
-        currentStory: null,
-        isSpeaking: false,
-        isPaused: false,
-        activeChapterIdx: -1,
-        speechRate: 0.84,
-        lullabyOn: false,
-        lullabyVolume: 0.25,
-        sleepTimerMins: 0,
-        sleepTimerRemainingSec: 0
-      };
-
-      const STORAGE_SAVED = 'dreamcast_saved_v1';
-      const STORAGE_BYOK = 'dreamcast_byok_v1';
-
-      // ---------- Safe localStorage Wrapper ----------
-      const safeStore = {
-        get(key, fallback = null) {
-          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
-          catch (_) { return fallback; }
-        },
-        set(key, val) {
-          try { localStorage.setItem(key, val); return true; }
-          catch (_) { showToast(I18N[state.lang].storageWarn); return false; }
-        },
-        remove(key) {
-          try { localStorage.removeItem(key); } catch (_) {}
-        }
-      };
-
-      // ---------- DOM Refs ----------
-      const $ = (id) => document.getElementById(id);
-      const childNameInput = $('childNameInput');
-      const storyTitleEl = $('storyTitle');
-      const storySubtitleEl = $('storySubtitle');
-      const storyTagsEl = $('storyTags');
-      const storyReadTimeEl = $('storyReadTime');
-      const chaptersContainer = $('chaptersContainer');
-      const playerEpisodeTitle = $('playerEpisodeTitle');
-      const playerStatusText = $('playerStatusText');
-      const playNarrateBtn = $('playNarrateBtn');
-      const playerProgressFill = $('playerProgressFill');
-      const speedSlider = $('speedSlider');
-      const speedVal = $('speedVal');
-      const lullabyToggle = $('lullabyToggle');
-      const lullabyVol = $('lullabyVol');
-      const timerCountdownDisplay = $('timerCountdownDisplay');
-      const savedListEl = $('savedList');
-      const savedEmptyEl = $('savedEmpty');
-      const savedCountEl = $('savedCount');
-      const toastEl = $('toast');
-
-      // ---------- Hand-Drawn Starfield ----------
-      function initStars() {
-        const sf = $('starfield');
-        const frag = document.createDocumentFragment();
-        const glyphs = ['✦', '✧', '·', '⋆', '·'];
-        for (let i = 0; i < 48; i++) {
-          const s = document.createElement('div');
-          s.className = 'star';
-          s.textContent = glyphs[i % glyphs.length];
-          s.style.fontSize = (Math.random() * 9 + 7).toFixed(1) + 'px';
-          s.style.left = (Math.random() * 100).toFixed(2) + '%';
-          s.style.top = (Math.random() * 100).toFixed(2) + '%';
-          s.style.setProperty('--dur', (3.2 + Math.random() * 4.5).toFixed(1) + 's');
-          s.style.setProperty('--delay', (Math.random() * 4).toFixed(1) + 's');
-          frag.appendChild(s);
-        }
-        sf.appendChild(frag);
-      }
-
-      // ---------- Toast ----------
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
-      }
-
-      // ---------- Procedural Story Engine ----------
-      function buildOfflineStory() {
-        const lang = state.lang;
-        const d = STORY_DATA[lang];
-        const child = (state.name || 'Lina').trim().slice(0, 28);
-        const cozyExtra = ($('cozyDetailInput')?.value || '').trim().slice(0, 80);
-        const comp = d.companions[state.companion];
-        const set = d.settings[state.setting];
-        const thm = d.themes[state.theme];
-        const age = state.age;
-
-        if (lang === 'en') {
-          const title = `${child} and the ${thm.titleWord} of ${set.name.replace(/^the /, '')}`;
-          const subtitle = `A DreamCast bedtime episode starring ${child} & ${comp.name}`;
-
-          let ch1, ch2, ch3, ch4;
-          if (age === '3-5') {
-            ch1 = [
-              `Good evening, ${child}. The sky has put on its softest velvet blanket, and the little stars are blinking hello.`,
-              `Right beside your pillow waits ${comp.name}, wearing ${comp.trait}. With ${comp.sound}, ${comp.name.split(' ')[0]} whispers, "Ready for a gentle trip to ${set.name}, ${child}?"`
-            ];
-            ch2 = [
-              `Whoosh—soft as a feather—you both arrive in ${set.name}. Everywhere you look, there are ${set.arrival}.`,
-              `Soon you tip-toe into ${set.discovery}. Right in the middle glows ${thm.spark}.`
-            ];
-            ch3 = [
-              `"Look closely," says ${comp.name.split(' ')[0]} with a cozy smile. ${thm.turn}`,
-              `${child} takes a slow breath in… and a slow breath out… watching ${set.detail}.`
-            ];
-            ch4 = [
-              `Now the moon tilts her silver hat and hums a quiet tune. ${thm.lesson}`,
-              `${comp.name.split(' ')[0]} curls up nearby, eyelids growing heavy and warm. Safe in your cozy bed, ${child}, it is time to drift into sweet, peaceful dreams. Goodnight.`
-            ];
-          } else if (age === '9-11') {
-            ch1 = [
-              `Just after the house settles into its quietest midnight creaks, a pale beam of moonlight sketches a doorway across ${child}'s ceiling.`,
-              `Stepping through it is ${comp.name}, unmistakable with ${comp.trait}. After ${comp.sound}, they nod toward the horizon. "Tonight," they say softly, "we have a quiet invitation to ${set.name}."`
-            ];
-            ch2 = [
-              `Within a heartbeat, the ordinary room dissolves into ${set.arrival}. Nothing here hurries; even the air feels unhurried and kind.`,
-              `Following a quiet trail, ${child} and ${comp.name.split(' ')[0]} reach ${set.discovery}. Waiting patiently for them is ${thm.spark}.`
-            ];
-            ch3 = [
-              `${child} pauses, letting the hush of ${set.name} sink in. ${thm.turn}`,
-              `All around them, ${set.detail}—as if the entire night were nodding in quiet agreement.`
-            ];
-            ch4 = [
-              `When it is time to return, there is no sudden wake-up, only the gentle certainty of arriving back under warm blankets. ${thm.lesson}`,
-              `Somewhere just beyond the window, ${comp.name.split(' ')[0]} waves goodnight. Breath slows, shoulders soften, and ${child} drifts effortlessly toward morning.`
-            ];
-          } else {
-            ch1 = [
-              `When the evening lamps click off and the house grows hush-quiet, a tiny golden shimmer floats past ${child}'s window.`,
-              `Waiting on the sill is ${comp.name}, carrying ${comp.trait}. With ${comp.sound}, they smile and say, "Come along, ${child}—${set.name} is glowing just for us tonight."`
-            ];
-            ch2 = [
-              `Together you glide softly into ${set.name}, greeted by ${set.arrival}. Everything smells faintly of warm vanilla and fresh night air.`,
-              `A few gentle steps further, you discover ${set.discovery}, where something special awaits: ${thm.spark}.`
-            ];
-            ch3 = [
-              `${child} leans in with gentle wonder, and ${comp.name.split(' ')[0]} listens beside you. ${thm.turn}`,
-              `For a long, peaceful moment, you both simply watch ${set.detail}.`
-            ];
-            ch4 = [
-              `Slowly, the lanterns dim to a honey-gold glow, guiding you smoothly back to your soft pillow. ${thm.lesson}`,
-              `${comp.name.split(' ')[0]} tucks a final stardust wish beside your blanket. Close your eyes, ${child}—the night is kind, and sleep is already here.`
-            ];
-          }
-
-          if (cozyExtra) {
-            ch2.push(`Right beside them appears a warm reminder from tonight: ${cozyExtra}. It fits into ${set.name} as if it had always belonged there.`);
-          }
-
-          return {
-            id: 'story_' + Date.now(),
-            lang: 'en',
-            source: 'offline',
-            child,
-            age,
-            companion: state.companion,
-            setting: state.setting,
-            theme: state.theme,
-            title,
-            subtitle,
-            chapters: [
-              { title: '1. The Twilight Invitation', paragraphs: ch1 },
-              { title: '2. Into the Quiet Wonder', paragraphs: ch2 },
-              { title: '3. The Gentle Discovery', paragraphs: ch3 },
-              { title: '4. Drifting to Sleep', paragraphs: ch4 }
-            ]
-          };
-        } else {
-          const cleanSet = set.name.replace(/^(la |le |l’)/, '');
-          const title = `${child} et le ${thm.titleWord} de ${set.name}`;
-          const subtitle = `Un épisode du soir DreamCast avec ${child} & ${comp.name}`;
-
-          let ch1, ch2, ch3, ch4;
-          if (age === '3-5') {
-            ch1 = [
-              `Bonsoir, ${child}. Le ciel a mis sa grande couverture de velours, et les petites étoiles te font coucou.`,
-              `Tout près de ton oreiller attend ${comp.name}, avec ${comp.trait}. Dans ${comp.sound}, il chuchote : « On part tout doucement vers ${set.name}, ${child} ? »`
-            ];
-            ch2 = [
-              `Flouf, léger comme une plume, vous arrivez dans ${set.name}. Tout autour brille un décor magique : ${set.arrival}.`,
-              `Sur la pointe des pieds, vous découvrez ${set.discovery}. Juste au milieu repose ${thm.spark}.`
-            ];
-            ch3 = [
-              `« Regarde tout doucement », sourit ton compagnon. ${thm.turn}`,
-              `${child} prend une grande respiration calme… puis expire lentement… en admirant ${set.detail}.`
-            ];
-            ch4 = [
-              `La lune penche son chapeau d’argent et fredonne une berceuse. ${thm.lesson}`,
-              `Bien au chaud sous ta couette, ${child}, tes paupières deviennent toutes légères. Bonne nuit, fais de très beaux rêves.`
-            ];
-          } else if (age === '9-11') {
-            ch1 = [
-              `Juste après que la maison s’installe dans son silence de minuit, un rayon de lune dessine une porte tranquille près du lit de ${child}.`,
-              `${comp.name} apparaît avec ${comp.trait}. Après ${comp.sound}, il murmure : « Ce soir, nous avons une invitation calme vers ${set.name}. »`
-            ];
-            ch2 = [
-              `En un instant, la chambre s’ouvre sur ${set.arrival}. Ici rien ne presse ; même le temps semble respirer plus lentement.`,
-              `En suivant un sentier lumineux, ${child} et son compagnon atteignent ${set.discovery}, où les attend ${thm.spark}.`
-            ];
-            ch3 = [
-              `${child} s’arrête un instant pour savourer le calme de ${cleanSet}. ${thm.turn}`,
-              `Tout autour d’eux flottent ${set.detail}, comme si la nuit entière approuvait en silence.`
-            ];
-            ch4 = [
-              `Le retour se fait sans secousse, comme un glissement naturel sous des draps tièdes. ${thm.lesson}`,
-              `Derrière la fenêtre, ${comp.name} salue une dernière fois. Le souffle s’apaise, et ${child} glisse doucement vers le sommeil.`
-            ];
-          } else {
-            ch1 = [
-              `Quand les lampes du soir s’éteignent et que la maison devient silencieuse, une petite lueur dorée danse près de la fenêtre de ${child}.`,
-              `C’est ${comp.name}, reconnaissable à ${comp.trait}. Avec ${comp.sound}, il sourit : « Viens, ${child}, ${set.name} s’illumine rien que pour nous ce soir. »`
-            ];
-            ch2 = [
-              `Ensemble, vous glissez doucement vers ${set.name}, accueillis par ${set.arrival}. L’air sent légèrement la vanille chaude et la nuit d’été.`,
-              `Quelques pas plus loin se cache ${set.discovery}, où brille un trésor paisible : ${thm.spark}.`
-            ];
-            ch3 = [
-              `${child} s’approche avec curiosité, bien entouré. ${thm.turn}`,
-              `Pendant un long moment apaisant, vous observez simplement ${set.detail}.`
-            ];
-            ch4 = [
-              `Peu à peu, les lumières prennent une teinte miel et vous ramènent tout en douceur sur ton oreiller. ${thm.lesson}`,
-              `Ferme doucement les yeux, ${child} : la nuit est douce, et les rêves t’attendent déjà.`
-            ];
-          }
-
-          if (cozyExtra) {
-            ch2.push(`Tout près d’eux apparaît un doux clin d’œil de ce soir : ${cozyExtra}. Ce détail trouve tout de suite sa place dans ${set.name}.`);
-          }
-
-          return {
-            id: 'story_' + Date.now(),
-            lang: 'fr',
-            source: 'offline',
-            child,
-            age,
-            companion: state.companion,
-            setting: state.setting,
-            theme: state.theme,
-            title,
-            subtitle,
-            chapters: [
-              { title: '1. L’invitation du crépuscule', paragraphs: ch1 },
-              { title: '2. Au cœur de la merveille', paragraphs: ch2 },
-              { title: '3. La douce découverte', paragraphs: ch3 },
-              { title: '4. Glisser vers les rêves', paragraphs: ch4 }
-            ]
-          };
-        }
-      }
-
-      // ---------- Render Story ----------
-      function renderStory(story) {
-        state.currentStory = story;
-        const t = I18N[state.lang];
-        const d = STORY_DATA[state.lang];
-
-        storyTitleEl.textContent = story.title;
-        storySubtitleEl.textContent = story.subtitle;
-        playerEpisodeTitle.textContent = story.title;
-
-        // Estimate listen time
-        const wordCount = story.chapters.reduce((acc, ch) => acc + ch.paragraphs.join(' ').split(/\s+/).length, 0);
-        const mins = Math.max(2, Math.round(wordCount / 115));
-        storyReadTimeEl.textContent = `~${mins} ${t.readMin}`;
-
-        // Tags
-        storyTagsEl.innerHTML = '';
-        const tags = [
-          { label: story.source === 'ai' ? t.aiBadge : t.offlineBadge, cls: story.source === 'ai' ? 'story-tag ai-tag' : 'story-tag' },
-          { label: story.age, cls: 'story-tag' },
-          { label: d.companions[story.companion]?.short || story.companion, cls: 'story-tag' },
-          { label: d.settings[story.setting]?.name || story.setting, cls: 'story-tag' }
-        ];
-        tags.forEach(tg => {
-          const span = document.createElement('span');
-          span.className = tg.cls;
-          span.textContent = tg.label;
-          storyTagsEl.appendChild(span);
-        });
-
-        // Chapters
-        chaptersContainer.innerHTML = '';
-        const totalCh = story.chapters.length || 1;
-        story.chapters.forEach((ch, idx) => {
-          const div = document.createElement('div');
-          div.className = 'chapter' + (idx === state.activeChapterIdx ? ' reading' : '');
-          div.dataset.idx = idx;
-          div.tabIndex = 0;
-          div.setAttribute('role', 'button');
-          div.style.cursor = 'pointer';
-          div.addEventListener('click', () => startNarration(idx));
-          div.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startNarration(idx); }
-          });
-
-          const head = document.createElement('div');
-          head.className = 'chapter-head';
-          head.innerHTML = `<h3 class="chapter-title">${escapeHtml(ch.title)}</h3><span class="chapter-num">${escapeHtml(t.chapterLabel)} ${idx + 1}/${totalCh}</span>`;
-          div.appendChild(head);
-
-          (ch.paragraphs || []).forEach(pText => {
-            const p = document.createElement('p');
-            p.textContent = pText;
-            div.appendChild(p);
-          });
-          chaptersContainer.appendChild(div);
-        });
-      }
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-      }
-
-      function highlightChapter(idx) {
-        state.activeChapterIdx = idx;
-        const total = state.currentStory ? (state.currentStory.chapters.length || 1) : 4;
-        if (playerProgressFill) {
-          playerProgressFill.style.width = idx >= 0 ? Math.round(((idx + 1) / total) * 100) + '%' : '0%';
-        }
-        chaptersContainer.querySelectorAll('.chapter').forEach((el, i) => {
-          el.classList.toggle('reading', i === idx);
-        });
-        updateNlClock();
-      }
-
-      // ---------- Web SpeechSynthesis Narration ----------
-      function stopNarration() {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-        state.isSpeaking = false;
-        state.isPaused = false;
-        highlightChapter(-1);
-        playNarrateBtn.textContent = '▶';
-        playerStatusText.textContent = I18N[state.lang].readyStatus;
-      }
-
-      function pickVoice(lang) {
-        if (!('speechSynthesis' in window)) return null;
-        const voices = window.speechSynthesis.getVoices();
-        const prefix = lang === 'fr' ? 'fr' : 'en';
-        const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-        // Prefer warm natural/Samantha/Thomas/Amelie/Google voices if available
-        const preferred = matching.find(v => /natural|samantha|amelie|audrey|thomas|serena|daniel|google/i.test(v.name));
-        return preferred || matching[0] || voices[0] || null;
-      }
-
-      function speakChapter(idx) {
-        if (!state.currentStory || idx >= state.currentStory.chapters.length) {
-          stopNarration();
-          return;
-        }
-        if (!('speechSynthesis' in window)) {
-          showToast('SpeechSynthesis not supported in this browser');
-          return;
-        }
-
-        const voicePersona = $('voicePersonaSelect') ? $('voicePersonaSelect').value : 'leda';
-        const personaPitch = { leda: 0.94, puck: 1.06, charon: 0.80, enceladus: 0.88 }[voicePersona] || 0.94;
-        const personaRateMul = { leda: 1.0, puck: 1.06, charon: 0.92, enceladus: 0.95 }[voicePersona] || 1.0;
-
-        const ch = state.currentStory.chapters[idx];
-        const text = `${ch.title}. ${ch.paragraphs.join(' ')}`;
-        const utter = new SpeechSynthesisUtterance(text);
-        const targetLang = state.currentStory.lang || state.lang;
-        utter.lang = targetLang === 'fr' ? 'fr-FR' : 'en-US';
-        utter.rate = Math.max(0.55, Math.min(1.15, state.speechRate * personaRateMul));
-        utter.pitch = personaPitch;
-        const voice = pickVoice(targetLang);
-        if (voice) utter.voice = voice;
-
-        utter.onstart = () => {
-          state.isSpeaking = true;
-          state.isPaused = false;
-          highlightChapter(idx);
-          playNarrateBtn.textContent = '⏸';
-          const total = state.currentStory ? state.currentStory.chapters.length : 4;
-          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${idx + 1}/${total}`;
-        };
-        utter.onend = () => {
-          if (state.isSpeaking && !state.isPaused) {
-            speakChapter(idx + 1);
-          }
-        };
-        utter.onerror = () => {
-          stopNarration();
-        };
-        window.speechSynthesis.speak(utter);
-      }
-
-      function startNarration(fromIdx = 0) {
-        if (!('speechSynthesis' in window)) {
-          showToast('SpeechSynthesis not supported in this browser');
-          return;
-        }
-        window.speechSynthesis.cancel();
-        state.isSpeaking = true;
-        state.isPaused = false;
-        speakChapter(fromIdx);
-      }
-
-      playNarrateBtn.addEventListener('click', () => {
-        if (!('speechSynthesis' in window)) {
-          showToast('SpeechSynthesis not supported');
-          return;
-        }
-        if (state.isSpeaking && !state.isPaused) {
-          window.speechSynthesis.pause();
-          state.isPaused = true;
-          playNarrateBtn.textContent = '▶';
-          playerStatusText.textContent = I18N[state.lang].pausedStatus;
-        } else if (state.isSpeaking && state.isPaused) {
-          window.speechSynthesis.resume();
-          state.isPaused = false;
-          playNarrateBtn.textContent = '⏸';
-          const total = state.currentStory ? state.currentStory.chapters.length : 4;
-          playerStatusText.textContent = `${I18N[state.lang].playingStatus} ${Math.max(1, state.activeChapterIdx + 1)}/${total}`;
-        } else {
-          startNarration(0);
-        }
-      });
-
-      $('stopNarrateBtn').addEventListener('click', stopNarration);
-
-      speedSlider.addEventListener('input', (e) => {
-        state.speechRate = parseFloat(e.target.value);
-        speedVal.textContent = state.speechRate.toFixed(2) + '×';
-      });
-
-      // ---------- Web Audio Gentle Lullaby Chimes ----------
-      let audioCtx = null;
-      let masterGain = null;
-      let lullabyInterval = null;
-      let padOsc1 = null;
-      let padOsc2 = null;
-
-      // Warm C-major pentatonic frequencies across octaves
-      const LULLABY_NOTES = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-      let noteStep = 0;
-      const MELODY_SEQ = [0, 2, 4, 5, 4, 2, 1, 3, 5, 7, 5, 3, 2, 4, 3, 0];
-
-      function triggerChime(freq) {
-        if (!audioCtx || !masterGain) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const overtone = audioCtx.createOscillator();
-        const env = audioCtx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        overtone.type = 'triangle';
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        const overGain = audioCtx.createGain();
-        overGain.gain.setValueAtTime(0.08, now);
-
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(0.28, now + 0.06);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-
-        osc.connect(env);
-        overtone.connect(overGain);
-        overGain.connect(env);
-        env.connect(masterGain);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + 3.3);
-        overtone.stop(now + 3.3);
-      }
-
-      function startLullaby() {
-        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextCls) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextCls();
-          masterGain = audioCtx.createGain();
-          masterGain.gain.setValueAtTime(state.lullabyVolume, audioCtx.currentTime);
-          masterGain.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        // Warm soft drone pad
-        const now = audioCtx.currentTime;
-        const padGain = audioCtx.createGain();
-        padGain.gain.setValueAtTime(0.055, now);
-        padGain.connect(masterGain);
-
-        padOsc1 = audioCtx.createOscillator();
-        padOsc2 = audioCtx.createOscillator();
-        padOsc1.type = 'sine';
-        padOsc2.type = 'sine';
-        padOsc1.frequency.setValueAtTime(130.81, now); // C3
-        padOsc2.frequency.setValueAtTime(196.00, now); // G3
-        padOsc1.connect(padGain);
-        padOsc2.connect(padGain);
-        padOsc1.start(now);
-        padOsc2.start(now);
-
-        triggerChime(LULLABY_NOTES[MELODY_SEQ[noteStep % MELODY_SEQ.length]]);
-        noteStep++;
-        lullabyInterval = setInterval(() => {
-          const idx = MELODY_SEQ[noteStep % MELODY_SEQ.length];
-          triggerChime(LULLABY_NOTES[idx]);
-          noteStep++;
-        }, 1650);
-
-        state.lullabyOn = true;
-        lullabyToggle.textContent = 'ON';
-        lullabyToggle.classList.add('on');
-      }
-
-      function stopLullaby() {
-        clearInterval(lullabyInterval);
-        lullabyInterval = null;
-        try {
-          if (padOsc1) { padOsc1.stop(); padOsc1.disconnect(); padOsc1 = null; }
-          if (padOsc2) { padOsc2.stop(); padOsc2.disconnect(); padOsc2 = null; }
-        } catch (_) {}
-        state.lullabyOn = false;
-        lullabyToggle.textContent = 'OFF';
-        lullabyToggle.classList.remove('on');
-      }
-
-      lullabyToggle.addEventListener('click', () => {
-        if (state.lullabyOn) stopLullaby();
-        else startLullaby();
-      });
-
-      lullabyVol.addEventListener('input', (e) => {
-        state.lullabyVolume = parseFloat(e.target.value);
-        if (masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(state.lullabyVolume, audioCtx.currentTime, 0.08);
-        }
-      });
-
-      // ---------- Sleep Fade-Out Timer ----------
-      let sleepTick = null;
-      function setSleepTimer(mins) {
-        clearInterval(sleepTick);
-        state.sleepTimerMins = mins;
-        state.sleepTimerRemainingSec = mins * 60;
-        if (mins === 0) {
-          timerCountdownDisplay.textContent = '';
-          return;
-        }
-        updateTimerLabel();
-        sleepTick = setInterval(() => {
-          state.sleepTimerRemainingSec--;
-          updateTimerLabel();
-          // Smoothly fade ambient volume in last 30 seconds
-          if (state.sleepTimerRemainingSec <= 30 && state.sleepTimerRemainingSec > 0 && masterGain && audioCtx) {
-            const factor = state.sleepTimerRemainingSec / 30;
-            masterGain.gain.setTargetAtTime(Math.max(0.001, state.lullabyVolume * factor), audioCtx.currentTime, 0.2);
-          }
-          if (state.sleepTimerRemainingSec <= 0) {
-            clearInterval(sleepTick);
-            stopNarration();
-            stopLullaby();
-            timerCountdownDisplay.textContent = '';
-            document.querySelectorAll('#timerPills .timer-pill').forEach(b => b.classList.toggle('active', b.dataset.mins === '0'));
-            showToast(I18N[state.lang].timerDone);
-          }
-        }, 1000);
-      }
-
-      function updateTimerLabel() {
-        const m = Math.floor(state.sleepTimerRemainingSec / 60);
-        const s = String(state.sleepTimerRemainingSec % 60).padStart(2, '0');
-        timerCountdownDisplay.textContent = `🌙 ${m}:${s}`;
-      }
-
-      $('timerPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('.timer-pill');
-        if (!btn) return;
-        $('timerPills').querySelectorAll('.timer-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        setSleepTimer(parseInt(btn.dataset.mins, 10));
-      });
-
-      // ---------- Saved Stories (safeStore) ----------
-      function getSavedStories() {
-        try {
-          const parsed = JSON.parse(safeStore.get(STORAGE_SAVED, '[]') || '[]');
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (_) { return []; }
-      }
-
-      function saveStoriesList(list) {
-        safeStore.set(STORAGE_SAVED, JSON.stringify(list));
-      }
-
-      function renderSavedList() {
-        const list = getSavedStories();
-        const t = I18N[state.lang];
-        savedCountEl.textContent = list.length;
-        savedEmptyEl.style.display = list.length ? 'none' : 'block';
-        savedListEl.innerHTML = '';
-
-        list.forEach((st) => {
-          const item = document.createElement('div');
-          item.className = 'saved-item';
-          const langCode = escapeHtml(String(st.lang || 'en').toUpperCase());
-          item.innerHTML = `
-            <h4>${escapeHtml(st.title || '')}</h4>
-            <div class="saved-meta">${escapeHtml(st.child || '')} · ${escapeHtml(st.age || '')} · ${langCode}</div>
-            <div class="saved-actions">
-              <button type="button" class="btn-ghost" data-act="open">${escapeHtml(t.loadBtn)}</button>
-              <button type="button" class="btn-ghost" data-act="del" style="color:var(--danger);">${escapeHtml(t.delBtn)}</button>
-            </div>
-          `;
-          item.querySelector('[data-act="open"]').addEventListener('click', () => {
-            stopNarration();
-            renderStory(st);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          const delBtn = item.querySelector('[data-act="del"]');
-          delBtn.addEventListener('click', () => {
-            if (delBtn.dataset.armed !== '1') {
-              delBtn.dataset.armed = '1';
-              delBtn.textContent = t.delConfirm;
-              setTimeout(() => {
-                if (delBtn.isConnected) {
-                  delBtn.dataset.armed = '0';
-                  delBtn.textContent = I18N[state.lang].delBtn;
-                }
-              }, 3000);
-              return;
-            }
-            const next = getSavedStories().filter(x => x.id !== st.id);
-            saveStoriesList(next);
-            renderSavedList();
-          });
-          savedListEl.appendChild(item);
-        });
-      }
-
-      $('saveFavoriteBtn').addEventListener('click', () => {
-        if (!state.currentStory) return;
-        const list = getSavedStories().filter(x => x.id !== state.currentStory.id);
-        list.unshift(state.currentStory);
-        saveStoriesList(list.slice(0, 20));
-        renderSavedList();
-        showToast(I18N[state.lang].savedToast);
-      });
-
-      function formatStoryPlainText(s) {
-        return [
-          s.title,
-          s.subtitle,
-          '',
-          ...(s.chapters || []).flatMap(ch => [ch.title, ...(ch.paragraphs || []), ''])
-        ].join('\n');
-      }
-
-      $('copyStoryBtn').addEventListener('click', async () => {
-        if (!state.currentStory) return;
-        const text = formatStoryPlainText(state.currentStory);
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast(I18N[state.lang].copiedToast);
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          showToast(I18N[state.lang].copiedToast);
-        }
-      });
-
-      $('exportTxtBtn').addEventListener('click', () => {
-        if (!state.currentStory) return;
-        const s = state.currentStory;
-        const blob = new Blob([formatStoryPlainText(s)], { type: 'text/plain;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `dreamcast-${(s.child || 'story').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      $('exportSavedJsonBtn').addEventListener('click', () => {
-        const list = getSavedStories();
-        const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'dreamcast-saved-stories.json';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      $('importSavedJsonBtn').addEventListener('click', () => $('importSavedFileInput').click());
-      $('importSavedFileInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        if (file.size > 512 * 1024) {
-          showToast(state.lang === 'fr' ? 'Fichier trop lourd (max 512 Ko).' : 'File too large (max 512 KB).');
-          e.target.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const data = JSON.parse(String(reader.result || '[]'));
-            if (!Array.isArray(data)) throw new Error('Invalid');
-            const valid = data.filter(st =>
-              st && typeof st.title === 'string' && Array.isArray(st.chapters) && st.chapters.length > 0 &&
-              st.chapters.every(c => c && typeof c.title === 'string' && Array.isArray(c.paragraphs))
-            ).slice(0, 20);
-            if (!valid.length) throw new Error('Empty');
-            saveStoriesList(valid);
-            renderSavedList();
-            showToast(state.lang === 'fr' ? `${valid.length} histoire(s) importée(s) ⭐` : `Imported ${valid.length} story(ies) ⭐`);
-          } catch (_) {
-            showToast(state.lang === 'fr' ? 'JSON invalide ou incompatible.' : 'Invalid or incompatible JSON file.');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      // ---------- Pink-Noise Ambience Engine (from Player.tsx) ----------
-      let ambMode = 'chimes';
-      let noiseSource = null;
-
-      function createPinkNoiseBuffer(ctx) {
-        const bufferSize = ctx.sampleRate * 2;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
-          b6 = white * 0.115926;
-        }
-        return buffer;
-      }
-
-      function stopPinkNoise() {
-        if (noiseSource) { try { noiseSource.stop(); } catch (_) {} noiseSource = null; }
-      }
-
-      function startPinkNoise(mode) {
-        stopPinkNoise();
-        if (!audioCtx || !masterGain || mode === 'chimes') return;
-        const filter = audioCtx.createBiquadFilter();
-        if (mode === 'rain') { filter.type = 'lowpass'; filter.frequency.value = 820; }
-        else if (mode === 'ocean') { filter.type = 'lowpass'; filter.frequency.value = 320; }
-        else if (mode === 'wind') { filter.type = 'bandpass'; filter.frequency.value = 420; }
-        else if (mode === 'fire') { filter.type = 'highpass'; filter.frequency.value = 140; }
-        const nGain = audioCtx.createGain();
-        nGain.gain.value = 0.35;
-        noiseSource = audioCtx.createBufferSource();
-        noiseSource.buffer = createPinkNoiseBuffer(audioCtx);
-        noiseSource.loop = true;
-        noiseSource.connect(filter);
-        filter.connect(nGain);
-        nGain.connect(masterGain);
-        noiseSource.start();
-      }
-
-      $('ambPills').addEventListener('click', (e) => {
-        const pill = e.target.closest('.amb-pill');
-        if (!pill) return;
-        ambMode = pill.dataset.amb;
-        $('ambPills').querySelectorAll('.amb-pill').forEach(p => {
-          const isAct = p === pill;
-          p.classList.toggle('active', isAct);
-          p.setAttribute('aria-pressed', String(isAct));
-        });
-        if (!state.lullabyOn) {
-          startLullaby();
-        }
-        if (ambMode === 'chimes') stopPinkNoise();
-        else startPinkNoise(ambMode);
-      });
-
-      // Hook into lullabyToggle to also manage pink noise
-      $('lullabyToggle').addEventListener('click', () => {
-        setTimeout(() => {
-          lullabyToggle.setAttribute('aria-pressed', String(state.lullabyOn));
-          if (state.lullabyOn && ambMode !== 'chimes') startPinkNoise(ambMode);
-          else if (!state.lullabyOn) stopPinkNoise();
-        }, 20);
-      });
-
-      // ---------- Night-Light Bedtime Overlay ----------
-      let nlClockInterval = null;
-      function updateNlClock() {
-        const now = new Date();
-        $('nightLightClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        if (state.currentStory) $('nightLightTitle').textContent = state.currentStory.title;
-        const statusParts = [];
-        if (state.activeChapterIdx >= 0 && state.currentStory) {
-          statusParts.push(`${I18N[state.lang].chapterLabel} ${state.activeChapterIdx + 1}/${state.currentStory.chapters.length}`);
-        }
-        if (state.sleepTimerRemainingSec > 0) {
-          const m = Math.floor(state.sleepTimerRemainingSec / 60);
-          const s = String(state.sleepTimerRemainingSec % 60).padStart(2, '0');
-          statusParts.push(`🌙 ${m}:${s}`);
-        }
-        const nlStatus = $('nightLightStatus');
-        if (nlStatus) nlStatus.textContent = statusParts.join(' · ');
-      }
-      function openNightLight() {
-        updateNlClock();
-        $('nightLightOverlay').classList.add('open');
-        clearInterval(nlClockInterval);
-        nlClockInterval = setInterval(updateNlClock, 5000);
-      }
-      function closeNightLight() {
-        $('nightLightOverlay').classList.remove('open');
-        if (nlClockInterval) { clearInterval(nlClockInterval); nlClockInterval = null; }
-      }
-      $('nightLightBtn').addEventListener('click', openNightLight);
-      $('nightLightOverlay').addEventListener('click', closeNightLight);
-
-      // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
-      const U30_PROVS = {
-        gemini:    { name: 'Google Gemini', model: 'gemini-2.5-flash', url: 'https://aistudio.google.com/apikey', placeholder: 'AIza...' },
-        anthropic: { name: 'Anthropic Claude', model: 'claude-sonnet-4-20250514', url: 'https://console.anthropic.com/settings/keys', placeholder: 'sk-ant-...' },
-        openai:    { name: 'OpenAI', model: 'gpt-4o-mini', url: 'https://platform.openai.com/api-keys', placeholder: 'sk-...' },
-        grok:      { name: 'xAI Grok', model: 'grok-3-mini', url: 'https://console.x.ai/', placeholder: 'xai-...' },
-        custom:    { name: 'Custom OpenAI-Compatible', model: 'gpt-4o-mini', url: '', placeholder: 'sk-...' }
-      };
-
-      const U30AI = {
-        app: 'day-16-dreamcast',
-        left: 0,
-        total: 5,
-        offline: false,
-        prov: 'gemini',
-        model: 'gemini-2.5-flash',
-        endpoint: '',
-        key: '',
-
-        loadConfig() {
-          try {
-            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
-            if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
-            this.model = cfg.model || U30_PROVS[this.prov].model;
-            this.endpoint = cfg.endpoint || '';
-            this.key = cfg.key || '';
-          } catch (_) {}
-        },
-
-        saveConfig() {
-          safeStore.set(STORAGE_BYOK, JSON.stringify({
-            provider: this.prov,
-            model: this.model,
-            endpoint: this.endpoint,
-            key: this.key
-          }));
-        },
-
-        async fetchLives() {
-          try {
-            const r = await fetch(`/api/ai?app=${encodeURIComponent(this.app)}`, { cache: 'no-store' });
-            if (!r.ok) { this.offline = true; this.left = 0; this.renderLives(); return; }
-            const j = await r.json();
-            if (typeof j.left === 'number') {
-              this.left = j.left;
-              this.total = j.total || 5;
-              this.offline = false;
-            }
-          } catch (_) {
-            this.offline = true;
-            this.left = 0;
-          }
-          this.renderLives();
-        },
-
-        heartSvg(full, pop) {
-          return `<svg class="u30-heart ${full ? 'full' : 'lost'}${pop ? ' pop' : ''}" viewBox="0 0 11 10" aria-hidden="true"><rect x="1" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="0" y="2" width="5" height="3"/><rect x="6" y="2" width="5" height="3"/><rect x="1" y="5" width="9" height="2"/><rect x="2" y="7" width="7" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg>`;
-        },
-
-        renderLives(popIdx = -1) {
-          const bar = $('u30LivesBar');
-          if (!bar) return;
-          const isFr = state.lang === 'fr';
-          this.loadConfig();
-
-          if (this.key) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">AI CREDITS</span>
-              <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
-              <button type="button" class="btn btn-secondary" id="livesChangeKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
-            `;
-            $('livesChangeKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          if (this.offline) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'MODE LOCAL' : 'LOCAL MODE'}</span>
-              <span class="lives-msg">${isFr ? 'Le moteur d’histoires hors-ligne est prêt. Branchez votre clé pour l’IA illimitée.' : 'Offline story engine is ready. Plug in your own key for unlimited AI tales.'}</span>
-              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          const hearts = Array.from({ length: this.total }, (_, i) => this.heartSvg(i < this.left, i === popIdx)).join('');
-          if (this.left > 0) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'VIES GRATUITES IA' : 'FREE AI LIVES'}</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">${this.left}/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Générez des histoires IA originales gratuitement.' : 'Generate original AI bedtime stories for free.'}</span>
-              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          } else {
-            bar.className = 'lives-bar over';
-            bar.innerHTML = `
-              <span class="lives-lbl">GAME OVER</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Le moteur local reste actif, ou ajoutez votre clé.' : 'Out of free AI lives. Offline engine still works, or plug in your own key.'}</span>
-              <button type="button" class="btn btn-primary" id="livesUseKeyBtn" style="padding:6px 14px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          }
-        },
-
-        async call(prompt) {
-          this.loadConfig();
-          if (this.key) {
-            const p = this.prov;
-            const m = this.model || U30_PROVS[p].model;
-            if (p === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.key },
-                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Gemini error');
-              return j.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('') || '';
-            }
-            if (p === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': this.key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({ model: m, max_tokens: 1600, messages: [{ role: 'user', content: prompt }] })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
-              return j.content?.map(c => c.text || '').join('') || '';
-            }
-            let url = 'https://api.openai.com/v1/chat/completions';
-            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
-            else if (p === 'custom' && this.endpoint) {
-              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
-                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
-              }
-              url = this.endpoint;
-            }
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
-              body: JSON.stringify({ model: m, messages: [{ role: 'user', content: prompt }] })
-            });
-            const j = await r.json();
-            if (!r.ok) throw new Error(j.error?.message || 'AI error');
-            return j.choices?.[0]?.message?.content || '';
-          }
-
-          if (this.left <= 0) {
-            openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour générer avec l’IA.' : 'Plug in your own API key to generate AI stories.');
-          }
-
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: this.app, prompt })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (typeof j.left === 'number') {
-            const lostIdx = j.left;
-            this.left = j.left;
-            this.renderLives(lostIdx);
-          }
-          if (!r.ok) {
-            if (r.status === 429) { this.left = 0; this.renderLives(); openByokModal(); }
-            throw new Error(j.error || 'AI service unavailable');
-          }
-          return j.text || '';
-        }
-      };
-
-      const byokModal = $('byokModal');
-      const aiKeyInput = $('aiKeyInput');
-      const aiModelInput = $('aiModelInput');
-      const aiEndpointInput = $('aiEndpointInput');
-      const aiErrorMsg = $('aiErrorMsg');
-
-      function renderModalProvider() {
-        const p = U30AI.prov;
-        const info = U30_PROVS[p];
-        const isFr = state.lang === 'fr';
-        $('provPills').querySelectorAll('.prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p));
-        $('customEndpointGroup').style.display = p === 'custom' ? 'grid' : 'none';
-        aiModelInput.value = U30AI.model || info.model;
-        aiKeyInput.placeholder = info.placeholder;
-        aiEndpointInput.value = U30AI.endpoint || '';
-        const linkHtml = info.url
-          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
-          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
-        $('keyStepsBox').innerHTML = `
-          <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
-          <ol>
-            <li>${linkHtml}</li>
-            <li>${isFr ? 'Copiez et collez votre clé API ci-dessous.' : 'Copy and paste your API key below.'}</li>
-            <li>${isFr ? 'Enregistrez : elle reste dans votre navigateur (localStorage).' : 'Save: it stays in your browser localStorage only.'}</li>
-          </ol>
-        `;
-      }
-
-      function openByokModal() {
-        U30AI.loadConfig();
-        aiKeyInput.value = U30AI.key;
-        aiErrorMsg.textContent = '';
-        renderModalProvider();
-        byokModal.classList.add('open');
-      }
-
-      $('provPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('.prov-pill');
-        if (!btn) return;
-        U30AI.prov = btn.dataset.prov;
-        U30AI.model = U30_PROVS[U30AI.prov].model;
-        renderModalProvider();
-      });
-
-      $('openByokBtn').addEventListener('click', openByokModal);
-      $('closeByokBtn').addEventListener('click', () => byokModal.classList.remove('open'));
-      byokModal.addEventListener('click', (e) => { if (e.target === byokModal) byokModal.classList.remove('open'); });
-
-      $('saveKeyOnlyBtn').addEventListener('click', () => {
-        U30AI.model = aiModelInput.value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = aiEndpointInput.value.trim();
-        U30AI.key = aiKeyInput.value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        byokModal.classList.remove('open');
-        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
-      });
-
-      $('clearKeyBtn').addEventListener('click', () => {
-        safeStore.remove(STORAGE_BYOK);
-        U30AI.key = '';
-        aiKeyInput.value = '';
-        U30AI.renderLives();
-        showToast(I18N[state.lang].keyCleared);
-      });
-
-      async function generateWithAi() {
-        const d = STORY_DATA[state.lang];
-        const child = (state.name || 'Lina').trim();
-        const extra = ($('cozyDetailInput')?.value || '').trim();
-        const persona = $('voicePersonaSelect')?.value || 'leda';
-        const langName = state.lang === 'fr' ? 'French' : 'English';
-
-        const prompt = `Write a cozy, calming 4-chapter bedtime story in ${langName} for a child named ${child} (age ${state.age}).
-Companion: ${d.companions[state.companion].name}.
-Setting: ${d.settings[state.setting].name}.
-Theme: ${state.theme}.
-Narrator style: ${persona}.
-${extra ? 'Include this cozy detail or moral: ' + extra : ''}
-Return ONLY valid JSON with this exact shape:
-{"title":"...","subtitle":"...","chapters":[{"title":"1. ...","paragraphs":["...","..."]},{"title":"2. ...","paragraphs":["...","..."]},{"title":"3. ...","paragraphs":["...","..."]},{"title":"4. ...","paragraphs":["...","..."]}]}`;
-
-        const btn = $('aiGenerateBtn');
-        const oldBtnHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = '⏳…';
-        aiErrorMsg.textContent = I18N[state.lang].generatingAi;
-
-        try {
-          const rawText = await U30AI.call(prompt);
-          let parsed = null;
-          try {
-            const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-            parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
-          } catch (_) {}
-
-          if (!parsed || !parsed.chapters || !parsed.chapters.length) {
-            // Fallback: wrap plain-text AI response into 4 soothing chapters
-            const paras = rawText.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
-            parsed = {
-              title: `${child} & ${d.companions[state.companion].short}`,
-              subtitle: d.settings[state.setting].name,
-              chapters: [0,1,2,3].map(i => ({
-                title: `${i + 1}. ${I18N[state.lang].chapterLabel} ${i + 1}`,
-                paragraphs: [paras[i] || paras[0] || rawText]
-              }))
-            };
-          }
-
-          stopNarration();
-          renderStory({
-            id: 'ai_' + Date.now(),
-            lang: state.lang,
-            source: 'ai',
-            child,
-            age: state.age,
-            companion: state.companion,
-            setting: state.setting,
-            theme: state.theme,
-            title: parsed.title,
-            subtitle: parsed.subtitle || '',
-            chapters: parsed.chapters
-          });
-          byokModal.classList.remove('open');
-          showToast('✨ ' + (state.lang === 'fr' ? 'Histoire IA prête !' : 'AI Story ready!'));
-        } catch (err) {
-          aiErrorMsg.textContent = 'Error: ' + (err.message || 'Could not reach AI provider');
-          showToast(err.message || 'AI error');
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = oldBtnHtml;
-        }
-      }
-
-      $('saveAndGenAiBtn').addEventListener('click', () => {
-        U30AI.model = aiModelInput.value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = aiEndpointInput.value.trim();
-        U30AI.key = aiKeyInput.value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        generateWithAi();
-      });
-      $('aiGenerateBtn').addEventListener('click', generateWithAi);
-
-      // ---------- Builder Interactions ----------
-      childNameInput.addEventListener('input', () => {
-        state.name = childNameInput.value.trim() || 'Lina';
-        $('demoPills').querySelectorAll('.demo-pill').forEach(p => {
-          p.classList.toggle('active', p.dataset.name.toLowerCase() === state.name.toLowerCase());
-        });
-      });
-
-      $('demoPills').addEventListener('click', (e) => {
-        const pill = e.target.closest('.demo-pill');
-        if (!pill) return;
-        state.name = pill.dataset.name;
-        childNameInput.value = state.name;
-        $('demoPills').querySelectorAll('.demo-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        stopNarration();
-        renderStory(buildOfflineStory());
-      });
-
-      function bindSingleSelect(containerId, attr, stateKey) {
-        $(containerId).addEventListener('click', (e) => {
-          const btn = e.target.closest(`[data-${attr}]`);
-          if (!btn) return;
-          $(containerId).querySelectorAll(`[data-${attr}]`).forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state[stateKey] = btn.dataset[attr];
-        });
-      }
-      bindSingleSelect('ageGrid', 'age', 'age');
-      bindSingleSelect('companionGrid', 'val', 'companion');
-      bindSingleSelect('settingGrid', 'val', 'setting');
-      bindSingleSelect('themeGrid', 'val', 'theme');
-
-      $('generateBtn').addEventListener('click', () => {
-        state.name = childNameInput.value.trim() || 'Lina';
-        stopNarration();
-        renderStory(buildOfflineStory());
-      });
-
-      $('surpriseBtn').addEventListener('click', () => {
-        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-        const names = ['Lina', 'Milo', 'Noor', 'Sami'];
-        state.name = pick(names);
-        state.age = pick(['3-5', '6-8', '9-11']);
-        state.companion = pick(['fox', 'dragon', 'astronaut', 'turtle']);
-        state.setting = pick(['forest', 'library', 'train', 'coral']);
-        state.theme = pick(['curiosity', 'courage', 'kindness', 'lettinggo']);
-
-        childNameInput.value = state.name;
-        $('demoPills').querySelectorAll('.demo-pill').forEach(p => p.classList.toggle('active', p.dataset.name === state.name));
-        $('ageGrid').querySelectorAll('[data-age]').forEach(b => b.classList.toggle('active', b.dataset.age === state.age));
-        $('companionGrid').querySelectorAll('[data-val]').forEach(b => b.classList.toggle('active', b.dataset.val === state.companion));
-        $('settingGrid').querySelectorAll('[data-val]').forEach(b => b.classList.toggle('active', b.dataset.val === state.setting));
-        $('themeGrid').querySelectorAll('[data-val]').forEach(b => b.classList.toggle('active', b.dataset.val === state.theme));
-
-        stopNarration();
-        renderStory(buildOfflineStory());
-      });
-
-      // ---------- EN / FR Language Toggle ----------
-      function applyLanguage() {
-        const t = I18N[state.lang];
-        document.documentElement.lang = state.lang;
-        $('langToggle').textContent = state.lang === 'en' ? 'FR' : 'EN';
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.dataset.i18n;
-          if (t[key]) el.textContent = t[key];
-        });
-        const cozyInput = $('cozyDetailInput');
-        if (cozyInput && t.cozyDetailPlaceholder) cozyInput.placeholder = t.cozyDetailPlaceholder;
-        if (!state.currentStory || state.currentStory.source === 'offline') {
-          stopNarration();
-          renderStory(buildOfflineStory());
-        } else {
-          renderStory(state.currentStory);
-        }
-        renderSavedList();
-        U30AI.renderLives();
-      }
-
-      $('langToggle').addEventListener('click', () => {
-        state.lang = state.lang === 'en' ? 'fr' : 'en';
-        applyLanguage();
-      });
-
-      // ---------- Keyboard Shortcuts ----------
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
-        if (e.key === 'Escape') {
-          if ($('nightLightOverlay').classList.contains('open')) closeNightLight();
-          if (byokModal.classList.contains('open')) byokModal.classList.remove('open');
-          return;
-        }
-        if (typing) return;
-        if (e.code === 'Space') {
-          e.preventDefault();
-          playNarrateBtn.click();
-        } else if (e.key.toLowerCase() === 'n') {
-          openNightLight();
-        } else if (e.key.toLowerCase() === 'r') {
-          $('surpriseBtn').click();
-        }
-      });
-
-      // ---------- Download Standalone HTML ----------
-      $('downloadHtmlBtn').addEventListener('click', () => {
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'day-16-dreamcast.html';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      // ---------- Init ----------
-      initStars();
-      U30AI.loadConfig();
-      U30AI.fetchLives();
-      applyLanguage();
-    })();
-  </script>
+    <div class="q"><span data-i18n="qTheme">Anything on their mind tonight?</span><div class="opts" id="theme"></div></div>
+    <div class="two">
+      <div class="q"><span data-i18n="qFriend">With a friend</span><div class="opts" id="friend"></div></div>
+      <div class="q"><span data-i18n="qPlace">Going to</span><div class="opts" id="place"></div></div>
+    </div>
+    <div class="q"><span data-i18n="qAge">Age</span><div class="opts" id="age"></div></div>
+    <div class="cta">
+      <button class="btn gold" id="make" data-i18n="make">✦ Make tonight's story</button>
+      <button class="btn" id="aiMake" hidden data-i18n="aiMake">✨ Write it with AI</button>
+    </div>
+    <p class="ai" id="aiLine"></p>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <article class="book" id="book" aria-live="polite"></article>
+    <aside class="shelf"><h3 data-i18n="shelfT">Story shelf</h3><div id="shelf"></div></aside>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">The offline stories are built from hand-written parts. Kind and calm, but after a few weeks you will recognise some sentences.</li>
+      <li data-i18n="u2">The voice is your device's voice. Some are lovely, some sound like a GPS.</li>
+      <li data-i18n="u3">It helps a small worry. It is not therapy, and a real conversation with your child matters more than any story.</li>
+      <li data-i18n="u4">The AI version sends the first name, age and theme to the AI provider. The offline version sends nothing.</li>
+    </ul>
+  </section>
+  <footer class="pg"><span data-i18n="foot">Stories are saved in this browser only.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<div class="night" id="night" hidden role="dialog" aria-modal="true" aria-label="Night reading">
+  <header><button class="nb" id="nClose" aria-label="Close">✕</button><span id="nTitle" style="font-family:var(--serif);font-size:18px"></span>
+    <div class="sp"><button class="nb" id="nVoice" aria-pressed="false" data-i18n="nVoice">🔈 Read to us</button><select id="nSound" aria-label="Sound"></select></div></header>
+  <div class="page" id="nPage"><p id="nText"></p></div>
+  <footer><button class="nb" id="nPrev" aria-label="Previous">←</button><div class="dots" id="nDots" style="flex:1"></div><button class="nb" id="nNext" aria-label="Next">→</button></footer>
+</div>
+<div class="dim" id="dim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+let S={name:'',pron:'she',theme:'calm',friend:'fox',place:'forest',age:'5',shelf:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d16')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d16',JSON.stringify(S))}catch(e){}};
+
+/* ---------- seeded random ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+
+/* ---------- story material ---------- */
+const FR_FRIEND={fox:['un petit renard','le petit renard','Roux'],owl:['une chouette','la chouette','Plume'],turtle:['une tortue','la tortue','Lenteur'],dragon:['un tout petit dragon','le petit dragon','Braise'],bear:['un ourson','l\'ourson','Miel']};
+const EN_FRIEND={fox:['a little fox','the little fox','Russet'],owl:['an owl','the owl','Feather'],turtle:['a turtle','the turtle','Slowpoke'],dragon:['a very small dragon','the small dragon','Ember'],bear:['a bear cub','the bear cub','Honey']};
+const PLACES={
+ en:{forest:{to:'the whispering forest',d:['where the trees hum softly when the wind passes','where the moss is as soft as a pillow','where fireflies draw little paths in the air']},
+     sea:{to:'the quiet sea',d:['where the waves go shhh, shhh, shhh','where the moon makes a silver road on the water','where shells keep the sound of the waves inside']},
+     sky:{to:'the top of the sky',d:['where the clouds are as soft as warm socks','where the stars blink hello','where the moon keeps a lamp lit for travellers']},
+     city:{to:'the rooftops of the sleeping city',d:['where the windows turn off one by one','where the cats keep watch on the chimneys','where the streetlights hum a slow song']}},
+ fr:{forest:{to:'la forêt qui chuchote',d:['où les arbres fredonnent quand le vent passe','où la mousse est douce comme un oreiller','où les lucioles dessinent des petits chemins dans l\'air']},
+     sea:{to:'la mer tranquille',d:['où les vagues font chhh, chhh, chhh','où la lune trace une route d\'argent sur l\'eau','où les coquillages gardent le bruit des vagues']},
+     sky:{to:'le haut du ciel',d:['où les nuages sont doux comme des chaussettes chaudes','où les étoiles clignent pour dire bonjour','où la lune garde une lampe allumée pour les voyageurs']},
+     city:{to:'les toits de la ville endormie',d:['où les fenêtres s\'éteignent une à une','où les chats veillent sur les cheminées','où les lampadaires chantonnent une chanson lente']}}
+};
+// theme beats: problem (friend has it), tool (what the child shares), lesson (one sentence)
+const THEMES={
+ en:{calm:{e:'🌙',l:'Just a calm night',s:'no worry, just a gentle trip',problem:'{F} had lost the way home, and the night felt very big.',tool:'{N} said: "Let\'s look up. The brightest star always points home." And it did.',lesson:'Even a very big night has a little light that shows the way.'},
+  dark:{e:'🔦',l:'Afraid of the dark',s:'shadows, night noises',problem:'{F} was shaking. "The dark is full of things I can\'t see," {f} whispered.',tool:'{N} held out a hand. "In the dark, the things are the same as in the day. They are just sleeping. Listen: that sound is only the wind tucking in the trees." {F} listened, and the dark became soft.',lesson:'The dark is just the day, resting with its eyes closed.'},
+  school:{e:'🎒',l:'New school or class',s:'first days, new faces',problem:'{F} was starting at a new school tomorrow and had a knot in {fpos} tummy. "What if nobody wants to play with me?"',tool:'{N} said: "Here is a trick. Find one person, just one, and ask their name. That\'s all you need for the first day." {F} practised, and the knot got smaller.',lesson:'New places become friendly places, one name at a time.'},
+  baby:{e:'🍼',l:'A new baby at home',s:'big sibling feelings',problem:'{F} had a new little sister who cried a lot and took all the cuddles. "Maybe there is no love left for me," {f} said quietly.',tool:'{N} said: "Love is not like a cake that gets smaller when you share it. It\'s like a candle: you light another one, and there is more light, not less."',lesson:'When a family gets bigger, the love gets bigger too.'},
+  missing:{e:'🧳',l:'Missing someone',s:'a parent away, a goodbye',problem:'{F}\'s mum was far away for a few days, and {f} missed her so much that {fpro} couldn\'t sleep.',tool:'{N} pointed at the moon. "Your mum can see the same moon tonight. Say goodnight to it, and it will carry your goodnight to her." {F} whispered goodnight, and smiled.',lesson:'People we love are never too far for a goodnight.'},
+  dream:{e:'💭',l:'Bad dreams',s:'scary dreams',problem:'{F} had had a scary dream and didn\'t want to close {fpos} eyes again.',tool:'{N} said: "You can choose your dream before you fall asleep. Pick something nice and hold it in your head like a warm stone." {F} chose a field of strawberries, and held it tight.',lesson:'You can carry a good dream into sleep, like a warm stone in your pocket.'},
+  angry:{e:'🌋',l:'Big angry feelings',s:'a hard day, a fight',problem:'{F} was so angry that {fpos} face was hot and {fpro} stamped {fpos} feet. "Everything went wrong today!"',tool:'{N} said: "Let\'s be a balloon. Breathe in slowly, big and round. Now let the air out, very slowly, shhhh." They did it three times. The hot feeling floated away.',lesson:'Big feelings are like waves: they rise, and then they go back to the sea.'}},
+ fr:{calm:{e:'🌙',l:'Juste une nuit calme',s:'aucun souci, un doux voyage',problem:'{F} avait perdu le chemin de la maison, et la nuit semblait immense.',tool:'{N} a dit : « Regarde en haut. L\'étoile la plus brillante montre toujours la maison. » Et c\'était vrai.',lesson:'Même la plus grande nuit a une petite lumière qui montre le chemin.'},
+  dark:{e:'🔦',l:'Peur du noir',s:'ombres, bruits de la nuit',problem:'{F} tremblait. « Le noir est plein de choses que je ne vois pas », chuchota{tsub}.',tool:'{N} a tendu la main. « Dans le noir, les choses sont les mêmes que le jour. Elles dorment, c\'est tout. Écoute : ce bruit, c\'est juste le vent qui borde les arbres. » {F} a écouté, et le noir est devenu doux.',lesson:'Le noir, c\'est juste le jour qui se repose les yeux fermés.'},
+  school:{e:'🎒',l:'Nouvelle école ou classe',s:'premiers jours, nouveaux visages',problem:'{F} commençait une nouvelle école le lendemain et avait un nœud dans le ventre. « Et si personne ne voulait jouer avec moi ? »',tool:'{N} a dit : « J\'ai une astuce. Trouve une personne, juste une, et demande son prénom. C\'est tout ce qu\'il faut pour le premier jour. » {F} s\'est entraîné{fe}, et le nœud est devenu tout petit.',lesson:'Les nouveaux endroits deviennent amis, un prénom à la fois.'},
+  baby:{e:'🍼',l:'Un bébé à la maison',s:'sentiments de grand frère ou grande sœur',problem:'{F} avait une petite sœur toute neuve qui pleurait beaucoup et prenait tous les câlins. « Il n\'y a peut-être plus d\'amour pour moi », dit{dsub} tout bas.',tool:'{N} a dit : « L\'amour, ce n\'est pas un gâteau qui rapetisse quand on le partage. C\'est une bougie : on en allume une autre, et il y a plus de lumière, pas moins. »',lesson:'Quand une famille grandit, l\'amour grandit aussi.'},
+  missing:{e:'🧳',l:'Quelqu\'un nous manque',s:'un parent en voyage, un au revoir',problem:'La maman de {F} était loin pour quelques jours, et elle lui manquait tellement que {fsub} n\'arrivait pas à dormir.',tool:'{N} a montré la lune. « Ta maman voit la même lune ce soir. Dis-lui bonne nuit, et la lune lui portera ton bonne nuit. » {F} a chuchoté bonne nuit, et a souri.',lesson:'Les gens qu\'on aime ne sont jamais trop loin pour un bonne nuit.'},
+  dream:{e:'💭',l:'Mauvais rêves',s:'rêves qui font peur',problem:'{F} avait fait un rêve qui faisait peur et ne voulait plus fermer les yeux.',tool:'{N} a dit : « Tu peux choisir ton rêve avant de t\'endormir. Prends quelque chose de doux et garde-le dans ta tête comme une pierre chaude. » {F} a choisi un champ de fraises, et l\'a serré fort.',lesson:'On peut emporter un beau rêve dans le sommeil, comme une pierre chaude dans sa poche.'},
+  angry:{e:'🌋',l:'Grosse colère',s:'une journée difficile, une dispute',problem:'{F} était tellement en colère que son visage était tout chaud et {fsub} tapait des pieds. « Tout est allé de travers aujourd\'hui ! »',tool:'{N} a dit : « On va faire le ballon. Inspire doucement, gros et rond. Maintenant laisse sortir l\'air, tout doucement, chhhh. » Ils l\'ont fait trois fois. La chaleur s\'est envolée.',lesson:'Les grosses émotions sont comme des vagues : elles montent, puis elles retournent à la mer.'}}
+};
+const AGES={'3':{en:'3–4',fr:'3–4 ans',pages:5},'5':{en:'5–7',fr:'5–7 ans',pages:7},'8':{en:'8–10',fr:'8–10 ans',pages:8}};
+const PRON={en:{she:['she','her','her'],he:['he','him','his'],they:['they','them','their']},fr:{she:['elle','e'],he:['il',''],they:['iel','·e']}};
+
+function makeStory(seed){
+  const r=rng(seed);const L=lang;const N=(S.name||(L==='fr'?'Petit Loup':'Little One')).trim();
+  const fr=L==='fr';const FR=fr?FR_FRIEND[S.friend]:EN_FRIEND[S.friend];const fname=FR[2];
+  const P=PLACES[L][S.place];const th=THEMES[L][S.theme];const pr=PRON[L][S.pron];
+  const fsub=fr?(['owl','turtle'].includes(S.friend)?'elle':'il'):(['owl','turtle'].includes(S.friend)?'she':'he');
+  const fpos=fr?'':(fsub==='she'?'her':'his');
+  const fill=s=>s.replace(/\{N\}/g,N).replace(/\{F\}/g,fname).replace(/\{f\}/g,fsub).replace(/\{fsub\}/g,fsub).replace(/\{fpos\}/g,fpos).replace(/\{fpro\}/g,fsub).replace(/\{fe\}/g,fr&&fsub==='elle'?'e':'').replace(/\{tsub\}/g,'-t-'+fsub).replace(/\{dsub\}/g,'-'+fsub);
+  const refrainEN=pick(r,[`Soft and slow, slow and soft, ${N} and ${fname} floated on.`,`One step, two steps, three soft steps, the night was kind.`,`Hush, hush, said the night. Everything is all right.`]);
+  const refrainFR=pick(r,[`Doux et lent, lent et doux, ${N} et ${fname} avançaient.`,`Un pas, deux pas, trois pas tout doux, la nuit était gentille.`,`Chut, chut, disait la nuit. Tout va bien, mon petit.`]);
+  const ref=fr?refrainFR:refrainEN;
+  const he=pr[0];
+  const open=fr?pick(r,[
+    `Ce soir-là, quand la lumière de la chambre fut éteinte, ${N} entendit un petit bruit à la fenêtre. Toc, toc, toc.`,
+    `Il était une fois, pas très loin d'ici, un enfant qui s'appelait ${N}. Ce soir, son oreiller était encore plus doux que d'habitude.`,
+    `La maison était calme. Le pyjama de ${N} sentait la lessive propre, et la nuit attendait derrière les rideaux.`]):pick(r,[
+    `That night, when the bedroom light was off, ${N} heard a small sound at the window. Tap, tap, tap.`,
+    `Once upon a time, not far from here, there was a child called ${N}. Tonight, ${pr[2]} pillow was even softer than usual.`,
+    `The house was quiet. ${N}'s pyjamas smelled of clean laundry, and the night was waiting behind the curtains.`]);
+  const meet=fr?`C'était ${FR[0]} qui s'appelait ${fname}. « Bonsoir ${N}, j'ai besoin d'aide. Tu veux venir avec moi jusqu'à ${P.to} ? »`:`It was ${FR[0]} called ${fname}. "Good evening, ${N}. I need some help. Will you come with me to ${P.to}?"`;
+  const d1=pick(r,P.d),d2=pick(r,P.d.filter(x=>x!==d1));
+  const go=fr?`${N} mit ses chaussons les plus doux et suivit ${fname} jusqu'à ${P.to}, ${d1}.`:`${N} put on ${pr[2]} softest slippers and followed ${fname} all the way to ${P.to}, ${d1}.`;
+  const look=fr?`Là-bas, tout était tranquille. C'était l'endroit ${d2}.`:`Everything there was peaceful. It was the place ${d2}.`;
+  const prob=fill(th.problem);
+  const tool=fill(th.tool);
+  const back=fr?`Puis ${fname} bâilla, un grand bâillement tout rond. ${N} bâilla aussi. « Il est temps de rentrer », dit ${fname}.`:`Then ${fname} yawned, a big round yawn. ${N} yawned too. "It's time to go home," said ${fname}.`;
+  const home=fr?`Ils rentrèrent tout doucement, et ${fname} raccompagna ${N} jusqu'à son lit. « Merci, ${N}. Tu as été ${S.pron==='she'?'très courageuse':S.pron==='he'?'très courageux':'très courageux·se'} ce soir. »`:`They floated home very slowly, and ${fname} walked ${N} all the way back to bed. "Thank you, ${N}. You were very brave tonight."`;
+  const end=fr?`${th.lesson} Bonne nuit, ${N}. Ferme les yeux. ${fname} veille sur toi.`:`${th.lesson} Goodnight, ${N}. Close your eyes. ${fname} is watching over you.`;
+  let pages=[open,meet,go,ref,prob,tool,ref,back,home,end];
+  const n=AGES[S.age].pages;
+  if(n<=5)pages=[open+' '+meet,go,prob+' '+tool,ref,end];
+  else if(n===7)pages=[open,meet,go+' '+ref,prob,tool,back+' '+home,end];
+  else pages=[open,meet,go,look,prob,tool,ref,back+' '+home,end].slice(0,9);
+  const title=fr?`${N} et ${fname}`:`${N} and ${fname}`;
+  return {id:'s'+seed,title,pages,refrain:ref,meta:`${th.e} ${th.l} · ${FR[2]} · ${AGES[S.age][L]}`,lang:L,at:Date.now()};
+}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- UI text ---------- */
+const T={
+en:{dl:'Download HTML',kick:'DAY 16 · DREAMCAST',lede:"A new bedtime story in 20 seconds, about tonight's little worry.",story:"At 8 p.m. the request is always the same: a new story, with my name in it. My imagination is gone by then. And some nights there's something behind the request: the dark, a new school, a parent away. This makes the story, and quietly helps with the worry.",qName:'Who is the story for?',namePh:'First name',qPron:'Says',qTheme:'Anything on their mind tonight?',qFriend:'With a friend',qPlace:'Going to',qAge:'Age',make:"✦ Make tonight's story",aiMake:'✨ Write it with AI',shelfT:'Story shelf',unfT:"What's still unfinished",u1:'The offline stories are built from hand-written parts. Kind and calm, but after a few weeks you will recognise some sentences.',u2:'The voice is your device\'s voice. Some are lovely, some sound like a GPS.',u3:'It helps a small worry. It is not therapy, and a real conversation with your child matters more than any story.',u4:'The AI version sends the first name, age and theme to the AI provider. The offline version sends nothing.',foot:'Stories are saved in this browser only.',nVoice:'🔈 Read to us',
+ pron:{she:'she',he:'he',they:'they'},friends:{fox:'🦊 Fox',owl:'🦉 Owl',turtle:'🐢 Turtle',dragon:'🐉 Dragon',bear:'🐻 Bear cub'},places:{forest:'🌲 Forest',sea:'🌊 Sea',sky:'☁️ Sky',city:'🏙️ Rooftops'},
+ read:'🌙 Read in the dark',again:'↻ Another version',saveS:'☆ Keep on the shelf',savedS:'★ On the shelf',print:'Print as a booklet',none:'No saved stories yet.',minutes:m=>`about ${m} min read aloud`,
+ aiOn:n=>`<b>${n}</b> free AI stories left on this device, or <button data-key>use your own Gemini key</button>.`,aiOff:'The offline story engine works without any account. <button data-key>Add a Gemini key</button> for AI-written stories.',aiKey:'Using your own Gemini key. <button data-forget>Forget key</button>',
+ keyAsk:'Paste a Gemini API key (it stays in this browser):',aiWait:'Writing the story…',aiFail:'The AI did not answer. Here is an offline story instead.',sounds:{off:'No sound',rain:'Soft rain',sea:'Ocean',hum:'Warm hum'},end:'The end. Sleep tight.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 16 · DREAMCAST',lede:'Une nouvelle histoire du soir en 20 secondes, sur le petit souci du jour.',story:"À 20 h, la demande est toujours la même : une nouvelle histoire, avec mon prénom dedans. À cette heure-là, je n'ai plus d'imagination. Et certains soirs, il y a quelque chose derrière la demande : le noir, une nouvelle école, un parent loin. Ceci fabrique l'histoire, et aide doucement avec le souci.",qName:"Pour qui est l'histoire ?",namePh:'Prénom',qPron:'Dit',qTheme:'Quelque chose le ou la tracasse ce soir ?',qFriend:'Avec un ami',qPlace:'Pour aller',qAge:'Âge',make:"✦ Créer l'histoire de ce soir",aiMake:"✨ L'écrire avec l'IA",shelfT:'Étagère à histoires',unfT:"Ce qui n'est pas fini",u1:'Les histoires hors ligne sont faites de morceaux écrits à la main. Douces et calmes, mais au bout de quelques semaines vous reconnaîtrez des phrases.',u2:"La voix est celle de votre appareil. Certaines sont belles, d'autres ressemblent à un GPS.",u3:"Ça aide pour un petit souci. Ce n'est pas une thérapie, et une vraie discussion avec votre enfant compte plus que n'importe quelle histoire.",u4:"La version IA envoie le prénom, l'âge et le thème au fournisseur d'IA. La version hors ligne n'envoie rien.",foot:'Les histoires sont gardées dans ce navigateur uniquement.',nVoice:'🔈 Lis-nous',
+ pron:{she:'elle',he:'il',they:'iel'},friends:{fox:'🦊 Renard',owl:'🦉 Chouette',turtle:'🐢 Tortue',dragon:'🐉 Dragon',bear:'🐻 Ourson'},places:{forest:'🌲 Forêt',sea:'🌊 Mer',sky:'☁️ Ciel',city:'🏙️ Toits'},
+ read:'🌙 Lire dans le noir',again:'↻ Une autre version',saveS:"☆ Garder sur l'étagère",savedS:"★ Sur l'étagère",print:'Imprimer en livret',none:'Aucune histoire gardée.',minutes:m=>`environ ${m} min lue à voix haute`,
+ aiOn:n=>`<b>${n}</b> histoires IA gratuites restantes sur cet appareil, ou <button data-key>utilisez votre clé Gemini</button>.`,aiOff:"Les histoires hors ligne marchent sans compte. <button data-key>Ajoutez une clé Gemini</button> pour des histoires écrites par l'IA.",aiKey:'Votre clé Gemini est utilisée. <button data-forget>Oublier la clé</button>',
+ keyAsk:'Collez une clé API Gemini (elle reste dans ce navigateur) :',aiWait:"Écriture de l'histoire…",aiFail:"L'IA n'a pas répondu. Voici une histoire hors ligne.",sounds:{off:'Sans son',rain:'Pluie douce',sea:'Océan',hum:'Ronron chaud'},end:'Fin. Fais de beaux rêves.'}
+};
+const t=k=>T[lang][k];
+
+/* ---------- form ---------- */
+function opts(id,key,items,big){$(id).innerHTML=Object.entries(items).map(([k,v])=>big?`<button class="opt big" data-${key}="${k}" aria-pressed="${S[key]===k}"><span><span class="e">${v.e}</span> ${esc(v.l)}</span><small>${esc(v.s)}</small></button>`:`<button class="opt" data-${key}="${k}" aria-pressed="${S[key]===k}">${esc(v)}</button>`).join('')}
+function drawForm(){
+  $('#nm').value=S.name;
+  opts('#pron','pron',t('pron'));opts('#theme','theme',THEMES[lang],true);opts('#friend','friend',t('friends'));opts('#place','place',t('places'));
+  opts('#age','age',Object.fromEntries(Object.entries(AGES).map(([k,v])=>[k,v[lang]])));
+}
+
+/* ---------- render story ---------- */
+let story=null;
+function showStory(st){
+  story=st;$('#result').hidden=false;
+  const words=st.pages.join(' ').split(/\s+/).length;const inShelf=S.shelf.some(x=>x.id===st.id);
+  $('#book').innerHTML=`<h2>${esc(st.title)}</h2><p class="sub">${esc(st.meta)} · ${esc(t('minutes')(Math.max(1,Math.round(words/110))))}</p>
+   ${st.pages.map((p,i)=>`<p class="${p===st.refrain?'ref':''}${i?' pb':''}">${esc(p)}</p>`).join('')}
+   <div class="bacts"><button class="btn gold sm" id="read">${esc(t('read'))}</button><button class="btn sm" id="again">${esc(t('again'))}</button><button class="btn sm" id="keep">${esc(inShelf?t('savedS'):t('saveS'))}</button><button class="btn sm" id="print">${esc(t('print'))}</button></div>`;
+  drawShelf();
+}
+function drawShelf(){$('#shelf').innerHTML=S.shelf.length?S.shelf.slice().reverse().map(s=>`<button class="it" data-open="${s.id}">${esc(s.title)}<small>${esc(s.meta)}</small></button>`).join(''):`<p class="none">${esc(t('none'))}</p>`}
+function make(){S.name=$('#nm').value.trim();save();showStory(makeStory((Math.random()*1e9)|0));$('#result').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ---------- AI (optional, never blocks) ---------- */
+const AI={left:0,off:true,key:''};
+try{AI.key=localStorage.getItem('u30_d16_key')||''}catch(e){}
+async function aiStatus(){
+  if(!AI.key){try{const r=await fetch('/api/ai?app=day-16-dreamcast',{cache:'no-store'});if(r.ok){const j=await r.json();AI.left=j.left||0;AI.off=!(AI.left>0)}else AI.off=true}catch(e){AI.off=true}}
+  drawAI();
+}
+function drawAI(){const line=$('#aiLine');if(AI.key){line.innerHTML=t('aiKey');$('#aiMake').hidden=false}else if(!AI.off&&AI.left>0){line.innerHTML=t('aiOn')(AI.left);$('#aiMake').hidden=false}else{line.innerHTML=t('aiOff');$('#aiMake').hidden=true}}
+function aiPrompt(){const N=S.name||'the child';const th=THEMES.en[S.theme];return `Language: ${lang}. Child's first name: ${N}. Pronoun: ${S.pron}. Age: ${AGES[S.age].en}. Companion: ${EN_FRIEND[S.friend][0]}. Setting: ${PLACES.en[S.place].to}. Gentle theme to address: ${th.l} (${th.s}). Write ${AGES[S.age].pages} short paragraphs, one per page, separated by a blank line. First line: a short title. Calm, kind, no danger, sleepy ending, use the child's name. Plain text only.`}
+async function aiMake(){
+  S.name=$('#nm').value.trim();save();const btn=$('#aiMake');btn.disabled=true;btn.textContent=t('aiWait');
+  let text='';
+  try{
+    if(AI.key){
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(AI.key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'You are a gentle children\'s bedtime storyteller. '+aiPrompt()}]}],generationConfig:{temperature:.8,maxOutputTokens:1400}})});
+      const j=await r.json();text=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+    }else{
+      const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:'day-16-dreamcast',prompt:aiPrompt()})});
+      const j=await r.json().catch(()=>({}));if(typeof j.left==='number'){AI.left=j.left;AI.off=AI.left<=0}text=j.text||'';
+    }
+  }catch(e){}
+  btn.disabled=false;btn.textContent=t('aiMake');drawAI();
+  const parts=text.replace(/\*\*|#+ /g,'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length<3){toast(t('aiFail'));make();return}
+  const title=parts.shift().replace(/^title:\s*/i,'').slice(0,80);
+  showStory({id:'a'+Date.now(),title,pages:parts.slice(0,10),refrain:'',meta:`✨ AI · ${THEMES[lang][S.theme].e} ${THEMES[lang][S.theme].l}`,lang,at:Date.now()});
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- night reader ---------- */
+let pi=0,reading=false,gen=0;
+function openNight(){pi=0;$('#night').hidden=false;document.body.style.overflow='hidden';$('#nTitle').textContent=story.title;$('#nSound').innerHTML=Object.entries(t('sounds')).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');$('#nSound').value=soundKind;drawPage();try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>window._wl=l).catch(()=>{})}catch(e){}$('#nNext').focus()}
+function closeNight(){stopVoice();setSound('off',true);$('#night').hidden=true;document.body.style.overflow='';$('#dim').style.opacity=0;try{window._wl&&window._wl.release()}catch(e){}}
+function drawPage(){const p=$('#nText');p.classList.add('fade');setTimeout(()=>{p.textContent=pi<story.pages.length?story.pages[pi]:t('end');p.classList.remove('fade')},250);
+  $('#nDots').innerHTML=story.pages.map((_,i)=>`<i class="${i===pi?'on':''}"></i>`).join('');if(reading)speakPage()}
+function go(d){const n=pi+d;if(n<0||n>story.pages.length)return;pi=n;drawPage();if(pi===story.pages.length)sleepFade()}
+function voice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(story.lang));return vs.find(v=>/female|samantha|amelie|audrey|natural|google/i.test(v.name))||vs[0]}
+function speakPage(){if(!window.speechSynthesis)return;const my=++gen;speechSynthesis.cancel();if(pi>=story.pages.length)return;const u=new SpeechSynthesisUtterance(story.pages[pi]);const v=voice();if(v){u.voice=v;u.lang=v.lang}u.rate=.82;u.pitch=1.02;
+  u.onend=()=>{if(my!==gen||!reading)return;setTimeout(()=>{if(my===gen&&reading)go(1)},1600)};speechSynthesis.speak(u)}
+function stopVoice(){reading=false;gen++;try{speechSynthesis.cancel()}catch(e){}$('#nVoice').setAttribute('aria-pressed','false')}
+function sleepFade(){stopVoice();let v=1;const iv=setInterval(()=>{v-=.05;if(master)master.gain.value=Math.max(0,v*.18);if(v<=0){clearInterval(iv);setSound('off',true)}},1500);$('#dim').style.opacity=.75}
+
+/* ---------- ambient sound ---------- */
+let actx=null,master=null,src=null,soundKind='off';
+function setSound(k,silent){soundKind=k;try{if(src){src.forEach(n=>{try{n.stop()}catch(e){}});src=null}if(k==='off')return;
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();master=actx.createGain();master.gain.value=.18;master.connect(actx.destination);
+  const len=actx.sampleRate*4,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);let b0=0,b1=0,b2=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0527;d[i]=(b0+b1+b2+w*.1848)*.12}
+  const n=actx.createBufferSource();n.buffer=buf;n.loop=true;const f=actx.createBiquadFilter();
+  if(k==='rain'){f.type='highpass';f.frequency.value=900;n.connect(f).connect(master);n.start();src=[n]}
+  else if(k==='sea'){f.type='lowpass';f.frequency.value=600;const g=actx.createGain();g.gain.value=.5;const lfo=actx.createOscillator();lfo.frequency.value=.09;const lg=actx.createGain();lg.gain.value=.45;lfo.connect(lg).connect(g.gain);n.connect(f).connect(g).connect(master);n.start();lfo.start();src=[n,lfo]}
+  else{const o=actx.createOscillator(),o2=actx.createOscillator();o.frequency.value=110;o2.frequency.value=165.5;const g=actx.createGain();g.gain.value=.25;f.type='lowpass';f.frequency.value=400;o.connect(g);o2.connect(g);g.connect(f).connect(master);n.connect(actx.createGain()).connect(master);o.start();o2.start();src=[o,o2]}
+ }catch(e){}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  for(const k of ['pron','theme','friend','place','age'])if(d[k]){S[k]=d[k];save();drawForm();return}
+  if(b.id==='read'){openNight();return}
+  if(b.id==='again'){showStory(makeStory((Math.random()*1e9)|0));return}
+  if(b.id==='keep'){if(!S.shelf.some(x=>x.id===story.id)){S.shelf.push(story);if(S.shelf.length>30)S.shelf.shift();save()}showStory(story);return}
+  if(b.id==='print'){window.print();return}
+  if(d.open){const s=S.shelf.find(x=>x.id===d.open);if(s)showStory(s);return}
+  if(d.key!==undefined){const k=prompt(t('keyAsk'));if(k&&k.trim()){AI.key=k.trim();try{localStorage.setItem('u30_d16_key',AI.key)}catch(_){}drawAI()}return}
+  if(d.forget!==undefined){AI.key='';try{localStorage.removeItem('u30_d16_key')}catch(_){}aiStatus();return}
+});
+$('#make').addEventListener('click',make);
+$('#aiMake').addEventListener('click',aiMake);
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')make()});
+$('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('#nClose').addEventListener('click',closeNight);
+$('#nNext').addEventListener('click',()=>go(1));
+$('#nPrev').addEventListener('click',()=>go(-1));
+$('#nPage').addEventListener('click',()=>go(1));
+$('#nVoice').addEventListener('click',()=>{if(reading){stopVoice()}else{reading=true;$('#nVoice').setAttribute('aria-pressed','true');speakPage()}});
+$('#nSound').addEventListener('change',e=>setSound(e.target.value));
+document.addEventListener('keydown',e=>{if($('#night').hidden)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeNight()});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3000)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawForm();drawAI();if(story)showStory(story);else drawShelf()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dreamcast-day-16.html';a.click()});
+applyLang();aiStatus();
+</script>
 </body>
 </html>
