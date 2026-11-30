@@ -1,2268 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Infinite Webtoon — Day 29/30 · The Unfinished 30</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F2E9;
-      --paper: #FFFDF7;
-      --ink: #111111;
-      --ink-muted: #4A4656;
-      --pink: #FF2A85;
-      --pink-soft: #FF94C2;
-      --yellow: #FFD60A;
-      --cyan: #00B4D8;
-      --blue: #90E0EF;
-      --topbar: #111111;
-      --border: 3px solid #111111;
-      --shadow: 5px 5px 0 #111111;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      background-image: radial-gradient(rgba(17,17,17,0.16) 1.25px, transparent 1.25px);
-      background-size: 16px 16px;
-      color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.45;
-    }
-
-    /* Challenge Top Bar */
-    .challenge-bar {
-      background: var(--topbar);
-      color: #FFFDF7;
-      font-size: 13px;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 3px solid var(--pink);
-    }
-    .challenge-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .challenge-bar a:hover { text-decoration: underline; }
-    .bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .bar-dot { opacity: 0.45; }
-    .bar-author { opacity: 0.85; font-weight: 400 !important; }
-    .bar-actions { display: flex; align-items: center; gap: 8px; }
-    .bar-btn {
-      background: rgba(255,255,255,0.12);
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255,255,255,0.28);
-      border-radius: 999px;
-      padding: 6px 13px;
-      min-height: 36px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .bar-btn:hover { background: rgba(255,255,255,0.22); }
-    .bar-btn.active { background: var(--yellow); color: #111111; border-color: var(--yellow); }
-
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
-    }
-
-    /* Header */
-    .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--yellow);
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    h1 {
-      font-family: 'Bangers', Impact, sans-serif;
-      font-size: clamp(34px, 5vw, 52px);
-      letter-spacing: 0.04em;
-      line-height: 1;
-      color: var(--ink);
-    }
-    .hero-sub {
-      color: var(--ink-muted);
-      font-size: 14px;
-      max-width: 560px;
-      margin-top: 6px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s, box-shadow 0.1s;
-    }
-    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-pink { background: var(--pink); color: #FFFFFF; }
-    .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .btn-cyan { background: var(--cyan); color: #111111; }
-    .btn-danger-arm { background: #D90429; color: #FFFFFF; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; box-shadow: 2px 2px 0 var(--ink); }
-
-    /* Workspace */
-    .studio {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .studio { grid-template-columns: 1fr; }
-    }
-
-    .stage-card, .editor-card {
-      background: var(--paper);
-      border: var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-    }
-
-    /* Stage Top Controls */
-    .stage-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 2px dashed #E2D9E8;
-    }
-    .layout-pills {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .pill-btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #FFFFFF;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-    .title-input-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .title-input-row input {
-      flex: 1;
-      min-width: 180px;
-      padding: 8px 12px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      font-family: 'Bangers', sans-serif;
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      background: #FFFFFF;
-      color: var(--ink);
-    }
-    .title-input-row input.author-in {
-      flex: 0.55;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    /* Comic Strip Preview Stage */
-    .comic-frame {
-      background: #FFFFFF;
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 14px;
-      overflow-x: auto;
-    }
-    .comic-header-preview {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-      padding: 0 4px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .comic-header-title {
-      font-family: 'Bangers', Impact, sans-serif;
-      font-size: 26px;
-      letter-spacing: 0.04em;
-    }
-    .comic-header-author {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .panels-grid {
-      display: grid;
-      gap: 12px;
-    }
-    .panels-grid.layout-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @media (max-width: 560px) {
-      .panels-grid.layout-grid { grid-template-columns: 1fr; }
-    }
-    .panels-grid.layout-vertical {
-      grid-template-columns: 1fr;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-    .panels-grid.layout-horizontal {
-      grid-template-columns: repeat(4, minmax(220px, 1fr));
-    }
-
-    .panel-box {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border: 3px solid var(--ink);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.14s, box-shadow 0.14s;
-      user-select: none;
-    }
-    .panel-box:hover { transform: scale(1.01); }
-    .panel-box.selected {
-      outline: 4px solid var(--pink);
-      outline-offset: 2px;
-    }
-    .panel-num {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      z-index: 6;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 800;
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .panel-canvas-wrap {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .panel-canvas-wrap canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Editor Controls */
-    .panel-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 6px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      background: #FFFFFF;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--pink);
-      color: #FFFFFF;
-    }
-
-    .ed-section {
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px dashed #E4DAE9;
-    }
-    .ed-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .ed-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 7px;
-      display: block;
-    }
-    .ed-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .ed-select, .ed-input, .ed-textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      background: #FFFFFF;
-      color: var(--ink);
-    }
-    .ed-textarea {
-      resize: vertical;
-      min-height: 62px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-    }
-    .chip {
-      font-family: 'Bangers', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
-      background: var(--yellow);
-      cursor: pointer;
-    }
-    .chip.clear-chip {
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      background: #F4EFF6;
-    }
-
-    .upload-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .upload-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border: 2px dashed var(--ink);
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #FFFFFF;
-    }
-    .upload-label input { display: none; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 22, 36, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      box-shadow: 7px 7px 0 var(--ink);
-      max-width: 520px;
-      width: 100%;
-      padding: 22px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .modal-head h2 {
-      font-family: 'Bangers', sans-serif;
-      font-size: 28px;
-      letter-spacing: 0.04em;
-    }
-    .close-x {
-      border: 2px solid var(--ink);
-      background: #FFFFFF;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .byok-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #F6EEF9;
-      border: 1.5px solid #D9C9E4;
-    }
-    .helper-note {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 6px;
-    }
-    .u30-lives {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
-      padding: 10px 12px;
-      background: #0E1638;
-      color: #FAF6EE;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #FF3D7F;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-    .u30-lives .lv-lbl {
-      font: 800 10px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FFB08F;
-    }
-    .u30-lives .hearts { display: flex; gap: 4px; align-items: center; }
-    .u30-heart { width: 20px; height: 18px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF3D7F; }
-    .u30-heart.lost rect { fill: #434B6E; }
-    .u30-lives .lv-count { font: 800 14px/1 'JetBrains Mono', monospace; }
-    .u30-lives .lv-count small { font-size: 11px; color: #B9C0DB; font-weight: 600; }
-    .u30-lives .lv-own { font: 700 12px/1.2 'JetBrains Mono', monospace; color: #6EE7B7; }
-    .u30-lives .lv-msg { flex-basis: 100%; font-size: 12px; color: #E2E8F0; margin: 2px 0 0; }
-    .u30-lives.over .lv-lbl { color: #FF8F7A; }
-    .u30-prov-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
-    .u30-prov-btn {
-      padding: 6px 4px;
-      border-radius: 8px;
-      border: 1.5px solid #D9C9E4;
-      background: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .u30-prov-btn.active {
-      background: #0E1638;
-      color: #FFFFFF;
-      border-color: #0E1638;
-    }
-    .u30-steps {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 8px;
-      line-height: 1.45;
-    }
-    .u30-steps ol { padding-left: 16px; margin-top: 4px; }
-    .u30-steps a { color: #FF3D7F; font-weight: 700; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 120;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Honest Unfinished */
-    .unfinished {
-      margin-top: 28px;
-      background: var(--paper);
-      border: 2px dashed var(--ink);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-    .unfinished h2 {
-      font-family: 'Bangers', sans-serif;
-      font-size: 24px;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .unfinished ul {
-      padding-left: 20px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .panel-ops-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .stage-tools {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .kbd-hint {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 10px;
-    }
-    .kbd-hint kbd {
-      background: #FFFFFF;
-      border: 1.5px solid var(--ink);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 600px) {
-      .container { padding: 16px 12px 48px; }
-      .stage-card, .editor-card { padding: 14px; }
-      .bar-btn, .btn, .pill-btn, .tab-btn, .chip, .upload-label { min-height: 44px; }
-      .ed-row { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infinite Webtoon · Day 29/30 · The Unfinished 30</title>
+<meta name="description" content="Turn a work moment into a 4-panel comic in a minute, then export it as a LinkedIn carousel PDF, a 4:5 image or a vertical webtoon strip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFF'/%3E%3Crect x='3' y='3' width='12' height='12' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23FFD400' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='3' y='17' width='12' height='12' fill='%23FF5DA2' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='17' y='17' width='12' height='12' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF6;--card:#fff;--ink:#111;--muted:#666;--line:#111;--y:#FFD400;--p:#FF5DA2;
+--d:"Bangers",Impact,sans-serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh;background-image:radial-gradient(#0001 1px,transparent 1.4px);background-size:12px 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{padding:26px 0 14px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(48px,8vw,96px);line-height:.9;letter-spacing:.02em;margin-top:4px}
+h1 span{background:var(--y);padding:0 .1em;border:3px solid var(--ink);display:inline-block;transform:rotate(-2deg)}
+.lede{font-size:19px;margin-top:10px;max-width:46ch}
+.story{color:var(--muted);margin-top:6px;max-width:62ch}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px;align-items:start}
+@media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--line);padding:14px;display:grid;gap:10px}
+.box h2{font-family:var(--d);font-weight:400;font-size:26px;letter-spacing:.03em}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pre{border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.pre:hover{background:var(--y)}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.who input{min-width:0;width:100%}
+.pn select{max-width:100%;min-width:0}
+.who{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.who input{height:36px;border:1.5px solid #ccc;border-radius:8px;padding:0 8px;font-weight:700}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #999}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw .hair{width:auto;border-radius:6px;padding:0 6px;height:24px;font-size:11px;font-weight:700;background:#fff;border:1.5px solid #ccc;box-shadow:none}
+.sw .hair[aria-pressed=true]{border-color:var(--ink);background:var(--y)}
+.panels{display:grid;gap:10px}
+.pn{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.pn .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pn .h b{font-family:var(--d);font-weight:400;font-size:20px;margin-right:auto}
+.pn select{height:32px;border:1.5px solid #ccc;border-radius:8px;font-size:13px;background:#fff}
+.pn .ln{display:grid;grid-template-columns:124px minmax(0,1fr);gap:6px;align-items:center}
+.pn .ln select{width:100%}
+.pn textarea{width:100%;min-height:38px;border:1.5px solid #ccc;border-radius:8px;padding:6px 8px;font-size:14px;resize:vertical}
+.pn input.cap{height:32px;border:1.5px dashed #bbb;border-radius:8px;padding:0 8px;font-size:13px}
+.stage{position:sticky;top:12px;display:grid;gap:10px}
+@media (max-width:1000px){.stage{position:static}}
+.stage canvas{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:6px;background:#fff;box-shadow:5px 5px 0 var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--line)}
+.btn.y{background:var(--y)}.btn.p{background:var(--p);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.5}
+.tt input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-weight:800;width:100%}
+.ai{font-size:13px;color:var(--muted)}
+.unf{border:3px dashed #BBB;border-radius:14px;padding:18px;margin:26px 0 20px;color:var(--muted);background:#fff}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
 </head>
 <body>
-  <!-- Challenge Top Bar -->
-  <header class="challenge-bar">
-    <div class="bar-left">
-      <a href="/">The Unfinished 30 · Day 29/30</a>
-      <span class="bar-dot">•</span>
-      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
-    </div>
-    <div class="bar-actions">
-      <button class="bar-btn active" id="langEn" type="button">EN</button>
-      <button class="bar-btn" id="langFr" type="button">FR</button>
-      <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">Download HTML</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div>
-        <div class="badge" data-i18n="badge">4-Panel Comic &amp; Webtoon Studio</div>
-        <h1>Infinite Webtoon</h1>
-        <p class="hero-sub" data-i18n="subtitle">
-          Build a 4-panel indie comic strip offline in seconds — pick layouts, characters, bubbles, SFX stickers, or fire up the AI scriptwriter and export a crisp PNG.
-        </p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-yellow" id="openAiBtn" type="button" data-i18n="btnScript">AI / Remix Script</button>
-        <button class="btn btn-pink" id="exportPngBtn" type="button" data-i18n="btnExport">Export High-Res PNG</button>
-      </div>
-    </section>
-
-    <section class="studio">
-      <!-- Left: Comic Stage -->
-      <div class="stage-card">
-        <div class="stage-bar">
-          <div class="layout-pills" role="group" aria-label="Layout">
-            <button class="pill-btn active" data-layout="grid" type="button" data-i18n="layGrid">2×2 Grid</button>
-            <button class="pill-btn" data-layout="vertical" type="button" data-i18n="layVert">Vertical Webtoon</button>
-            <button class="pill-btn" data-layout="horizontal" type="button" data-i18n="layHoriz">Horizontal Strip</button>
-          </div>
-          <div class="stage-tools">
-            <button class="btn btn-sm" id="undoBtn" type="button" disabled data-i18n="btnUndo">Undo</button>
-            <button class="btn btn-sm" id="exportJsonBtn" type="button" data-i18n="btnJsonOut">JSON</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
-              <span data-i18n="btnJsonIn">Load JSON</span>
-              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
-            </label>
-            <button class="btn btn-sm" id="resetDemoBtn" type="button" data-i18n="btnReset">Reset Demo</button>
-          </div>
-        </div>
-
-        <div class="title-input-row">
-          <input type="text" id="comicTitle" aria-label="Comic Title" maxlength="80" />
-          <input type="text" id="comicAuthor" class="author-in" aria-label="Author" maxlength="60" />
-        </div>
-
-        <div class="comic-frame">
-          <div class="comic-header-preview">
-            <div class="comic-header-title" id="previewTitle">The 15-Minute Quick Sync</div>
-            <div class="comic-header-author" id="previewAuthor">@salah · Infinite Webtoon</div>
-          </div>
-          <div class="panels-grid layout-grid" id="panelsGrid"></div>
-        </div>
-        <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> select panel · <kbd>Ctrl/⌘+Z</kbd> undo · <kbd>Esc</kbd> close modal</div>
-      </div>
-
-      <!-- Right: Panel Inspector -->
-      <aside class="editor-card">
-        <div class="panel-tabs" id="panelTabs">
-          <button class="tab-btn active" data-idx="0" type="button">Panel 1</button>
-          <button class="tab-btn" data-idx="1" type="button">Panel 2</button>
-          <button class="tab-btn" data-idx="2" type="button">Panel 3</button>
-          <button class="tab-btn" data-idx="3" type="button">Panel 4</button>
-        </div>
-        <div class="panel-ops-row">
-          <button class="btn btn-sm" id="swapLeftBtn" type="button" data-i18n="opSwapL">◀ Swap</button>
-          <button class="btn btn-sm" id="swapRightBtn" type="button" data-i18n="opSwapR">Swap ▶</button>
-          <button class="btn btn-sm btn-cyan" id="dupNextBtn" type="button" data-i18n="opDup">Copy → Next</button>
-        </div>
-
-        <div class="ed-section">
-          <label class="ed-label" data-i18n="edScene">Scene Background &amp; Pattern</label>
-          <select id="edBg" class="ed-select">
-            <option value="sky">Sky Pastel + Grid</option>
-            <option value="sunset">Warm Peach + Halftone</option>
-            <option value="mint">Mint Fresh + Dots</option>
-            <option value="yellow">Speedlines Yellow</option>
-            <option value="night">Night Mode + Stars</option>
-            <option value="cream">Classic Comic Paper</option>
-          </select>
-          <div class="upload-row" style="margin-top:8px;">
-            <label class="upload-label">
-              <span data-i18n="edUpload">Upload Panel Image</span>
-              <input type="file" id="edImageUpload" accept="image/*" />
-            </label>
-            <button class="btn btn-sm" id="clearImgBtn" type="button" data-i18n="edClearImg">Clear Image</button>
-          </div>
-        </div>
-
-        <div class="ed-section">
-          <label class="ed-label" data-i18n="edChars">Characters &amp; Expressions</label>
-          <div class="ed-row" style="margin-bottom:8px;">
-            <div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-muted);" data-i18n="edLeftChar">Left Character</span>
-              <select id="edCharL" class="ed-select"></select>
-            </div>
-            <div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-muted);" data-i18n="edMood">Expression</span>
-              <select id="edMoodL" class="ed-select"></select>
-            </div>
-          </div>
-          <div class="ed-row">
-            <div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-muted);" data-i18n="edRightChar">Right Character</span>
-              <select id="edCharR" class="ed-select"></select>
-            </div>
-            <div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-muted);" data-i18n="edMood">Expression</span>
-              <select id="edMoodR" class="ed-select"></select>
-            </div>
-          </div>
-        </div>
-
-        <div class="ed-section">
-          <label class="ed-label" data-i18n="edBubble">Speech / Thought Bubble</label>
-          <div class="ed-row" style="margin-bottom:8px;">
-            <select id="edBubbleType" class="ed-select">
-              <option value="speech">Speech Bubble</option>
-              <option value="thought">Thought Bubble</option>
-              <option value="caption">Narrator Caption</option>
-              <option value="none">No Bubble</option>
-            </select>
-            <select id="edBubbleSide" class="ed-select">
-              <option value="left">Tail: Left</option>
-              <option value="right">Tail: Right</option>
-              <option value="center">Center</option>
-            </select>
-          </div>
-          <textarea id="edText" class="ed-textarea" placeholder="Dialogue..."></textarea>
-        </div>
-
-        <div class="ed-section">
-          <label class="ed-label" data-i18n="edSfx">Comic SFX Sticker</label>
-          <input type="text" id="edSfx" class="ed-input" placeholder="e.g. DING!, SHIPPED!" />
-          <div class="chip-row">
-            <button class="chip" data-sfx="DING!" type="button">DING!</button>
-            <button class="chip" data-sfx="WAIT..." type="button">WAIT...</button>
-            <button class="chip" data-sfx="SHIPPED!" type="button">SHIPPED!</button>
-            <button class="chip" data-sfx="47 MIN LATER" type="button">47 MIN LATER</button>
-            <button class="chip" data-sfx="MEOW!!" type="button">MEOW!!</button>
-            <button class="chip clear-chip" data-sfx="" type="button" data-i18n="sfxClear">None</button>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Honest Unfinished Section -->
-    <section class="unfinished">
-      <h2 data-i18n="unfTitle">What's still unfinished</h2>
-      <ul>
-        <li data-i18n="unf1">Characters are fixed-slot vector illustrations — freeform drag-and-drop positioning and custom pose drawing aren’t built yet.</li>
-        <li data-i18n="unf2">Custom uploaded panel images are stored in memory/localStorage (large photos may exceed browser storage quota on reload).</li>
-        <li data-i18n="unf3">BYOK AI script generation calls your chosen provider directly from the browser; some providers may enforce CORS policies depending on browser settings.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- AI / Remix Script Modal -->
-  <div class="modal-backdrop" id="aiModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h2 data-i18n="modalTitle">AI 4-Panel Comic Scriptwriter</h2>
-        <button class="close-x" id="closeAiBtn" type="button" aria-label="Close">×</button>
-      </div>
-
-      <div class="u30-lives" id="u30LivesBar"></div>
-
-      <label class="ed-label" data-i18n="modalTopicLbl">Comic Topic or Idea</label>
-      <input type="text" id="aiTopic" class="ed-input" placeholder="e.g. Deploying on Friday at 5pm" />
-
-      <div class="ed-row" style="margin-top:10px;">
-        <div>
-          <label class="ed-label" data-i18n="modalGenreLbl">Webtoon Genre</label>
-          <select id="aiGenre" class="ed-select">
-            <option value="Modern Slice of Life">Modern Slice of Life</option>
-            <option value="Hunter / Dungeon Action">Hunter / Dungeon Action</option>
-            <option value="Reincarnation / Isekai Fantasy">Reincarnation / Isekai Fantasy</option>
-            <option value="School Life / Romance">School Life / Romance</option>
-            <option value="Murim / Martial Arts">Murim / Martial Arts</option>
-            <option value="Cyberpunk Sci-Fi">Cyberpunk Sci-Fi</option>
-            <option value="Horror / Thriller">Horror / Thriller</option>
-            <option value="Villainess Drama">Villainess Drama</option>
-          </select>
-        </div>
-        <div>
-          <label class="ed-label" data-i18n="modalToneLbl">Story Tone</label>
-          <select id="aiTone" class="ed-select">
-            <option value="COMEDIC">COMEDIC (Exaggerated &amp; witty)</option>
-            <option value="HYPE">HYPE (High energy)</option>
-            <option value="INNER-MONOLOGUE">INNER-MONOLOGUE (Introspective)</option>
-            <option value="DRAMATIC">DRAMATIC (High stakes)</option>
-            <option value="FLUFFY">FLUFFY (Warm &amp; cute)</option>
-            <option value="EDGY">EDGY (Dark anti-hero)</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-        <button class="btn btn-pink" id="byokGenerateBtn" type="button" data-i18n="btnByokGen">Write 4-Panel Script with AI</button>
-        <button class="btn btn-cyan" id="localRemixBtn" type="button" data-i18n="btnLocalRemix">Instant Offline Script</button>
-      </div>
-
-      <div class="byok-box" id="u30ByokBox">
-        <label class="ed-label" data-i18n="byokTitle">Connect your AI (Free Lives or BYOK in localStorage)</label>
-        <div class="u30-prov-grid" id="u30ProvGrid">
-          <button class="u30-prov-btn active" data-prov="gemini" type="button">Gemini</button>
-          <button class="u30-prov-btn" data-prov="anthropic" type="button">Anthropic</button>
-          <button class="u30-prov-btn" data-prov="openai" type="button">OpenAI</button>
-          <button class="u30-prov-btn" data-prov="grok" type="button">Grok</button>
-          <button class="u30-prov-btn" data-prov="custom" type="button">Custom</button>
-        </div>
-        <div class="ed-row" style="margin-bottom:8px;">
-          <input type="text" id="u30Model" class="ed-input" placeholder="Model" />
-          <input type="password" id="aiKey" class="ed-input" placeholder="Paste API key..." autocomplete="off" spellcheck="false" />
-        </div>
-        <input type="text" id="u30Endpoint" class="ed-input" placeholder="Custom Endpoint URL (https://...)" style="display:none;margin-bottom:8px;" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-yellow" id="saveByokBtn" type="button" style="padding:6px 12px;font-size:12px;" data-i18n="saveKey">Save Key</button>
-          <button class="btn" id="clearByokBtn" type="button" style="padding:6px 12px;font-size:12px;background:#fff;" data-i18n="clearKey">Clear Key</button>
-        </div>
-        <div class="u30-steps">
-          <ol>
-            <li id="u30KeyLinkStep">Get a key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
-            <li data-i18n="byokStep2">Paste your key above and click Save Key.</li>
-            <li data-i18n="byokStep3">Saved in localStorage; sent only from your browser to your provider.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 29/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = 'u30_day29_webtoon_v1';
-      const AI_KEY_STORAGE = 'u30_day29_byok_v1';
-
-      const CHAR_OPTIONS = [
-        { id: 'none', en: 'None', fr: 'Aucun' },
-        { id: 'builder', en: 'Builder', fr: 'Builder' },
-        { id: 'manager', en: 'Manager', fr: 'Manager' },
-        { id: 'cat', en: 'Office Cat', fr: 'Chat' },
-        { id: 'coffee', en: 'Coffee Cup', fr: 'Tasse de Café' },
-        { id: 'laptop', en: 'Laptop', fr: 'Ordinateur' }
-      ];
-
-      const MOOD_OPTIONS = [
-        { id: 'happy', en: 'Happy', fr: 'Content' },
-        { id: 'stressed', en: 'Stressed', fr: 'Stressé' },
-        { id: 'deadpan', en: 'Deadpan', fr: 'Blasé' },
-        { id: 'hyped', en: 'Hyped / Cool', fr: 'Hyper Cool' }
-      ];
-
-      const BG_PALETTES = {
-        sky: { bg: '#D8EEFF', accent: '#A9D6FF', pattern: 'grid', dark: false },
-        sunset: { bg: '#FFE2D1', accent: '#FFB894', pattern: 'halftone', dark: false },
-        mint: { bg: '#D8F8EA', accent: '#8CE5C4', pattern: 'dots', dark: false },
-        yellow: { bg: '#FFF1A8', accent: '#FFD84D', pattern: 'speed', dark: false },
-        night: { bg: '#201E38', accent: '#3B3663', pattern: 'stars', dark: true },
-        cream: { bg: '#FFF9EC', accent: '#EFE3CA', pattern: 'none', dark: false }
-      };
-
-      const DEMO_COMICS = {
-        en: {
-          title: 'The 15-Minute Quick Sync',
-          author: '@salah · Infinite Webtoon',
-          layout: 'grid',
-          panels: [
-            {
-              bg: 'sky', charL: 'manager', moodL: 'happy', charR: 'builder', moodR: 'stressed',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Hey! Just a quick 15-min sync to align?',
-              sfx: 'DING!', customImg: ''
-            },
-            {
-              bg: 'sunset', charL: 'manager', moodL: 'hyped', charR: 'coffee', moodR: 'deadpan',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Let us circle back on our alignment synergy...',
-              sfx: '47 MIN LATER', customImg: ''
-            },
-            {
-              bg: 'mint', charL: 'cat', moodL: 'hyped', charR: 'builder', moodR: 'stressed',
-              bubbleType: 'thought', bubbleSide: 'right',
-              text: 'Wait... did my cat just push to main?!',
-              sfx: 'MEOW!!', customImg: ''
-            },
-            {
-              bg: 'yellow', charL: 'builder', moodL: 'hyped', charR: 'laptop', moodR: 'happy',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Tests passed. That meeting could have been an email.',
-              sfx: 'SHIPPED!', customImg: ''
-            }
-          ]
-        },
-        fr: {
-          title: 'Le Point Rapide de 15 Min',
-          author: '@salah · Infinite Webtoon',
-          layout: 'grid',
-          panels: [
-            {
-              bg: 'sky', charL: 'manager', moodL: 'happy', charR: 'builder', moodR: 'stressed',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Salut ! Un tout petit point de 15 min pour s’aligner ?',
-              sfx: 'DING!', customImg: ''
-            },
-            {
-              bg: 'sunset', charL: 'manager', moodL: 'hyped', charR: 'coffee', moodR: 'deadpan',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Revenons sur la synergie de notre feuille de route...',
-              sfx: '47 MIN LATER', customImg: ''
-            },
-            {
-              bg: 'mint', charL: 'cat', moodL: 'hyped', charR: 'builder', moodR: 'stressed',
-              bubbleType: 'thought', bubbleSide: 'right',
-              text: 'Attends... mon chat vient de push en prod ?!',
-              sfx: 'MEOW!!', customImg: ''
-            },
-            {
-              bg: 'yellow', charL: 'builder', moodL: 'hyped', charR: 'laptop', moodR: 'happy',
-              bubbleType: 'speech', bubbleSide: 'left',
-              text: 'Tout est vert. Cette réunion aurait dû être un mail.',
-              sfx: 'SHIPPED!', customImg: ''
-            }
-          ]
-        }
-      };
-
-      const LOCAL_SCRIPTS = [
-        {
-          en: {
-            title: 'Friday 5PM Deploy',
-            panels: [
-              { bg: 'sky', charL: 'builder', moodL: 'happy', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'One tiny CSS tweak before the weekend!', sfx: 'CLICK!' },
-              { bg: 'night', charL: 'laptop', moodL: 'stressed', charR: 'coffee', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Production alerts begin singing in harmony.', sfx: 'WAIT...' },
-              { bg: 'sunset', charL: 'manager', moodL: 'stressed', charR: 'builder', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Why is the checkout button upside down?', sfx: 'DING!' },
-              { bg: 'mint', charL: 'cat', moodL: 'hyped', charR: 'builder', moodR: 'hyped', bubbleType: 'speech', bubbleSide: 'right', text: 'Fixed it. Never speak of Friday again.', sfx: 'SHIPPED!' }
-            ]
-          },
-          fr: {
-            title: 'Déploiement Vendredi 17h',
-            panels: [
-              { bg: 'sky', charL: 'builder', moodL: 'happy', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Juste une micro modif CSS avant le week-end !', sfx: 'CLICK!' },
-              { bg: 'night', charL: 'laptop', moodL: 'stressed', charR: 'coffee', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Les alertes de prod se mettent à chanter.', sfx: 'WAIT...' },
-              { bg: 'sunset', charL: 'manager', moodL: 'stressed', charR: 'builder', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Pourquoi le bouton payer est à l’envers ?', sfx: 'DING!' },
-              { bg: 'mint', charL: 'cat', moodL: 'hyped', charR: 'builder', moodR: 'hyped', bubbleType: 'speech', bubbleSide: 'right', text: 'Corrigé. On oublie ce vendredi.', sfx: 'SHIPPED!' }
-            ]
-          }
-        },
-        {
-          en: {
-            title: 'Coffee Powered AI',
-            panels: [
-              { bg: 'cream', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'happy', bubbleType: 'thought', bubbleSide: 'left', text: 'Brain.exe not found before espresso.', sfx: 'WAIT...' },
-              { bg: 'yellow', charL: 'coffee', moodL: 'hyped', charR: 'builder', moodR: 'hyped', bubbleType: 'speech', bubbleSide: 'right', text: 'I can now see the Matrix in TypeScript!', sfx: 'BOOM!' },
-              { bg: 'mint', charL: 'cat', moodL: 'deadpan', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'You wrote 400 lines for a todo app.', sfx: 'MEOW!!' },
-              { bg: 'sky', charL: 'builder', moodL: 'happy', charR: 'coffee', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Yes, and it has dark mode. Worth it.', sfx: 'SHIPPED!' }
-            ]
-          },
-          fr: {
-            title: 'Code Propulsé au Café',
-            panels: [
-              { bg: 'cream', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'happy', bubbleType: 'thought', bubbleSide: 'left', text: 'Cerveau.exe introuvable avant le café.', sfx: 'WAIT...' },
-              { bg: 'yellow', charL: 'coffee', moodL: 'hyped', charR: 'builder', moodR: 'hyped', bubbleType: 'speech', bubbleSide: 'right', text: 'Je vois désormais la Matrice en TypeScript !', sfx: 'BOOM!' },
-              { bg: 'mint', charL: 'cat', moodL: 'deadpan', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Tu as écrit 400 lignes pour une to-do list.', sfx: 'MEOW!!' },
-              { bg: 'sky', charL: 'builder', moodL: 'happy', charR: 'coffee', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Oui, mais avec un mode sombre.', sfx: 'SHIPPED!' }
-            ]
-          }
-        },
-        {
-          en: {
-            title: 'AI Meeting Summary',
-            panels: [
-              { bg: 'sky', charL: 'manager', moodL: 'hyped', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Our AI bot took notes for the whole 2-hour call!', sfx: 'DING!' },
-              { bg: 'sunset', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Awesome. What were the action items?', sfx: 'WAIT...' },
-              { bg: 'yellow', charL: 'laptop', moodL: 'happy', charR: 'cat', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Summary: Schedule a follow-up meeting to align.', sfx: 'BOOM!' },
-              { bg: 'night', charL: 'builder', moodL: 'stressed', charR: 'cat', moodR: 'hyped', bubbleType: 'thought', bubbleSide: 'left', text: 'Even the robot wants out of this sprint.', sfx: 'MEOW!!' }
-            ]
-          },
-          fr: {
-            title: 'Résumé de Réunion IA',
-            panels: [
-              { bg: 'sky', charL: 'manager', moodL: 'hyped', charR: 'laptop', moodR: 'happy', bubbleType: 'speech', bubbleSide: 'left', text: 'Notre bot IA a résumé nos 2 heures de call !', sfx: 'DING!' },
-              { bg: 'sunset', charL: 'builder', moodL: 'deadpan', charR: 'coffee', moodR: 'deadpan', bubbleType: 'speech', bubbleSide: 'left', text: 'Super. C’est quoi les prochaines actions ?', sfx: 'WAIT...' },
-              { bg: 'yellow', charL: 'laptop', moodL: 'happy', charR: 'cat', moodR: 'stressed', bubbleType: 'caption', bubbleSide: 'center', text: 'Résumé : planifier une autre réunion de cadrage.', sfx: 'BOOM!' },
-              { bg: 'night', charL: 'builder', moodL: 'stressed', charR: 'cat', moodR: 'hyped', bubbleType: 'thought', bubbleSide: 'left', text: 'Même le robot veut quitter ce sprint.', sfx: 'MEOW!!' }
-            ]
-          }
-        }
-      ];
-
-      const I18N = {
-        en: {
-          downloadHtml: 'Download HTML',
-          badge: '4-Panel Comic & Webtoon Studio',
-          subtitle: 'Build a 4-panel indie comic strip offline in seconds — pick layouts, characters, bubbles, SFX stickers, or fire up the AI scriptwriter and export a crisp PNG.',
-          btnScript: 'AI / Remix Script',
-          btnExport: 'Export High-Res PNG',
-          layGrid: '2×2 Grid',
-          layVert: 'Vertical Webtoon',
-          layHoriz: 'Horizontal Strip',
-          btnUndo: 'Undo',
-          btnJsonOut: 'JSON',
-          btnJsonIn: 'Load JSON',
-          btnReset: 'Reset Demo',
-          btnResetConfirm: 'Click again!',
-          opSwapL: '◀ Swap',
-          opSwapR: 'Swap ▶',
-          opDup: 'Copy → Next',
-          kbdHint: 'Shortcuts: 1–4 select panel · Ctrl/⌘+Z undo · Esc close modal',
-          edScene: 'Scene Background & Pattern',
-          edUpload: 'Upload Panel Image',
-          edClearImg: 'Clear Image',
-          edChars: 'Characters & Expressions',
-          edLeftChar: 'Left Character',
-          edRightChar: 'Right Character',
-          edMood: 'Expression',
-          edBubble: 'Speech / Thought Bubble',
-          edSfx: 'Comic SFX Sticker',
-          sfxClear: 'None',
-          unfTitle: "What's still unfinished",
-          unf1: 'Characters sit in two fixed slots — freeform drag-and-drop posing and custom ink drawing aren’t built yet.',
-          unf2: 'Uploaded panel photos are auto-downscaled (max 960px) to fit browser localStorage; clearing site data removes them.',
-          unf3: 'Optional BYOK AI scriptwriting calls your provider directly from the browser (subject to provider CORS rules).',
-          modalTitle: 'AI 4-Panel Comic Scriptwriter',
-          modalTopicLbl: 'Comic Topic or Idea',
-          modalGenreLbl: 'Webtoon Genre',
-          modalToneLbl: 'Story Tone',
-          btnLocalRemix: 'Instant Offline Script',
-          btnByokGen: 'Write 4-Panel Script with AI',
-          byokTitle: 'Connect your AI (Free Lives or BYOK in localStorage)',
-          saveKey: 'Save Key',
-          clearKey: 'Clear Key',
-          byokStep2: 'Paste your key above and click Save Key.',
-          byokStep3: 'Saved in localStorage; sent only from your browser to your provider.',
-          toastExport: 'High-res PNG strip downloaded!',
-          toastReset: 'Demo comic restored',
-          toastUndo: 'Undid last change',
-          toastSwap: 'Panels swapped',
-          toastDup: 'Copied panel to next slot',
-          toastImgBad: 'Use PNG, JPG, WebP, or GIF under 4 MB',
-          toastImgOk: 'Panel image added (downscaled for storage)',
-          toastStorageFull: 'Browser storage full — image kept for this session only',
-          toastJsonOut: 'Comic strip exported as JSON',
-          toastJsonIn: 'Comic strip loaded from JSON!',
-          toastJsonErr: 'Invalid or oversized JSON file (max 512 KB)',
-          toastLocal: 'New 4-panel script generated!',
-          toastNeedKey: 'Paste an API key first, or use Instant Offline Script',
-          toastGenerating: 'Asking AI for 4 punchy panels...',
-          toastAiError: 'AI request failed — try Instant Offline Script or check your key'
-        },
-        fr: {
-          downloadHtml: 'Télécharger HTML',
-          badge: 'Studio BD & Webtoon 4 Cases',
-          subtitle: 'Créez un strip BD indépendant hors-ligne en quelques secondes — mise en page, personnages, bulles, stickers SFX, ou scénariste IA et export PNG HD.',
-          btnScript: 'Script IA / Remix',
-          btnExport: 'Exporter PNG HD',
-          layGrid: 'Grille 2×2',
-          layVert: 'Webtoon Vertical',
-          layHoriz: 'Strip Horizontal',
-          btnUndo: 'Annuler',
-          btnJsonOut: 'JSON',
-          btnJsonIn: 'Charger JSON',
-          btnReset: 'Réinitialiser',
-          btnResetConfirm: 'Confirmer !',
-          opSwapL: '◀ Inverser',
-          opSwapR: 'Inverser ▶',
-          opDup: 'Copier → Suiv.',
-          kbdHint: 'Raccourcis : 1–4 changer de case · Ctrl/⌘+Z annuler · Échap fermer',
-          edScene: 'Décor & Motif de fond',
-          edUpload: 'Importer une image',
-          edClearImg: 'Retirer image',
-          edChars: 'Personnages & Expressions',
-          edLeftChar: 'Personnage gauche',
-          edRightChar: 'Personnage droit',
-          edMood: 'Expression',
-          edBubble: 'Bulle de dialogue / pensée',
-          edSfx: 'Sticker SFX BD',
-          sfxClear: 'Aucun',
-          unfTitle: 'Ce qui reste inachevé',
-          unf1: 'Les personnages occupent deux emplacements fixes (pas encore de glisser-déposer libre ni de dessin au trait).',
-          unf2: 'Les images importées sont redimensionnées (max 960px) pour tenir dans localStorage.',
-          unf3: 'Le mode BYOK optionnel appelle directement votre fournisseur IA depuis le navigateur (selon ses règles CORS).',
-          modalTitle: 'Scénariste BD 4 Cases (IA)',
-          modalTopicLbl: 'Sujet ou idée de BD',
-          modalGenreLbl: 'Genre Webtoon',
-          modalToneLbl: 'Ton du récit',
-          btnLocalRemix: 'Script Hors-Ligne Instantané',
-          btnByokGen: 'Écrire 4 cases avec l’IA',
-          byokTitle: 'Connecter votre IA (Vies Gratuites ou BYOK)',
-          saveKey: 'Enregistrer',
-          clearKey: 'Effacer',
-          byokStep2: 'Collez votre clé ci-dessus et cliquez sur Enregistrer.',
-          byokStep3: 'Stockée dans localStorage ; envoyée uniquement vers votre fournisseur.',
-          toastExport: 'Strip PNG haute résolution téléchargé !',
-          toastReset: 'BD de démonstration restaurée',
-          toastUndo: 'Dernière modification annulée',
-          toastSwap: 'Cases inversées',
-          toastDup: 'Case copiée vers la suivante',
-          toastImgBad: 'Format PNG, JPG, WebP ou GIF uniquement (max 4 Mo)',
-          toastImgOk: 'Image ajoutée (optimisée pour le stockage)',
-          toastStorageFull: 'Stockage plein — image gardée pour cette session uniquement',
-          toastJsonOut: 'Strip exporté en JSON',
-          toastJsonIn: 'Strip chargé depuis JSON !',
-          toastJsonErr: 'Fichier JSON invalide ou trop lourd (max 512 Ko)',
-          toastLocal: 'Nouveau script 4 cases généré !',
-          toastNeedKey: 'Ajoutez une clé API ou utilisez le Script Hors-Ligne',
-          toastGenerating: 'Génération des 4 cases en cours...',
-          toastAiError: 'Erreur API — vérifiez votre clé ou utilisez le mode hors-ligne'
-        }
-      };
-
-      const VALID_BGS = new Set(Object.keys(BG_PALETTES));
-      const VALID_CHARS = new Set(CHAR_OPTIONS.map(c => c.id));
-      const VALID_MOODS = new Set(MOOD_OPTIONS.map(m => m.id));
-      const VALID_BUBBLES = new Set(['speech', 'thought', 'caption', 'none']);
-      const VALID_SIDES = new Set(['left', 'right', 'center']);
-      const VALID_LAYOUTS = new Set(['grid', 'vertical', 'horizontal']);
-
-      let lang = 'en';
-      let selectedPanel = 0;
-      let comic = clone(DEMO_COMICS.en);
-      let imageCache = {};
-      let localRemixIdx = 0;
-      let undoStack = [];
-      let resetArmed = false;
-      let resetTimer = null;
-
-      function clone(o) { return JSON.parse(JSON.stringify(o)); }
-      function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
-      function escapeHtml(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function sanitizePanel(p) {
-        const src = (p && typeof p === 'object') ? p : {};
-        const rawImg = typeof src.customImg === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src.customImg) ? src.customImg : '';
-        return {
-          bg: VALID_BGS.has(src.bg) ? src.bg : 'sky',
-          charL: VALID_CHARS.has(src.charL) ? src.charL : 'none',
-          moodL: VALID_MOODS.has(src.moodL) ? src.moodL : 'happy',
-          charR: VALID_CHARS.has(src.charR) ? src.charR : 'none',
-          moodR: VALID_MOODS.has(src.moodR) ? src.moodR : 'happy',
-          bubbleType: VALID_BUBBLES.has(src.bubbleType) ? src.bubbleType : 'speech',
-          bubbleSide: VALID_SIDES.has(src.bubbleSide) ? src.bubbleSide : 'left',
-          text: String(src.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').slice(0, 180),
-          sfx: String(src.sfx || '').replace(/[\u0000-\u001F\u007F]/g, ' ').slice(0, 28),
-          customImg: rawImg
-        };
-      }
-
-      function sanitizeComic(c) {
-        const src = (c && typeof c === 'object') ? c : DEMO_COMICS.en;
-        const panels = Array.isArray(src.panels) && src.panels.length === 4
-          ? src.panels.map(sanitizePanel)
-          : DEMO_COMICS.en.panels.map(sanitizePanel);
-        return {
-          title: String(src.title || 'Untitled Comic').slice(0, 80),
-          author: String(src.author || '').slice(0, 60),
-          layout: VALID_LAYOUTS.has(src.layout) ? src.layout : 'grid',
-          panels
-        };
-      }
-
-      function pushUndo() {
-        undoStack.push(clone(comic));
-        if (undoStack.length > 20) undoStack.shift();
-        updateUndoBtn();
-      }
-
-      function updateUndoBtn() {
-        const btn = document.getElementById('undoBtn');
-        if (btn) btn.disabled = undoStack.length === 0;
-      }
-
-      function performUndo() {
-        if (!undoStack.length) return;
-        comic = undoStack.pop();
-        updateUndoBtn();
-        saveComic();
-        syncEditorFromPanel();
-        renderAllPanels();
-        showToast(t('toastUndo'));
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
-      }
-
-      function saveComic() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comic));
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function loadComic() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.panels) && parsed.panels.length === 4) {
-              comic = sanitizeComic(parsed);
-            }
-          }
-        } catch (e) {}
-      }
-
-      function getCachedImage(src, onLoad) {
-        if (!src) return null;
-        if (imageCache[src] && imageCache[src].complete) return imageCache[src];
-        if (!imageCache[src]) {
-          const img = new Image();
-          img.onload = () => onLoad && onLoad();
-          img.src = src;
-          imageCache[src] = img;
-        }
-        return imageCache[src].complete ? imageCache[src] : null;
-      }
-
-      // ---- Canvas2D Crisp Comic Panel Renderer (used for both live preview & high-res PNG export) ----
-      function drawPanelToCtx(ctx, panel, x, y, w, h, panelIndex) {
-        ctx.save();
-        ctx.translate(x, y);
-
-        // Clip panel rect
-        ctx.beginPath();
-        ctx.rect(0, 0, w, h);
-        ctx.clip();
-
-        const pal = BG_PALETTES[panel.bg] || BG_PALETTES.sky;
-
-        // 1. Background fill or custom image
-        ctx.fillStyle = pal.bg;
-        ctx.fillRect(0, 0, w, h);
-
-        if (panel.customImg) {
-          const img = getCachedImage(panel.customImg, () => renderAllPanels());
-          if (img) {
-            const scale = Math.max(w / img.width, h / img.height);
-            const dw = img.width * scale;
-            const dh = img.height * scale;
-            ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-          }
-        } else {
-          drawPattern(ctx, pal, w, h);
-        }
-
-        // Ground strip
-        ctx.fillStyle = pal.dark ? 'rgba(255,255,255,0.08)' : 'rgba(24,22,36,0.07)';
-        ctx.fillRect(0, h * 0.82, w, h * 0.18);
-        ctx.strokeStyle = '#181624';
-        ctx.lineWidth = Math.max(2, w * 0.005);
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.82);
-        ctx.lineTo(w, h * 0.82);
-        ctx.stroke();
-
-        // 2. Characters
-        const charY = h * 0.67;
-        const charScale = Math.min(w, h) / 360;
-        if (panel.charL && panel.charL !== 'none') {
-          drawCharacter(ctx, panel.charL, panel.moodL || 'happy', w * 0.28, charY, charScale, false);
-        }
-        if (panel.charR && panel.charR !== 'none') {
-          drawCharacter(ctx, panel.charR, panel.moodR || 'happy', w * 0.72, charY, charScale, true);
-        }
-
-        // 3. Speech / Thought / Caption Bubble
-        if (panel.bubbleType !== 'none' && panel.text && panel.text.trim()) {
-          drawBubble(ctx, panel.bubbleType, panel.bubbleSide, panel.text.trim(), w, h);
-        }
-
-        // 4. SFX Sticker
-        if (panel.sfx && panel.sfx.trim()) {
-          drawSfx(ctx, panel.sfx.trim(), w, h, panelIndex);
-        }
-
-        ctx.restore();
-
-        // Outer panel border
-        ctx.save();
-        ctx.strokeStyle = '#181624';
-        ctx.lineWidth = Math.max(3, w * 0.008);
-        ctx.strokeRect(x, y, w, h);
-        ctx.restore();
-      }
-
-      function drawPattern(ctx, pal, w, h) {
-        ctx.save();
-        ctx.strokeStyle = pal.accent;
-        ctx.fillStyle = pal.accent;
-        if (pal.pattern === 'grid') {
-          ctx.lineWidth = Math.max(1.2, w * 0.003);
-          const step = w / 12;
-          for (let gx = step; gx < w; gx += step) {
-            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-          }
-          for (let gy = step; gy < h; gy += step) {
-            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-          }
-        } else if (pal.pattern === 'dots' || pal.pattern === 'halftone') {
-          const step = w / 14;
-          const r = pal.pattern === 'halftone' ? w * 0.011 : w * 0.007;
-          for (let gx = step / 2; gx < w; gx += step) {
-            for (let gy = step / 2; gy < h; gy += step) {
-              ctx.beginPath();
-              ctx.arc(gx, gy, r, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        } else if (pal.pattern === 'speed') {
-          ctx.lineWidth = Math.max(2, w * 0.006);
-          const cx = w * 0.5, cy = h * 0.55;
-          for (let i = 0; i < 18; i++) {
-            const ang = (i / 18) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(ang) * w * 0.25, cy + Math.sin(ang) * w * 0.25);
-            ctx.lineTo(cx + Math.cos(ang) * w * 0.85, cy + Math.sin(ang) * w * 0.85);
-            ctx.stroke();
-          }
-        } else if (pal.pattern === 'stars') {
-          ctx.fillStyle = '#FFD84D';
-          const pts = [[0.14,0.18],[0.86,0.22],[0.52,0.14],[0.24,0.44],[0.78,0.42],[0.9,0.65]];
-          pts.forEach(([px, py]) => {
-            ctx.beginPath();
-            ctx.arc(w * px, h * py, w * 0.008, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        }
-        ctx.restore();
-      }
-
-      function drawCharacter(ctx, type, mood, cx, cy, s, flip) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(s, s);
-        const ink = '#181624';
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 4.5;
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-
-        if (type === 'builder' || type === 'manager') {
-          // Body / Hoodie or Suit
-          ctx.fillStyle = type === 'builder' ? '#29C7AC' : '#5B6CFF';
-          roundRect(ctx, -44, 18, 88, 66, 22);
-          ctx.fill(); ctx.stroke();
-
-          if (type === 'manager') {
-            // Tie
-            ctx.fillStyle = '#FF5CA8';
-            ctx.beginPath();
-            ctx.moveTo(-7, 22); ctx.lineTo(7, 22); ctx.lineTo(10, 62); ctx.lineTo(0, 74); ctx.lineTo(-10, 62);
-            ctx.closePath(); ctx.fill(); ctx.stroke();
-          } else {
-            // Hoodie drawstrings
-            ctx.beginPath(); ctx.moveTo(-12, 24); ctx.lineTo(-12, 52); ctx.moveTo(12, 24); ctx.lineTo(12, 48); ctx.stroke();
-          }
-
-          // Head
-          ctx.fillStyle = type === 'builder' ? '#FFE0BD' : '#FFD3B0';
-          ctx.beginPath(); ctx.arc(0, -18, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-          // Hair / Cap
-          if (type === 'builder') {
-            ctx.fillStyle = '#FF5CA8';
-            ctx.beginPath();
-            ctx.arc(0, -28, 43, Math.PI, 0);
-            ctx.closePath(); ctx.fill(); ctx.stroke();
-            // Cap brim
-            ctx.beginPath();
-            ctx.moveTo(flip ? -48 : -20, -28);
-            ctx.lineTo(flip ? 20 : 54, -28);
-            ctx.lineWidth = 6; ctx.stroke(); ctx.lineWidth = 4.5;
-          } else {
-            ctx.fillStyle = '#181624';
-            ctx.beginPath();
-            ctx.arc(0, -30, 40, Math.PI * 1.05, -0.05);
-            ctx.quadraticCurveTo(0, -18, -38, -28);
-            ctx.fill(); ctx.stroke();
-          }
-
-          drawFace(ctx, 0, -14, mood, 1);
-        } else if (type === 'cat') {
-          // Ears
-          ctx.fillStyle = '#FF9F68';
-          ctx.beginPath(); ctx.moveTo(-42, -24); ctx.lineTo(-26, -64); ctx.lineTo(-4, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(42, -24); ctx.lineTo(26, -64); ctx.lineTo(4, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
-          // Body + Head blob
-          ctx.beginPath(); ctx.ellipse(0, 12, 52, 50, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          // Whiskers
-          ctx.lineWidth = 3.2;
-          ctx.beginPath();
-          ctx.moveTo(-58, 6); ctx.lineTo(-34, 10);
-          ctx.moveTo(-56, 20); ctx.lineTo(-34, 18);
-          ctx.moveTo(58, 6); ctx.lineTo(34, 10);
-          ctx.moveTo(56, 20); ctx.lineTo(34, 18);
-          ctx.stroke();
-          ctx.lineWidth = 4.5;
-          drawFace(ctx, 0, 4, mood, 0.95);
-        } else if (type === 'coffee') {
-          // Steam
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(-16, -42); ctx.quadraticCurveTo(-24, -60, -12, -74);
-          ctx.moveTo(4, -46); ctx.quadraticCurveTo(-4, -66, 8, -80);
-          ctx.moveTo(22, -40); ctx.quadraticCurveTo(14, -56, 26, -70);
-          ctx.stroke();
-          // Handle
-          ctx.lineWidth = 7;
-          ctx.beginPath();
-          ctx.arc(38, 12, 18, -Math.PI * 0.45, Math.PI * 0.45);
-          ctx.stroke();
-          ctx.lineWidth = 4.5;
-          // Cup
-          ctx.fillStyle = '#FFFFFF';
-          roundRect(ctx, -38, -28, 76, 84, 16);
-          ctx.fill(); ctx.stroke();
-          // Sleeve
-          ctx.fillStyle = '#FFD84D';
-          ctx.fillRect(-36, 2, 72, 26);
-          ctx.strokeRect(-36, 2, 72, 26);
-          drawFace(ctx, 0, 12, mood, 0.8);
-        } else if (type === 'laptop') {
-          // Screen
-          ctx.fillStyle = '#333856';
-          roundRect(ctx, -52, -38, 104, 68, 10);
-          ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#A9D6FF';
-          roundRect(ctx, -43, -29, 86, 50, 6);
-          ctx.fill(); ctx.stroke();
-          // Base
-          ctx.fillStyle = '#E6E9F2';
-          ctx.beginPath();
-          ctx.moveTo(-64, 30); ctx.lineTo(64, 30); ctx.lineTo(54, 48); ctx.lineTo(-54, 48);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          drawFace(ctx, 0, -4, mood, 0.85);
-        }
-
-        ctx.restore();
-      }
-
-      function drawFace(ctx, x, y, mood, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = '#181624';
-        ctx.strokeStyle = '#181624';
-        ctx.lineWidth = 4;
-
-        if (mood === 'hyped') {
-          // Cool sunglasses
-          ctx.fillStyle = '#181624';
-          roundRect(ctx, -28, -12, 23, 15, 4); ctx.fill();
-          roundRect(ctx, 5, -12, 23, 15, 4); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(-5, -6); ctx.lineTo(5, -6); ctx.stroke();
-          // Big grin
-          ctx.beginPath(); ctx.arc(0, 8, 12, 0.1, Math.PI - 0.1); ctx.stroke();
-        } else if (mood === 'stressed') {
-          // Wide eyes + sweat drop
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath(); ctx.arc(-14, -4, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(14, -4, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#181624';
-          ctx.beginPath(); ctx.arc(-14, -4, 2.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(14, -4, 2.5, 0, Math.PI * 2); ctx.fill();
-          // Wavy mouth
-          ctx.beginPath();
-          ctx.moveTo(-12, 14); ctx.quadraticCurveTo(-6, 8, 0, 14); ctx.quadraticCurveTo(6, 20, 12, 14);
-          ctx.stroke();
-          // Sweat drop
-          ctx.fillStyle = '#6BCBFF';
-          ctx.beginPath();
-          ctx.moveTo(32, -24); ctx.quadraticCurveTo(40, -10, 32, -6); ctx.quadraticCurveTo(24, -10, 32, -24);
-          ctx.fill(); ctx.lineWidth = 2.5; ctx.stroke();
-        } else if (mood === 'deadpan') {
-          // Flat eyes + flat mouth
-          ctx.beginPath();
-          ctx.moveTo(-20, -4); ctx.lineTo(-8, -4);
-          ctx.moveTo(8, -4); ctx.lineTo(20, -4);
-          ctx.moveTo(-10, 13); ctx.lineTo(10, 13);
-          ctx.stroke();
-        } else {
-          // Happy
-          ctx.beginPath(); ctx.arc(-14, -4, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(14, -4, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(0, 6, 11, 0.15, Math.PI - 0.15); ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      function drawBubble(ctx, type, side, text, w, h) {
-        ctx.save();
-        let fontSize = Math.max(13, Math.round(w * 0.041));
-        const maxTextW = w * 0.76;
-        ctx.font = '700 ' + fontSize + 'px "Comic Neue", "Plus Jakarta Sans", sans-serif';
-        let lines = wrapText(ctx, text, maxTextW);
-        if (lines.length > 4) {
-          fontSize = Math.max(11, Math.round(w * 0.034));
-          ctx.font = '700 ' + fontSize + 'px "Comic Neue", "Plus Jakarta Sans", sans-serif';
-          lines = wrapText(ctx, text, maxTextW);
-        }
-        lines = lines.slice(0, 4);
-        const lineH = fontSize * 1.24;
-        const textBlockW = Math.max(...lines.map(l => ctx.measureText(l).width), w * 0.24);
-        const padX = w * 0.045;
-        const padY = h * 0.036;
-        const bw = Math.min(w * 0.86, textBlockW + padX * 2);
-        const bh = lines.length * lineH + padY * 2;
-
-        let bx = (w - bw) / 2;
-        if (side === 'left') bx = Math.max(w * 0.06, w * 0.07);
-        if (side === 'right') bx = Math.min(w - bw - w * 0.06, w * 0.93 - bw);
-        const by = h * 0.06;
-
-        ctx.fillStyle = type === 'caption' ? '#FFD84D' : '#FFFFFF';
-        ctx.strokeStyle = '#181624';
-        ctx.lineWidth = Math.max(2.5, w * 0.007);
-
-        if (type === 'caption') {
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.strokeRect(bx, by, bw, bh);
-        } else {
-          roundRect(ctx, bx, by, bw, bh, type === 'thought' ? 22 : 14);
-          ctx.fill(); ctx.stroke();
-
-          // Tail
-          const tx = side === 'left' ? bx + bw * 0.24 : (side === 'right' ? bx + bw * 0.76 : bx + bw * 0.5);
-          if (type === 'speech') {
-            ctx.beginPath();
-            ctx.moveTo(tx - 8, by + bh - 1);
-            ctx.lineTo(tx + (side === 'right' ? 8 : -8), by + bh + h * 0.075);
-            ctx.lineTo(tx + 10, by + bh - 1);
-            ctx.closePath();
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(tx - 8, by + bh);
-            ctx.lineTo(tx + (side === 'right' ? 8 : -8), by + bh + h * 0.075);
-            ctx.lineTo(tx + 10, by + bh);
-            ctx.stroke();
-          } else if (type === 'thought') {
-            ctx.beginPath(); ctx.arc(tx, by + bh + 9, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.beginPath(); ctx.arc(tx + (side === 'right' ? 5 : -5), by + bh + 20, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          }
-        }
-
-        // Text
-        ctx.fillStyle = '#181624';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        lines.forEach((line, i) => {
-          ctx.fillText(line, bx + bw / 2, by + padY + lineH * (i + 0.5));
-        });
-        ctx.restore();
-      }
-
-      function drawSfx(ctx, sfx, w, h, idx) {
-        ctx.save();
-        const isRight = idx % 2 === 0;
-        const sx = isRight ? w * 0.81 : w * 0.21;
-        const sy = h * 0.84;
-        ctx.translate(sx, sy);
-        ctx.rotate(isRight ? -0.1 : 0.09);
-
-        const fontSize = Math.max(15, Math.round(w * 0.056));
-        ctx.font = '400 ' + fontSize + 'px "Bangers", Impact, sans-serif';
-        const tw = ctx.measureText(sfx).width;
-        const pw = tw + w * 0.07;
-        const ph = fontSize * 1.25;
-
-        ctx.fillStyle = '#FFD84D';
-        ctx.strokeStyle = '#181624';
-        ctx.lineWidth = Math.max(2.5, w * 0.007);
-        roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 10);
-        ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#FF2E88';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(sfx, 0, 2);
-        ctx.restore();
-      }
-
-      function roundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-      }
-
-      function wrapText(ctx, text, maxW) {
-        const rawWords = String(text || '').trim().split(/\s+/).filter(Boolean);
-        const words = [];
-        rawWords.forEach(word => {
-          if (ctx.measureText(word).width <= maxW) {
-            words.push(word);
-          } else {
-            let chunk = '';
-            for (let i = 0; i < word.length; i++) {
-              const next = chunk + word[i];
-              if (ctx.measureText(next).width > maxW && chunk) {
-                words.push(chunk);
-                chunk = word[i];
-              } else {
-                chunk = next;
-              }
-            }
-            if (chunk) words.push(chunk);
-          }
-        });
-        const lines = [];
-        let cur = '';
-        words.forEach(word => {
-          const test = cur ? cur + ' ' + word : word;
-          if (ctx.measureText(test).width > maxW && cur) {
-            lines.push(cur);
-            cur = word;
-          } else {
-            cur = test;
-          }
-        });
-        if (cur) lines.push(cur);
-        return lines.length ? lines : [''];
-      }
-
-      // ---- DOM Rendering ----
-      function populateSelectOptions() {
-        ['edCharL', 'edCharR'].forEach(id => {
-          const sel = document.getElementById(id);
-          sel.innerHTML = CHAR_OPTIONS.map(o => `<option value="${o.id}">${o[lang]}</option>`).join('');
-        });
-        ['edMoodL', 'edMoodR'].forEach(id => {
-          const sel = document.getElementById(id);
-          sel.innerHTML = MOOD_OPTIONS.map(o => `<option value="${o.id}">${o[lang]}</option>`).join('');
-        });
-      }
-
-      function renderAllPanels() {
-        const grid = document.getElementById('panelsGrid');
-        grid.className = 'panels-grid layout-' + comic.layout;
-
-        if (grid.children.length !== 4) {
-          grid.innerHTML = '';
-          for (let i = 0; i < 4; i++) {
-            const box = document.createElement('div');
-            box.className = 'panel-box';
-            box.dataset.idx = i;
-            box.innerHTML = `<span class="panel-num">${i + 1}</span><div class="panel-canvas-wrap"><canvas width="640" height="480"></canvas></div>`;
-            box.addEventListener('click', () => {
-              selectedPanel = i;
-              syncEditorFromPanel();
-              updateSelectionHighlight();
-            });
-            grid.appendChild(box);
-          }
-        }
-
-        for (let i = 0; i < 4; i++) {
-          const box = grid.children[i];
-          const canvas = box.querySelector('canvas');
-          const ctx = canvas.getContext('2d');
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          drawPanelToCtx(ctx, comic.panels[i], 0, 0, canvas.width, canvas.height, i);
-        }
-
-        document.getElementById('previewTitle').textContent = comic.title || 'Untitled Comic';
-        document.getElementById('previewAuthor').textContent = comic.author || '';
-        updateSelectionHighlight();
-      }
-
-      function updateSelectionHighlight() {
-        document.querySelectorAll('.panel-box').forEach((el, i) => {
-          el.classList.toggle('selected', i === selectedPanel);
-        });
-        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
-          btn.classList.toggle('active', i === selectedPanel);
-          btn.textContent = (lang === 'fr' ? 'Case ' : 'Panel ') + (i + 1);
-        });
-      }
-
-      function syncEditorFromPanel() {
-        const p = comic.panels[selectedPanel];
-        document.getElementById('comicTitle').value = comic.title;
-        document.getElementById('comicAuthor').value = comic.author;
-        document.getElementById('edBg').value = p.bg || 'sky';
-        document.getElementById('edCharL').value = p.charL || 'none';
-        document.getElementById('edMoodL').value = p.moodL || 'happy';
-        document.getElementById('edCharR').value = p.charR || 'none';
-        document.getElementById('edMoodR').value = p.moodR || 'happy';
-        document.getElementById('edBubbleType').value = p.bubbleType || 'speech';
-        document.getElementById('edBubbleSide').value = p.bubbleSide || 'left';
-        document.getElementById('edText').value = p.text || '';
-        document.getElementById('edSfx').value = p.sfx || '';
-        document.querySelectorAll('.pill-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.layout === comic.layout);
-        });
-      }
-
-      function exportHighResPng() {
-        const pw = 640, ph = 480, gap = 22, pad = 34, headerH = 74, footerH = 38;
-        let cw, ch, coords;
-        if (comic.layout === 'vertical') {
-          cw = pw + pad * 2;
-          ch = headerH + ph * 4 + gap * 3 + pad + footerH;
-          coords = [0, 1, 2, 3].map(i => [pad, headerH + i * (ph + gap)]);
-        } else if (comic.layout === 'horizontal') {
-          cw = pw * 4 + gap * 3 + pad * 2;
-          ch = headerH + ph + pad + footerH;
-          coords = [0, 1, 2, 3].map(i => [pad + i * (pw + gap), headerH]);
-        } else {
-          cw = pw * 2 + gap + pad * 2;
-          ch = headerH + ph * 2 + gap + pad + footerH;
-          coords = [
-            [pad, headerH],
-            [pad + pw + gap, headerH],
-            [pad, headerH + ph + gap],
-            [pad + pw + gap, headerH + ph + gap]
-          ];
-        }
-
-        const out = document.createElement('canvas');
-        out.width = cw;
-        out.height = ch;
-        const ctx = out.getContext('2d');
-
-        // Paper background
-        ctx.fillStyle = '#FFFDF7';
-        ctx.fillRect(0, 0, cw, ch);
-
-        // Header
-        ctx.fillStyle = '#181624';
-        ctx.font = '400 40px "Bangers", Impact, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(comic.title || 'Infinite Webtoon', pad, 40);
-
-        ctx.fillStyle = '#5C5870';
-        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(comic.author || '', cw - pad, 42);
-
-        // Panels
-        for (let i = 0; i < 4; i++) {
-          drawPanelToCtx(ctx, comic.panels[i], coords[i][0], coords[i][1], pw, ph, i);
-        }
-
-        // Footer watermark
-        ctx.fillStyle = '#7D7890';
-        ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Made with Infinite Webtoon · Day 29/30 · The Unfinished 30', cw / 2, ch - 18);
-
-        const a = document.createElement('a');
-        a.download = (comic.title || 'infinite-webtoon').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        a.href = out.toDataURL('image/png');
-        a.click();
-        showToast(t('toastExport'));
-      }
-
-      const U30AI = (function () {
-        const APP_SLUG = 'day-29-infinite-webtoon';
-        const KEY_STORE = 'u30_byok_v1';
-        const PROVIDERS = {
-          gemini: { name: 'Gemini', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey', linkLabel: 'Google AI Studio', fmt: 'gemini' },
-          anthropic: { name: 'Anthropic', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys', linkLabel: 'Anthropic Console', fmt: 'anthropic' },
-          openai: { name: 'OpenAI', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys', linkLabel: 'OpenAI Platform', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions' },
-          grok: { name: 'Grok', model: 'grok-3-mini', link: 'https://console.x.ai/', linkLabel: 'xAI Console', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions' },
-          custom: { name: 'Custom', model: 'gpt-4o-mini', link: 'https://openrouter.ai/keys', linkLabel: 'Custom / OpenRouter', fmt: 'openai', url: '' }
-        };
-        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
-        let free = { left: 5, total: 5, offline: false };
-
-        function loadCfg() {
-          try {
-            const raw = localStorage.getItem(KEY_STORE);
-            if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
-          } catch (e) {}
-        }
-        function saveCfg() {
-          try { localStorage.setItem(KEY_STORE, JSON.stringify(cfg)); } catch (e) {}
-        }
-        function heartSvg(cls) {
-          return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
-            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
-            '<rect x="0" y="1" width="4" height="2"/><rect x="5" y="1" width="4" height="2"/>' +
-            '<rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/>' +
-            '<rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/>' +
-            '<rect x="4" y="7" width="1" height="1"/></svg>';
-        }
-        function renderLives() {
-          const el = document.getElementById('u30LivesBar');
-          if (!el) return;
-          const isFr = lang === 'fr';
-          if (cfg.key) {
-            el.className = 'u30-lives own';
-            el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies IA' : 'Free Lives'}</span><span class="lv-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>`;
-            return;
-          }
-          const over = free.left <= 0 || free.offline;
-          el.className = 'u30-lives' + (over ? ' over' : '');
-          let hearts = '';
-          for (let i = 0; i < free.total; i++) hearts += heartSvg(i < free.left && !free.offline ? 'full' : 'lost');
-          el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies gratuites' : 'Free Lives'}</span>` +
-            `<span class="hearts">${hearts}</span>` +
-            `<span class="lv-count">${free.offline ? 0 : free.left}<small>/${free.total}</small></span>` +
-            (over ? `<p class="lv-msg"><b>${isFr ? 'Game over.' : 'Game over.'}</b> ${isFr ? 'Branchez votre propre clé pour jouer sans limite.' : 'Plug in your own key to keep playing, no limit.'}</p><button class="btn btn-yellow" id="u30FocusKeyBtn" type="button" style="padding:5px 10px;font-size:11px;">${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>` : '');
-          const fb = document.getElementById('u30FocusKeyBtn');
-          if (fb) fb.addEventListener('click', () => document.getElementById('aiKey').focus());
-        }
-        async function fetchLives() {
-          try {
-            const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
-            if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
-            if (!r.ok) return;
-            const j = await r.json();
-            if (typeof j.left === 'number') { free = { left: j.left, total: j.total || 5, offline: false }; renderLives(); }
-          } catch (e) { free.offline = true; renderLives(); }
-        }
-        function syncModal() {
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => b.classList.toggle('active', b.dataset.prov === cfg.prov));
-          const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-          document.getElementById('u30Model').value = cfg.model || p.model;
-          document.getElementById('aiKey').value = cfg.key || '';
-          const ep = document.getElementById('u30Endpoint');
-          ep.value = cfg.endpoint || '';
-          ep.style.display = cfg.prov === 'custom' ? 'block' : 'none';
-          const ls = document.getElementById('u30KeyLinkStep');
-          if (ls) ls.innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') + `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel)}</a>`;
-        }
-        async function ask(prompt, systemFallback) {
-          if (cfg.key) {
-            const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-            const model = cfg.model || p.model;
-            if (p.fmt === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-                method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
-                body: JSON.stringify({ systemInstruction: { parts: [{ text: systemFallback }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200, temperature: 0.8 } })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (((j && j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-            }
-            if (p.fmt === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-                body: JSON.stringify({ model, max_tokens: 1200, system: systemFallback, messages: [{ role: 'user', content: prompt }] })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return ((j && j.content) || []).map(c => c.text || '').join('');
-            }
-            const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
-            if (!url || !/^https:\/\//i.test(url)) throw new Error('Invalid HTTPS endpoint URL');
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
-              body: JSON.stringify({ model, messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }] })
-            });
-            const j = await r.json().catch(() => null);
-            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-            return (((j && j.choices || [])[0] || {}).message || {}).content || '';
-          }
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => null);
-          if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
-          if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); throw new Error('Offline'); }
-          if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
-          return j.text;
-        }
-        function init() {
-          loadCfg();
-          syncModal();
-          renderLives();
-          fetchLives();
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              cfg.prov = btn.dataset.prov;
-              cfg.model = PROVIDERS[cfg.prov].model;
-              syncModal();
-            });
-          });
-          document.getElementById('saveByokBtn').addEventListener('click', () => {
-            cfg.model = document.getElementById('u30Model').value.trim() || PROVIDERS[cfg.prov].model;
-            cfg.endpoint = document.getElementById('u30Endpoint').value.trim();
-            cfg.key = document.getElementById('aiKey').value.trim();
-            saveCfg();
-            renderLives();
-            showToast(lang === 'fr' ? 'Clé enregistrée !' : 'Key saved!');
-          });
-          document.getElementById('clearByokBtn').addEventListener('click', () => {
-            cfg.key = '';
-            saveCfg();
-            syncModal();
-            renderLives();
-          });
-        }
-        return { init, ask, renderLives, syncModal };
-      })();
-
-      async function generateWithByok() {
-        const topic = document.getElementById('aiTopic').value.trim().slice(0, 120) || 'Remote work meetings';
-        const genre = document.getElementById('aiGenre').value;
-        const tone = document.getElementById('aiTone').value;
-        const btn = document.getElementById('byokGenerateBtn');
-        btn.disabled = true;
-        showToast(t('toastGenerating'));
-        const prompt = `Genre: ${genre}\nTone: ${tone}\nTopic: "${topic}"\nLanguage: ${lang === 'fr' ? 'French' : 'English'}\n\nReturn ONLY valid JSON with shape: {"title":"...","panels":[{"bg":"sky|sunset|mint|yellow|night|cream","charL":"builder|manager|cat|coffee|laptop|none","moodL":"happy|stressed|deadpan|hyped","charR":"builder|manager|cat|coffee|laptop|none","moodR":"happy|stressed|deadpan|hyped","bubbleType":"speech|thought|caption","bubbleSide":"left|right|center","text":"max 12 words","sfx":"SHORT SFX"}]}`;
-        try {
-          const rawText = await U30AI.ask(prompt, "You are a witty 4-panel webtoon scriptwriter. Return ONLY valid JSON for a 4-panel comic strip.");
-          const match = String(rawText || '').match(/\{[\s\S]*\}/);
-          const parsed = JSON.parse(match ? match[0] : rawText);
-          if (parsed && Array.isArray(parsed.panels) && parsed.panels.length === 4) {
-            pushUndo();
-            const safe = sanitizeComic({ title: parsed.title || topic, author: comic.author, layout: comic.layout, panels: parsed.panels.map(p => ({ ...p, customImg: '' })) });
-            comic = safe;
-            saveComic();
-            syncEditorFromPanel();
-            renderAllPanels();
-            document.getElementById('aiModal').classList.remove('open');
-            showToast(t('toastLocal'));
-          } else {
-            throw new Error('Bad shape');
-          }
-        } catch (err) {
-          showToast(t('toastAiError'));
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      function downscaleImageFile(file, maxDim, callback) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-            const cw = Math.max(1, Math.round(img.width * scale));
-            const ch = Math.max(1, Math.round(img.height * scale));
-            const c = document.createElement('canvas');
-            c.width = cw;
-            c.height = ch;
-            const ctx = c.getContext('2d');
-            ctx.drawImage(img, 0, 0, cw, ch);
-            callback(c.toDataURL('image/jpeg', 0.82));
-          };
-          img.onerror = () => showToast(t('toastImgBad'));
-          img.src = String(reader.result || '');
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function disarmReset() {
-        resetArmed = false;
-        clearTimeout(resetTimer);
-        const btn = document.getElementById('resetDemoBtn');
-        if (btn) {
-          btn.classList.remove('btn-danger-arm');
-          btn.textContent = t('btnReset');
-        }
-      }
-
-      function applyLanguage() {
-        document.documentElement.lang = lang;
-        document.getElementById('langEn').classList.toggle('active', lang === 'en');
-        document.getElementById('langFr').classList.toggle('active', lang === 'fr');
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (I18N[lang][k]) el.textContent = I18N[lang][k];
-        });
-        populateSelectOptions();
-        syncEditorFromPanel();
-        renderAllPanels();
-        if (typeof U30AI !== 'undefined') {
-          U30AI.renderLives();
-          U30AI.syncModal();
-        }
-      }
-
-      function bindEvents() {
-        document.querySelectorAll('.pill-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            comic.layout = btn.dataset.layout;
-            saveComic();
-            syncEditorFromPanel();
-            renderAllPanels();
-          });
-        });
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedPanel = Number(btn.dataset.idx);
-            syncEditorFromPanel();
-            updateSelectionHighlight();
-          });
-        });
-
-        document.getElementById('swapLeftBtn').addEventListener('click', () => {
-          const target = (selectedPanel + 3) % 4;
-          pushUndo();
-          const tmp = comic.panels[selectedPanel];
-          comic.panels[selectedPanel] = comic.panels[target];
-          comic.panels[target] = tmp;
-          selectedPanel = target;
-          saveComic();
-          syncEditorFromPanel();
-          renderAllPanels();
-          showToast(t('toastSwap'));
-        });
-
-        document.getElementById('swapRightBtn').addEventListener('click', () => {
-          const target = (selectedPanel + 1) % 4;
-          pushUndo();
-          const tmp = comic.panels[selectedPanel];
-          comic.panels[selectedPanel] = comic.panels[target];
-          comic.panels[target] = tmp;
-          selectedPanel = target;
-          saveComic();
-          syncEditorFromPanel();
-          renderAllPanels();
-          showToast(t('toastSwap'));
-        });
-
-        document.getElementById('dupNextBtn').addEventListener('click', () => {
-          const target = (selectedPanel + 1) % 4;
-          pushUndo();
-          comic.panels[target] = clone(comic.panels[selectedPanel]);
-          selectedPanel = target;
-          saveComic();
-          syncEditorFromPanel();
-          renderAllPanels();
-          showToast(t('toastDup'));
-        });
-
-        document.getElementById('undoBtn').addEventListener('click', performUndo);
-
-        document.getElementById('comicTitle').addEventListener('input', e => {
-          comic.title = e.target.value.slice(0, 80);
-          saveComic();
-          renderAllPanels();
-        });
-        document.getElementById('comicAuthor').addEventListener('input', e => {
-          comic.author = e.target.value.slice(0, 60);
-          saveComic();
-          renderAllPanels();
-        });
-
-        const panelBindings = [
-          ['edBg', 'bg'], ['edCharL', 'charL'], ['edMoodL', 'moodL'],
-          ['edCharR', 'charR'], ['edMoodR', 'moodR'],
-          ['edBubbleType', 'bubbleType'], ['edBubbleSide', 'bubbleSide'],
-          ['edText', 'text'], ['edSfx', 'sfx']
-        ];
-        panelBindings.forEach(([id, field]) => {
-          const ev = (id === 'edText' || id === 'edSfx') ? 'input' : 'change';
-          document.getElementById(id).addEventListener(ev, e => {
-            if (ev === 'change') pushUndo();
-            const val = field === 'text' ? e.target.value.slice(0, 180)
-              : (field === 'sfx' ? e.target.value.slice(0, 28) : e.target.value);
-            comic.panels[selectedPanel][field] = val;
-            saveComic();
-            renderAllPanels();
-          });
-        });
-
-        document.querySelectorAll('.chip').forEach(chip => {
-          chip.addEventListener('click', () => {
-            pushUndo();
-            comic.panels[selectedPanel].sfx = chip.dataset.sfx;
-            document.getElementById('edSfx').value = chip.dataset.sfx;
-            saveComic();
-            renderAllPanels();
-          });
-        });
-
-        const ALLOWED_IMG_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
-        document.getElementById('edImageUpload').addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          e.target.value = '';
-          if (!file) return;
-          if (!ALLOWED_IMG_TYPES.has(file.type) || file.size > 4 * 1024 * 1024) {
-            showToast(t('toastImgBad'));
-            return;
-          }
-          downscaleImageFile(file, 960, (dataUrl) => {
-            pushUndo();
-            comic.panels[selectedPanel].customImg = dataUrl;
-            const ok = saveComic();
-            renderAllPanels();
-            showToast(ok ? t('toastImgOk') : t('toastStorageFull'));
-          });
-        });
-
-        document.getElementById('clearImgBtn').addEventListener('click', () => {
-          if (!comic.panels[selectedPanel].customImg) return;
-          pushUndo();
-          comic.panels[selectedPanel].customImg = '';
-          saveComic();
-          renderAllPanels();
-        });
-
-        document.getElementById('exportJsonBtn').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify({ version: 1, comic }, null, 2)], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = (comic.title || 'infinite-webtoon').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json';
-          a.click();
-          URL.revokeObjectURL(url);
-          showToast(t('toastJsonOut'));
-        });
-
-        document.getElementById('importJsonInput').addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          e.target.value = '';
-          if (!file) return;
-          if (file.size > 524288 || (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json')) {
-            showToast(t('toastJsonErr'));
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result || ''));
-              const rawComic = parsed && parsed.comic ? parsed.comic : parsed;
-              if (!rawComic || !Array.isArray(rawComic.panels) || rawComic.panels.length !== 4) throw new Error('Bad shape');
-              pushUndo();
-              comic = sanitizeComic(rawComic);
-              saveComic();
-              syncEditorFromPanel();
-              renderAllPanels();
-              showToast(t('toastJsonIn'));
-            } catch (err) {
-              showToast(t('toastJsonErr'));
-            }
-          };
-          reader.readAsText(file);
-        });
-
-        document.getElementById('resetDemoBtn').addEventListener('click', () => {
-          const btn = document.getElementById('resetDemoBtn');
-          if (!resetArmed) {
-            resetArmed = true;
-            btn.classList.add('btn-danger-arm');
-            btn.textContent = t('btnResetConfirm');
-            resetTimer = setTimeout(disarmReset, 3000);
-            return;
-          }
-          disarmReset();
-          pushUndo();
-          comic = clone(DEMO_COMICS[lang] || DEMO_COMICS.en);
-          saveComic();
-          syncEditorFromPanel();
-          renderAllPanels();
-          showToast(t('toastReset'));
-        });
-
-        document.getElementById('exportPngBtn').addEventListener('click', exportHighResPng);
-
-        // AI / Remix modal
-        const modal = document.getElementById('aiModal');
-        document.getElementById('openAiBtn').addEventListener('click', () => {
-          modal.classList.add('open');
-          setTimeout(() => document.getElementById('aiTopic').focus(), 40);
-        });
-        document.getElementById('closeAiBtn').addEventListener('click', () => modal.classList.remove('open'));
-        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-
-        document.getElementById('localRemixBtn').addEventListener('click', () => {
-          const topic = document.getElementById('aiTopic').value.trim().slice(0, 80);
-          const tpl = LOCAL_SCRIPTS[localRemixIdx % LOCAL_SCRIPTS.length][lang];
-          localRemixIdx++;
-          pushUndo();
-          comic.title = topic || tpl.title;
-          comic.panels = tpl.panels.map(p => sanitizePanel({ ...clone(p), customImg: '' }));
-          saveComic();
-          syncEditorFromPanel();
-          renderAllPanels();
-          modal.classList.remove('open');
-          showToast(t('toastLocal'));
-        });
-
-        document.getElementById('byokGenerateBtn').addEventListener('click', generateWithByok);
-
-        document.addEventListener('keydown', e => {
-          const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-          const inField = tag === 'input' || tag === 'textarea' || tag === 'select';
-          if (e.key === 'Escape') {
-            if (modal.classList.contains('open')) modal.classList.remove('open');
-            if (resetArmed) disarmReset();
-            return;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
-            e.preventDefault();
-            performUndo();
-            return;
-          }
-          if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
-            selectedPanel = Number(e.key) - 1;
-            syncEditorFromPanel();
-            updateSelectionHighlight();
-          }
-        });
-
-        document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
-        document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; applyLanguage(); });
-
-        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
-          const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'day-29-infinite-webtoon.html';
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-      }
-
-      U30AI.init();
-      loadComic();
-      bindEvents();
-      applyLanguage();
-    })();
-  </script>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 29 · INFINITE WEBTOON</p>
+    <h1>Infinite <span>Webtoon</span></h1>
+    <p class="lede" data-i18n="lede">A work moment, in four panels, ready to post as a carousel.</p>
+    <p class="story" data-i18n="story">The posts people remember are the ones that make them say "that's my Monday". A comic does that faster than a paragraph. Pick a script or write your own, and it exports the LinkedIn carousel PDF directly.</p>
+  </section>
+  <div class="app">
+    <section class="box">
+      <h2 data-i18n="s1">1 · Story</h2>
+      <div class="presets" id="presets"></div>
+      <div class="tt"><input id="title" maxlength="50" aria-label="Title"></div>
+      <h2 data-i18n="s2">2 · Cast</h2>
+      <div class="cast" id="cast"></div>
+      <h2 data-i18n="s3">3 · Panels</h2>
+      <div class="panels" id="panels"></div>
+      <div class="row"><button class="btn" id="aiBtn" hidden data-i18n="ai">✨ Write a script with AI</button><span class="ai" id="aiLine"></span></div>
+    </section>
+    <section class="stage">
+      <canvas id="cv" width="1080" height="1350" aria-label="Comic preview"></canvas>
+      <div class="row"><button class="btn p" id="pdf" data-i18n="pdf">LinkedIn carousel (PDF)</button><button class="btn y" id="png" data-i18n="png">Image 4:5</button><button class="btn" id="strip" data-i18n="strip">Vertical strip</button></div>
+    </section>
+  </div>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Two characters, five expressions, six scenes. Simple on purpose: the words do the work.</li>
+      <li data-i18n="u2">Bubbles fit their text, but very long lines get small. Keep each line under 80 characters.</li>
+      <li data-i18n="u3">The AI script button uses a few free tries on this site; the script presets work without it.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Drawn in your browser. Nothing is uploaded.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const SKIN=['#F6D2B5','#E4B08A','#C68A5E','#8D5A3B','#5E3B26'],SHIRT=['#2E6BFF','#FF5DA2','#1FA67A','#FFB020','#7C4DFF','#222'],HAIRS=['short','long','bun','bald','curly'];
+const EXPR=['happy','neutral','worried','shocked','smug'],SCENES=['office','meeting','home','coffee','chat','night'];
+const T={
+en:{dl:'Download HTML',kick:'DAY 29 · INFINITE WEBTOON',lede:'A work moment, in four panels, ready to post as a carousel.',story:'The posts people remember are the ones that make them say "that\'s my Monday". A comic does that faster than a paragraph. Pick a script or write your own, and it exports the LinkedIn carousel PDF directly.',s1:'1 · Story',s2:'2 · Cast',s3:'3 · Panels',ai:'✨ Write a script with AI',pdf:'LinkedIn carousel (PDF)',png:'Image 4:5',strip:'Vertical strip',unfT:"What's still unfinished",u1:'Two characters, five expressions, six scenes. Simple on purpose: the words do the work.',u2:'Bubbles fit their text, but very long lines get small. Keep each line under 80 characters.',u3:'The AI script button uses a few free tries on this site; the script presets work without it.',foot:'Drawn in your browser. Nothing is uploaded.',
+ panel:n=>'Panel '+n,expr:{happy:'Happy',neutral:'Neutral',worried:'Worried',shocked:'Shocked',smug:'Smug'},scenes:{office:'Desk',meeting:'Meeting room',home:'Home office',coffee:'Coffee',chat:'Chat screen',night:'Late night'},cap:'Caption (optional)',silent:'(silent)',swipe:'Swipe →',by:'by',
+ aiOn:n=>`${n} free AI scripts left on this device.`,aiWait:'Writing…',aiFail:'The AI did not answer. Try a preset.',aiAsk:'Describe the situation in one line:',
+ presets:{sync:['The quick sync',[['meeting','neutral',"Just a quick 15-minute sync.",'happy',"Sure!",''],['meeting','neutral',"…and one more thing.",'worried',"It's been 50 minutes.",'Minute 50'],['meeting','happy',"Great, let's schedule a follow-up.",'shocked',"To discuss what?",''],['meeting','smug',"This meeting.",'neutral','',"Week 3"]]],
+  ai:['AI will do it',[['office','happy',"I'll just ask AI to write the report.",'neutral',"Nice.",''],['office','worried',"It made up three numbers.",'smug',"Classic.",''],['office','neutral',"Now I'm fact-checking the AI.",'happy',"So… you're writing the report.",''],['night','shocked',"I'm writing the report.",'happy',"With extra steps.",'11:47 PM']]],
+  reply:['Reply all',[['chat','neutral',"Who's bringing cake on Friday?",'happy',"Me!",'To: all-company (2,300)'],['chat','worried',"Replying all to say: please don't reply all.",'shocked',"",''],['chat','shocked',"Same.",'shocked',"+1",''],['night','smug',"Anyway, I'll bring cake.",'happy',"Hero.",'Friday']]],
+  deadline:['The deadline',[['office','happy',"The deadline is in two weeks. Plenty of time.",'happy',"Totally.",'Monday'],['coffee','neutral',"Still plenty of time.",'smug',"Mm-hm.",'Week 2, Thursday'],['night','shocked',"Tomorrow?!",'worried',"Tomorrow.",'Day before'],['home','happy',"I work best under pressure.",'smug',"Nobody works best under pressure.",'']]]},
+ defTitle:'The quick sync'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 29 · INFINITE WEBTOON',lede:'Un moment de bureau, en quatre cases, prêt à poster en carrousel.',story:"Les posts dont on se souvient sont ceux qui font dire « c'est mon lundi ». Une BD le fait plus vite qu'un paragraphe. Choisissez un scénario ou écrivez le vôtre, il exporte directement le carrousel PDF pour LinkedIn.",s1:'1 · Histoire',s2:'2 · Personnages',s3:'3 · Cases',ai:"✨ Écrire un scénario avec l'IA",pdf:'Carrousel LinkedIn (PDF)',png:'Image 4:5',strip:'Bande verticale',unfT:"Ce qui n'est pas fini",u1:'Deux personnages, cinq expressions, six décors. Simple exprès : ce sont les mots qui font le travail.',u2:'Les bulles s\'adaptent au texte, mais les très longues répliques deviennent petites. Restez sous 80 caractères.',u3:'Le bouton IA utilise quelques essais gratuits sur ce site ; les scénarios prêts marchent sans lui.',foot:'Dessiné dans votre navigateur. Rien n\'est envoyé.',
+ panel:n=>'Case '+n,expr:{happy:'Content',neutral:'Neutre',worried:'Inquiet',shocked:'Choqué',smug:'Narquois'},scenes:{office:'Bureau',meeting:'Salle de réunion',home:'Télétravail',coffee:'Machine à café',chat:'Écran de chat',night:'Tard le soir'},cap:'Légende (facultatif)',silent:'(silence)',swipe:'Glissez →',by:'par',
+ aiOn:n=>`${n} scénarios IA gratuits restants sur cet appareil.`,aiWait:'Écriture…',aiFail:"L'IA n'a pas répondu. Essayez un scénario prêt.",aiAsk:'Décrivez la situation en une ligne :',
+ presets:{sync:['Le petit point rapide',[['meeting','neutral',"Juste un petit point de 15 minutes.",'happy',"Avec plaisir !",''],['meeting','neutral',"…et une dernière chose.",'worried',"Ça fait 50 minutes.",'Minute 50'],['meeting','happy',"Super, on cale un point de suivi.",'shocked',"Pour parler de quoi ?",''],['meeting','smug',"De ce point.",'neutral','',"Semaine 3"]]],
+  ai:["L'IA va le faire",[['office','happy',"Je vais demander le rapport à l'IA.",'neutral',"Pas bête.",''],['office','worried',"Elle a inventé trois chiffres.",'smug',"Classique.",''],['office','neutral',"Maintenant je vérifie l'IA.",'happy',"Donc… tu écris le rapport.",''],['night','shocked',"J'écris le rapport.",'happy',"Avec des étapes en plus.",'23 h 47']]],
+  reply:['Répondre à tous',[['chat','neutral',"Qui apporte le gâteau vendredi ?",'happy',"Moi !",'À : toute-la-boîte (2 300)'],['chat','worried',"Je réponds à tous pour dire : ne répondez pas à tous.",'shocked',"",''],['chat','shocked',"Pareil.",'shocked',"+1",''],['night','smug',"Bref, j'apporte le gâteau.",'happy',"Héros.",'Vendredi']]],
+  deadline:['La deadline',[['office','happy',"La deadline est dans deux semaines. On a le temps.",'happy',"Carrément.",'Lundi'],['coffee','neutral',"On a encore le temps.",'smug',"Mmh.",'Semaine 2, jeudi'],['night','shocked',"Demain ?!",'worried',"Demain.",'La veille'],['home','happy',"Je travaille mieux sous pression.",'smug',"Personne ne travaille mieux sous pression.",'']]]},
+ defTitle:'Le petit point rapide'}
+};
+const t=k=>T[lang][k];
+let S={title:'',cast:[{name:'Sam',skin:1,shirt:0,hair:'short'},{name:'Alex',skin:3,shirt:1,hair:'curly'}],panels:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d29')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d29',JSON.stringify(S))}catch(e){}};
+function loadPreset(k){const p=t('presets')[k];S.title=p[0];S.panels=p[1].map(r=>({scene:r[0],e0:r[1],l0:r[2],e1:r[3],l1:r[4],cap:r[5]}));render()}
+
+/* ---------- drawing ---------- */
+const cv=$('#cv'),C=cv.getContext('2d');
+function scene(x,k,X,Y,W,H){
+  const bg={office:'#E8F1FF',meeting:'#FFF3D6',home:'#EAF7EE',coffee:'#F7E9DD',chat:'#EEF0F5',night:'#1C2140'}[k];x.fillStyle=bg;x.fillRect(X,Y,W,H);x.lineWidth=5;x.strokeStyle='#111';
+  x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
+  if(k==='office'){x.fillStyle='#fff';x.fillRect(X+W*.62,Y+H*.1,W*.3,H*.28);x.strokeRect(X+W*.62,Y+H*.1,W*.3,H*.28);x.beginPath();x.moveTo(X+W*.77,Y+H*.1);x.lineTo(X+W*.77,Y+H*.38);x.stroke()}
+  if(k==='meeting'){x.fillStyle='#fff';x.fillRect(X+W*.15,Y+H*.08,W*.7,H*.26);x.strokeRect(X+W*.15,Y+H*.08,W*.7,H*.26);x.fillStyle='#FF5DA2';[.3,.45,.6].forEach((p,i)=>x.fillRect(X+W*(.22+i*.18),Y+H*(.3-p*.3),W*.1,H*p*.3));x.fillStyle='#111';x.font=`700 ${W*.04}px Inter,sans-serif`;x.fillText('Q4',X+W*.18,Y+H*.13)}
+  if(k==='home'){x.fillStyle='#7CC68C';x.beginPath();x.arc(X+W*.85,Y+H*.3,W*.06,0,7);x.fill();x.stroke();x.fillStyle='#C58B4B';x.fillRect(X+W*.82,Y+H*.34,W*.06,H*.08);x.strokeRect(X+W*.82,Y+H*.34,W*.06,H*.08)}
+  if(k==='coffee'){x.fillStyle='#fff';x.fillRect(X+W*.72,Y+H*.12,W*.18,H*.3);x.strokeRect(X+W*.72,Y+H*.12,W*.18,H*.3);x.fillStyle='#6B3E26';x.fillRect(X+W*.77,Y+H*.3,W*.08,H*.08)}
+  if(k==='chat'){for(let i=0;i<5;i++){x.fillStyle=i%2?'#DCE6FF':'#fff';const w=W*(.3+((i*37)%30)/100);x.fillRect(i%2?X+W-w-W*.05:X+W*.05,Y+H*(.06+i*.075),w,H*.055);x.lineWidth=2;x.strokeRect(i%2?X+W-w-W*.05:X+W*.05,Y+H*(.06+i*.075),w,H*.055);x.lineWidth=5}}
+  if(k==='night'){x.fillStyle='#FFE89A';x.beginPath();x.arc(X+W*.82,Y+H*.18,W*.06,0,7);x.fill();x.fillStyle='#fff';for(let i=0;i<14;i++){x.fillRect(X+((i*97)%100)/100*W,Y+((i*53)%40)/100*H,3,3)}}
+  x.fillStyle=k==='night'?'#2B315C':'#D9C9B0';x.fillRect(X,Y+H*.8,W,H*.2);x.beginPath();x.moveTo(X,Y+H*.8);x.lineTo(X+W,Y+H*.8);x.stroke();
+  x.restore();
+}
+function person(x,cx,by,s,p,expr,flip){ // by = baseline y, s = scale
+  x.save();x.translate(cx,by);if(flip)x.scale(-1,1);x.lineWidth=5*s/1;x.strokeStyle='#111';x.lineJoin='round';x.lineCap='round';
+  const hw=56*s,hy=-210*s;
+  x.fillStyle=SHIRT[p.shirt];x.beginPath();x.moveTo(-70*s,0);x.quadraticCurveTo(-75*s,-120*s,0,-130*s);x.quadraticCurveTo(75*s,-120*s,70*s,0);x.closePath();x.fill();x.stroke();
+  x.fillStyle=SKIN[p.skin];x.beginPath();x.ellipse(0,hy,hw,hw*1.08,0,0,7);x.fill();x.stroke();
+  x.fillStyle='#2A1C14';
+  if(p.hair==='short'){x.beginPath();x.ellipse(0,hy-hw*.55,hw*1.02,hw*.6,0,Math.PI,0);x.fill();x.stroke()}
+  if(p.hair==='long'){x.beginPath();x.moveTo(-hw*1.05,hy+hw*.9);x.lineTo(-hw*1.05,hy-hw*.2);x.ellipse(0,hy-hw*.3,hw*1.05,hw*.85,0,Math.PI,0);x.lineTo(hw*1.05,hy+hw*.9);x.lineTo(hw*.75,hy+hw*.9);x.lineTo(hw*.75,hy-hw*.3);x.lineTo(-hw*.75,hy-hw*.3);x.lineTo(-hw*.75,hy+hw*.9);x.closePath();x.fill();x.stroke()}
+  if(p.hair==='bun'){x.beginPath();x.ellipse(0,hy-hw*.55,hw*1.02,hw*.6,0,Math.PI,0);x.fill();x.stroke();x.beginPath();x.arc(0,hy-hw*1.25,hw*.35,0,7);x.fill();x.stroke()}
+  if(p.hair==='curly'){for(let a=-1;a<=1;a+=.33){x.beginPath();x.arc(Math.sin(a)*hw*.9,hy-Math.cos(a)*hw*.85,hw*.32,0,7);x.fill()}}
+  // face
+  const ey=hy-hw*.05,ex=hw*.36;x.fillStyle='#111';
+  const eye=(dx)=>{if(expr==='smug'){x.beginPath();x.moveTo(dx-9*s,ey);x.lineTo(dx+9*s,ey);x.stroke()}else if(expr==='shocked'){x.fillStyle='#fff';x.beginPath();x.arc(dx,ey,12*s,0,7);x.fill();x.stroke();x.fillStyle='#111';x.beginPath();x.arc(dx,ey,4*s,0,7);x.fill()}else if(expr==='happy'){x.beginPath();x.arc(dx,ey+3*s,8*s,Math.PI,0);x.stroke()}else{x.beginPath();x.arc(dx,ey,6*s,0,7);x.fill()}};
+  eye(-ex);eye(ex);
+  if(expr==='worried'){x.beginPath();x.moveTo(-ex-12*s,ey-22*s);x.lineTo(-ex+10*s,ey-16*s);x.moveTo(ex+12*s,ey-22*s);x.lineTo(ex-10*s,ey-16*s);x.stroke();x.fillStyle='#7FD1FF';x.beginPath();x.ellipse(hw*.85,hy-hw*.35,6*s,10*s,0,0,7);x.fill()}
+  const my=hy+hw*.45;x.beginPath();
+  if(expr==='happy'){x.arc(0,my-10*s,20*s,.15*Math.PI,.85*Math.PI)}else if(expr==='shocked'){x.ellipse(0,my,11*s,15*s,0,0,7)}else if(expr==='worried'){x.moveTo(-16*s,my+4*s);x.quadraticCurveTo(0,my-10*s,16*s,my+4*s)}else if(expr==='smug'){x.moveTo(-14*s,my);x.quadraticCurveTo(4*s,my+8*s,20*s,my-8*s)}else{x.moveTo(-14*s,my);x.lineTo(14*s,my)}
+  x.stroke();x.restore();
+}
+function bubble(x,text,cx,ty,maxW,tailX,tailY,X,W){
+  if(!text)return;let fs=36;let lines;x.textAlign='center';
+  const wrap=()=>{x.font=`700 ${fs}px "Comic Neue","Comic Sans MS",cursive`;const ws=text.split(' ');lines=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW-36&&l){lines.push(l);l=w}else l=tt});lines.push(l)};
+  wrap();while(lines.length>4&&fs>20){fs-=2;wrap()}
+  const lh=fs*1.15,bw=Math.min(maxW,Math.max(...lines.map(l=>x.measureText(l).width))+44),bh=lines.length*lh+28;
+  let bx=Math.max(X+12,Math.min(X+W-bw-12,cx-bw/2));
+  x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=4;
+  x.beginPath();x.moveTo(Math.max(bx+20,Math.min(bx+bw-40,tailX-14)),ty+bh-2);x.lineTo(tailX,tailY);x.lineTo(Math.max(bx+40,Math.min(bx+bw-20,tailX+14)),ty+bh-2);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.roundRect?x.roundRect(bx,ty,bw,bh,22):x.rect(bx,ty,bw,bh);x.fill();x.stroke();
+  x.beginPath();x.moveTo(Math.max(bx+21,Math.min(bx+bw-39,tailX-12)),ty+bh-2);x.lineTo(Math.max(bx+39,Math.min(bx+bw-21,tailX+12)),ty+bh-2);x.strokeStyle='#fff';x.lineWidth=6;x.stroke();
+  x.fillStyle='#111';lines.forEach((l,i)=>x.fillText(l,bx+bw/2,ty+18+lh*(i+.8)));
+  return ty+bh;
+}
+function panel(x,p,X,Y,W,H,n){
+  scene(x,p.scene,X,Y,W,H);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
+  const s=H/560;const base=Y+H*.98;
+  person(x,X+W*.27,base,s,S.cast[0],p.e0,false);person(x,X+W*.73,base,s,S.cast[1],p.e1,true);
+  const top=Y+(p.cap?H*.12:H*.05);const headY=base-(210+70)*s;
+  if(p.l0&&p.l1){bubble(x,p.l0,X+W*.3,top,W*.56,X+W*.27,headY,X,W);const yb=bubble(x,'',0,0,0);bubble(x,p.l1,X+W*.7,top+(p.l0.length>40?H*.24:H*.17),W*.56,X+W*.73,headY,X,W)}
+  else if(p.l0)bubble(x,p.l0,X+W*.35,top,W*.7,X+W*.27,headY,X,W);
+  else if(p.l1)bubble(x,p.l1,X+W*.65,top,W*.7,X+W*.73,headY,X,W);
+  if(p.cap){x.font=`700 ${Math.round(H*.045)}px Inter,sans-serif`;const w=x.measureText(p.cap).width+28;x.fillStyle='#FFD400';x.fillRect(X+12,Y+12,w,H*.07);x.strokeStyle='#111';x.lineWidth=4;x.strokeRect(X+12,Y+12,w,H*.07);x.fillStyle='#111';x.textAlign='left';x.fillText(p.cap,X+26,Y+12+H*.052)}
+  x.restore();x.lineWidth=7;x.strokeStyle='#111';x.strokeRect(X,Y,W,H);
+}
+function grid(x,W,H){x.fillStyle='#fff';x.fillRect(0,0,W,H);const pad=36,top=130;x.fillStyle='#111';x.textAlign='left';x.font='64px Bangers,Impact,sans-serif';x.fillText((S.title||'').toUpperCase(),pad,94);
+  x.font='600 26px Inter,sans-serif';x.fillStyle='#666';x.textAlign='right';x.fillText(S.cast.map(c=>c.name).filter(Boolean).join(' & '),W-pad,94);
+  const g=18,pw=(W-pad*2-g)/2,ph=(H-top-pad-g)/2;S.panels.forEach((p,i)=>panel(x,p,pad+(i%2)*(pw+g),top+Math.floor(i/2)*(ph+g),pw,ph,i+1))}
+function render(){
+  $('#title').value=S.title;
+  $('#presets').innerHTML=Object.entries(t('presets')).map(([k,v])=>`<button class="pre" data-pre="${k}">${esc(v[0])}</button>`).join('');
+  $('#cast').innerHTML=S.cast.map((c,i)=>`<div class="who"><input data-cn="${i}" value="${esc(c.name)}" maxlength="14" aria-label="Name"><div class="sw">${SKIN.map((s,k)=>`<button data-skin="${i}:${k}" aria-pressed="${c.skin===k}" style="background:${s}" aria-label="Skin ${k+1}"></button>`).join('')}</div><div class="sw">${SHIRT.map((s,k)=>`<button data-shirt="${i}:${k}" aria-pressed="${c.shirt===k}" style="background:${s}" aria-label="Shirt ${k+1}"></button>`).join('')}</div><div class="sw">${HAIRS.map(h=>`<button class="hair" data-hair="${i}:${h}" aria-pressed="${c.hair===h}">${h}</button>`).join('')}</div></div>`).join('');
+  $('#panels').innerHTML=S.panels.map((p,i)=>`<div class="pn" data-p="${i}"><div class="h"><b>${esc(t('panel')(i+1))}</b><select data-k="scene" aria-label="Scene">${SCENES.map(s=>`<option value="${s}"${s===p.scene?' selected':''}>${t('scenes')[s]}</option>`).join('')}</select></div>
+    ${[0,1].map(c=>`<div class="ln"><select data-k="e${c}" aria-label="${esc(S.cast[c].name)}">${EXPR.map(e=>`<option value="${e}"${e===p['e'+c]?' selected':''}>${esc(S.cast[c].name)}: ${t('expr')[e]}</option>`).join('')}</select><textarea data-k="l${c}" maxlength="120" placeholder="${esc(t('silent'))}">${esc(p['l'+c])}</textarea></div>`).join('')}
+    <input class="cap" data-k="cap" value="${esc(p.cap)}" maxlength="40" placeholder="${esc(t('cap'))}"></div>`).join('');
+  draw();save();
+}
+function draw(){grid(C,1080,1350)}
+let dt;document.addEventListener('input',e=>{const el=e.target;const pn=el.closest('.pn');
+  if(pn&&el.dataset.k){S.panels[+pn.dataset.p][el.dataset.k]=el.value;save();clearTimeout(dt);dt=setTimeout(draw,120);return}
+  if(el.dataset.cn!=null){S.cast[+el.dataset.cn].name=el.value;save();clearTimeout(dt);dt=setTimeout(()=>{draw();document.querySelectorAll(`[data-k="e${el.dataset.cn}"] option`).forEach(o=>o.textContent=el.value+': '+t('expr')[o.value])},200);return}
+  if(el.id==='title'){S.title=el.value;save();clearTimeout(dt);dt=setTimeout(draw,120)}});
+document.addEventListener('change',e=>{const pn=e.target.closest('.pn');if(pn&&e.target.tagName==='SELECT'){S.panels[+pn.dataset.p][e.target.dataset.k]=e.target.value;save();draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.pre){loadPreset(d.pre);return}
+  for(const k of ['skin','shirt','hair'])if(d[k]){const [i,v]=d[k].split(':');S.cast[+i][k]=k==='hair'?v:+v;render();return}});
+
+/* ---------- exports ---------- */
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const slug=()=>(S.title||'comic').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'comic';
+$('#png').addEventListener('click',()=>cv.toBlob(b=>dlBlob(b,slug()+'-4x5.png'),'image/png'));
+$('#strip').addEventListener('click',()=>{const W=1080,ph=900,c=document.createElement('canvas');c.width=W;c.height=160+S.panels.length*(ph+30)+60;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#111';x.font='76px Bangers,Impact,sans-serif';x.textAlign='center';x.fillText((S.title||'').toUpperCase(),W/2,110);S.panels.forEach((p,i)=>panel(x,p,30,160+i*(ph+30),W-60,ph,i+1));c.toBlob(b=>dlBlob(b,slug()+'-strip.png'),'image/png')});
+function pageCanvas(i){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#FFFDF6';x.fillRect(0,0,1080,1350);
+  if(i<0){x.fillStyle='#FFD400';x.fillRect(60,380,960,360);x.strokeStyle='#111';x.lineWidth=10;x.strokeRect(60,380,960,360);x.fillStyle='#111';x.textAlign='center';x.font='120px Bangers,Impact,sans-serif';
+    const words=(S.title||'').toUpperCase().split(' ');let l1='',l2='';words.forEach(w=>{if(x.measureText(l1+' '+w).width<880&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim()});x.fillText(l1,540,l2?560:600);if(l2)x.fillText(l2,540,680);
+    person(x,330,1240,.95,S.cast[0],'happy',false);person(x,750,1240,.95,S.cast[1],'smug',true);x.font='700 44px Inter,sans-serif';x.fillText(t('swipe'),540,300);return c}
+  panel(x,S.panels[i],40,40,1000,1270,i+1);x.fillStyle='#111';x.font='700 28px Inter,sans-serif';x.textAlign='right';x.fillText(`${i+1}/${S.panels.length}`,1020,1335);return c}
+function jpegBytes(c){const d=atob(c.toDataURL('image/jpeg',.9).split(',')[1]);const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return u}
+function buildPdf(canvases){ // minimal PDF with one JPEG per page
+  const enc=new TextEncoder();const parts=[];let len=0;const offs=[];const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const n=canvases.length;const W=1080*.75,H=1350*.75;push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(id,body)=>{offs[id]=len;push(`${id} 0 obj\n`);body();push('\nendobj\n')};
+  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${canvases.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+  canvases.forEach((c,i)=>{const p=3+i*3,img=p+1,cs=p+2;const j=jpegBytes(c);const content=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${img} 0 R >> >> /Contents ${cs} 0 R >>`));
+    obj(img,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`);push(j);push('\nendstream')});
+    obj(cs,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`))});
+  const total=3+n*3;const xref=len;push(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let i=1;i<total;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+$('#pdf').addEventListener('click',()=>{const pages=[pageCanvas(-1),...S.panels.map((_,i)=>pageCanvas(i))];dlBlob(buildPdf(pages),slug()+'-carousel.pdf')});
+
+/* ---------- optional AI ---------- */
+let aiLeft=0;
+async function aiStatus(){try{const r=await fetch('/api/ai?app=day-29-infinite-webtoon',{cache:'no-store'});if(r.ok){const j=await r.json();aiLeft=j.left||0}}catch(e){}$('#aiBtn').hidden=!(aiLeft>0);$('#aiLine').textContent=aiLeft>0?t('aiOn')(aiLeft):''}
+$('#aiBtn').addEventListener('click',async()=>{const sit=prompt(t('aiAsk'));if(!sit)return;const b=$('#aiBtn');b.disabled=true;b.textContent=t('aiWait');
+  const pr=`Language: ${lang}. Situation: ${sit}. Two characters: ${S.cast[0].name} (A) and ${S.cast[1].name} (B). Return exactly 4 lines, one per panel, in this format: A: <line max 70 chars> | B: <line max 70 chars>. First line: Title: <short title>. No other text.`;
+  try{const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:'day-29-infinite-webtoon',prompt:pr})});const j=await r.json();if(typeof j.left==='number')aiLeft=j.left;
+    const lines=(j.text||'').split('\n').map(s=>s.trim()).filter(Boolean);const tl=lines.find(l=>/^title:/i.test(l));const rows=lines.filter(l=>/A:.*\|.*B:/i.test(l)).slice(0,4);
+    if(rows.length<4)throw 0;if(tl)S.title=tl.replace(/^title:\s*/i,'').replace(/\*/g,'').slice(0,50);
+    rows.forEach((r,i)=>{const m=r.match(/A:\s*(.*?)\s*\|\s*B:\s*(.*)/i);S.panels[i].l0=(m[1]||'').replace(/\*/g,'').slice(0,120);S.panels[i].l1=(m[2]||'').replace(/\*/g,'').slice(0,120)});render()}
+  catch(e){alert(t('aiFail'))}b.disabled=false;b.textContent=t('ai');aiStatus()});
+
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));if(!S.panels.length)loadPreset('sync');else render();aiStatus()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlBlob(new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}),'infinite-webtoon-day-29.html')});
+document.fonts&&document.fonts.ready.then(()=>S.panels.length&&draw());
+applyLang();
+</script>
 </body>
 </html>
