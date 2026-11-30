@@ -1,2189 +1,389 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foutez-vous la Paix · Le Guide Inversé du Burn-Out — Day 30/30 · The Unfinished 30</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FAF6EE;
-      --surface: #FFFDF8;
-      --surface-soft: #F2ECE0;
-      --ink: #171614;
-      --ink-muted: #524D47;
-      --border: #DDD4C4;
-      --lemon: #F3E5AB;
-      --crimson: #C81E1E;
-      --crimson-dark: #9B1616;
-      --coral: #C81E1E;
-      --coral-dark: #9B1616;
-      --sage: #1E6B52;
-      --sage-soft: #E5F1EC;
-      --topbar: #171614;
-      --radius: 6px;
-      --shadow: 0 2px 0 rgba(23, 22, 20, 0.06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Challenge Top Bar */
-    .challenge-bar {
-      background: var(--topbar);
-      color: #FAF6EE;
-      font-size: 13px;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 3px solid var(--crimson);
-    }
-    .challenge-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .challenge-bar a:hover { text-decoration: underline; }
-    .bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .bar-dot { opacity: 0.45; }
-    .bar-author { opacity: 0.85; font-weight: 400 !important; }
-    .bar-actions { display: flex; align-items: center; gap: 8px; }
-    .bar-btn {
-      background: rgba(255,255,255,0.1);
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 999px;
-      padding: 6px 13px;
-      min-height: 36px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .bar-btn:hover { background: rgba(255,255,255,0.2); }
-    .bar-btn.active { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
-
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
-      outline: 2.5px solid var(--crimson);
-      outline-offset: 2px;
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px 64px; }
-
-    /* Hero — Gallimard Book Cover meets Manifesto */
-    .hero {
-      position: relative;
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      outline: 1px solid var(--crimson);
-      outline-offset: -8px;
-      border-radius: 4px;
-      padding: 34px 32px;
-      box-shadow: 6px 6px 0 var(--ink);
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 26px;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-    /* Tactile Crimson Bookmark Ribbon */
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -2px;
-      right: 26px;
-      width: 24px;
-      height: 44px;
-      background: var(--crimson);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-      pointer-events: none;
-    }
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
-    }
-    .eyebrow {
-      display: inline-block;
-      background: transparent;
-      color: var(--crimson);
-      border: 1.5px solid var(--crimson);
-      font: 700 11px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 2px;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(30px, 4.3vw, 48px);
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .hero-sub {
-      font-size: 15.5px;
-      color: var(--ink-muted);
-      max-width: 65ch;
-      margin-bottom: 16px;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .hero-meta span {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 2px;
-    }
-
-    /* 60s Pause Widget */
-    .pause-box {
-      background: var(--bg);
-      border: 1.5px solid var(--ink);
-      border-radius: 4px;
-      padding: 18px;
-      text-align: center;
-    }
-    .pause-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 18px;
-      margin-bottom: 4px;
-    }
-    .pause-circle {
-      width: 108px;
-      height: 108px;
-      margin: 12px auto;
-      border-radius: 50%;
-      border: 2.5px solid var(--ink);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 1.8s ease-in-out, background 0.6s;
-    }
-    .pause-circle.inhale { transform: scale(1.1); background: var(--sage-soft); }
-    .pause-circle.exhale { transform: scale(0.94); background: #FBF1DF; }
-    .pause-time { font: 800 22px/1 'JetBrains Mono', monospace; }
-    .pause-cue { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
-
-    /* Nav Tabs */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .nav-tab {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .nav-tab:hover { border-color: var(--ink); }
-    .nav-tab.active {
-      background: var(--ink);
-      color: var(--lemon);
-      border-color: var(--ink);
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1.5px solid var(--ink);
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
-      background: var(--surface);
-      color: var(--ink);
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-primary { background: var(--coral); color: #FFFFFF; border-color: var(--ink); }
-    .btn-primary:hover { background: var(--coral-dark); }
-    .btn-lemon { background: var(--lemon); color: var(--ink); }
-    .btn-sage { background: var(--sage); color: #FFFFFF; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; }
-
-    /* Chapters Grid */
-    .chapters-layout {
-      display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 860px) {
-      .chapters-layout { grid-template-columns: 1fr; }
-    }
-    .chap-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .chap-btn {
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .chap-btn:hover { border-color: var(--ink); }
-    .chap-btn.active {
-      background: #FFF7D6;
-      border-color: var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-    .chap-num {
-      font: 800 12px/1 'JetBrains Mono', monospace;
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 5px 7px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-    .chap-btn.active .chap-num { background: var(--coral); }
-    .chap-meta-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-    .chap-meta-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
-
-    .chap-detail h2 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(22px, 2.8vw, 30px);
-      line-height: 1.18;
-      margin-bottom: 6px;
-    }
-    .chap-quote {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: 16px;
-      background: var(--surface-soft);
-      border-left: 4px solid var(--coral);
-      padding: 12px 16px;
-      border-radius: 0 12px 12px 0;
-      margin: 14px 0 18px;
-      color: #2E283B;
-    }
-    .triad-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .triad-box {
-      border-radius: 14px;
-      padding: 15px;
-      border: 1.5px solid var(--border);
-    }
-    .triad-box.poison { background: #FFF1EE; border-color: #F7C6BC; }
-    .triad-box.antidote { background: var(--sage-soft); border-color: #B7E4D5; }
-    .triad-box.mission { background: #FFF9DF; border-color: #F2DA82; }
-    .triad-lbl {
-      font: 800 11px/1 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .triad-box h4 { font-size: 15px; margin-bottom: 5px; }
-    .triad-box p { font-size: 13.5px; color: #363044; }
-    .mission-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Diagnostic Quiz */
-    .quiz-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .quiz-box h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 19px;
-      margin-bottom: 4px;
-    }
-    .quiz-q {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-      cursor: pointer;
-      font-size: 13.5px;
-    }
-    .quiz-q input { margin-top: 3px; accent-color: var(--coral); width: 16px; height: 16px; }
-    .quiz-verdict {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 13.5px;
-    }
-    .quiz-verdict strong { color: var(--lemon); }
-
-    /* Dictionary */
-    .dict-search {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 15px;
-      margin-bottom: 16px;
-      background: var(--surface);
-    }
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .dict-item {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-    }
-    .dict-term {
-      font: 800 13px/1.3 'JetBrains Mono', monospace;
-      color: var(--coral-dark);
-      margin-bottom: 6px;
-    }
-    .dict-def { font-size: 13.5px; color: var(--ink); }
-
-    /* Survival Guide */
-    .surv-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 720px) { .surv-grid { grid-template-columns: 1fr; } }
-    .surv-col {
-      border-radius: 16px;
-      padding: 20px;
-      border: 1.5px solid var(--border);
-    }
-    .surv-col.dos { background: var(--sage-soft); border-color: #B7E4D5; }
-    .surv-col.donts { background: #FFF1EE; border-color: #F7C6BC; }
-    .surv-col h3 { font-family: 'Fraunces', Georgia, serif; font-size: 20px; margin-bottom: 12px; }
-    .surv-col li { margin-left: 18px; margin-bottom: 9px; font-size: 14px; }
-
-    /* Arsenal & Quote Card */
-    .arsenal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 820px) { .arsenal-grid { grid-template-columns: 1fr; } }
-    .no-box {
-      background: #FFF9DF;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      padding: 18px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 18px;
-      line-height: 1.4;
-      margin: 12px 0;
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-    }
-    .trinity-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 520px) { .trinity-grid { grid-template-columns: 1fr; } }
-    .trinity-btn {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .trinity-btn.done { background: var(--sage-soft); border-color: var(--sage); color: #0F5C46; }
-    .quote-canvas-preview {
-      width: 100%;
-      max-width: 460px;
-      border-radius: 14px;
-      border: 2px solid var(--ink);
-      display: block;
-      margin: 12px 0;
-    }
-
-    /* Notebook */
-    .notes-area {
-      width: 100%;
-      min-height: 240px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      font-size: 14.5px;
-      line-height: 1.6;
-      resize: vertical;
-      background: #FFFEFA;
-    }
-
-    /* U30AI Free Lives + BYOK Modal */
-    .u30-lives {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
-      padding: 10px 14px;
-      background: #0E1638;
-      color: #FAF6EE;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 var(--coral);
-      font-size: 12px;
-    }
-    .u30-lives .lv-lbl {
-      font: 800 10px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FFB08F;
-    }
-    .u30-lives .hearts { display: flex; gap: 4px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: var(--coral); }
-    .u30-heart.lost rect { fill: #434B6E; }
-    .u30-lives .lv-count { font: 800 15px/1 'JetBrains Mono', monospace; }
-    .u30-lives .lv-count small { font-size: 11px; color: #B9C0DB; font-weight: 600; }
-    .u30-lives .lv-own { font: 700 13px/1.2 'JetBrains Mono', monospace; color: #6EE7B7; }
-    .u30-lives .lv-msg { flex-basis: 100%; font-size: 12px; color: #E2E8F0; margin: 2px 0 0; }
-    .u30-lives.over .lv-lbl { color: #FF8F7A; }
-
-    .coach-output {
-      margin-top: 14px;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 14px;
-      line-height: 1.65;
-      white-space: pre-wrap;
-    }
-    .saboteur-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .sab-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sab-pill.active { background: var(--ink); color: var(--lemon); border-color: var(--ink); }
-
-    .u30-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 120;
-    }
-    .u30-backdrop.open { display: flex; }
-    .u30-modal {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 18px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-    }
-    .u30-prov-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
-      gap: 6px;
-      margin: 12px 0;
-    }
-    .u30-prov-btn {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .u30-prov-btn.active { background: #0E1638; color: #FFFFFF; border-color: #0E1638; }
-    .u30-steps {
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin: 12px 0;
-    }
-    .u30-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-    .u30-steps a { color: var(--coral-dark); font-weight: 700; }
-
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    .field label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
-    .field input, .field textarea, .field select {
-      padding: 9px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    /* Unfinished & Toast */
-    .unfinished {
-      margin-top: 30px;
-      background: var(--surface-soft);
-      border: 1.5px dashed #CBBFA9;
-      border-radius: var(--radius);
-      padding: 20px 22px;
-    }
-    .unfinished h2 { font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin-bottom: 8px; }
-    .unfinished ul { padding-left: 20px; color: var(--ink-muted); font-size: 14px; display: flex; flex-direction: column; gap: 5px; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 140;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Global Diagnostic Summary Banner */
-    .global-diag {
-      background: var(--surface);
-      border: 1.5px solid var(--ink);
-      border-left: 5px solid var(--crimson);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .global-diag-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13px;
-      align-items: center;
-    }
-    .global-diag-stats strong {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--crimson);
-    }
-    .chap-nav-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .chap-detail p, .chap-quote, .surv-col li { max-width: 65ch; }
-    mark.hl {
-      background: #FDE68A;
-      color: var(--ink);
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-    .dict-meta {
-      font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-    .btn-danger-arm { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
-
-    @media (max-width: 600px) {
-      .container { padding: 16px 12px 48px; }
-      .card { padding: 16px; }
-      .bar-btn, .nav-tab, .btn, .chap-btn, .trinity-btn, .sab-pill { min-height: 44px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le carnet des 8 missions · Day 30/30 · The Unfinished 30</title>
+<meta name="description" content="Le compagnon du livre « Tu n'es pas paresseux, tu es cramé » : une mission par semaine pendant 8 semaines, un suivi de batterie, un générateur de non et des cartes à partager.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF6EE'/%3E%3Crect x='9' y='5' width='14' height='24' rx='2' fill='none' stroke='%23171614' stroke-width='2.5'/%3E%3Crect x='11' y='22' width='10' height='4' fill='%23C81E1E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--card:#FFFDF8;--ink:#171614;--muted:#5A544C;--line:#E3DACB;--red:#C81E1E;--red2:#FBE9E7;--ok:#2F7D4F;--ok2:#E6F2EA;--half:#B7791F;--half2:#FBF1DE;
+--s:"Fraunces",Georgia,serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
+@media (max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+.kick{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+h1{font-family:var(--s);font-weight:900;font-size:clamp(36px,6.2vw,64px);line-height:1;letter-spacing:-.02em;margin:8px 0 12px}
+h1 em{font-style:italic;color:var(--red)}
+.lede{font-size:19px;max-width:44ch}
+.status{margin-top:12px;font-size:14px;color:var(--muted);max-width:56ch}
+.status a{color:var(--ink);font-weight:700}
+.cover{aspect-ratio:2/3;background:var(--ink);color:var(--paper);border-radius:4px 10px 10px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:10px 12px 0 #0001,inset 6px 0 0 #0006;position:relative;transform:rotate(2deg)}
+.cover::after{content:"";position:absolute;right:22px;top:0;width:14px;height:58px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.cover b{font-family:var(--s);font-size:23px;line-height:1.05;font-weight:900}
+.cover b i{color:#FF6B5E}
+.cover small{font-size:11px;letter-spacing:.08em;opacity:.8}
+@media (max-width:700px){.cover{display:none!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+h2{font-family:var(--s);font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.start{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--red2);border-color:#F3C9C4}
+.start p{flex:1 1 280px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.k{background:var(--ink);color:var(--paper)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{height:36px;font-size:13px;padding:0 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:14px;position:relative}
+.path::before{content:"";position:absolute;left:6%;right:6%;top:22px;height:2px;background:var(--line);z-index:0}
+.st{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;font-size:11px;color:var(--muted);font-weight:600}
+.st i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--s);font-weight:900;font-size:16px;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+.st.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.st.half i{background:var(--half2);border-color:var(--half);color:var(--half)}
+.st.no i{background:#fff;border-color:#bbb;color:#999;text-decoration:line-through}
+.st[aria-current=true] i{border-color:var(--red);color:var(--red);box-shadow:0 0 0 4px var(--red2)}
+.st[aria-current=true]{color:var(--red)}
+@media (max-width:560px){.st span{display:none}.st i{width:34px;height:34px;font-size:13px}.path::before{top:17px}}
+.mission{display:grid;gap:16px}
+.mh{display:flex;gap:14px;align-items:flex-start}
+.num{font-family:var(--s);font-weight:900;font-size:64px;line-height:.85;color:var(--red)}
+.mh h2{font-size:clamp(22px,3.4vw,30px)}
+.quote{font-family:var(--s);font-style:italic;font-size:18px;border-left:3px solid var(--red);padding:2px 0 2px 14px;color:#38332D}
+.pa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.pa{grid-template-columns:minmax(0,1fr)}}
+.pa div{border-radius:12px;padding:12px 14px;font-size:15px}
+.pa .p{background:#F4EFE6}.pa .a{background:var(--ok2)}
+.pa b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.pa .p b{color:var(--muted)}.pa .a b{color:var(--ok)}
+.task{border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;background:#fff}
+.task .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.task h3{font-family:var(--s);font-size:22px;line-height:1.2}
+.task p.m{font-size:17px}
+.days{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.days span{font-size:14px;color:var(--muted);margin-right:4px}
+.days button{min-width:44px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chk{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.chk .opts{display:flex;gap:8px;flex-wrap:wrap}
+.chk .opts button{height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.chk .opts button[data-r=done][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk .opts button[data-r=half][aria-pressed=true]{background:var(--half);border-color:var(--half);color:#fff}
+.chk .opts button[data-r=no][aria-pressed=true]{background:#777;border-color:#777;color:#fff}
+.mini{background:var(--half2);border-radius:10px;padding:10px 12px;font-size:15px}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2 .card{margin:0}
+.batt{display:grid;gap:10px}
+.bl{display:flex;align-items:baseline;gap:10px}
+.bl b{font-family:var(--s);font-size:44px;font-weight:900;line-height:1}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+svg.spark{width:100%;height:110px;display:block}
+.warn{background:var(--red2);border-radius:10px;padding:10px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tabs button{height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pane{margin-top:14px;display:grid;gap:12px}
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.sel{grid-template-columns:minmax(0,1fr)}}
+.sel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+select{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;width:100%}
+.no{font-family:var(--s);font-size:20px;line-height:1.4;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px}
+.tip{font-size:14px;color:var(--muted)}
+.dict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:start}
+@media (max-width:700px){.dict{grid-template-columns:minmax(0,1fr)}}
+.terms{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+.terms button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700}
+.terms button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--red2)}
+#dc{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.log{display:grid;gap:8px}
+.log div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:14px;align-items:start}
+.log i{font-style:normal;font-family:var(--s);font-weight:900;color:var(--red)}
+.log small{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unf{border:1.5px dashed #C9BFAE;border-radius:16px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-family:var(--s);font-size:20px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:.2s;z-index:9}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media print{.bar,.tools,.start,.unf,footer,.nav,.days,.chk .opts,.btn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="challenge-bar">
-    <div class="bar-left">
-      <a href="/">The Unfinished 30 · Day 30/30</a>
-      <span class="bar-dot">•</span>
-      <a class="bar-author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 30/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Langue"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Télécharger le HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">JOUR 30 · LE COMPAGNON DU LIVRE</p>
+      <h1 id="h1"></h1>
+      <p class="lede" data-i18n="lede">Huit chapitres, huit missions. Une par semaine. Pas une de plus.</p>
+      <p class="status" id="status"></p>
     </div>
-    <div class="bar-actions">
-      <button class="bar-btn active" id="langFr" type="button">FR</button>
-      <button class="bar-btn" id="langEn" type="button">EN</button>
-      <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">Télécharger HTML</button>
-    </div>
-  </header>
+    <div class="cover" aria-hidden="true"><small>SALAH KHENISSI</small><b id="coverT"></b><small id="coverS"></small></div>
+  </section>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <span class="eyebrow" data-i18n="eyebrow">Jour 30/30 · Le Livre Interactif</span>
-        <h1 data-i18n="bookTitle">Foutez-vous la Paix</h1>
-        <p class="hero-sub" data-i18n="bookSub">
-          Le guide inversé du burn-out : comprendre les 8 mécanismes de l'auto-sabotage pour enfin les court-circuiter — sans en faire un nouveau projet à optimiser.
-        </p>
-        <div class="hero-meta">
-          <span data-i18n="meta1">8 Mécanismes &amp; Diagnostics</span>
-          <span data-i18n="meta2">Dictionnaire &amp; Guide de Survie</span>
-          <span data-i18n="meta3">Arsenal &amp; Coach IA</span>
-        </div>
-      </div>
+  <section class="card start" id="start"></section>
 
-      <div class="pause-box">
-        <div class="pause-title" data-i18n="pauseTitle">Pause 60 secondes</div>
-        <p style="font-size:12px;color:var(--ink-muted);" data-i18n="pauseSub">Respire. Rien à optimiser ici.</p>
-        <div class="pause-circle" id="pauseCircle">
-          <div class="pause-time" id="pauseTime">60s</div>
-          <div class="pause-cue" id="pauseCue" data-i18n="pauseReady">Prêt</div>
-        </div>
-        <div style="display:flex;gap:8px;justify-content:center;">
-          <button class="btn btn-sage btn-sm" id="pauseToggleBtn" type="button" data-i18n="pauseStart">Démarrer</button>
-          <button class="btn btn-sm" id="pauseResetBtn" type="button" data-i18n="pauseReset">Reset</button>
-        </div>
-      </div>
+  <section class="card">
+    <h2 data-i18n="pathT">Ton parcours</h2>
+    <p class="sub" id="pathSub"></p>
+    <nav class="path" id="path" aria-label="Chapitres"></nav>
+  </section>
+
+  <section class="card mission" id="mission" aria-live="polite"></section>
+
+  <div class="grid2">
+    <section class="card batt">
+      <h2 data-i18n="battT">Ta batterie, chaque semaine</h2>
+      <p class="sub" data-i18n="battSub">Une note honnête, une fois par semaine. La courbe dit ce que tu ne dis pas.</p>
+      <div class="bl"><b id="bv">50%</b><span class="sub" id="bw"></span></div>
+      <input type="range" id="br" min="0" max="100" step="5" value="50" aria-label="Batterie">
+      <div class="row"><button class="btn k s" id="bsave" data-i18n="bsave">Enregistrer cette semaine</button></div>
+      <svg class="spark" id="spark" viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Batterie"></svg>
+      <p class="warn" id="bwarn" hidden></p>
     </section>
-
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="chapters" type="button" data-i18n="tabChapters">Les 8 Mécanismes</button>
-      <button class="nav-tab" data-tab="dictionary" type="button" data-i18n="tabDict">Dictionnaire</button>
-      <button class="nav-tab" data-tab="survival" type="button" data-i18n="tabSurv">Guide de Survie</button>
-      <button class="nav-tab" data-tab="arsenal" type="button" data-i18n="tabArsenal">L'Arsenal du Rescapé</button>
-      <button class="nav-tab" data-tab="notes" type="button" data-i18n="tabNotes">Carnet de Notes</button>
-      <button class="nav-tab" data-tab="coach" type="button" data-i18n="tabCoach">Décodeur Team Intérieure (IA)</button>
-    </nav>
-
-    <!-- TAB 1: 8 MECHANISMS -->
-    <section class="panel active" id="panel-chapters">
-      <div class="global-diag" id="globalDiagBar" aria-live="polite"></div>
-      <div class="chapters-layout">
-        <div class="chap-list" id="chapList"></div>
-        <div class="card chap-detail" id="chapDetail"></div>
-      </div>
+    <section class="card">
+      <h2 data-i18n="logT">Ton carnet</h2>
+      <p class="sub" data-i18n="logSub">Ce que tu as fait, et ce que ça a changé.</p>
+      <div class="log" id="log" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px"><button class="btn s" id="txt" data-i18n="txt">Exporter (.txt)</button><button class="btn s" id="json" data-i18n="json">Sauvegarde</button><label class="btn s"><span data-i18n="restore">Restaurer</span><input type="file" id="rest" accept=".json,application/json" hidden></label><button class="btn s" id="print" data-i18n="print">Imprimer</button></div>
     </section>
-
-    <!-- TAB 2: DICTIONARY -->
-    <section class="panel" id="panel-dictionary">
-      <div class="card">
-        <h2 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px;" data-i18n="dictTitle">Dictionnaire non exhaustif du Burn-Out</h2>
-        <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:14px;" data-i18n="dictIntro">
-          Pour parler la même langue (celle des gens au bout du rouleau), voici quelques définitions essentielles.
-        </p>
-        <input type="search" id="dictSearch" class="dict-search" placeholder="Rechercher un mot (ASAP, KPI, Slack, Weekend...)" aria-label="Rechercher dans le dictionnaire" />
-        <div class="dict-meta" id="dictMeta"></div>
-        <div class="dict-grid" id="dictGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: SURVIVAL GUIDE -->
-    <section class="panel" id="panel-survival">
-      <div class="card">
-        <h2 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px;" data-i18n="survTitle">Guide de Survie Express</h2>
-        <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;" data-i18n="survIntro">
-          Ce livre est un outil, pas un nouveau projet à optimiser. Pour qu'il fonctionne, il y a quelques règles. Surtout des règles sur ce qu'il ne faut PAS faire.
-        </p>
-        <div class="surv-grid" id="survGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: ARSENAL -->
-    <section class="panel" id="panel-arsenal">
-      <div class="arsenal-grid">
-        <div class="card">
-          <h3 style="font-family:'Fraunces',serif;font-size:21px;" data-i18n="noGenTitle">Générateur de « Non » Stratégique</h3>
-          <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;" data-i18n="noGenSub">
-            Des phrases prêtes à copier pour protéger ton capital énergie sans culpabiliser.
-          </p>
-          <div class="no-box" id="noPhraseBox"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="nextNoBtn" type="button" data-i18n="noNext">Autre phrase</button>
-            <button class="btn btn-lemon" id="copyNoBtn" type="button" data-i18n="noCopy">Copier</button>
-          </div>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
-
-          <h3 style="font-family:'Fraunces',serif;font-size:19px;" data-i18n="trinityTitle">La Sainte Trinité du Rescapé</h3>
-          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="trinitySub">Mode sans échec du jour : valide les 3 piliers vitaux.</p>
-          <div class="trinity-grid" id="trinityGrid"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="font-family:'Fraunces',serif;font-size:21px;" data-i18n="quoteCardTitle">Carte Citation Partageable (PNG)</h3>
-          <p style="font-size:13px;color:var(--ink-muted);margin:4px 0 10px;" data-i18n="quoteCardSub">
-            Génère une carte visuelle du livre à partager avec le collègue qui comprend ton soupir de 15h.
-          </p>
-          <div class="field">
-            <label for="quoteSelect" data-i18n="quoteSelectLbl">Choisir une citation</label>
-            <select id="quoteSelect"></select>
-          </div>
-          <canvas id="quoteCanvas" width="960" height="540" class="quote-canvas-preview"></canvas>
-          <button class="btn btn-primary" id="downloadQuoteBtn" type="button" data-i18n="quoteDownload">Télécharger PNG</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: NOTEBOOK -->
-    <section class="panel" id="panel-notes">
-      <div class="card">
-        <h2 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px;" data-i18n="notesTitle">Carnet de Notes du Rescapé</h2>
-        <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:12px;" data-i18n="notesSub">
-          Sauvegardé automatiquement dans votre navigateur (localStorage). Aucune donnée ne quitte votre appareil.
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="notePrompts"></div>
-        <textarea id="notesArea" class="notes-area" placeholder="Écrivez ici vos observations, vos zombies à tuer cette semaine, ou vos limites..."></textarea>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:10px;">
-          <span style="font-size:12px;color:var(--ink-muted);" id="notesSavedStatus"></span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-lemon btn-sm" id="exportNotesBtn" type="button" data-i18n="notesExport">Exporter (.txt)</button>
-            <button class="btn btn-sm" id="exportWorkbookBtn" type="button" data-i18n="notesExportJson">Sauvegarde (.json)</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
-              <span data-i18n="notesImportJson">Importer (.json)</span>
-              <input type="file" id="importWorkbookInput" accept=".json,application/json" style="display:none;" />
-            </label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: AI COACH -->
-    <section class="panel" id="panel-coach">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <h2 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:4px;" data-i18n="coachTitle">Décodeur de Team Intérieure (Coach IA)</h2>
-            <p style="font-size:13.5px;color:var(--ink-muted);" data-i18n="coachSub">
-              Identifiez quel tyran intérieur a pris la télécommande aujourd'hui et obtenez un antidote concret sans bullshit.
-            </p>
-          </div>
-          <div class="u30-lives" id="u30LivesBar"></div>
-        </div>
-
-        <div class="saboteur-pills" id="saboteurPills"></div>
-
-        <div class="field">
-          <label for="coachInput" data-i18n="coachInputLbl">Décrivez la situation qui vous épuise (ou laissez vide pour le profil sélectionné)</label>
-          <textarea id="coachInput" rows="3" placeholder="Ex: Je dis oui à tout sur Slack à 21h par peur de décevoir mon manager..."></textarea>
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary" id="runCoachAiBtn" type="button" data-i18n="coachAiBtn">Décoder avec l'IA</button>
-          <button class="btn" id="runCoachLocalBtn" type="button" data-i18n="coachLocalBtn">Antidote Local Instantané</button>
-          <button class="btn btn-sm" id="openByokBtn" type="button" data-i18n="openByok">Connecter votre IA</button>
-        </div>
-
-        <div class="coach-output" id="coachOutput" data-i18n="coachPlaceholder">
-          Sélectionnez un membre de votre Team Intérieure ci-dessus et cliquez sur « Décoder avec l'IA » ou « Antidote Local Instantané ».
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest What's Unfinished -->
-    <section class="unfinished">
-      <h2 data-i18n="unfTitle">Ce qui reste inachevé</h2>
-      <ul>
-        <li data-i18n="unf1">Cette version interactive condense les 8 mécanismes, le dictionnaire et l'arsenal du manuscrit sans remplacer la lecture complète du livre.</li>
-        <li data-i18n="unf2">Les diagnostics, missions et le carnet de notes sont stockés uniquement dans le localStorage de votre navigateur (pas de synchronisation cloud).</li>
-        <li data-i18n="unf3">Le Coach IA « Décodeur de Team Intérieure » n'est pas un outil médical ou thérapeutique — en cas d'épuisement sévère, consultez un professionnel de santé.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Connect your AI (BYOK) Modal -->
-  <div class="u30-backdrop" id="u30ByokModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
-    <div class="u30-modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 id="u30ModalTitle" style="font-family:'Fraunces',serif;font-size:21px;" data-i18n="byokModalTitle">Connecter votre IA</h3>
-        <button class="btn btn-sm" id="closeByokBtn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="u30-prov-grid" id="u30ProvGrid">
-        <button class="u30-prov-btn active" data-prov="gemini" type="button">Gemini</button>
-        <button class="u30-prov-btn" data-prov="anthropic" type="button">Anthropic</button>
-        <button class="u30-prov-btn" data-prov="openai" type="button">OpenAI</button>
-        <button class="u30-prov-btn" data-prov="grok" type="button">Grok</button>
-        <button class="u30-prov-btn" data-prov="custom" type="button">Custom</button>
-      </div>
-      <div class="field">
-        <label for="u30Model" data-i18n="lblModel">Modèle</label>
-        <input type="text" id="u30Model" />
-      </div>
-      <div class="field" id="u30EndpointWrap" style="display:none;">
-        <label for="u30Endpoint" data-i18n="lblEndpoint">URL Endpoint</label>
-        <input type="text" id="u30Endpoint" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-      <div class="field">
-        <label for="u30ApiKey" data-i18n="lblApiKey">Votre clé API</label>
-        <input type="password" id="u30ApiKey" autocomplete="off" spellcheck="false" placeholder="Collez votre clé ici..." />
-      </div>
-      <div class="u30-steps">
-        <strong data-i18n="byokStepsTitle">Configuration en 3 étapes (stockée dans votre navigateur) :</strong>
-        <ol>
-          <li id="u30KeyLinkStep">Obtenez une clé : <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
-          <li data-i18n="byokStep2">Collez votre clé ci-dessus et cliquez sur Enregistrer.</li>
-          <li data-i18n="byokStep3">Votre clé reste dans localStorage et part uniquement vers le fournisseur choisi.</li>
-        </ol>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="btn btn-primary" id="saveByokBtn" type="button" data-i18n="saveKey">Enregistrer</button>
-        <button class="btn" id="clearByokBtn" type="button" data-i18n="clearKey">Effacer</button>
-      </div>
-    </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="card tools">
+    <h2 data-i18n="toolsT">La boîte à outils</h2>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="no" aria-selected="true" data-i18n="tabNo">Dire non</button><button role="tab" data-tab="dict" aria-selected="false" data-i18n="tabDict">Cartes du dictionnaire</button></div>
+    <div class="pane" id="pNo">
+      <div class="sel">
+        <label><span data-i18n="who">Qui demande</span><select id="nWho"></select></label>
+        <label><span data-i18n="what">Quoi</span><select id="nWhat"></select></label>
+        <label><span data-i18n="tone">Ton</span><select id="nTone"></select></label>
+      </div>
+      <p class="no" id="noOut"></p>
+      <div class="row"><button class="btn k" id="noCopy" data-i18n="copy">Copier</button><button class="btn" id="noAlt" data-i18n="noAlt">Autre version</button></div>
+      <p class="tip" data-i18n="noTip">Une seule excuse, pas trois. Une alternative, pas une promesse.</p>
+    </div>
+    <div class="pane" id="pDict" hidden>
+      <div class="dict">
+        <div><div class="terms" id="terms"></div><div class="row" style="margin-top:12px"><button class="btn r" id="dPng" data-i18n="dPng">Télécharger la carte (PNG)</button><button class="btn" id="dRand" data-i18n="dRand">Au hasard</button></div><p class="tip" style="margin-top:8px" data-i18n="dTip">Format 4:5, prêt pour LinkedIn ou Instagram.</p></div>
+        <canvas id="dc" width="1080" height="1350" aria-label="Carte"></canvas>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    (function () {
-      let lang = 'fr';
-      let activeChap = 0;
-      let noIdx = 0;
-      let selectedSaboteur = 'hamster';
+  <section class="unf">
+    <h3 data-i18n="unfT">Ce qui n'est pas fini</h3>
+    <ul>
+      <li data-i18n="u1">Le livre lui-même. Ce carnet en est le premier morceau public.</li>
+      <li data-i18n="u2">Pas de rappels automatiques : le bouton calendrier crée un seul rendez-vous par mission.</li>
+      <li data-i18n="u3">Tout reste dans ce navigateur. Fais une sauvegarde si tu changes d'appareil.</li>
+      <li data-i18n="u4">Ce carnet ne remplace ni un médecin ni un psy. Si ça va vraiment mal, parles-en à quelqu'un aujourd'hui.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Rien n'est envoyé. Tout reste sur ton appareil.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const CH=[{"n":"01","id":"hamster","fr":{"t":"La Sur-Ambition : Le Hamster sous Stéroïdes","s":"L’arnaque du « potentiel illimité »","q":"« L’ambition est un abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible. »","p":"Confondre mouvement frénétique et progression réelle. Plus la roue tourne vite, plus tu te crois important… alors que tu fais du sur-place.","a":"Remplace la quantité brute par 1 à 3 priorités non-négociables. Le reste est du bruit décoratif.","at":"L’Antidote : Arrêter le loto de l’effort","mt":"Mission : Tue un zombie","m":"Identifie un projet ou une tâche morte-vivante que tu traînes depuis 3 mois par ego, et enterre-la officiellement aujourd’hui."},"en":{"t":"Over-Ambition: The Hamster on Steroids","s":"The \"unlimited potential\" scam","q":"\"Ambition is a premium subscription to an endless race. The first month is free; cancellation is impossible.\"","p":"Confusing frantic motion with real progress. The faster the wheel spins, the more important you feel, while staying in the exact same spot.","a":"Replace raw volume with 1 to 3 non-negotiable priorities. Everything else is decorative noise.","at":"The Antidote: Quit the effort lottery","mt":"Mission: Kill a zombie","m":"Pick one dead-weight project you have been dragging around for 3 months out of ego, and officially bury it today."}},{"n":"02","id":"elephant","fr":{"t":"Le Déni : L’Éléphant dans l’Open Space","s":"Les trois saveurs du bullshit interne","q":"« Résilience : compétence qui consiste à dire “ça va super” avec un sourire de VRP, alors que ton cerveau fait ses valises pour les Bahamas. »","p":"« C’est juste une mauvaise passe », « Les autres y arrivent bien », « Je dormirai quand je serai mort ».","a":"Observer les signaux physiques (mâchoire serrée, cynisme automatique, oublis) comme des faits bruts, pas des faiblesses morales.","at":"L’Antidote : Devenir détective de soi-même","mt":"Mission : Briser le silence une fois","m":"Dis honnêtement à une personne de confiance : « En ce moment, ma bande passante est à sec. »"},"en":{"t":"Denial: The Elephant in the Open Space","s":"The three flavors of internal bullshit","q":"\"Resilience: the skill of saying ‘doing great!’ with a sales-rep smile while your brain is packing its bags for the Bahamas.\"","p":"\"It’s just a busy quarter\", \"Everyone else handles it\", \"I’ll rest after this launch\".","a":"Read physical signals (clenched jaw, automatic cynicism, brain fog) as raw telemetry, not moral weakness.","at":"The Antidote: Become a detective of yourself","mt":"Mission: Break the silence once","m":"Tell one trusted person honestly: \"Right now, my bandwidth is completely drained.\""}},{"n":"03","id":"caniche","fr":{"t":"La Quête de Validation : Le Caniche Corporate","s":"Les KPIs de l’estime de soi","q":"« Ton estime de soi ne devrait pas dépendre d’un pouce levé sur Slack à 22h14. »","p":"Attendre sa croquette (un compliment, un bonus, un « merci ») pour se sentir légitime. Résultat : tu dis oui à tout.","a":"Définir tes propres critères de fierté interne avant de chercher l’applaudissement externe.","at":"L’Antidote : Sevrer le caniche, nourrir le loup","mt":"Mission : L’acte invisible","m":"Fais quelque chose de bien pour toi aujourd’hui sans le poster, sans le mentionner en meeting, sans chercher de témoin."},"en":{"t":"Validation Seeking: The Corporate Poodle","s":"The KPIs of self-worth","q":"\"Your self-worth shouldn’t depend on a Slack thumbs-up at 10:14 PM.\"","p":"Waiting for your treat (praise, a bonus, a quick \"thanks\") to feel legitimate. Result: you say yes to everything.","a":"Define your own internal scorecard before seeking external applause.","at":"The Antidote: Wean the poodle, feed the wolf","mt":"Mission: The invisible act","m":"Do something good for yourself today without posting it, mentioning it in standup, or needing a witness."}},{"n":"04","id":"batman","fr":{"t":"Le Refus de Déléguer : Le Batman qui fait sa Compta","s":"L’alliance des tyrans intérieurs","q":"« Déléguer : action de confier une tâche pour ensuite la refaire soi-même en secret à 23h. »","p":"« Ça ira plus vite si je le fais moi-même. » Tu protèges ton ego de perfectionniste au prix de ton système nerveux.","a":"Accepter qu’un livrable à 80% fait par quelqu’un d’autre vaut mieux qu’un 100% qui te crame.","at":"L’Antidote : Paresseux mais intelligent","mt":"Mission : La micro-délégation","m":"Confie une tâche de 30 minutes cette semaine et interdis-toi d’y retoucher après livraison."},"en":{"t":"Refusal to Delegate: Batman Doing His Own Taxes","s":"The alliance of inner tyrants","q":"\"Delegating: handing off a task only to secretly redo it yourself at 11 PM.\"","p":"\"It’s faster if I just do it myself.\" You protect your perfectionist ego at the expense of your nervous system.","a":"Accept that an 80% outcome delivered by someone else beats a 100% outcome that burns you out.","at":"The Antidote: Strategically lazy","mt":"Mission: Micro-delegation","m":"Hand off one 30-minute task this week and forbid yourself from touching it afterward."}},{"n":"05","id":"martyr","fr":{"t":"Le Sacrifice du Bien-Être : Le Martyr de l’Open Space","s":"Le carburant confondu avec la récompense","q":"« Passion : justification socialement acceptable pour travailler gratuitement le soir et le week-end. »","p":"Traiter le sommeil, le sport et les repas comme des options « quand j’aurai le temps ».","a":"Protège tes pauses comme tu protèges un call client VIP.","at":"L’Antidote : Ton bien-être est un actif stratégique","mt":"Mission : Respecter une clause","m":"Fixe une heure de déconnexion stricte ce soir et respecte-la comme un contrat signé."},"en":{"t":"Sacrificing Well-Being: The Open-Space Martyr","s":"Confusing fuel with reward","q":"\"Passion: a socially acceptable excuse to work for free on evenings and weekends.\"","p":"Treating sleep, movement, and real meals as optional perks for \"when things calm down\".","a":"Guard your recovery blocks the way you guard a VIP client call.","at":"The Antidote: Treat well-being as a strategic asset","mt":"Mission: Honor one clause","m":"Set a hard shutdown hour tonight and honor it like a signed contract."}},{"n":"06","id":"isolation","fr":{"t":"L’Isolement : Perdre ses Amis avec une Bonne Connexion","s":"Confondre connexion et lien","q":"« On reste en contact : le “Je t’aime” du monde professionnel. N’entraîne aucune obligation contractuelle. »","p":"200 messages Slack par jour, mais zéro vraie conversation où tu peux enlever ton armure.","a":"Un vrai café sans ordre du jour vaut mieux que 50 réactions emoji.","at":"L’Antidote : Traiter tes relations comme un jardin","mt":"Mission : Arroser une plante","m":"Envoie un message vocal ou texte à un vrai ami hors-boulot aujourd’hui, sans parler de travail."},"en":{"t":"Isolation: Losing Friends With High-Speed Wi-Fi","s":"Confusing connectivity with connection","q":"\"Let’s stay in touch: the corporate ‘I love you’. Carries zero contractual obligation.\"","p":"200 Slack messages a day, yet zero real conversations where you can take off the armor.","a":"One unhurried coffee with no agenda beats 50 emoji reactions.","at":"The Antidote: Tend relationships like a garden","mt":"Mission: Water one plant","m":"Text or call one real friend outside work today, with a strict ban on work talk."}},{"n":"07","id":"battery","fr":{"t":"Le Point de Bascule : Le Syndrome de la Batterie à 1%","s":"L’anatomie de l’effondrement","q":"« Burn-out : état dans lequel ton café a besoin d’un café. »","p":"Croire qu’on peut forcer le redémarrage d’un téléphone à 1% en augmentant la luminosité.","a":"Réduire la voilure immédiatement : supprimer le superflu, prévenir, consulter si besoin.","at":"L’Antidote : Protocole d’arrêt d’urgence","mt":"Mission Vitale : Brancher la prise","m":"Coupe les notifications non-essentielles pour 24h et dors sans réveil si possible."},"en":{"t":"The Tipping Point: The 1% Battery Syndrome","s":"The anatomy of collapse","q":"\"Burnout: a state where your coffee needs a coffee.\"","p":"Believing you can keep a phone at 1% alive by turning up the screen brightness.","a":"Cut non-essential load immediately, communicate boundaries, and seek professional support if needed.","at":"The Antidote: Emergency shutdown protocol","mt":"Vital Mission: Plug in the charger","m":"Mute non-essential notifications for 24 hours and prioritize real rest tonight."}},{"n":"08","id":"safemode","fr":{"t":"Redémarrer en Mode Sans Échec","s":"Accepter le « Point Zéro »","q":"« Le Manifeste du Hamster Libéré : je ne suis pas une ressource humaine, je suis un humain avec des ressources limitées. »","p":"Vouloir « rattraper le temps perdu » dès qu’on va un peu mieux et relancer la roue à fond.","a":"« Est-ce que ce choix nourrit ma paix ou mon ego ? » + La Sainte Trinité (Dormir, Marcher, Manger).","at":"La Question Unique pour Reconstruire","mt":"Mission Finale : Choisir sa vitesse","m":"Écris une règle personnelle que tu refuses désormais de négocier, même sous pression."},"en":{"t":"Rebooting in Safe Mode","s":"Accepting \"Point Zero\"","q":"\"The Liberated Hamster Manifesto: I am not a human resource; I am a human with finite resources.\"","p":"Trying to \"make up for lost time\" the moment you feel slightly better and sprinting right back into the wheel.","a":"\"Does this choice feed my peace or my ego?\" + The Holy Trinity (Sleep, Walk, Eat).","at":"The One Question to Rebuild","mt":"Final Mission: Choose your speed","m":"Write down one personal boundary you now refuse to negotiate, even under pressure."}}];
+const DICT=[{"term":"AMBITION (n.f.)","fr":"Abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible.","en":"Premium subscription to an endless race. First month free; cancellation impossible."},{"term":"ASAP","fr":"Acronyme magique transformant le manque d’organisation d’autrui en votre stress immédiat.","en":"Magic acronym that turns someone else’s lack of planning into your immediate emergency."},{"term":"BURN-OUT (n.m.)","fr":"État dans lequel ton café a besoin d’un café.","en":"A state where your coffee needs a coffee."},{"term":"CHARGE MENTALE","fr":"Avoir 157 onglets ouverts dans son cerveau, dont 156 concernent des choses à ne pas oublier pour les autres.","en":"Having 157 browser tabs open in your head, 156 of which are reminders for other people."},{"term":"DEADLINE (n.f.)","fr":"Horizon mythique qui recule à mesure que tu sprintes vers lui.","en":"A mythical horizon that moves further away the faster you sprint toward it."},{"term":"DÉLÉGUER (v.)","fr":"Action de confier une tâche pour ensuite la refaire soi-même en secret à 23h.","en":"Handing off a task only to secretly redo it yourself at 11 PM."},{"term":"ÉQUILIBRE VIE PRO/PERSO","fr":"Concept marketing inventé par le service RH pour décorer les murs de l’open space.","en":"A marketing phrase invented to decorate open-space walls."},{"term":"« JUSTE 5 MINUTES »","fr":"Unité de temps flexible pouvant durer de 30 minutes à une demi-journée, surtout le vendredi à 17h.","en":"A flexible unit of time lasting anywhere from 30 minutes to half a day, especially on Friday at 5 PM."},{"term":"KPI (n.m.)","fr":"L’art de transformer une intuition en graphique coloré pour donner l’impression qu’on contrôle quelque chose.","en":"The art of turning a hunch into a colorful chart to pretend someone is in control."},{"term":"MEETING (n.m.)","fr":"Rassemblement où les minutes sont comptées, mais les heures sont perdues.","en":"A gathering where minutes are taken and hours are lost."},{"term":"MULTITÂCHE (adj.)","fr":"Art de faire plusieurs choses en même temps, mais toutes mal.","en":"The art of doing several things at once, all of them poorly."},{"term":"NOTIFICATION (n.f.)","fr":"Le TOC-TOC digital qui transforme une pensée profonde en « Ah, un mail de Martine ».","en":"The digital knock-knock that turns deep thought into \"Oh, an email from Brenda.\""},{"term":"« ON RESTE EN CONTACT »","fr":"Le « Je t’aime » du monde professionnel. N’entraîne aucune obligation contractuelle.","en":"The corporate \"I love you\". Carries zero contractual obligation."},{"term":"PASSION (n.f.)","fr":"Justification socialement acceptable pour travailler gratuitement le soir et le week-end.","en":"Socially acceptable excuse to work for free on evenings and weekends."},{"term":"PROACTIF (adj.)","fr":"Anticiper des problèmes qui n’existeraient pas si on arrêtait de tout compliquer.","en":"Anticipating problems that wouldn’t exist if everyone stopped overcomplicating things."},{"term":"RÉSILIENCE (n.f.)","fr":"Dire « ça va super » avec un sourire de VRP alors que ton cerveau fait ses valises pour les Bahamas.","en":"Saying \"doing great!\" with a sales smile while your brain packs for the Bahamas."},{"term":"SLACK (n.m.)","fr":"Logiciel qui a brillamment remplacé le travail par des discussions sur le travail, ponctuées d’emojis.","en":"Software that brilliantly replaced work with talking about work, punctuated by emojis."},{"term":"TO-DO LIST","fr":"Œuvre de fiction interactive dont le talent principal est de s’allonger plus vite que vous ne la cochez.","en":"Interactive fiction whose main talent is growing faster than you can check it off."},{"term":"URGENT (adj.)","fr":"Adjectif poli pour décrire le manque d’anticipation de quelqu’un d’autre.","en":"Polite adjective describing someone else’s lack of planning."},{"term":"WEEKEND (n.m.)","fr":"Période de deux jours où vous êtes autorisé à travailler depuis votre canapé plutôt que votre bureau.","en":"A two-day window when you are allowed to work from your couch instead of your desk."}];
 
-      const CHAPTERS = [
-        {
-          num: '01',
-          id: 'hamster',
-          fr: {
-            title: 'La Sur-Ambition : Le Hamster sous Stéroïdes',
-            sub: 'L’arnaque du « potentiel illimité »',
-            quote: '« L’ambition est un abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible. »',
-            poisonTitle: 'Le Poison',
-            poison: 'Confondre mouvement frénétique et progression réelle. Plus la roue tourne vite, plus tu te crois important… alors que tu fais du sur-place.',
-            antidoteTitle: 'L’Antidote : Arrêter le loto de l’effort',
-            antidote: 'Remplace la quantité brute par 1 à 3 priorités non-négociables. Le reste est du bruit décoratif.',
-            missionTitle: 'Mission : Tue un zombie',
-            mission: 'Identifie un projet ou une tâche morte-vivante que tu traînes depuis 3 mois par ego, et enterre-la officiellement aujourd’hui.',
-            quizTitle: 'Phase Diagnostic : La check-list du masochiste ambitieux',
-            questions: [
-              'Tu ajoutes de nouveaux objectifs avant même d’avoir célébré les précédents.',
-              'Une journée calme sans urgence te donne l’impression d’être paresseux.',
-              'Tu confonds « être débordé » avec « être indispensable ».'
-            ]
-          },
-          en: {
-            title: 'Over-Ambition: The Hamster on Steroids',
-            sub: 'The "unlimited potential" scam',
-            quote: '"Ambition is a premium subscription to an endless race. The first month is free; cancellation is impossible."',
-            poisonTitle: 'The Poison',
-            poison: 'Confusing frantic motion with real progress. The faster the wheel spins, the more important you feel—while staying in the exact same spot.',
-            antidoteTitle: 'The Antidote: Quit the effort lottery',
-            antidote: 'Replace raw volume with 1 to 3 non-negotiable priorities. Everything else is decorative noise.',
-            missionTitle: 'Mission: Kill a zombie',
-            mission: 'Pick one dead-weight project you have been dragging around for 3 months out of ego, and officially bury it today.',
-            quizTitle: 'Diagnostic: The ambitious masochist checklist',
-            questions: [
-              'You add new goals before even celebrating the ones you just hit.',
-              'A calm day with zero emergencies makes you feel lazy.',
-              'You confuse "being swamped" with "being indispensable".'
-            ]
-          }
-        },
-        {
-          num: '02',
-          id: 'elephant',
-          fr: {
-            title: 'Le Déni : L’Éléphant dans l’Open Space',
-            sub: 'Les trois saveurs du bullshit interne',
-            quote: '« Résilience : compétence qui consiste à dire “ça va super” avec un sourire de VRP, alors que ton cerveau fait ses valises pour les Bahamas. »',
-            poisonTitle: 'Le Poison',
-            poison: '« C’est juste une mauvaise passe », « Les autres y arrivent bien », « Je dormirai quand je serai mort ».',
-            antidoteTitle: 'L’Antidote : Devenir détective de soi-même',
-            antidote: 'Observer les signaux physiques (mâchoire serrée, cynisme automatique, oublis) comme des faits bruts, pas des faiblesses morales.',
-            missionTitle: 'Mission : Briser le silence une fois',
-            mission: 'Dis honnêtement à une personne de confiance : « En ce moment, ma bande passante est à sec. »',
-            quizTitle: 'Phase Diagnostic : Le quiz de l’autruche professionnelle',
-            questions: [
-              'Tu réponds « nickel, super occupé ! » quand on te demande comment tu vas.',
-              'Tu minimises ta fatigue en la comparant à celle des autres.',
-              'Ton corps te lance des alertes (sommeil, dos, irritabilité) que tu ignores.'
-            ]
-          },
-          en: {
-            title: 'Denial: The Elephant in the Open Space',
-            sub: 'The three flavors of internal bullshit',
-            quote: '"Resilience: the skill of saying ‘doing great!’ with a sales-rep smile while your brain is packing its bags for the Bahamas."',
-            poisonTitle: 'The Poison',
-            poison: '"It’s just a busy quarter", "Everyone else handles it", "I’ll rest after this launch".',
-            antidoteTitle: 'The Antidote: Become a detective of yourself',
-            antidote: 'Read physical signals (clenched jaw, automatic cynicism, brain fog) as raw telemetry, not moral weakness.',
-            missionTitle: 'Mission: Break the silence once',
-            mission: 'Tell one trusted person honestly: "Right now, my bandwidth is completely drained."',
-            quizTitle: 'Diagnostic: The corporate ostrich quiz',
-            questions: [
-              'You reply "great, super busy!" whenever someone asks how you are.',
-              'You minimize your exhaustion by comparing it to other people’s workload.',
-              'Your body sends clear alerts (sleep, tension, irritability) that you brush off.'
-            ]
-          }
-        },
-        {
-          num: '03',
-          id: 'caniche',
-          fr: {
-            title: 'La Quête de Validation : Le Caniche Corporate',
-            sub: 'Les KPIs de l’estime de soi',
-            quote: '« Ton estime de soi ne devrait pas dépendre d’un pouce levé sur Slack à 22h14. »',
-            poisonTitle: 'Le Poison',
-            poison: 'Attendre sa croquette (un compliment, un bonus, un « merci ») pour se sentir légitime. Résultat : tu dis oui à tout.',
-            antidoteTitle: 'L’Antidote : Sevrer le caniche, nourrir le loup',
-            antidote: 'Définir tes propres critères de fierté interne avant de chercher l’applaudissement externe.',
-            missionTitle: 'Mission : L’acte invisible',
-            mission: 'Fais quelque chose de bien pour toi aujourd’hui sans le poster, sans le mentionner en meeting, sans chercher de témoin.',
-            quizTitle: 'Phase Diagnostic : Le quiz du « Bon Toutou » corporate',
-            questions: [
-              'Un message sans réponse de ton manager te fait cogiter pendant des heures.',
-              'Tu acceptes des tâches hors périmètre juste pour être perçu comme « fiable ».',
-              'Une critique mineure efface dix compliments reçus le même mois.'
-            ]
-          },
-          en: {
-            title: 'Validation Seeking: The Corporate Poodle',
-            sub: 'The KPIs of self-worth',
-            quote: '"Your self-worth shouldn’t depend on a Slack thumbs-up at 10:14 PM."',
-            poisonTitle: 'The Poison',
-            poison: 'Waiting for your treat (praise, a bonus, a quick "thanks") to feel legitimate. Result: you say yes to everything.',
-            antidoteTitle: 'The Antidote: Wean the poodle, feed the wolf',
-            antidote: 'Define your own internal scorecard before seeking external applause.',
-            missionTitle: 'Mission: The invisible act',
-            mission: 'Do something good for yourself today without posting it, mentioning it in standup, or needing a witness.',
-            quizTitle: 'Diagnostic: The "Good Boy" corporate quiz',
-            questions: [
-              'An unanswered message from your boss makes you spiral for hours.',
-              'You accept out-of-scope tasks just to be seen as "reliable".',
-              'One minor critique erases ten compliments from the same month.'
-            ]
-          }
-        },
-        {
-          num: '04',
-          id: 'batman',
-          fr: {
-            title: 'Le Refus de Déléguer : Le Batman qui fait sa Compta',
-            sub: 'L’alliance des tyrans intérieurs',
-            quote: '« Déléguer : action de confier une tâche pour ensuite la refaire soi-même en secret à 23h. »',
-            poisonTitle: 'Le Poison',
-            poison: '« Ça ira plus vite si je le fais moi-même. » Tu protèges ton ego de perfectionniste au prix de ton système nerveux.',
-            antidoteTitle: 'L’Antidote : Paresseux mais intelligent',
-            antidote: 'Accepter qu’un livrable à 80% fait par quelqu’un d’autre vaut mieux qu’un 100% qui te crame.',
-            missionTitle: 'Mission : La micro-délégation',
-            mission: 'Confie une tâche de 30 minutes cette semaine et interdis-toi d’y retoucher après livraison.',
-            quizTitle: 'Phase Diagnostic : Le quiz du héros solitaire',
-            questions: [
-              'Tu préfères tout faire plutôt que d’expliquer comment faire.',
-              'Tu reprends secrètement le travail des autres pour qu’il soit « parfait ».',
-              'Tu te plains d’être le goulot d’étranglement tout en gardant toutes les clés.'
-            ]
-          },
-          en: {
-            title: 'Refusal to Delegate: Batman Doing His Own Taxes',
-            sub: 'The alliance of inner tyrants',
-            quote: '"Delegating: handing off a task only to secretly redo it yourself at 11 PM."',
-            poisonTitle: 'The Poison',
-            poison: '"It’s faster if I just do it myself." You protect your perfectionist ego at the expense of your nervous system.',
-            antidoteTitle: 'The Antidote: Strategically lazy',
-            antidote: 'Accept that an 80% outcome delivered by someone else beats a 100% outcome that burns you out.',
-            missionTitle: 'Mission: Micro-delegation',
-            mission: 'Hand off one 30-minute task this week and forbid yourself from touching it afterward.',
-            quizTitle: 'Diagnostic: The lone-hero quiz',
-            questions: [
-              'You’d rather do it all yourself than spend 10 minutes explaining.',
-              'You secretly polish others’ work so it meets your "standards".',
-              'You complain about being the bottleneck while hoarding every key.'
-            ]
-          }
-        },
-        {
-          num: '05',
-          id: 'martyr',
-          fr: {
-            title: 'Le Sacrifice du Bien-Être : Le Martyr de l’Open Space',
-            sub: 'Le carburant confondu avec la récompense',
-            quote: '« Passion : justification socialement acceptable pour travailler gratuitement le soir et le week-end. »',
-            poisonTitle: 'Le Poison',
-            poison: 'Traiter le sommeil, le sport et les repas comme des options « quand j’aurai le temps ».',
-            antidoteTitle: 'L’Antidote : Ton bien-être est un actif stratégique',
-            antidote: 'Protège tes pauses comme tu protèges un call client VIP.',
-            missionTitle: 'Mission : Respecter une clause',
-            mission: 'Fixe une heure de déconnexion stricte ce soir et respecte-la comme un contrat signé.',
-            quizTitle: 'Phase Diagnostic : Le quiz du martyr moderne',
-            questions: [
-              'Tu manges devant ton écran plus de 3 fois par semaine.',
-              'Tu as déjà annulé un moment perso pour une « urgence » qui n’en était pas une.',
-              'Tu te vantes parfois de n’avoir dormi que 5 heures.'
-            ]
-          },
-          en: {
-            title: 'Sacrificing Well-Being: The Open-Space Martyr',
-            sub: 'Confusing fuel with reward',
-            quote: '"Passion: a socially acceptable excuse to work for free on evenings and weekends."',
-            poisonTitle: 'The Poison',
-            poison: 'Treating sleep, movement, and real meals as optional perks for "when things calm down".',
-            antidoteTitle: 'The Antidote: Treat well-being as a strategic asset',
-            antidote: 'Guard your recovery blocks the way you guard a VIP client call.',
-            missionTitle: 'Mission: Honor one clause',
-            mission: 'Set a hard shutdown hour tonight and honor it like a signed contract.',
-            quizTitle: 'Diagnostic: The modern martyr quiz',
-            questions: [
-              'You eat lunch in front of your screen more than 3 times a week.',
-              'You’ve canceled personal plans for a work "emergency" that wasn’t one.',
-              'You sometimes low-key brag about running on 5 hours of sleep.'
-            ]
-          }
-        },
-        {
-          num: '06',
-          id: 'isolation',
-          fr: {
-            title: 'L’Isolement : Perdre ses Amis avec une Bonne Connexion',
-            sub: 'Confondre connexion et lien',
-            quote: '« On reste en contact : le “Je t’aime” du monde professionnel. N’entraîne aucune obligation contractuelle. »',
-            poisonTitle: 'Le Poison',
-            poison: '200 messages Slack par jour, mais zéro vraie conversation où tu peux enlever ton armure.',
-            antidoteTitle: 'L’Antidote : Traiter tes relations comme un jardin',
-            antidote: 'Un vrai café sans ordre du jour vaut mieux que 50 réactions emoji.',
-            missionTitle: 'Mission : Arroser une plante',
-            mission: 'Envoie un message vocal ou texte à un vrai ami hors-boulot aujourd’hui, sans parler de travail.',
-            quizTitle: 'Phase Diagnostic : Le bilan de santé sociale',
-            questions: [
-              'La majorité de tes échanges de la semaine concernent des projets ou des tâches.',
-              'Tu annules des sorties parce que tu n’as plus d’énergie sociale.',
-              'Tu as l’impression que personne ne comprend vraiment ce que tu traverses.'
-            ]
-          },
-          en: {
-            title: 'Isolation: Losing Friends With High-Speed Wi-Fi',
-            sub: 'Confusing connectivity with connection',
-            quote: '"Let’s stay in touch: the corporate ‘I love you’. Carries zero contractual obligation."',
-            poisonTitle: 'The Poison',
-            poison: '200 Slack messages a day, yet zero real conversations where you can take off the armor.',
-            antidoteTitle: 'The Antidote: Tend relationships like a garden',
-            antidote: 'One unhurried coffee with no agenda beats 50 emoji reactions.',
-            missionTitle: 'Mission: Water one plant',
-            mission: 'Text or call one real friend outside work today—with a strict ban on work talk.',
-            quizTitle: 'Diagnostic: The social health check',
-            questions: [
-              'Most of your conversations this week were about projects or tasks.',
-              'You cancel social plans because your social battery is at zero.',
-              'You feel like nobody around you really gets what you’re carrying.'
-            ]
-          }
-        },
-        {
-          num: '07',
-          id: 'battery',
-          fr: {
-            title: 'Le Point de Bascule : Le Syndrome de la Batterie à 1%',
-            sub: 'L’anatomie de l’effondrement',
-            quote: '« Burn-out : état dans lequel ton café a besoin d’un café. »',
-            poisonTitle: 'Le Poison',
-            poison: 'Croire qu’on peut forcer le redémarrage d’un téléphone à 1% en augmentant la luminosité.',
-            antidoteTitle: 'L’Antidote : Protocole d’arrêt d’urgence',
-            antidote: 'Réduire la voilure immédiatement : supprimer le superflu, prévenir, consulter si besoin.',
-            missionTitle: 'Mission Vitale : Brancher la prise',
-            mission: 'Coupe les notifications non-essentielles pour 24h et dors sans réveil si possible.',
-            quizTitle: 'Diagnostic : Les signes de l’Écran Noir imminent',
-            questions: [
-              'Même après un week-end, tu te réveilles déjà épuisé le lundi matin.',
-              'Tu ressens un détachement cynique ou une envie de pleurer devant un mail banal.',
-              'Tu as perdu le plaisir sur des choses qui te faisaient vibrer avant.'
-            ]
-          },
-          en: {
-            title: 'The Tipping Point: The 1% Battery Syndrome',
-            sub: 'The anatomy of collapse',
-            quote: '"Burnout: a state where your coffee needs a coffee."',
-            poisonTitle: 'The Poison',
-            poison: 'Believing you can keep a phone at 1% alive by turning up the screen brightness.',
-            antidoteTitle: 'The Antidote: Emergency shutdown protocol',
-            antidote: 'Cut non-essential load immediately, communicate boundaries, and seek professional support if needed.',
-            missionTitle: 'Vital Mission: Plug in the charger',
-            mission: 'Mute non-essential notifications for 24 hours and prioritize real rest tonight.',
-            quizTitle: 'Diagnostic: Imminent Black-Screen signs',
-            questions: [
-              'Even after a weekend, you wake up already drained on Monday.',
-              'You feel numb, cynical, or close to tears over a routine email.',
-              'Things you used to genuinely enjoy now feel like another chore.'
-            ]
-          }
-        },
-        {
-          num: '08',
-          id: 'safemode',
-          fr: {
-            title: 'Redémarrer en Mode Sans Échec',
-            sub: 'Accepter le « Point Zéro »',
-            quote: '« Le Manifeste du Hamster Libéré : je ne suis pas une ressource humaine, je suis un humain avec des ressources limitées. »',
-            poisonTitle: 'Le Piège du Retour',
-            poison: 'Vouloir « rattraper le temps perdu » dès qu’on va un peu mieux et relancer la roue à fond.',
-            antidoteTitle: 'La Question Unique pour Reconstruire',
-            antidote: '« Est-ce que ce choix nourrit ma paix ou mon ego ? » + La Sainte Trinité (Dormir, Marcher, Manger).',
-            missionTitle: 'Mission Finale : Choisir sa vitesse',
-            mission: 'Écris une règle personnelle que tu refuses désormais de négocier, même sous pression.',
-            quizTitle: 'Check-list : Es-tu en Mode Sans Échec ?',
-            questions: [
-              'Tu as dormi, marché 20 min et mangé un vrai repas aujourd’hui.',
-              'Tu sais dire non sans rédiger un roman de justification.',
-              'Tu acceptes d’avancer à rythme humain plutôt qu’en sprint permanent.'
-            ]
-          },
-          en: {
-            title: 'Rebooting in Safe Mode',
-            sub: 'Accepting "Point Zero"',
-            quote: '"The Liberated Hamster Manifesto: I am not a human resource; I am a human with finite resources."',
-            poisonTitle: 'The Rebound Trap',
-            poison: 'Trying to "make up for lost time" the moment you feel slightly better and sprinting right back into the wheel.',
-            antidoteTitle: 'The One Question to Rebuild',
-            antidote: '"Does this choice feed my peace or my ego?" + The Holy Trinity (Sleep, Walk, Eat).',
-            missionTitle: 'Final Mission: Choose your speed',
-            mission: 'Write down one personal boundary you now refuse to negotiate, even under pressure.',
-            quizTitle: 'Check-list: Are you in Safe Mode?',
-            questions: [
-              'You slept, walked 20 minutes, and ate a real meal today.',
-              'You can say no without writing a 3-paragraph apology.',
-              'You accept moving at a human pace instead of a permanent sprint.'
-            ]
-          }
-        }
-      ];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MINI={fr:["Barre une tâche de ta liste sans la faire. Juste la barrer.","Ce soir, note ta fatigue de 1 à 5. Juste le chiffre.","Envoie un mail sans le relire trois fois.","Laisse passer une coquille dans le travail de quelqu'un, sans la corriger.","Mange ton déjeuner loin d'un écran, une fois.","Réponds à un ami avec une vraie phrase, pas un emoji.","Coupe les notifications pendant une heure.","Termine cette phrase : « Cette semaine, je ne négocie pas… »"],
+ en:["Cross one task off your list without doing it. Just cross it off.","Tonight, rate your tiredness from 1 to 5. Just the number.","Send one email without rereading it three times.","Let one typo in someone else's work slide, uncorrected.","Eat lunch away from a screen, once.","Reply to a friend with a real sentence, not an emoji.","Mute notifications for one hour.","Finish this sentence: \"This week, I don't negotiate on…\""]};
+const SHORT={fr:['Hamster','Éléphant','Caniche','Batman','Martyr','Isolement','Batterie 1 %','Mode sans échec'],en:['Hamster','Elephant','Poodle','Batman','Martyr','Isolation','1% battery','Safe mode']};
+const D18={ham:0,ele:1,can:2,bat:3,mar:4};
+const T={
+fr:{dl:'Télécharger le HTML',kick:'JOUR 30 · LE COMPAGNON DU LIVRE',h1:"Tu n'es pas paresseux, <em>tu es cramé.</em>",cover:"Tu n'es pas paresseux, <i>tu es cramé.</i>",coverS:'LE CARNET DES 8 MISSIONS',lede:'Huit chapitres, huit missions. Une par semaine. Pas une de plus.',
+ status:"Le livre n'est pas encore sorti. Ce carnet en est le premier morceau : la partie qu'on fait, pas celle qu'on lit. Pour savoir quand il sort, <a href=\"https://www.linkedin.com/in/salahkhenissi/\" target=\"_blank\" rel=\"noopener\">suis-moi sur LinkedIn</a>.",
+ st18:(n,c)=>`<p><b>Ton test des saboteurs dit : ${esc(n)}.</b> On commence donc par le chapitre ${c}. Les autres attendront, c'est le principe.</p>`,
+ stNo:`<p><b>Tu ne sais pas par où commencer ?</b> Le test des saboteurs (Jour 18) te le dit en deux minutes. Sinon, commence au chapitre 01.</p>`,
+ goTest:'Faire le test (2 min)',goStart:'Commencer ici',redo:'Refaire le test',
+ pathT:'Ton parcours',pathSub:(d,n)=>`${d} mission${d>1?'s':''} faite${d>1?'s':''} sur 8. Mission en cours : chapitre ${n}.`,
+ poison:'Le poison',ch:'Chapitre',missionLab:'Ta mission de la semaine',when:'Je la fais le',days:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],ics:'Ajouter au calendrier',
+ chk:'Bilan, quand la semaine est passée',r:{done:'Fait',half:'À moitié',no:'Pas fait'},miniLab:'Version mini, pour la semaine prochaine : ',noteL:"Qu'est-ce que ça a changé ? (une phrase suffit)",noteP:'Ex. : personne ne s\'en est rendu compte, et j\'ai dormi.',
+ prev:'← Chapitre précédent',next:'Mission suivante →',all:'Les 8 missions sont derrière toi. La règle du chapitre 08 est la seule qui compte maintenant.',
+ battT:'Ta batterie, chaque semaine',battSub:'Une note honnête, une fois par semaine. La courbe dit ce que tu ne dis pas.',bsave:'Enregistrer cette semaine',bw:w=>`Semaine du ${w}`,bSaved:'Batterie enregistrée.',
+ bWarn:"Deux semaines de suite sous 20 %. Ce n'est plus de la fatigue, c'est un signal. Parle à ton médecin cette semaine, et dis-le à une personne de confiance aujourd'hui.",bLow:"Sous 20 %. Fais seulement la version mini de ta mission cette semaine, et rien d'autre de nouveau.",bEmpty:'La courbe apparaît après deux semaines.',
+ logT:'Ton carnet',logSub:'Ce que tu as fait, et ce que ça a changé.',logEmpty:'Rien encore. Ta première mission est juste au-dessus.',txt:'Exporter (.txt)',json:'Sauvegarde',restore:'Restaurer',print:'Imprimer',restored:'Carnet restauré.',badFile:'Fichier illisible.',
+ toolsT:'La boîte à outils',tabNo:'Dire non',tabDict:'Cartes du dictionnaire',who:'Qui demande',what:'Quoi',tone:'Ton',copy:'Copier',copied:'Copié.',noAlt:'Autre version',noTip:'Une seule excuse, pas trois. Une alternative, pas une promesse.',
+ dPng:'Télécharger la carte (PNG)',dRand:'Au hasard',dTip:'Format 4:5, prêt pour LinkedIn ou Instagram.',dictLab:'DICTIONNAIRE NON EXHAUSTIF DU BURN-OUT',
+ unfT:"Ce qui n'est pas fini",u1:'Le livre lui-même. Ce carnet en est le premier morceau public.',u2:'Pas de rappels automatiques : le bouton calendrier crée un seul rendez-vous par mission.',u3:'Tout reste dans ce navigateur. Fais une sauvegarde si tu changes d\'appareil.',u4:"Ce carnet ne remplace ni un médecin ni un psy. Si ça va vraiment mal, parles-en à quelqu'un aujourd'hui.",foot:"Rien n'est envoyé. Tout reste sur ton appareil.",
+ sab:['Le Hamster sous Stéroïdes',"L'Éléphant dans l'Open Space",'Le Caniche Corporate','Le Batman qui fait sa compta',"Le Martyr de l'Open Space"],
+ N:{who:{boss:'Mon manager',coll:'Un collègue',client:'Un client',friend:'Un ami / la famille'},what:{meet:'Une réunion',proj:'Un projet en plus',urgent:'Une « urgence »',evening:'Un soir / un week-end'},tone:{soft:'Doux',firm:'Ferme'}},
+ open:{soft:['Merci d\'avoir pensé à moi.','Je comprends que ce soit important pour toi.'],firm:['Je vais être direct.','Réponse claire :']},
+ core:{meet:'je ne vais pas participer à cette réunion',proj:'je ne peux pas prendre ce projet en plus',urgent:'je ne peux pas traiter ça aujourd\'hui',evening:'je ne serai pas disponible ce soir-là'},
+ why:{boss:['Ma semaine est déjà pleine avec les priorités qu\'on a fixées, et je veux les livrer correctement.','Si je dis oui, quelque chose d\'autre sera mal fait, et je préfère te le dire maintenant.'],coll:['Mes priorités de la semaine sont déjà pleines.','Je n\'ai pas la place de bien le faire cette semaine.'],client:['Mon planning est complet sur cette période et je ne veux pas vous livrer un travail bâclé.','Pour garder la qualité de ce qui est en cours, je ne peux pas l\'ajouter maintenant.'],friend:['J\'ai besoin d\'une soirée calme pour recharger.','Je suis à plat, et je serais de mauvaise compagnie.']},
+ alt:{boss:['Si c\'est prioritaire, dis-moi ce que j\'arrête à la place.','On peut regarder ensemble ce qui glisse à la semaine prochaine ?'],coll:['Envoie-moi le compte rendu, je le lirai.','Je peux te donner 15 minutes jeudi pour t\'aider à démarrer.'],client:['Je peux vous proposer un créneau à partir de la semaine prochaine.','Je peux vous recommander quelqu\'un de confiance si c\'est urgent.'],friend:['On se voit la semaine prochaine ?','Je t\'appelle dimanche, promis.']},
+ who2:{meet:'réunion',proj:'projet',urgent:'urgence',evening:'soirée'}
+},
+en:{dl:'Download HTML',kick:'DAY 30 · THE BOOK COMPANION',h1:"You're not lazy, <em>you're burnt out.</em>",cover:"You're not lazy, <i>you're burnt out.</i>",coverS:'THE 8-MISSION NOTEBOOK',lede:'Eight chapters, eight missions. One a week. Not one more.',
+ status:"The book is written in French and not out yet. This notebook is the first piece: the part you do, not the part you read. To know when it's out, <a href=\"https://www.linkedin.com/in/salahkhenissi/\" target=\"_blank\" rel=\"noopener\">follow me on LinkedIn</a>.",
+ st18:(n,c)=>`<p><b>Your saboteur test says: ${esc(n)}.</b> So we start with chapter ${c}. The rest can wait, that's the point.</p>`,
+ stNo:`<p><b>Not sure where to start?</b> The saboteur test (Day 18) tells you in two minutes. Otherwise, start at chapter 01.</p>`,
+ goTest:'Take the test (2 min)',goStart:'Start here',redo:'Retake the test',
+ pathT:'Your path',pathSub:(d,n)=>`${d} of 8 missions done. Current mission: chapter ${n}.`,
+ poison:'The poison',ch:'Chapter',missionLab:'Your mission this week',when:"I'll do it on",days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],ics:'Add to calendar',
+ chk:'Check-in, once the week is over',r:{done:'Done',half:'Half',no:'Not done'},miniLab:'Mini version, for next week: ',noteL:'What did it change? (one sentence is enough)',noteP:'E.g. nobody noticed, and I slept.',
+ prev:'← Previous chapter',next:'Next mission →',all:'All 8 missions are behind you. The rule from chapter 08 is the only one that matters now.',
+ battT:'Your battery, every week',battSub:"One honest number, once a week. The curve says what you don't.",bsave:'Save this week',bw:w=>`Week of ${w}`,bSaved:'Battery saved.',
+ bWarn:"Two weeks in a row under 20%. That's not tiredness any more, it's a signal. See your doctor this week, and tell one person you trust today.",bLow:'Under 20%. Only do the mini version of your mission this week, and take on nothing new.',bEmpty:'The curve shows up after two weeks.',
+ logT:'Your notebook',logSub:'What you did, and what it changed.',logEmpty:'Nothing yet. Your first mission is right above.',txt:'Export (.txt)',json:'Backup',restore:'Restore',print:'Print',restored:'Notebook restored.',badFile:'Unreadable file.',
+ toolsT:'The toolbox',tabNo:'Say no',tabDict:'Dictionary cards',who:"Who's asking",what:'What',tone:'Tone',copy:'Copy',copied:'Copied.',noAlt:'Another version',noTip:'One apology, not three. One alternative, not a promise.',
+ dPng:'Download card (PNG)',dRand:'Random',dTip:'4:5 format, ready for LinkedIn or Instagram.',dictLab:'THE NON-EXHAUSTIVE BURNOUT DICTIONARY',
+ unfT:"What's still unfinished",u1:'The book itself. This notebook is its first public piece.',u2:'No automatic reminders: the calendar button creates one event per mission.',u3:'Everything stays in this browser. Make a backup if you switch devices.',u4:"This notebook doesn't replace a doctor or a therapist. If things are really bad, tell someone today.",foot:'Nothing is uploaded. Everything stays on your device.',
+ sab:['The Hamster on Steroids','The Elephant in the Open Space','The Corporate Poodle','Batman Doing His Own Taxes','The Open-Space Martyr'],
+ N:{who:{boss:'My manager',coll:'A colleague',client:'A client',friend:'A friend / family'},what:{meet:'A meeting',proj:'An extra project',urgent:'An "emergency"',evening:'An evening / weekend'},tone:{soft:'Soft',firm:'Firm'}},
+ open:{soft:['Thanks for thinking of me.','I get that this matters to you.'],firm:["I'll be direct.",'Clear answer:']},
+ core:{meet:"I won't join this meeting",proj:"I can't take on this extra project",urgent:"I can't handle this today",evening:"I won't be available that evening"},
+ why:{boss:["My week is already full with the priorities we agreed on, and I want to deliver them properly.","If I say yes, something else will be done badly, and I'd rather tell you now."],coll:['My priorities this week are already full.',"I don't have room to do it well this week."],client:["My schedule is full for that period and I don't want to hand you rushed work.","To keep the quality of what's in progress, I can't add it right now."],friend:['I need a quiet evening to recharge.',"I'm running on empty and I'd be bad company."]},
+ alt:{boss:["If it's a priority, tell me what I should drop instead.",'Can we look at what moves to next week together?'],coll:["Send me the notes, I'll read them.","I can give you 15 minutes on Thursday to help you get started."],client:['I can offer a slot from next week.',"If it's urgent, I can recommend someone I trust."],friend:['Next week instead?',"I'll call you on Sunday, promise."]}
+}};
+let lang='fr';
+try{const l=localStorage.getItem('u30_d30_lang');if(l==='en'||l==='fr')lang=l}catch(e){}
+const t=k=>T[lang][k];
+let S={start:null,cur:0,m:{},batt:{}};
+try{const o=JSON.parse(localStorage.getItem('u30_d30')||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d30',JSON.stringify(S))}catch(e){}};
+const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
 
-      const DICTIONARY = [
-        { term: 'AMBITION (n.f.)', fr: 'Abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible.', en: 'Premium subscription to an endless race. First month free; cancellation impossible.' },
-        { term: 'ASAP', fr: 'Acronyme magique transformant le manque d’organisation d’autrui en votre stress immédiat.', en: 'Magic acronym that turns someone else’s lack of planning into your immediate emergency.' },
-        { term: 'BURN-OUT (n.m.)', fr: 'État dans lequel ton café a besoin d’un café.', en: 'A state where your coffee needs a coffee.' },
-        { term: 'CHARGE MENTALE', fr: 'Avoir 157 onglets ouverts dans son cerveau, dont 156 concernent des choses à ne pas oublier pour les autres.', en: 'Having 157 browser tabs open in your head, 156 of which are reminders for other people.' },
-        { term: 'DEADLINE (n.f.)', fr: 'Horizon mythique qui recule à mesure que tu sprintes vers lui.', en: 'A mythical horizon that moves further away the faster you sprint toward it.' },
-        { term: 'DÉLÉGUER (v.)', fr: 'Action de confier une tâche pour ensuite la refaire soi-même en secret à 23h.', en: 'Handing off a task only to secretly redo it yourself at 11 PM.' },
-        { term: 'ÉQUILIBRE VIE PRO/PERSO', fr: 'Concept marketing inventé par le service RH pour décorer les murs de l’open space.', en: 'A marketing phrase invented to decorate open-space walls.' },
-        { term: '« JUSTE 5 MINUTES »', fr: 'Unité de temps flexible pouvant durer de 30 minutes à une demi-journée, surtout le vendredi à 17h.', en: 'A flexible unit of time lasting anywhere from 30 minutes to half a day, especially on Friday at 5 PM.' },
-        { term: 'KPI (n.m.)', fr: 'L’art de transformer une intuition en graphique coloré pour donner l’impression qu’on contrôle quelque chose.', en: 'The art of turning a hunch into a colorful chart to pretend someone is in control.' },
-        { term: 'MEETING (n.m.)', fr: 'Rassemblement où les minutes sont comptées, mais les heures sont perdues.', en: 'A gathering where minutes are taken and hours are lost.' },
-        { term: 'MULTITÂCHE (adj.)', fr: 'Art de faire plusieurs choses en même temps, mais toutes mal.', en: 'The art of doing several things at once, all of them poorly.' },
-        { term: 'NOTIFICATION (n.f.)', fr: 'Le TOC-TOC digital qui transforme une pensée profonde en « Ah, un mail de Martine ».', en: 'The digital knock-knock that turns deep thought into "Oh, an email from Brenda."' },
-        { term: '« ON RESTE EN CONTACT »', fr: 'Le « Je t’aime » du monde professionnel. N’entraîne aucune obligation contractuelle.', en: 'The corporate "I love you". Carries zero contractual obligation.' },
-        { term: 'PASSION (n.f.)', fr: 'Justification socialement acceptable pour travailler gratuitement le soir et le week-end.', en: 'Socially acceptable excuse to work for free on evenings and weekends.' },
-        { term: 'PROACTIF (adj.)', fr: 'Anticiper des problèmes qui n’existeraient pas si on arrêtait de tout compliquer.', en: 'Anticipating problems that wouldn’t exist if everyone stopped overcomplicating things.' },
-        { term: 'RÉSILIENCE (n.f.)', fr: 'Dire « ça va super » avec un sourire de VRP alors que ton cerveau fait ses valises pour les Bahamas.', en: 'Saying "doing great!" with a sales smile while your brain packs for the Bahamas.' },
-        { term: 'SLACK (n.m.)', fr: 'Logiciel qui a brillamment remplacé le travail par des discussions sur le travail, ponctuées d’emojis.', en: 'Software that brilliantly replaced work with talking about work, punctuated by emojis.' },
-        { term: 'TO-DO LIST', fr: 'Œuvre de fiction interactive dont le talent principal est de s’allonger plus vite que vous ne la cochez.', en: 'Interactive fiction whose main talent is growing faster than you can check it off.' },
-        { term: 'URGENT (adj.)', fr: 'Adjectif poli pour décrire le manque d’anticipation de quelqu’un d’autre.', en: 'Polite adjective describing someone else’s lack of planning.' },
-        { term: 'WEEKEND (n.m.)', fr: 'Période de deux jours où vous êtes autorisé à travailler depuis votre canapé plutôt que votre bureau.', en: 'A two-day window when you are allowed to work from your couch instead of your desk.' }
-      ];
+/* Day 18 result, if the reader took the test on this site */
+function d18(){try{const o=JSON.parse(localStorage.getItem('u30_d18')||'null');if(!o||!Array.isArray(o.A)||o.A.length!==18||o.A.some(v=>v==null))return null;
+  const sc=[0,0,0,0,0];o.A.forEach((v,i)=>{const k=i%6;if(k<5)sc[k]+=+v||0});const max=Math.max(...sc);return max>0?sc.indexOf(max):null}catch(e){return null}}
 
-      const SURVIVAL = {
-        fr: {
-          dosTitle: '✅ À FAIRE',
-          dos: [
-            'Riez de vous-même. Surtout quand ça fait un peu mal. C’est le début de la guérison.',
-            'Surlignez les passages qui donnent l’impression qu’on a installé un micro dans votre cerveau.',
-            'Prenez des pauses. Oui, même en lisant. Révolutionnaire, je sais.',
-            'Partagez-le avec le seul collègue qui comprend votre soupir de 15h.',
-            'Respirez. Non, sérieusement. Faites-le maintenant. Voilà.'
-          ],
-          dontsTitle: '🚫 À NE PAS FAIRE',
-          donts: [
-            'Le lire en hochant la tête pendant un call Teams. Vous allez vous faire griller.',
-            'En faire une nouvelle to-do list. C’est un guide de libération, pas un sprint Agile.',
-            'Tenter de l’optimiser en le lisant en diagonale pour « gagner du temps ».',
-            'Le finir en une nuit pour être « plus productif dans votre démarche de bien-être ».'
-          ]
-        },
-        en: {
-          dosTitle: '✅ DO',
-          dos: [
-            'Laugh at yourself—especially when it stings a little. That’s where recovery starts.',
-            'Highlight the lines that feel like someone bugged your brain.',
-            'Take breaks. Yes, even while reading. Revolutionary, I know.',
-            'Share it with the one colleague who understands your 3 PM sigh.',
-            'Breathe. No, seriously. Do it right now. There you go.'
-          ],
-          dontsTitle: '🚫 DO NOT',
-          donts: [
-            'Read this while nodding on a Teams call. You will get caught.',
-            'Turn it into another to-do list. This is a liberation guide, not an Agile sprint.',
-            'Try to "optimize" it by skimming to save time. You missed the point.',
-            'Finish it in one night to be "more productive at your wellness journey".'
-          ]
-        }
-      };
+const order=()=>{const s=S.start??0;return CH.map((_,i)=>(s+i)%8)}; // start chapter first, then the rest in book order
+function renderStart(){const k=d18();const box=$('#start');
+  if(k!=null){box.innerHTML=t('st18')(t('sab')[k],CH[k].n)+`<div class="row"><a class="btn k" href="#mission" data-go="${k}">${esc(t('goStart'))}</a><a class="btn s" href="/day-18-burnout-hamster/">${esc(t('redo'))}</a></div>`}
+  else box.innerHTML=t('stNo')+`<div class="row"><a class="btn r" href="/day-18-burnout-hamster/">${esc(t('goTest'))}</a><a class="btn" href="#mission" data-go="0">${esc(t('goStart'))}</a></div>`;
+  if(S.start==null&&k!=null){S.start=k;S.cur=k;save()}}
+function renderPath(){const done=Object.values(S.m).filter(x=>x&&x.r==='done').length;
+  $('#pathSub').textContent=t('pathSub')(done,CH[S.cur].n);
+  $('#path').innerHTML=CH.map((c,i)=>{const r=S.m[c.id]&&S.m[c.id].r;return `<button class="st ${r||''}" data-ch="${i}" aria-current="${i===S.cur}" aria-label="${esc(t('ch'))} ${c.n}: ${esc(c[lang].t)}"><i>${c.n}</i><span>${esc(SHORT[lang][i])}</span></button>`}).join('')}
+function renderMission(){const i=S.cur,c=CH[i],L=c[lang],st=S.m[c.id]||{};const [h1,h2]=L.t.includes(' : ')?L.t.split(' : '):L.t.includes(': ')?L.t.split(': '):[L.t,''];
+  $('#mission').innerHTML=`<div class="mh"><span class="num">${c.n}</span><div><p class="kick">${esc(t('ch'))} ${c.n} · ${esc(h1)}</p><h2>${esc(h2||h1)}</h2><p class="sub">${esc(L.s)}</p></div></div>
+  <p class="quote">${esc(L.q)}</p>
+  <div class="pa"><div class="p"><b>${esc(t('poison'))}</b>${esc(L.p)}</div><div class="a"><b>${esc(L.at)}</b>${esc(L.a)}</div></div>
+  <div class="task"><span class="lab">${esc(t('missionLab'))}</span><h3>${esc(L.mt.replace(/^[^:]*:\s*/,''))}</h3><p class="m">${esc(L.m)}</p>
+   <div class="days"><span>${esc(t('when'))}</span>${t('days').map((d,k)=>`<button data-day="${k}" aria-pressed="${st.day===k}">${d}</button>`).join('')}<button class="btn s" id="ics" ${st.day==null?'disabled':''}>📅 ${esc(t('ics'))}</button></div>
+   <div class="chk"><b>${esc(t('chk'))}</b><div class="opts">${['done','half','no'].map(r=>`<button data-r="${r}" aria-pressed="${st.r===r}">${esc(t('r')[r])}</button>`).join('')}</div>
+    ${st.r&&st.r!=='done'?`<p class="mini"><b>${esc(t('miniLab'))}</b>${esc(MINI[lang][i])}</p>`:''}
+    <label class="sub" for="note">${esc(t('noteL'))}</label><textarea id="note" placeholder="${esc(t('noteP'))}">${esc(st.note||'')}</textarea></div>
+  </div>
+  <div class="nav"><button class="btn s" id="prevC" ${i===0?'disabled':''}>${esc(t('prev'))}</button>${Object.values(S.m).filter(x=>x&&x.r==='done').length===8?`<p class="sub" style="flex:1 1 200px;text-align:center">${esc(t('all'))}</p>`:''}<button class="btn k s" id="nextC">${esc(t('next'))}</button></div>`}
+function nextOpen(){const o=order();const pos=o.indexOf(S.cur);for(let k=1;k<=8;k++){const j=o[(pos+k)%8];if(!(S.m[CH[j].id]&&S.m[CH[j].id].r==='done'))return j}return (S.cur+1)%8}
 
-      const NO_PHRASES = {
-        fr: [
-          'Merci de penser à moi pour ça. Pour l’instant, je suis à 100% sur mes priorités actuelles pour garantir leur succès.',
-          'Mon « capital énergie » est déjà entièrement investi. Je ne peux pas faire de nouvel emprunt en ce moment.',
-          'Malheureusement, ma bande passante est saturée. Je ne pourrai pas te fournir un travail de qualité dans ces conditions.',
-          'Mon « syndicat intérieur » a voté contre toute tâche supplémentaire cette semaine. Je dois donc refuser, avec le sourire.',
-          'J’adorerais t’aider, mais je suis en « mode économie d’énergie » pour éviter le plantage système.',
-          'La version courte : non. La version longue : non, merci beaucoup.',
-          'Mon agenda ressemble à une partie de Tetris qui a mal tourné. Je ne peux plus rien y ajouter.',
-          'Je suis en train de pratiquer l’art du « non » stratégique, et c’est une excellente occasion. Donc, non merci !'
-        ],
-        en: [
-          'Thanks for thinking of me. Right now I am 100% locked onto my current priorities to deliver them well.',
-          'My "energy capital" is already fully invested. I can’t take on a new loan this week.',
-          'My bandwidth is at capacity, so I wouldn’t be able to give this the quality it deserves.',
-          'My "inner union" voted against any extra tasks this week—so I have to decline with a smile.',
-          'I’d love to help, but I’m in "low-power mode" to prevent a system crash.',
-          'Short version: no. Long version: no, thank you very much.',
-          'My calendar looks like a game of Tetris gone wrong. Nothing else fits.',
-          'I’m practicing the art of the strategic "no", and this is great practice. So, no thanks!'
-        ]
-      };
+/* battery */
+function weekKey(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)}
+function fmtW(k){return new Date(k+'T00:00:00').toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'})}
+function renderBatt(){const wk=weekKey();const v=S.batt[wk];const r=$('#br');if(v!=null&&document.activeElement!==r)r.value=v;$('#bv').textContent=r.value+'%';$('#bw').textContent=t('bw')(fmtW(wk));
+  const keys=Object.keys(S.batt).sort().slice(-12);const svg=$('#spark');
+  if(keys.length<2){svg.innerHTML=`<text x="200" y="60" text-anchor="middle" font-size="14" fill="#5A544C" font-family="Inter,sans-serif">${esc(t('bEmpty'))}</text>`}
+  else{const W=400,H=110,px=i=>14+i*(W-28)/(keys.length-1),py=v=>H-14-(v/100)*(H-28);
+    const pts=keys.map((k,i)=>`${px(i).toFixed(1)},${py(S.batt[k]).toFixed(1)}`).join(' ');
+    svg.innerHTML=`<rect x="0" y="${py(20)}" width="${W}" height="${H-14-py(20)}" fill="#FBE9E7"/><line x1="0" x2="${W}" y1="${py(20)}" y2="${py(20)}" stroke="#C81E1E" stroke-dasharray="4 4" stroke-width="1"/><polyline points="${pts}" fill="none" stroke="#171614" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${keys.map((k,i)=>`<circle cx="${px(i)}" cy="${py(S.batt[k])}" r="4" fill="${S.batt[k]<=20?'#C81E1E':'#171614'}"><title>${fmtW(k)}: ${S.batt[k]}%</title></circle>`).join('')}`}
+  const all=Object.keys(S.batt).sort();const last2=all.slice(-2).map(k=>S.batt[k]);const w=$('#bwarn');
+  if(last2.length===2&&last2.every(x=>x<=20)){w.hidden=false;w.textContent=t('bWarn')}else if(last2.length&&last2[last2.length-1]<=20){w.hidden=false;w.textContent=t('bLow')}else w.hidden=true}
 
-      const SABOTEURS = [
-        { id: 'hamster', fr: '🐹 Hamster sous Stéroïdes', en: '🐹 Hamster on Steroids' },
-        { id: 'elephant', fr: '🐘 Éléphant dans l’Open Space', en: '🐘 Elephant in the Open Space' },
-        { id: 'caniche', fr: '🐩 Caniche Corporate', en: '🐩 Corporate Poodle' },
-        { id: 'batman', fr: '🦇 Batman Comptable', en: '🦇 DIY Batman' },
-        { id: 'martyr', fr: '🕯️ Martyr de l’Open Space', en: '🕯️ Open-Space Martyr' }
-      ];
+function renderLog(){const items=order().map(i=>({c:CH[i],m:S.m[CH[i].id]})).filter(x=>x.m&&x.m.r);
+  $('#log').innerHTML=items.length?items.map(({c,m})=>`<div><i>${c.n}</i><span><b>${esc(c[lang].mt.replace(/^[^:]*:\s*/,''))}</b> · ${esc(t('r')[m.r])}${m.note?`<br><small>${esc(m.note)}</small>`:''}</span></div>`).join(''):`<p class="sub">${esc(t('logEmpty'))}</p>`}
 
-      function escapeHtml(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[c]));
-      }
-      function safeGet(k) {
-        try { return window.localStorage.getItem(k); } catch (e) { return null; }
-      }
-      function safeSet(k, v) {
-        try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
-      }
+/* say no */
+let noSeed=0;
+function fillNo(){const N=t('N');[['nWho','who'],['nWhat','what'],['nTone','tone']].forEach(([id,k])=>{const el=$('#'+id),v=el.value;el.innerHTML=Object.entries(N[k]).map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('');if(v)el.value=v});makeNo()}
+function makeNo(){const L=T[lang],w=$('#nWho').value,q=$('#nWhat').value,tn=$('#nTone').value,p=(a)=>a[noSeed%a.length];
+  const core=L.core[q];const head=p(L.open[tn]);const why=p(L.why[w]);const alt=p(L.alt[w]);
+  const s=tn==='firm'?`${head} ${core[0].toUpperCase()+core.slice(1)}. ${why} ${alt}`:`${head} ${lang==='fr'?'Mais ':'But '}${core}. ${why} ${alt}`;
+  $('#noOut').textContent=s}
 
-      function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(showToast._tm);
-        showToast._tm = setTimeout(() => t.classList.remove('show'), 2400);
-      }
+/* dictionary cards */
+let term=0;
+function wrapText(x,s,maxW){const ws=s.split(' ');const out=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){out.push(l);l=w}else l=tt});out.push(l);return out}
+function drawCard(){const c=$('#dc'),x=c.getContext('2d'),d=DICT[term];x.fillStyle='#FAF6EE';x.fillRect(0,0,1080,1350);
+  x.strokeStyle='#C81E1E';x.lineWidth=3;x.strokeRect(50,50,980,1250);x.lineWidth=1;x.strokeRect(62,62,956,1226);
+  x.fillStyle='#C81E1E';x.beginPath();x.moveTo(880,50);x.lineTo(940,50);x.lineTo(940,200);x.lineTo(910,175);x.lineTo(880,200);x.fill();
+  x.fillStyle='#C81E1E';x.font='700 26px Inter,sans-serif';x.textAlign='left';x.fillText(t('dictLab'),120,170);
+  x.fillStyle='#171614';let fs=96;x.font=`900 ${fs}px Fraunces,Georgia,serif`;let tl=wrapText(x,d.term,840);while(tl.length>2&&fs>60){fs-=6;x.font=`900 ${fs}px Fraunces,Georgia,serif`;tl=wrapText(x,d.term,840)}
+  let y=430;tl.forEach(l=>{x.fillText(l,120,y);y+=fs*1.05});
+  x.fillStyle='#C81E1E';x.fillRect(120,y-10,120,6);y+=70;
+  let ds=54;x.font=`italic 500 ${ds}px Fraunces,Georgia,serif`;let dl=wrapText(x,d[lang],840);while(dl.length>8&&ds>36){ds-=4;x.font=`italic 500 ${ds}px Fraunces,Georgia,serif`;dl=wrapText(x,d[lang],840)}
+  x.fillStyle='#171614';dl.forEach(l=>{x.fillText(l,120,y);y+=ds*1.3});
+  x.fillStyle='#5A544C';x.font='700 26px Inter,sans-serif';x.fillText(lang==='fr'?"Tu n'es pas paresseux, tu es cramé.":"You're not lazy, you're burnt out.",120,1200);
+  x.font='400 24px Inter,sans-serif';x.fillText('Salah Khenissi',120,1240)}
+function renderTerms(){$('#terms').innerHTML=DICT.map((d,i)=>`<button data-term="${i}" aria-pressed="${i===term}">${esc(d.term)}</button>`).join('');drawCard()}
 
-      /* ===== 60s PAUSE TIMER ===== */
-      let pauseLeft = 60;
-      let pauseTimer = null;
-      function renderPause() {
-        document.getElementById('pauseTime').textContent = pauseLeft + 's';
-        const c = document.getElementById('pauseCircle');
-        const cue = document.getElementById('pauseCue');
-        if (!pauseTimer) {
-          c.className = 'pause-circle';
-          cue.textContent = lang === 'fr' ? (pauseLeft === 0 ? 'Fait ✓' : 'Prêt') : (pauseLeft === 0 ? 'Done ✓' : 'Ready');
-          document.getElementById('pauseToggleBtn').textContent = lang === 'fr' ? 'Démarrer' : 'Start';
-          return;
-        }
-        const phase = (60 - pauseLeft) % 10;
-        const inhale = phase < 4;
-        c.className = 'pause-circle ' + (inhale ? 'inhale' : 'exhale');
-        cue.textContent = inhale ? (lang === 'fr' ? 'Inspire…' : 'Inhale…') : (lang === 'fr' ? 'Expire…' : 'Exhale…');
-        document.getElementById('pauseToggleBtn').textContent = 'Pause';
-      }
-      document.getElementById('pauseToggleBtn').addEventListener('click', () => {
-        if (pauseTimer) { clearInterval(pauseTimer); pauseTimer = null; renderPause(); return; }
-        if (pauseLeft <= 0) pauseLeft = 60;
-        pauseTimer = setInterval(() => {
-          pauseLeft--;
-          if (pauseLeft <= 0) {
-            pauseLeft = 0;
-            clearInterval(pauseTimer);
-            pauseTimer = null;
-            showToast(lang === 'fr' ? 'Pause de 60s terminée. Bien joué.' : '60s pause complete. Well done.');
-          }
-          renderPause();
-        }, 1000);
-        renderPause();
-      });
-      document.getElementById('pauseResetBtn').addEventListener('click', () => {
-        clearInterval(pauseTimer); pauseTimer = null; pauseLeft = 60; renderPause();
-      });
+/* calendar */
+function icsFor(i,day){const now=new Date();const d=new Date(now);d.setHours(9,0,0,0);let diff=(day-((now.getDay()+6)%7)+7)%7;if(diff===0&&now.getHours()>=9)diff=7;d.setDate(d.getDate()+diff);
+  const f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const e=new Date(d.getTime()+30*60000);const L=CH[i][lang];
+  const escI=s=>String(s).replace(/([,;\\])/g,'\\$1');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//Day 30//EN','BEGIN:VEVENT','UID:d30-'+CH[i].id+'-'+Date.now()+'@unfinished30','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:'+escI(L.mt),'DESCRIPTION:'+escI(L.m),'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:'+escI(L.mt),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 
-      /* ===== CHAPTERS & GLOBAL DIAGNOSTIC SUMMARY ===== */
-      const MISSION_STORE = 'u30_day30_missions_v1';
-      const QUIZ_STORE = 'u30_day30_quiz_v1';
-      let missionsDone = {};
-      let quizAnswers = {};
-      let diagResetArmed = false;
-      let diagResetTimer = null;
+function renderAll(){$('#h1').innerHTML=t('h1');$('#coverT').innerHTML=t('cover');$('#coverS').textContent=t('coverS');$('#status').innerHTML=t('status');renderStart();renderPath();renderMission();renderBatt();renderLog();fillNo();renderTerms()}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));try{localStorage.setItem('u30_d30_lang',lang)}catch(e){}renderAll()}
 
-      try {
-        const m = JSON.parse(safeGet(MISSION_STORE) || '{}');
-        if (m && typeof m === 'object') missionsDone = m;
-      } catch (e) {}
-      try {
-        const q = JSON.parse(safeGet(QUIZ_STORE) || '{}');
-        if (q && typeof q === 'object') quizAnswers = q;
-      } catch (e) {}
-
-      function computeGlobalDiag() {
-        let totalSignals = 0;
-        let completedMissions = 0;
-        let topChap = null;
-        let topScore = 0;
-        CHAPTERS.forEach(ch => {
-          if (missionsDone[ch.id]) completedMissions++;
-          const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
-          const score = ans.filter(Boolean).length;
-          totalSignals += score;
-          if (score > topScore) {
-            topScore = score;
-            topChap = ch;
-          }
-        });
-        return { totalSignals, maxSignals: CHAPTERS.length * 3, completedMissions, topChap, topScore };
-      }
-
-      function renderGlobalDiag() {
-        const bar = document.getElementById('globalDiagBar');
-        if (!bar) return;
-        const g = computeGlobalDiag();
-        const isFr = lang === 'fr';
-        let levelText = '';
-        if (g.totalSignals === 0) {
-          levelText = isFr ? 'Cochez les diagnostics par chapitre pour cartographier votre Team Intérieure.' : 'Check diagnostics across chapters to map your Inner Team.';
-        } else if (g.totalSignals <= 7) {
-          levelText = isFr ? 'Zone verte — signaux légers' : 'Green zone — mild signals';
-        } else if (g.totalSignals <= 15) {
-          levelText = isFr ? 'Zone orange — surcharge en cours' : 'Amber zone — overload building';
-        } else {
-          levelText = isFr ? 'Zone rouge — passez en Mode Sans Échec' : 'Red zone — switch to Safe Mode';
-        }
-        const topHtml = g.topChap
-          ? `<span>${isFr ? 'Dominant :' : 'Top active:'} <strong>${escapeHtml(g.topChap.num)} · ${escapeHtml(g.topChap[lang].title.split(':')[0].trim())} (${g.topScore}/3)</strong></span>`
-          : '';
-        bar.innerHTML = `
-          <div class="global-diag-stats">
-            <span>${isFr ? 'Bilan global :' : 'Global score:'} <strong>${g.totalSignals}/${g.maxSignals}</strong></span>
-            <span>${isFr ? 'Missions :' : 'Missions:'} <strong>${g.completedMissions}/${CHAPTERS.length}</strong></span>
-            ${topHtml}
-            <span style="color:var(--ink-muted);">${escapeHtml(levelText)}</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${g.topChap && SABOTEURS.some(s => s.id === g.topChap.id)
-              ? `<button class="btn btn-sm" id="decodeTopBtn" type="button">${isFr ? 'Décoder ce profil →' : 'Decode top profile →'}</button>`
-              : ''}
-            ${(g.totalSignals > 0 || g.completedMissions > 0)
-              ? `<button class="btn btn-sm ${diagResetArmed ? 'btn-danger-arm' : ''}" id="resetDiagBtn" type="button">${diagResetArmed ? (isFr ? 'Confirmer reset ?' : 'Confirm reset?') : (isFr ? 'Réinitialiser' : 'Reset')}</button>`
-              : ''}
-          </div>
-        `;
-        const decodeBtn = document.getElementById('decodeTopBtn');
-        if (decodeBtn && g.topChap) {
-          decodeBtn.addEventListener('click', () => {
-            selectedSaboteur = g.topChap.id;
-            renderSaboteurPills();
-            activateTab('coach');
-          });
-        }
-        const resetBtn = document.getElementById('resetDiagBtn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            if (!diagResetArmed) {
-              diagResetArmed = true;
-              renderGlobalDiag();
-              clearTimeout(diagResetTimer);
-              diagResetTimer = setTimeout(() => { diagResetArmed = false; renderGlobalDiag(); }, 3000);
-              return;
-            }
-            diagResetArmed = false;
-            clearTimeout(diagResetTimer);
-            missionsDone = {};
-            quizAnswers = {};
-            safeSet(MISSION_STORE, '{}');
-            safeSet(QUIZ_STORE, '{}');
-            renderChapters();
-            showToast(lang === 'fr' ? 'Diagnostics et missions réinitialisés' : 'Diagnostics and missions reset');
-          });
-        }
-      }
-
-      function renderChapters() {
-        renderGlobalDiag();
-        const list = document.getElementById('chapList');
-        list.innerHTML = CHAPTERS.map((ch, idx) => {
-          const d = ch[lang];
-          const done = missionsDone[ch.id] ? ' ✓' : '';
-          const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
-          const sc = ans.filter(Boolean).length;
-          const scTag = sc > 0 ? ` · ${sc}/3` : '';
-          return `<button class="chap-btn ${idx === activeChap ? 'active' : ''}" data-idx="${idx}" type="button">` +
-            `<span class="chap-num">${escapeHtml(ch.num)}</span>` +
-            `<div><div class="chap-meta-title">${escapeHtml(d.title)}${done}</div><div class="chap-meta-sub">${escapeHtml(d.sub)}${escapeHtml(scTag)}</div></div>` +
-            `</button>`;
-        }).join('');
-        list.querySelectorAll('.chap-btn').forEach(btn => {
-          btn.addEventListener('click', () => { activeChap = Number(btn.dataset.idx); renderChapters(); });
-        });
-
-        const ch = CHAPTERS[activeChap];
-        const d = ch[lang];
-        const detail = document.getElementById('chapDetail');
-        const ans = Array.isArray(quizAnswers[ch.id]) ? quizAnswers[ch.id] : [false, false, false];
-        const yesCount = ans.filter(Boolean).length;
-        const verdict = yesCount === 0
-          ? (lang === 'fr' ? '0/3 — Ras pour ce mécanisme. Tu es peut-être un moine tibétain (ou dans le déni au chapitre 2).' : '0/3 — Clear on this one. You may be a Zen monk (or in denial in Chapter 2).')
-          : yesCount === 1
-          ? (lang === 'fr' ? '1/3 — Signal faible détecté. Parfait moment pour appliquer la mission avant que ça s’installe.' : '1/3 — Early signal detected. Great time to run the mission before it sticks.')
-          : (lang === 'fr' ? `${yesCount}/3 — Alerte rouge ! Ce membre de ta Team Intérieure a clairement la télécommande.` : `${yesCount}/3 — Red alert! This inner saboteur definitely has the remote control.`);
-
-        detail.innerHTML = `
-          <div style="font:800 11px/1 'JetBrains Mono',monospace;color:var(--crimson);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">
-            ${lang === 'fr' ? 'Chapitre ' : 'Chapter '}${escapeHtml(ch.num)} · ${escapeHtml(d.sub)}
-          </div>
-          <h2>${escapeHtml(d.title)}</h2>
-          <blockquote class="chap-quote">${escapeHtml(d.quote)}</blockquote>
-          <div class="triad-grid">
-            <div class="triad-box poison">
-              <div class="triad-lbl">${escapeHtml(d.poisonTitle)}</div>
-              <p>${escapeHtml(d.poison)}</p>
-            </div>
-            <div class="triad-box antidote">
-              <div class="triad-lbl">${escapeHtml(d.antidoteTitle)}</div>
-              <p>${escapeHtml(d.antidote)}</p>
-            </div>
-            <div class="triad-box mission">
-              <div class="triad-lbl">${escapeHtml(d.missionTitle)}</div>
-              <p>${escapeHtml(d.mission)}</p>
-              <label class="mission-check">
-                <input type="checkbox" id="missionChk" ${missionsDone[ch.id] ? 'checked' : ''} />
-                <span>${lang === 'fr' ? 'Mission accomplie' : 'Mission completed'}</span>
-              </label>
-            </div>
-          </div>
-          <div class="quiz-box">
-            <h3>${escapeHtml(d.quizTitle)}</h3>
-            <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:6px;">${lang === 'fr' ? 'Coche ce qui te parle vraiment :' : 'Check what genuinely applies to you:'}</p>
-            ${d.questions.map((q, qi) => `
-              <label class="quiz-q">
-                <input type="checkbox" class="q-chk" data-qi="${qi}" ${ans[qi] ? 'checked' : ''} />
-                <span>${escapeHtml(q)}</span>
-              </label>
-            `).join('')}
-            <div class="quiz-verdict"><strong>${lang === 'fr' ? 'Verdict :' : 'Verdict:'}</strong> ${escapeHtml(verdict)}</div>
-          </div>
-          <div class="chap-nav-row">
-            <button class="btn btn-sm" id="prevChapBtn" type="button" ${activeChap === 0 ? 'disabled' : ''}>← ${lang === 'fr' ? 'Précédent' : 'Previous'}</button>
-            <span style="font-size:11.5px;color:var(--ink-muted);">${lang === 'fr' ? 'Raccourci : ← / →' : 'Shortcut: ← / →'}</span>
-            <button class="btn btn-sm" id="nextChapBtn" type="button" ${activeChap === CHAPTERS.length - 1 ? 'disabled' : ''}>${lang === 'fr' ? 'Suivant' : 'Next'} →</button>
-          </div>
-        `;
-        document.getElementById('missionChk').addEventListener('change', (e) => {
-          missionsDone[ch.id] = e.target.checked;
-          safeSet(MISSION_STORE, JSON.stringify(missionsDone));
-          renderChapters();
-        });
-        detail.querySelectorAll('.q-chk').forEach(chk => {
-          chk.addEventListener('change', () => {
-            if (!Array.isArray(quizAnswers[ch.id])) quizAnswers[ch.id] = [false, false, false];
-            quizAnswers[ch.id][Number(chk.dataset.qi)] = chk.checked;
-            safeSet(QUIZ_STORE, JSON.stringify(quizAnswers));
-            renderChapters();
-          });
-        });
-        const prevBtn = document.getElementById('prevChapBtn');
-        const nextBtn = document.getElementById('nextChapBtn');
-        if (prevBtn) prevBtn.addEventListener('click', () => { if (activeChap > 0) { activeChap--; renderChapters(); } });
-        if (nextBtn) nextBtn.addEventListener('click', () => { if (activeChap < CHAPTERS.length - 1) { activeChap++; renderChapters(); } });
-      }
-
-      /* ===== DICTIONARY WITH SAFE HIGHLIGHT ===== */
-      function highlightSafe(text, query) {
-        const safe = escapeHtml(text);
-        if (!query) return safe;
-        const escapedQ = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        if (!escapedQ) return safe;
-        return safe.replace(new RegExp('(' + escapedQ + ')', 'gi'), '<mark class="hl">$1</mark>');
-      }
-
-      function renderDictionary() {
-        const input = document.getElementById('dictSearch');
-        const q = (input.value || '').trim();
-        const ql = q.toLowerCase();
-        const items = DICTIONARY.filter(x => !ql || x.term.toLowerCase().includes(ql) || x[lang].toLowerCase().includes(ql));
-        const meta = document.getElementById('dictMeta');
-        if (meta) {
-          meta.textContent = lang === 'fr'
-            ? `${items.length} / ${DICTIONARY.length} définitions`
-            : `${items.length} / ${DICTIONARY.length} entries`;
-        }
-        const grid = document.getElementById('dictGrid');
-        if (!items.length) {
-          grid.innerHTML = `<p style="color:var(--ink-muted);font-size:14px;padding:14px 0;">${lang === 'fr' ? 'Aucun mot trouvé. Essayez « ASAP », « KPI », « Slack » ou « Weekend ».' : 'No matching term. Try "ASAP", "KPI", "Slack", or "Weekend".'}</p>`;
-          return;
-        }
-        grid.innerHTML = items.map(x =>
-          `<div class="dict-item"><div class="dict-term">${highlightSafe(x.term, q)}</div><div class="dict-def">${highlightSafe(x[lang], q)}</div></div>`
-        ).join('');
-      }
-      document.getElementById('dictSearch').addEventListener('input', renderDictionary);
-
-      /* ===== SURVIVAL GUIDE ===== */
-      function renderSurvival() {
-        const s = SURVIVAL[lang];
-        document.getElementById('survGrid').innerHTML = `
-          <div class="surv-col dos"><h3>${escapeHtml(s.dosTitle)}</h3><ul>${s.dos.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
-          <div class="surv-col donts"><h3>${escapeHtml(s.dontsTitle)}</h3><ul>${s.donts.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
-        `;
-      }
-
-      /* ===== ARSENAL: NO GENERATOR, TRINITY & GALLIMARD QUOTE PNG ===== */
-      function renderNoPhrase() {
-        const arr = NO_PHRASES[lang];
-        document.getElementById('noPhraseBox').textContent = arr[noIdx % arr.length];
-      }
-      document.getElementById('nextNoBtn').addEventListener('click', () => { noIdx++; renderNoPhrase(); });
-      document.getElementById('copyNoBtn').addEventListener('click', () => {
-        const txt = document.getElementById('noPhraseBox').textContent;
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
-        showToast(lang === 'fr' ? 'Phrase copiée !' : 'Phrase copied!');
-      });
-
-      const TRINITY_STORE = 'u30_day30_trinity_v1';
-      let trinity = { sleep: false, walk: false, eat: false };
-      try { trinity = Object.assign(trinity, JSON.parse(safeGet(TRINITY_STORE) || '{}')); } catch (e) {}
-      function renderTrinity() {
-        const labels = lang === 'fr'
-          ? [['sleep', '😴 Dormir (7h+)'], ['walk', '🚶 Marcher (20 min)'], ['eat', '🥗 Vrai repas']]
-          : [['sleep', '😴 Sleep (7h+)'], ['walk', '🚶 Walk (20 min)'], ['eat', '🥗 Real meal']];
-        const g = document.getElementById('trinityGrid');
-        g.innerHTML = labels.map(([k, l]) =>
-          `<button class="trinity-btn ${trinity[k] ? 'done' : ''}" data-tk="${k}" type="button">${escapeHtml(l)} ${trinity[k] ? '✓' : ''}</button>`
-        ).join('');
-        g.querySelectorAll('.trinity-btn').forEach(b => {
-          b.addEventListener('click', () => {
-            trinity[b.dataset.tk] = !trinity[b.dataset.tk];
-            safeSet(TRINITY_STORE, JSON.stringify(trinity));
-            renderTrinity();
-          });
-        });
-      }
-
-      function populateQuoteSelect() {
-        const sel = document.getElementById('quoteSelect');
-        sel.innerHTML = CHAPTERS.map((c, i) => `<option value="${i}">${escapeHtml(c.num)} · ${escapeHtml(c[lang].quote.slice(0, 62))}…</option>`).join('');
-        drawQuoteCard();
-      }
-      function drawQuoteCard() {
-        const canvas = document.getElementById('quoteCanvas');
-        const ctx = canvas.getContext('2d');
-        const idx = Number(document.getElementById('quoteSelect').value || 0);
-        const ch = CHAPTERS[idx] || CHAPTERS[0];
-        const quote = ch[lang].quote;
-
-        // Gallimard Book Paper Canvas
-        ctx.fillStyle = '#FAF6EE';
-        ctx.fillRect(0, 0, 960, 540);
-        ctx.strokeStyle = '#171614';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(28, 28, 904, 484);
-        ctx.strokeStyle = '#C81E1E';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(40, 40, 880, 460);
-
-        // Bookmark ribbon
-        ctx.fillStyle = '#C81E1E';
-        ctx.beginPath();
-        ctx.moveTo(852, 28); ctx.lineTo(886, 28); ctx.lineTo(886, 86); ctx.lineTo(869, 72); ctx.lineTo(852, 86);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#C81E1E';
-        ctx.font = 'bold 17px "JetBrains Mono", monospace';
-        ctx.fillText((lang === 'fr' ? 'FOUTEZ-VOUS LA PAIX · CHAPITRE ' : 'THE REVERSE BURNOUT GUIDE · CH. ') + ch.num, 82, 108);
-
-        ctx.fillStyle = '#171614';
-        ctx.font = 'italic 600 32px "Fraunces", Georgia, serif';
-        const words = quote.split(' ');
-        let line = '', y = 192;
-        for (let i = 0; i < words.length; i++) {
-          const test = line + words[i] + ' ';
-          if (ctx.measureText(test).width > 780 && line) {
-            ctx.fillText(line.trim(), 82, y);
-            line = words[i] + ' ';
-            y += 46;
-          } else { line = test; }
-        }
-        ctx.fillText(line.trim(), 82, y);
-
-        ctx.fillStyle = '#524D47';
-        ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Salah Khenissi · Day 30/30 · The Unfinished 30', 82, 456);
-      }
-      document.getElementById('quoteSelect').addEventListener('change', drawQuoteCard);
-      document.getElementById('downloadQuoteBtn').addEventListener('click', () => {
-        const a = document.createElement('a');
-        a.download = 'foutez-vous-la-paix-quote.png';
-        a.href = document.getElementById('quoteCanvas').toDataURL('image/png');
-        a.click();
-        showToast(lang === 'fr' ? 'Carte citation PNG téléchargée !' : 'Quote card PNG downloaded!');
-      });
-
-      /* ===== NOTEBOOK + JSON WORKBOOK BACKUP/RESTORE ===== */
-      const NOTES_STORE = 'u30_day30_notes_v1';
-      const notesArea = document.getElementById('notesArea');
-      notesArea.value = safeGet(NOTES_STORE) || '';
-
-      function updateNotesStatus(justSaved) {
-        const txt = notesArea.value || '';
-        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-        const countLabel = lang === 'fr' ? `${words} mot(s)` : `${words} word(s)`;
-        const savedLabel = justSaved ? (lang === 'fr' ? ' · Enregistré localement ✓' : ' · Saved locally ✓') : '';
-        document.getElementById('notesSavedStatus').textContent = countLabel + savedLabel;
-      }
-
-      notesArea.addEventListener('input', () => {
-        safeSet(NOTES_STORE, notesArea.value);
-        updateNotesStatus(true);
-      });
-
-      function renderNotePrompts() {
-        const prompts = lang === 'fr'
-          ? ['Quel zombie dois-je tuer cette semaine ?', 'Mon acte invisible du jour :', 'Ma limite non-négociable :']
-          : ['What zombie should I kill this week?', 'My invisible act today:', 'My non-negotiable boundary:'];
-        const wrap = document.getElementById('notePrompts');
-        wrap.innerHTML = prompts.map(p => `<button class="btn btn-sm" type="button">+ ${escapeHtml(p)}</button>`).join('');
-        wrap.querySelectorAll('button').forEach((b, i) => {
-          b.addEventListener('click', () => {
-            notesArea.value = (notesArea.value ? notesArea.value + '\n\n' : '') + prompts[i] + '\n- ';
-            notesArea.dispatchEvent(new Event('input'));
-            notesArea.focus();
-          });
-        });
-      }
-
-      document.getElementById('exportNotesBtn').addEventListener('click', () => {
-        const blob = new Blob([notesArea.value || ''], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'carnet-rescape-day30.txt';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast(lang === 'fr' ? 'Carnet exporté (.txt)' : 'Notebook exported (.txt)');
-      });
-
-      document.getElementById('exportWorkbookBtn').addEventListener('click', () => {
-        const payload = {
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          notes: notesArea.value || '',
-          missionsDone,
-          quizAnswers,
-          trinity
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'foutez-vous-la-paix-backup.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast(lang === 'fr' ? 'Sauvegarde complète (.json) téléchargée' : 'Full workbook backup (.json) downloaded');
-      });
-
-      document.getElementById('importWorkbookInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        e.target.value = '';
-        if (!file) return;
-        if (file.size > 262144 || (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json')) {
-          showToast(lang === 'fr' ? 'Fichier JSON invalide ou trop lourd (max 256 Ko)' : 'Invalid or oversized JSON file (max 256 KB)');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const p = JSON.parse(String(reader.result || ''));
-            if (!p || typeof p !== 'object') throw new Error('Invalid');
-            if (typeof p.notes === 'string') {
-              notesArea.value = p.notes.slice(0, 100000);
-              safeSet(NOTES_STORE, notesArea.value);
-            }
-            if (p.missionsDone && typeof p.missionsDone === 'object') {
-              const cleanM = {};
-              CHAPTERS.forEach(c => { if (p.missionsDone[c.id]) cleanM[c.id] = true; });
-              missionsDone = cleanM;
-              safeSet(MISSION_STORE, JSON.stringify(missionsDone));
-            }
-            if (p.quizAnswers && typeof p.quizAnswers === 'object') {
-              const cleanQ = {};
-              CHAPTERS.forEach(c => {
-                if (Array.isArray(p.quizAnswers[c.id])) {
-                  cleanQ[c.id] = [Boolean(p.quizAnswers[c.id][0]), Boolean(p.quizAnswers[c.id][1]), Boolean(p.quizAnswers[c.id][2])];
-                }
-              });
-              quizAnswers = cleanQ;
-              safeSet(QUIZ_STORE, JSON.stringify(quizAnswers));
-            }
-            if (p.trinity && typeof p.trinity === 'object') {
-              trinity = { sleep: Boolean(p.trinity.sleep), walk: Boolean(p.trinity.walk), eat: Boolean(p.trinity.eat) };
-              safeSet(TRINITY_STORE, JSON.stringify(trinity));
-            }
-            renderChapters();
-            renderTrinity();
-            updateNotesStatus(true);
-            showToast(lang === 'fr' ? 'Sauvegarde restaurée !' : 'Workbook restored!');
-          } catch (err) {
-            showToast(lang === 'fr' ? 'Fichier JSON invalide' : 'Invalid JSON backup');
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      /* ===== U30AI MODULE (day-30-guide-inverse) ===== */
-      const U30AI = (function () {
-        const APP_SLUG = 'day-30-guide-inverse';
-        const KEY_STORE = 'u30_byok_v1';
-        const PROVIDERS = {
-          gemini: { name: 'Gemini', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey', linkLabel: 'Google AI Studio', fmt: 'gemini' },
-          anthropic: { name: 'Anthropic', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys', linkLabel: 'Anthropic Console', fmt: 'anthropic' },
-          openai: { name: 'OpenAI', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys', linkLabel: 'OpenAI Platform', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions' },
-          grok: { name: 'Grok', model: 'grok-3-mini', link: 'https://console.x.ai/', linkLabel: 'xAI Console', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions' },
-          custom: { name: 'Custom', model: 'gpt-4o-mini', link: 'https://openrouter.ai/keys', linkLabel: 'Custom / OpenRouter', fmt: 'openai', url: '' }
-        };
-        let cfg = { prov: 'gemini', model: 'gemini-2.5-flash', endpoint: '', key: '' };
-        let free = { left: 5, total: 5, offline: false };
-
-        function loadCfg() { try { const r = safeGet(KEY_STORE); if (r) cfg = Object.assign(cfg, JSON.parse(r)); } catch (e) {} }
-        function saveCfg() { safeSet(KEY_STORE, JSON.stringify(cfg)); }
-        function heartSvg(cls) {
-          return '<svg class="u30-heart ' + cls + '" viewBox="0 0 9 8" aria-hidden="true">' +
-            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
-            '<rect x="0" y="1" width="4" height="2"/><rect x="5" y="1" width="4" height="2"/>' +
-            '<rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/>' +
-            '<rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/>' +
-            '<rect x="4" y="7" width="1" height="1"/></svg>';
-        }
-        function renderLives() {
-          const el = document.getElementById('u30LivesBar');
-          if (!el) return;
-          const isFr = lang === 'fr';
-          if (cfg.key) {
-            el.className = 'u30-lives own';
-            el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies IA' : 'Free Lives'}</span><span class="lv-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>`;
-            return;
-          }
-          const over = free.left <= 0 || free.offline;
-          el.className = 'u30-lives' + (over ? ' over' : '');
-          let hearts = '';
-          for (let i = 0; i < free.total; i++) hearts += heartSvg(i < free.left && !free.offline ? 'full' : 'lost');
-          el.innerHTML = `<span class="lv-lbl">${isFr ? 'Vies gratuites' : 'Free Lives'}</span>` +
-            `<span class="hearts">${hearts}</span>` +
-            `<span class="lv-count">${free.offline ? 0 : free.left}<small>/${free.total}</small></span>` +
-            (over ? `<p class="lv-msg"><b>Game over.</b> ${isFr ? 'Branchez votre propre clé pour jouer sans limite.' : 'Plug in your own key to keep playing, no limit.'}</p><button class="btn btn-primary btn-sm" id="u30InlineByokBtn" type="button">${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>` : '');
-          const ib = document.getElementById('u30InlineByokBtn');
-          if (ib) ib.addEventListener('click', openModal);
-        }
-        async function fetchLives() {
-          try {
-            const r = await fetch('/api/ai?app=' + encodeURIComponent(APP_SLUG), { cache: 'no-store' });
-            if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); return; }
-            if (!r.ok) return;
-            const j = await r.json().catch(() => null);
-            if (j && typeof j.left === 'number') { free = { left: j.left, total: j.total || 5, offline: false }; renderLives(); }
-          } catch (e) { free.offline = true; renderLives(); }
-        }
-        function openModal() { syncModal(); document.getElementById('u30ByokModal').classList.add('open'); }
-        function closeModal() { document.getElementById('u30ByokModal').classList.remove('open'); }
-        function syncModal() {
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => b.classList.toggle('active', b.dataset.prov === cfg.prov));
-          const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-          document.getElementById('u30Model').value = cfg.model || p.model;
-          document.getElementById('u30Endpoint').value = cfg.endpoint || '';
-          document.getElementById('u30EndpointWrap').style.display = cfg.prov === 'custom' ? 'flex' : 'none';
-          document.getElementById('u30ApiKey').value = cfg.key || '';
-          document.getElementById('u30KeyLinkStep').innerHTML = (lang === 'fr' ? 'Obtenez une clé : ' : 'Get a key: ') +
-            `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel)}</a>`;
-        }
-        async function ask(prompt, systemFallback) {
-          if (cfg.key) {
-            const p = PROVIDERS[cfg.prov] || PROVIDERS.gemini;
-            const model = cfg.model || p.model;
-            if (p.fmt === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-                method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.key },
-                body: JSON.stringify({ systemInstruction: { parts: [{ text: systemFallback }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200, temperature: 0.7 } })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return (((j && j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-            }
-            if (p.fmt === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-                body: JSON.stringify({ model, max_tokens: 1200, system: systemFallback, messages: [{ role: 'user', content: prompt }] })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-              return ((j && j.content) || []).map(c => c.text || '').join('');
-            }
-            const url = cfg.prov === 'custom' ? cfg.endpoint : p.url;
-            if (!url || !/^https:\/\//i.test(url)) throw new Error('Invalid HTTPS endpoint URL');
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + cfg.key },
-              body: JSON.stringify({ model, messages: [{ role: 'system', content: systemFallback }, { role: 'user', content: prompt }] })
-            });
-            const j = await r.json().catch(() => null);
-            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-            return (((j && j.choices || [])[0] || {}).message || {}).content || '';
-          }
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => null);
-          if (j && typeof j.left === 'number') { free.left = j.left; renderLives(); }
-          if (r.status === 503) { free.offline = true; free.left = 0; renderLives(); throw new Error(lang === 'fr' ? 'Mode hors-ligne : branchez votre propre clé IA.' : 'Offline mode: plug in your own AI key.'); }
-          if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
-          return j.text;
-        }
-        function init() {
-          loadCfg(); renderLives(); fetchLives();
-          document.getElementById('openByokBtn').addEventListener('click', openModal);
-          document.getElementById('closeByokBtn').addEventListener('click', closeModal);
-          document.getElementById('u30ByokModal').addEventListener('click', e => { if (e.target.id === 'u30ByokModal') closeModal(); });
-          document.querySelectorAll('#u30ProvGrid .u30-prov-btn').forEach(b => {
-            b.addEventListener('click', () => { cfg.prov = b.dataset.prov; cfg.model = PROVIDERS[cfg.prov].model; syncModal(); });
-          });
-          document.getElementById('saveByokBtn').addEventListener('click', () => {
-            cfg.model = document.getElementById('u30Model').value.trim() || PROVIDERS[cfg.prov].model;
-            cfg.endpoint = document.getElementById('u30Endpoint').value.trim();
-            cfg.key = document.getElementById('u30ApiKey').value.trim();
-            saveCfg(); renderLives(); closeModal();
-            showToast(lang === 'fr' ? 'Clé IA enregistrée !' : 'AI key saved!');
-          });
-          document.getElementById('clearByokBtn').addEventListener('click', () => {
-            cfg.key = ''; saveCfg(); syncModal(); renderLives();
-          });
-        }
-        return { init, ask, renderLives, syncModal, closeModal };
-      })();
-
-      function renderSaboteurPills() {
-        const wrap = document.getElementById('saboteurPills');
-        wrap.innerHTML = SABOTEURS.map(s =>
-          `<button class="sab-pill ${s.id === selectedSaboteur ? 'active' : ''}" data-sab="${escapeHtml(s.id)}" type="button">${escapeHtml(s[lang])}</button>`
-        ).join('');
-        wrap.querySelectorAll('.sab-pill').forEach(b => {
-          b.addEventListener('click', () => { selectedSaboteur = b.dataset.sab; renderSaboteurPills(); });
-        });
-      }
-
-      function localCoachDecode() {
-        const ch = CHAPTERS.find(c => c.id === selectedSaboteur) || CHAPTERS[0];
-        const d = ch[lang];
-        return [
-          `🎭 ${d.title}`,
-          `${d.quote}`,
-          ``,
-          `⚡ ${d.antidoteTitle}`,
-          `${d.antidote}`,
-          ``,
-          `🎯 ${d.missionTitle}`,
-          `${d.mission}`
-        ].join('\n');
-      }
-
-      document.getElementById('runCoachLocalBtn').addEventListener('click', () => {
-        document.getElementById('coachOutput').textContent = localCoachDecode();
-      });
-
-      document.getElementById('runCoachAiBtn').addEventListener('click', async () => {
-        const btn = document.getElementById('runCoachAiBtn');
-        const out = document.getElementById('coachOutput');
-        const sab = SABOTEURS.find(s => s.id === selectedSaboteur) || SABOTEURS[0];
-        const ctx = document.getElementById('coachInput').value.trim().slice(0, 800) || sab[lang];
-        btn.disabled = true;
-        out.textContent = lang === 'fr' ? 'Décodage en cours...' : 'Decoding...';
-        const prompt = `Language: ${lang === 'fr' ? 'French' : 'English'}\nDominant inner saboteur: ${sab[lang]}\nUser situation: ${ctx}`;
-        try {
-          const txt = await U30AI.ask(prompt, "You are an insightful companion to the book 'Foutez-vous la Paix — Le guide inversé du burn-out' by Salah Khenissi. Help the reader decode their 'Team Intérieure' with a sharp, honest, non-preachy antidote.");
-          out.textContent = txt;
-        } catch (err) {
-          out.textContent = (err.message || err) + '\n\n' + localCoachDecode();
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      /* ===== TABS, KEYBOARD NAV & I18N ===== */
-      let activeTab = 'chapters';
-      function activateTab(tabName) {
-        activeTab = tabName;
-        document.querySelectorAll('.nav-tab').forEach(t => {
-          const isAct = t.dataset.tab === tabName;
-          t.classList.toggle('active', isAct);
-          t.setAttribute('aria-selected', isAct ? 'true' : 'false');
-        });
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        const panel = document.getElementById('panel-' + tabName);
-        if (panel) panel.classList.add('active');
-      }
-
-      document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.setAttribute('role', 'tab');
-        tab.addEventListener('click', () => activateTab(tab.dataset.tab));
-      });
-
-      document.addEventListener('keydown', (e) => {
-        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-        const inField = tag === 'input' || tag === 'textarea' || tag === 'select';
-        if (e.key === 'Escape') {
-          U30AI.closeModal();
-          return;
-        }
-        if (!inField && activeTab === 'chapters') {
-          if (e.key === 'ArrowLeft' && activeChap > 0) {
-            e.preventDefault();
-            activeChap--;
-            renderChapters();
-          } else if (e.key === 'ArrowRight' && activeChap < CHAPTERS.length - 1) {
-            e.preventDefault();
-            activeChap++;
-            renderChapters();
-          }
-        }
-      });
-
-      const I18N = {
-        fr: {
-          downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Jour 30/30 · Édition Interactive',
-          bookTitle: 'Foutez-vous la Paix',
-          bookSub: 'Le guide inversé du burn-out : comprendre les 8 mécanismes de l’auto-sabotage pour enfin les court-circuiter — sans en faire un nouveau projet à optimiser.',
-          meta1: '8 Mécanismes & Diagnostics',
-          meta2: 'Dictionnaire & Guide de Survie',
-          meta3: 'Arsenal & Coach IA',
-          pauseTitle: 'Pause 60 secondes',
-          pauseSub: 'Respire. Rien à optimiser ici.',
-          pauseReset: 'Reset',
-          tabChapters: 'Les 8 Mécanismes',
-          tabDict: 'Dictionnaire',
-          tabSurv: 'Guide de Survie',
-          tabArsenal: 'L’Arsenal du Rescapé',
-          tabNotes: 'Carnet de Notes',
-          tabCoach: 'Décodeur Team Intérieure (IA)',
-          dictTitle: 'Dictionnaire non exhaustif du Burn-Out',
-          dictIntro: 'Pour parler la même langue (celle des gens au bout du rouleau), voici quelques définitions essentielles.',
-          survTitle: 'Guide de Survie Express',
-          survIntro: 'Ce livre est un outil, pas un nouveau projet à optimiser. Pour qu’il fonctionne, il y a quelques règles. Surtout des règles sur ce qu’il ne faut PAS faire.',
-          noGenTitle: 'Générateur de « Non » Stratégique',
-          noGenSub: 'Des phrases prêtes à copier pour protéger ton capital énergie sans culpabiliser.',
-          noNext: 'Autre phrase',
-          noCopy: 'Copier',
-          trinityTitle: 'La Sainte Trinité du Rescapé',
-          trinitySub: 'Mode sans échec du jour : valide les 3 piliers vitaux.',
-          quoteCardTitle: 'Carte Citation Partageable (PNG)',
-          quoteCardSub: 'Génère une carte visuelle du livre à partager avec le collègue qui comprend ton soupir de 15h.',
-          quoteSelectLbl: 'Choisir une citation',
-          quoteDownload: 'Télécharger PNG',
-          notesTitle: 'Carnet de Notes du Rescapé',
-          notesSub: 'Sauvegardé automatiquement dans votre navigateur (localStorage). Aucune donnée ne quitte votre appareil.',
-          notesExport: 'Exporter (.txt)',
-          notesExportJson: 'Sauvegarde (.json)',
-          notesImportJson: 'Importer (.json)',
-          coachTitle: 'Décodeur de Team Intérieure (Coach IA)',
-          coachSub: 'Identifiez quel tyran intérieur a pris la télécommande aujourd’hui et obtenez un antidote concret sans bullshit.',
-          coachInputLbl: 'Décrivez la situation qui vous épuise (ou laissez vide pour le profil sélectionné)',
-          coachAiBtn: 'Décoder avec l’IA',
-          coachLocalBtn: 'Antidote Local Instantané',
-          openByok: 'Connecter votre IA',
-          coachPlaceholder: 'Sélectionnez un membre de votre Team Intérieure ci-dessus et cliquez sur « Décoder avec l’IA » ou « Antidote Local Instantané ».',
-          unfTitle: 'Ce qui reste inachevé',
-          unf1: 'Cette édition interactive condense les 8 mécanismes, le dictionnaire et l’arsenal du manuscrit sans remplacer la lecture intégrale du livre.',
-          unf2: 'Vos diagnostics, missions et notes vivent uniquement dans le localStorage de votre navigateur (sauvegarde JSON manuelle disponible).',
-          unf3: 'Le Décodeur IA est un compagnon de réflexion, pas un outil médical ou thérapeutique — en cas d’épuisement sévère, consultez un professionnel de santé.',
-          byokModalTitle: 'Connecter votre IA',
-          lblModel: 'Modèle',
-          lblEndpoint: 'URL Endpoint',
-          lblApiKey: 'Votre clé API',
-          byokStepsTitle: 'Configuration en 3 étapes (stockée dans votre navigateur) :',
-          byokStep2: 'Collez votre clé ci-dessus et cliquez sur Enregistrer.',
-          byokStep3: 'Votre clé reste dans localStorage et part uniquement vers le fournisseur choisi.',
-          saveKey: 'Enregistrer',
-          clearKey: 'Effacer'
-        },
-        en: {
-          downloadHtml: 'Download HTML',
-          eyebrow: 'Day 30/30 · Interactive Edition',
-          bookTitle: 'Give Yourself a Break',
-          bookSub: 'The Reverse Burnout Guide: spot the 8 inner self-sabotage mechanisms and short-circuit them—without turning recovery into another sprint.',
-          meta1: '8 Mechanisms & Diagnostics',
-          meta2: 'Dictionary & Survival Guide',
-          meta3: 'Survivor Arsenal & AI Coach',
-          pauseTitle: '60-Second Pause',
-          pauseSub: 'Breathe. Nothing to optimize here.',
-          pauseReset: 'Reset',
-          tabChapters: 'The 8 Mechanisms',
-          tabDict: 'Dictionary',
-          tabSurv: 'Survival Guide',
-          tabArsenal: 'Survivor Arsenal',
-          tabNotes: 'Notebook',
-          tabCoach: 'Inner Team Decoder (AI)',
-          dictTitle: 'Non-Exhaustive Burnout Dictionary',
-          dictIntro: 'To speak the same language (the language of people at the end of their rope), here are a few essential definitions.',
-          survTitle: 'Express Survival Guide',
-          survIntro: 'This book is a tool, not another project to optimize. For it to work, there are a few rules—mostly about what NOT to do.',
-          noGenTitle: 'Strategic "No" Generator',
-          noGenSub: 'Ready-to-copy lines to protect your energy capital without guilt.',
-          noNext: 'Another line',
-          noCopy: 'Copy',
-          trinityTitle: 'The Survivor Holy Trinity',
-          trinitySub: 'Today’s Safe Mode: check off the 3 vital pillars.',
-          quoteCardTitle: 'Shareable Quote Card (PNG)',
-          quoteCardSub: 'Generate a Gallimard-style quote card for the one colleague who understands your 3 PM sigh.',
-          quoteSelectLbl: 'Choose a quote',
-          quoteDownload: 'Download PNG',
-          notesTitle: 'Survivor Notebook',
-          notesSub: 'Auto-saved in your browser (localStorage). Nothing ever leaves your device.',
-          notesExport: 'Export (.txt)',
-          notesExportJson: 'Backup (.json)',
-          notesImportJson: 'Restore (.json)',
-          coachTitle: 'Inner Team Decoder (AI Coach)',
-          coachSub: 'Spot which inner tyrant grabbed the remote today and get a concrete, zero-fluff antidote.',
-          coachInputLbl: 'Describe what is draining you (or leave blank for the selected profile)',
-          coachAiBtn: 'Decode with AI',
-          coachLocalBtn: 'Instant Local Antidote',
-          openByok: 'Connect your AI',
-          coachPlaceholder: 'Pick an Inner Team member above and click "Decode with AI" or "Instant Local Antidote".',
-          unfTitle: 'What’s still unfinished',
-          unf1: 'This interactive edition condenses the 8 mechanisms, dictionary, and arsenal rather than replacing the full manuscript.',
-          unf2: 'Diagnostics, missions, and your notebook live only in browser localStorage (manual JSON backup/restore included).',
-          unf3: 'The Inner Team Decoder AI coach is a reflective companion, not medical or clinical care—please seek professional help for severe burnout.',
-          byokModalTitle: 'Connect your AI',
-          lblModel: 'Model',
-          lblEndpoint: 'Endpoint URL',
-          lblApiKey: 'Your API Key',
-          byokStepsTitle: '3-step setup (stored locally in your browser):',
-          byokStep2: 'Paste your key above and click Save Key.',
-          byokStep3: 'Your key stays in localStorage and is sent only from your browser to the chosen provider.',
-          saveKey: 'Save Key',
-          clearKey: 'Clear Key'
-        }
-      };
-
-      function applyLanguage() {
-        document.documentElement.lang = lang;
-        document.getElementById('langFr').classList.toggle('active', lang === 'fr');
-        document.getElementById('langEn').classList.toggle('active', lang === 'en');
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (I18N[lang][k]) el.textContent = I18N[lang][k];
-        });
-        document.getElementById('dictSearch').placeholder = lang === 'fr'
-          ? 'Rechercher un mot (ASAP, KPI, Slack, Weekend...)'
-          : 'Search a term (ASAP, KPI, Slack, Weekend...)';
-        document.getElementById('notesArea').placeholder = lang === 'fr'
-          ? 'Écrivez ici vos observations, vos zombies à tuer cette semaine, ou vos limites...'
-          : 'Write down your observations, zombies to kill this week, or boundaries...';
-        renderPause();
-        renderChapters();
-        renderDictionary();
-        renderSurvival();
-        renderNoPhrase();
-        renderTrinity();
-        populateQuoteSelect();
-        renderNotePrompts();
-        updateNotesStatus(false);
-        renderSaboteurPills();
-        U30AI.renderLives();
-        U30AI.syncModal();
-      }
-
-      document.getElementById('langFr').addEventListener('click', () => { lang = 'fr'; applyLanguage(); });
-      document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
-      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
-        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'day-30-guide-inverse-burnout.html';
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      U30AI.init();
-      activateTab('chapters');
-      applyLanguage();
-    })();
-  </script>
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.go!=null){S.cur=+d.go;if(S.start==null)S.start=+d.go;save();renderPath();renderMission();return}
+  if(d.ch!=null){S.cur=+d.ch;save();renderPath();renderMission();$('#mission').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.day!=null){const id=CH[S.cur].id;S.m[id]=Object.assign(S.m[id]||{},{day:+d.day});save();renderMission();return}
+  if(d.r){const id=CH[S.cur].id;const m=S.m[id]=Object.assign(S.m[id]||{},{});m.r=m.r===d.r?null:d.r;m.at=Date.now();save();renderMission();renderPath();renderLog();return}
+  if(d.term!=null){term=+d.term;renderTerms();return}
+  if(d.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pNo').hidden=d.tab!=='no';$('#pDict').hidden=d.tab!=='dict';if(d.tab==='dict')drawCard();return}
+  if(b.id==='nextC'){S.cur=nextOpen();save();renderPath();renderMission();$('#mission').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='prevC'){S.cur=Math.max(0,S.cur-1);save();renderPath();renderMission();return}
+  if(b.id==='ics'){const st=S.m[CH[S.cur].id];if(st&&st.day!=null)dlBlob(new Blob([icsFor(S.cur,st.day)],{type:'text/calendar'}),'mission-'+CH[S.cur].n+'.ics');return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='note'){const id=CH[S.cur].id;S.m[id]=Object.assign(S.m[id]||{},{note:e.target.value.slice(0,600)});save();clearTimeout(renderLog.t);renderLog.t=setTimeout(renderLog,400)}
+  if(e.target.id==='br')$('#bv').textContent=e.target.value+'%'});
+document.addEventListener('change',e=>{if(['nWho','nWhat','nTone'].includes(e.target.id))makeNo()});
+$('#bsave').addEventListener('click',()=>{S.batt[weekKey()]=+$('#br').value;save();renderBatt();toast(t('bSaved'))});
+$('#noAlt').addEventListener('click',()=>{noSeed++;makeNo()});
+$('#noCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#noOut').textContent)}catch(e){}toast(t('copied'))});
+$('#dRand').addEventListener('click',()=>{term=(term+1+Math.floor(Math.random()*(DICT.length-1)))%DICT.length;renderTerms()});
+$('#dPng').addEventListener('click',()=>{drawCard();$('#dc').toBlob(b=>dlBlob(b,'dictionnaire-'+DICT[term].term.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.png'),'image/png')});
+$('#txt').addEventListener('click',()=>{const L=[lang==='fr'?"TU N'ES PAS PARESSEUX, TU ES CRAMÉ · Le carnet des 8 missions":"YOU'RE NOT LAZY, YOU'RE BURNT OUT · The 8-mission notebook",''];
+  order().forEach(i=>{const c=CH[i],m=S.m[c.id]||{};L.push(`${c.n} · ${c[lang].mt}`,`   ${c[lang].m}`,`   ${m.r?t('r')[m.r]:'-'}${m.note?' · '+m.note:''}`,'')});
+  const bk=Object.keys(S.batt).sort();if(bk.length){L.push(t('battT'));bk.forEach(k=>L.push(`   ${fmtW(k)}: ${S.batt[k]}%`))}
+  dlBlob(new Blob([L.join('\n')],{type:'text/plain'}),'carnet-8-missions.txt')});
+$('#json').addEventListener('click',()=>dlBlob(new Blob([JSON.stringify({v:1,app:'u30-day30',S},null,1)],{type:'application/json'}),'carnet-8-missions.json'));
+$('#rest').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||f.size>256000)return toast(t('badFile'));
+  try{const o=JSON.parse(await f.text());const s=o&&o.S;if(!s||typeof s!=='object'||typeof s.m!=='object'||typeof s.batt!=='object')throw 0;
+    const m={};CH.forEach(c=>{const x=s.m[c.id];if(x&&typeof x==='object')m[c.id]={r:['done','half','no'].includes(x.r)?x.r:null,note:String(x.note||'').slice(0,600),day:Number.isInteger(x.day)&&x.day>=0&&x.day<7?x.day:null,at:+x.at||0}});
+    const b={};Object.entries(s.batt).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&+v>=0&&+v<=100)b[k]=+v});
+    S={start:Number.isInteger(s.start)&&s.start>=0&&s.start<8?s.start:null,cur:Number.isInteger(s.cur)&&s.cur>=0&&s.cur<8?s.cur:0,m,batt:b};save();renderAll();toast(t('restored'))}catch(err){toast(t('badFile'))}});
+$('#print').addEventListener('click',()=>window.print());
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlBlob(new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}),'carnet-8-missions-day-30.html')});
+document.fonts&&document.fonts.ready.then(()=>drawCard());
+applyLang();
+</script>
 </body>
 </html>

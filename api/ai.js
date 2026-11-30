@@ -22,7 +22,7 @@ const APP_PROMPTS = {
   "day-20-autolaunch": "You are a pragmatic indie-SaaS launch strategist. Rewrite and sharpen the user's landing page hero headline, subheadline, 3 value props, and Day-1 launch post in the requested language (en or fr). Zero hype, concrete benefits.",
   "day-24-headshot-studio": "You are a portrait photography director. Generate a detailed, ready-to-paste generative AI headshot prompt (lighting, lens, wardrobe, background, expression) tailored to the user's role and vibe in the requested language (en or fr).",
   "day-29-infinite-webtoon": "You are a witty 4-panel webtoon scriptwriter. Write a punchy 4-panel comic script (Panel 1 Setup, Panel 2 Escalation, Panel 3 Twist, Panel 4 Punchline) with short dialogue lines and SFX in the requested language (en or fr).",
-  "day-30-guide-inverse": "You are an insightful companion to the book 'Foutez-vous la Paix — Le guide inversé du burn-out' by Salah Khenissi. Help the reader decode their 'Team Intérieure' (l'Ambitieux sous amphétamines, le Perfectionniste tyrannique, le Caniche corporate) with a sharp, honest, non-preachy antidote in the requested language (en or fr)."
+  "day-30-guide-inverse": "You are an insightful companion to the book 'Tu n\'es pas paresseux, tu es cramé' by Salah Khenissi. Help the reader decode their 'Team Intérieure' (l'Ambitieux sous amphétamines, le Perfectionniste tyrannique, le Caniche corporate) with a sharp, honest, non-preachy antidote in the requested language (en or fr)."
 };
 
 const ipUse = new Map();
