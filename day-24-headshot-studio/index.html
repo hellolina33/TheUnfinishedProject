@@ -1,1889 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Day 24 · Headshot Studio — The Unfinished 30</title>
-  <meta name="description" content="Parisian gallery lightbox headshot framer, circular LinkedIn cropper, studio color grader, 1024x1024 PNG exporter, and optional AI 85mm Prompt Director." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FAF9F7;
-      --surface: #FFFFFF;
-      --surface-2: #F3F1ED;
-      --ink: #111111;
-      --muted: #52504C;
-      --border: #E2E0DC;
-      --border-strong: #C9C6C0;
-      --leica: #E11D48;
-      --ok: #0F766E;
-      --warn: #B45309;
-      --danger: #BE123C;
-      --radius: 4px;
-      --topbar-bg: #0E1638;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Slim #0E1638 Challenge Top Bar */
-    .challenge-bar {
-      background: var(--topbar-bg);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      color: #FAF9F7;
-    }
-    .challenge-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .challenge-bar a { color: #FAF9F7; text-decoration: none; font-weight: 600; }
-    .challenge-bar a:hover { opacity: 0.78; }
-    .challenge-bar .sep { color: rgba(255, 255, 255, 0.35); }
-    .challenge-bar .author { color: #c7d1f2; font-weight: 500; }
-    .challenge-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .bar-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FAF9F7;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 36px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s;
-    }
-    .bar-btn:hover { background: rgba(255, 255, 255, 0.2); }
-    .bar-btn:focus-visible,
-    .btn:focus-visible,
-    .preset-btn:focus-visible,
-    .seg-btn:focus-visible,
-    .ring-dot:focus-visible,
-    .prov-btn:focus-visible {
-      outline: 2px solid var(--leica);
-      outline-offset: 2px;
-    }
-    .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; display: inline-block; }
-    .ai-dot.on { background: #34d399; box-shadow: 0 0 8px #34d399; }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 26px 18px 64px;
-    }
-
-    /* Parisian Gallery Header */
-    .hero {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .leica-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--leica);
-      display: inline-block;
-    }
-    h1 {
-      font-size: clamp(32px, 4.4vw, 48px);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    h1 em {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 60ch;
-      margin-top: 8px;
-    }
-    .privacy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 2px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .privacy-pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-
-    .studio-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(330px, 0.94fr);
-      gap: 24px;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    /* Lightbox Stage */
-    .stage-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 58px;
-    }
-    @media (max-width: 920px) {
-      .stage-card { position: static; }
-    }
-    .stage-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .canvas-stage {
-      position: relative;
-      background:
-        linear-gradient(45deg, #ECEAE5 25%, transparent 25%),
-        linear-gradient(-45deg, #ECEAE5 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #ECEAE5 75%),
-        linear-gradient(-45deg, transparent 75%, #ECEAE5 75%);
-      background-size: 18px 18px;
-      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
-      background-color: #F6F4F0;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-    .canvas-stage:active { cursor: grabbing; }
-    .compare-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--ink);
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 2px;
-      display: none;
-      pointer-events: none;
-    }
-    .compare-badge.show { display: inline-block; }
-    #studioCanvas {
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 1 / 1;
-      border-radius: 2px;
-      display: block;
-    }
-
-    .stage-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .stage-tools {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 3px;
-      padding: 10px 13px;
-      min-height: 44px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.12s, border-color 0.12s, color 0.12s;
-    }
-    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--ink); }
-    .btn:active:not(:disabled) { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { padding: 7px 10px; min-height: 36px; font-size: 12px; border-radius: 2px; }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-    .btn-primary:hover:not(:disabled) { background: #2A2A2A; border-color: #2A2A2A; }
-    .btn-accent {
-      background: var(--leica);
-      color: #fff;
-      border-color: var(--leica);
-    }
-    .btn-accent:hover:not(:disabled) { background: #BE123C; border-color: #BE123C; }
-    .btn-compare.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .shortcut-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    kbd {
-      padding: 1px 5px;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      background: var(--surface-2);
-      color: var(--ink);
-      font-family: inherit;
-    }
-
-    .status-line {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--ok);
-      font-weight: 600;
-      min-height: 20px;
-    }
-    .status-line[data-tone="error"] { color: var(--danger); }
-    .status-line[data-tone="warn"] { color: var(--warn); }
-
-    /* Controls Column */
-    .controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dropzone {
-      border: 1px dashed var(--border-strong);
-      border-radius: 2px;
-      padding: 16px 14px;
-      text-align: center;
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .dropzone.dragover { border-color: var(--leica); background: rgba(225, 29, 72, 0.04); }
-    .dropzone p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .dropzone strong { color: var(--ink); }
-
-    .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .seg-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: 2px;
-      padding: 10px;
-      min-height: 44px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .seg-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    @media (max-width: 480px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 2px;
-      padding: 10px 6px;
-      min-height: 44px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.12s, background 0.12s;
-    }
-    .preset-btn:hover { border-color: var(--ink); }
-    .preset-btn.active { border-color: var(--ink); background: var(--ink); color: #fff; }
-
-    .ring-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .ring-dot {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1.5px solid var(--border-strong); cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700;
-    }
-    .ring-dot.active { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-    .slider-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 14px;
-    }
-    @media (max-width: 480px) { .slider-grid { grid-template-columns: 1fr; } }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label {
-      font-size: 12px; color: var(--muted); font-weight: 600;
-      display: flex; justify-content: space-between;
-    }
-    .field input[type="range"] { width: 100%; accent-color: var(--ink); }
-    .field select, .field input[type="text"], .field input[type="password"] {
-      width: 100%;
-      padding: 9px 10px;
-      min-height: 42px;
-      border-radius: 2px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    /* Optional AI Director Card + Free Lives */
-    .ai-card {
-      border-top: 2px solid var(--leica);
-    }
-    .lives-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #111111;
-      color: #FAF9F7;
-      border-radius: 2px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-    }
-    .lives-bar.own { background: #0F3D38; }
-    .lives-bar.over { background: #3B1320; }
-    .lives-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lv-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #C9C6C0;
-      text-transform: uppercase;
-    }
-    .hearts { display: inline-flex; align-items: center; gap: 3px; }
-    .heart { width: 14px; height: 12px; display: block; }
-    .heart.full rect { fill: #E11D48; }
-    .heart.lost rect { fill: rgba(255, 255, 255, 0.22); }
-    .heart.pop { animation: heartPop 0.35s ease; }
-    @keyframes heartPop { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
-    .lv-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; }
-    .lv-own { color: #5EEAD4; font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
-    .lv-msg {
-      width: 100%;
-      font-size: 12px;
-      color: #FECDD3;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ai-output {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ai-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-    }
-    .ai-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--ink);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .ai-pre {
-      white-space: pre-wrap;
-      color: var(--ink);
-      line-height: 1.45;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-head h2 { font-size: 18px; font-weight: 800; }
-    .prov-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: 2px;
-      padding: 8px 12px;
-      min-height: 38px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .prov-btn.on { border-color: var(--ink); color: #fff; background: var(--ink); }
-    .steps-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .steps-box ol { padding-left: 18px; display: grid; gap: 4px; }
-    .steps-box a { color: var(--leica); font-weight: 600; }
-
-    /* Unfinished Section */
-    .unfinished {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--leica);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-    .unfinished h2 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .unfinished ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13.5px;
-      display: grid;
-      gap: 6px;
-    }
-
-    @media (max-width: 480px) {
-      .container { padding: 16px 12px 44px; }
-      .card { padding: 14px; }
-      .stage-actions { flex-direction: column; align-items: stretch; }
-      .privacy-pill { white-space: normal; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Headshot Studio · Day 24/30 · The Unfinished 30</title>
+<meta name="description" content="Your LinkedIn photo is mostly seen at 40 pixels. Check it at every real size, fix light and colour, frame it in the circle, swap the background. All in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23E9E4DA'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23233'/%3E%3Cpath d='M5 29c2-7 7-9 11-9s9 2 11 9' fill='%23233'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEAE2;--card:#fff;--ink:#1F2326;--muted:#6E6A62;--line:#DAD3C6;--acc:#0A66C2;--ok:#1E8E4E;--warn:#C27C0E;--bad:#C2410C;
+--s:"Instrument Serif",Georgia,serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--s);font-weight:400;font-size:clamp(46px,7.4vw,88px);line-height:.95;letter-spacing:-.01em;margin-top:6px}
+h1 i{color:var(--acc)}
+.lede{font-size:19px;margin-top:10px;max-width:44ch}
+.story{color:var(--muted);margin-top:8px;max-width:60ch}
+.btn{height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{height:34px;font-size:13px;padding:0 12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drop{border:1.5px dashed var(--muted);border-radius:20px;padding:40px;text-align:center;color:var(--muted);background:#F6F3ED}
+.drop b{display:block;font-family:var(--s);font-weight:400;font-size:28px;color:var(--ink)}
+.drop.over{border-color:var(--acc);background:#E7F0FA}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+@media (max-width:980px){.app{grid-template-columns:1fr}}
+.editor{background:#26292C;border-radius:22px;padding:16px;display:grid;gap:12px}
+.cropbox{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;border-radius:12px;overflow:hidden;background:#111}
+.cropbox canvas{width:100%;height:100%;display:block}
+.cropbox .mask{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle closest-side at center,transparent 99.2%,rgba(0,0,0,.55) 100%)}
+.cropbox .guide{position:absolute;left:50%;top:20%;width:46%;height:52%;transform:translateX(-50%);border:1.5px dashed rgba(255,255,255,.55);border-radius:50% 50% 46% 46%;pointer-events:none}
+.ed-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#E8E6E1}
+.ed-ctl label{display:grid;gap:2px;font-size:12px;font-weight:600;color:#B9B5AC}
+.ed-ctl input[type=range]{accent-color:#fff;width:100%}
+.ed-ctl .full{grid-column:1/-1}
+.side{display:grid;gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.panel h3{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-weight:600;color:var(--muted)}
+.sizes{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.sizes figure{display:grid;gap:4px;justify-items:center;font-size:11.5px;color:var(--muted)}
+.sizes canvas{border-radius:50%;display:block;box-shadow:0 0 0 1px var(--line)}
+.feed{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px}
+.feed canvas{border-radius:50%;flex:none}
+.feed b{font-size:13.5px}.feed p{font-size:13px;color:var(--muted)}
+.checks{display:grid;gap:6px}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px;align-items:start}
+.ck i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff}
+.ck.ok i{background:var(--ok)}.ck.warn i{background:var(--warn)}.ck.bad i{background:var(--bad)}
+.ck small{display:block;color:var(--muted)}
+.score{font-family:var(--s);font-size:40px;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note{font-size:12.5px;color:var(--muted)}
+.unf{border:1.5px dashed #C9C0AE;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
 </head>
 <body>
-  <header class="challenge-bar">
-    <div class="challenge-bar-left">
-      <a href="https://the-unfinished-30.vercel.app/" target="_blank" rel="noopener noreferrer">The Unfinished 30</a>
-      <span class="sep">·</span>
-      <span data-i18n="dayBadge">Day 24/30</span>
-      <span class="sep">·</span>
-      <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="bySalah">by Salah Khenissi</a>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 24/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 24 · HEADSHOT STUDIO</p>
+      <h1>Headshot <i>Studio</i></h1>
+      <p class="lede" data-i18n="lede">Your profile photo is mostly seen at 40 pixels, next to a comment. Make it work there.</p>
+      <p class="story" data-i18n="story">I look at a lot of LinkedIn profiles. The photos that fail are rarely ugly: they're too dark, too far away, or cut at the chin by the circle. This checks yours at every size it really appears, fixes the light, and frames it for the circle.</p>
     </div>
-    <div class="challenge-bar-right">
-      <button class="bar-btn" id="openAiModalBtn" type="button"><span class="ai-dot" id="aiDot"></span> <span data-i18n="aiBtn">Connect AI</span></button>
-      <button class="bar-btn" id="langBtn" type="button">FR</button>
-      <button class="bar-btn" id="downloadHtmlBtn" type="button">↓ <span data-i18n="downloadHtml">Download HTML</span></button>
-    </div>
-  </header>
+    <div class="row"><button class="btn acc" id="pick" data-i18n="pick">Choose a photo</button><input type="file" id="file" accept="image/*" hidden></div>
+  </section>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <div class="eyebrow"><span class="leica-dot"></span> <span data-i18n="eyebrow">GALLERY LIGHTBOX · 85MM PORTRAIT STUDIO</span></div>
-        <h1>Headshot <em>Studio</em></h1>
-        <p class="hero-sub" data-i18n="subtitle">Frame, color-grade, and export crisp 1024×1024 circular LinkedIn or square portraits locally — with an optional AI Director for bespoke 85mm shoot prompts.</p>
+  <section class="drop" id="drop"><b data-i18n="dropT">Drop a photo of you</b><span data-i18n="dropH">A phone selfie in daylight works. It never leaves your browser.</span></section>
+
+  <div class="app" id="app" hidden>
+    <section class="editor">
+      <div class="cropbox" id="crop" aria-label="Drag to move, scroll or pinch to zoom"><canvas id="cv" width="1024" height="1024"></canvas><div class="mask"></div><div class="guide" id="guide"></div></div>
+      <div class="ed-ctl">
+        <label class="full"><span data-i18n="zoom">Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1.4"></label>
+        <label><span data-i18n="light">Light</span><input type="range" id="light" min="-40" max="40" value="0"></label>
+        <label><span data-i18n="warm">Warmth</span><input type="range" id="warm" min="-30" max="30" value="0"></label>
+        <label><span data-i18n="contrast">Contrast</span><input type="range" id="contrast" min="-30" max="40" value="0"></label>
+        <label><span data-i18n="sat">Colour</span><input type="range" id="sat" min="-60" max="40" value="0"></label>
       </div>
-      <div class="privacy-pill">
-        <span class="dot"></span>
-        <span data-i18n="privacy">100% local canvas · Photos never leave your device</span>
-      </div>
+      <div class="row"><button class="btn sm" id="auto" data-i18n="auto">✦ Auto-fix light & colour</button><button class="btn sm" id="reset" data-i18n="reset">Reset</button><label class="row" style="color:#E8E6E1;font-size:13px;gap:6px"><input type="checkbox" id="showGuide" checked> <span data-i18n="guideL">Face guide</span></label></div>
     </section>
-
-    <div class="studio-grid">
-      <!-- Left: Gallery Lightbox Stage -->
-      <section class="card stage-card">
-        <div class="stage-top">
-          <span data-i18n="dragHint">Drag to pan · Scroll to zoom · Double-click to reset</span>
-          <span>1024 × 1024 PNG</span>
-        </div>
-
-        <div class="canvas-stage" id="canvasStage">
-          <span class="compare-badge" id="compareBadge" data-i18n="originalBadge">ORIGINAL</span>
-          <canvas id="studioCanvas" width="720" height="720"></canvas>
-        </div>
-
-        <div class="stage-actions">
-          <div class="stage-tools">
-            <button class="btn" id="guidesBtn" type="button"></button>
-            <button class="btn btn-compare" id="compareBtn" type="button">◐ <span data-i18n="holdCompare">Hold: Original</span></button>
-            <button class="btn" id="resetPosBtn" type="button">↺ <span data-i18n="resetFrame">Reset Crop</span></button>
-          </div>
-          <button class="btn btn-primary" id="exportPngBtn" type="button">↓ <span data-i18n="exportPng">Export 1024×1024 PNG</span></button>
-        </div>
-
-        <div class="shortcut-bar" aria-label="Keyboard shortcuts">
-          <span><kbd>R</kbd> <span data-i18n="keyReset">Reset</span></span>
-          <span><kbd>G</kbd> <span data-i18n="keyGuides">Guides</span></span>
-          <span><kbd>C</kbd> <span data-i18n="keyCompare">Hold Original</span></span>
-          <span><kbd>↑↓←→</kbd> <span data-i18n="keyNudge">Nudge</span></span>
-        </div>
-        <div class="status-line" id="statusLine" role="status" aria-live="polite" data-tone="ok"></div>
-      </section>
-
-      <!-- Right: Studio Controls & Optional AI Director -->
-      <aside class="controls-stack">
-        <!-- 1. Photo Input -->
-        <div class="card">
-          <div class="section-title">
-            <span data-i18n="secPhoto">1. Source Portrait</span>
-            <span style="font-size:10.5px;" data-i18n="maxSizeNote">JPG, PNG, WebP · Max 20 MB</span>
-          </div>
-          <div class="dropzone" id="dropzone">
-            <p><strong data-i18n="dropStrong">Drop a portrait photo</strong> <span data-i18n="dropRest">or test every control with the studio demo portrait.</span></p>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-              <button class="btn" id="browseBtn" type="button" data-i18n="choosePhoto">Choose Photo</button>
-              <button class="btn btn-primary" id="demoBtn" type="button">✦ <span data-i18n="demoPortrait">Demo Portrait</span></button>
-            </div>
-            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" hidden />
-          </div>
-        </div>
-
-        <!-- 2. Framing & Studio Presets -->
-        <div class="card">
-          <div class="section-title"><span data-i18n="secFrame">2. Framing, Ring &amp; Studio Presets</span></div>
-          <div class="seg-grid" id="shapeGroup" style="margin-bottom:10px;">
-            <button class="seg-btn active" data-shape="circle" type="button" data-i18n="shapeCircle">Circle (LinkedIn)</button>
-            <button class="seg-btn" data-shape="square" type="button" data-i18n="shapeSquare">Square (1:1)</button>
-          </div>
-
-          <div class="preset-grid" id="presetGroup">
-            <button class="preset-btn active" data-preset="editorial" type="button">Editorial Warm</button>
-            <button class="preset-btn" data-preset="bw" type="button">Executive B&amp;W</button>
-            <button class="preset-btn" data-preset="tech" type="button">Tech Cool</button>
-            <button class="preset-btn" data-preset="golden" type="button">Golden Hour</button>
-            <button class="preset-btn" data-preset="highkey" type="button">High-Key Clean</button>
-            <button class="preset-btn" data-preset="charcoal" type="button">Deep Charcoal</button>
-          </div>
-
-          <div class="ring-row">
-            <span style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="ringLbl">Accent Ring:</span>
-            <button class="ring-dot active" data-ring="none" style="background:#fff;color:#111;" type="button" title="None" aria-label="No ring">∅</button>
-            <button class="ring-dot" data-ring="#C99738" style="background:#C99738;" type="button" title="Gold" aria-label="Gold ring"></button>
-            <button class="ring-dot" data-ring="#1D4ED8" style="background:#1D4ED8;" type="button" title="Cobalt" aria-label="Cobalt ring"></button>
-            <button class="ring-dot" data-ring="#0F766E" style="background:#0F766E;" type="button" title="Emerald" aria-label="Emerald ring"></button>
-            <button class="ring-dot" data-ring="#E11D48" style="background:#E11D48;" type="button" title="Leica Red" aria-label="Leica red ring"></button>
-          </div>
-        </div>
-
-        <!-- 3. Studio Color Grade -->
-        <div class="card">
-          <div class="section-title"><span data-i18n="secGrade">3. Studio Light &amp; Color Grade</span></div>
-          <div class="slider-grid">
-            <div class="field">
-              <label for="zoomInput"><span data-i18n="lblZoom">Zoom</span> <span id="zoomVal">1.05×</span></label>
-              <input id="zoomInput" type="range" min="0.8" max="2.5" step="0.02" value="1.05" />
-            </div>
-            <div class="field">
-              <label for="expInput"><span data-i18n="lblExp">Exposure</span> <span id="expVal">+4</span></label>
-              <input id="expInput" type="range" min="-35" max="35" step="1" value="4" />
-            </div>
-            <div class="field">
-              <label for="conInput"><span data-i18n="lblCon">Contrast</span> <span id="conVal">+8</span></label>
-              <input id="conInput" type="range" min="-30" max="40" step="1" value="8" />
-            </div>
-            <div class="field">
-              <label for="satInput"><span data-i18n="lblSat">Saturation</span> <span id="satVal">105%</span></label>
-              <input id="satInput" type="range" min="0" max="160" step="2" value="105" />
-            </div>
-            <div class="field">
-              <label for="vigInput"><span data-i18n="lblVig">Vignette</span> <span id="vigVal">22%</span></label>
-              <input id="vigInput" type="range" min="0" max="70" step="2" value="22" />
-            </div>
-            <div class="field">
-              <label for="ringWInput"><span data-i18n="lblRingW">Ring Width</span> <span id="ringWVal">16px</span></label>
-              <input id="ringWInput" type="range" min="6" max="36" step="2" value="16" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Optional AI Headshot Prompt & Retouch Director -->
-        <div class="card ai-card">
-          <div class="section-title">
-            <span data-i18n="secAi">4. Optional AI 85mm Prompt Director</span>
-            <span style="font-size:10px;" data-i18n="aiTextOnly">Text only · Photo never sent</span>
-          </div>
-          <div class="lives-bar" id="livesBar"></div>
-
-          <div class="slider-grid" style="margin-bottom:10px;">
-            <div class="field">
-              <label for="dirRole" data-i18n="dirRoleLbl">Role / Vibe</label>
-              <select id="dirRole">
-                <option value="Tech Founder">Tech Founder</option>
-                <option value="Executive / VP">Executive / VP</option>
-                <option value="Creative Director">Creative Director</option>
-                <option value="Speaker / Author">Speaker / Author</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dirOutfit" data-i18n="dirOutfitLbl">Wardrobe</label>
-              <select id="dirOutfit">
-                <option value="Navy Blue Blazer">Navy Blue Blazer</option>
-                <option value="Charcoal Turtleneck">Charcoal Turtleneck</option>
-                <option value="Crisp White Oxford">Crisp White Oxford</option>
-                <option value="Minimalist Black Tee">Minimalist Black Tee</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dirLight" data-i18n="dirLightLbl">Lighting</label>
-              <select id="dirLight">
-                <option value="Soft Diffused">Soft Diffused</option>
-                <option value="Studio Cool Rim">Studio Cool Rim</option>
-                <option value="Golden Hour">Golden Hour</option>
-                <option value="Dramatic Chiaroscuro">Dramatic</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dirBg" data-i18n="dirBgLbl">Backdrop</label>
-              <select id="dirBg">
-                <option value="Neutral Studio Grey #141414">Studio Grey</option>
-                <option value="Blurred Modern Office">Modern Office</option>
-                <option value="High-Key Bright White">High-Key White</option>
-                <option value="Warm Textured Wall">Warm Wall</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-accent" id="aiDirectBtn" type="button">✦ <span data-i18n="aiDirectBtn">Run AI Director</span></button>
-            <button class="btn" id="offlineDirBtn" type="button" data-i18n="offlineDirBtn">Instant Offline Prompt</button>
-          </div>
-
-          <div class="ai-output" id="aiOutput" hidden>
-            <div class="ai-box">
-              <div class="ai-box-head">
-                <span data-i18n="retouchTitle">Retouch &amp; Framing Notes</span>
-                <button class="btn btn-sm" id="applyGradeBtn" type="button" data-i18n="applyGradeBtn">Apply Grade</button>
-              </div>
-              <div id="retouchNotes"></div>
-            </div>
-            <div class="ai-box">
-              <div class="ai-box-head">
-                <span data-i18n="promptTitle">85mm Pro Studio Prompt</span>
-                <button class="btn btn-sm" id="copyPromptBtn" type="button" data-i18n="copyBtn">Copy</button>
-              </div>
-              <div class="ai-pre" id="studioPromptOut"></div>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <section class="unfinished">
-      <h2 data-i18n="unfinishedTitle">What's still unfinished</h2>
-      <ul>
-        <li data-i18n="unfin1">True AI background segmentation (removing a messy room behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.</li>
-        <li data-i18n="unfin2">The optional AI Director writes pro 85mm prompts and retouch grades, without running image-to-image pixel generation inside this single HTML file.</li>
-        <li data-i18n="unfin3">No automatic eye-landmark centering yet — drag the portrait to place your eyes on the upper-third guide line.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Connect Your AI Modal -->
-  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h2>
-        <button class="btn btn-sm" id="closeAiModalBtn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="prov-grid" id="provGrid"></div>
-      <div class="steps-box"><ol id="modalSteps"></ol></div>
-      <div class="field" style="margin-bottom:10px;">
-        <label for="aiKeyInput" data-i18n="apiKeyLbl">API Key (stored locally in your browser)</label>
-        <input id="aiKeyInput" type="password" placeholder="sk-... or AIza..." autocomplete="off" />
-      </div>
-      <div class="slider-grid">
-        <div class="field">
-          <label for="aiModelInput" data-i18n="modelLbl">Model</label>
-          <input id="aiModelInput" type="text" />
-        </div>
-        <div class="field">
-          <label for="aiEndpointInput" data-i18n="endpointLbl">Endpoint</label>
-          <input id="aiEndpointInput" type="text" />
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn" id="clearKeyBtn" type="button" data-i18n="clearKeyBtn">Remove Key</button>
-        <button class="btn btn-primary" id="saveKeyBtn" type="button" data-i18n="saveKeyBtn">Save Key</button>
-      </div>
-    </div>
+    <aside class="side">
+      <div class="panel"><h3><span data-i18n="sizesT">Where people see it</span></h3>
+        <div class="sizes"><figure><canvas id="s400" width="120" height="120"></canvas><span data-i18n="sz1">Profile</span></figure><figure><canvas id="s56" width="56" height="56"></canvas><span data-i18n="sz2">Feed</span></figure><figure><canvas id="s32" width="32" height="32"></canvas><span data-i18n="sz3">Comment</span></figure></div>
+        <div class="feed"><canvas id="sFeed" width="48" height="48"></canvas><div><b id="feedName">You</b><p data-i18n="feedTxt">Great post, thanks for sharing the template!</p></div></div></div>
+      <div class="panel"><h3><span data-i18n="checkT">Photo check</span><span class="score" id="score">–</span></h3><div class="checks" id="checks"></div></div>
+      <div class="panel"><h3><span data-i18n="bgT">Background</span><small data-i18n="beta">beta</small></h3>
+        <div class="chips" id="bgs"></div>
+        <p class="note" id="bgNote" data-i18n="bgNote">Uses Google's MediaPipe person model (about 250 KB, downloaded once). The cut-out runs on your device.</p></div>
+      <div class="panel"><h3 data-i18n="expT">Download</h3><div class="row"><button class="btn acc" id="png" data-i18n="png">Photo 800×800</button><button class="btn sm" id="jpg" data-i18n="jpg">Smaller JPG</button></div><p class="note" data-i18n="expH">Square file. LinkedIn cuts it into the circle you see.</p></div>
+    </aside>
   </div>
 
-  <script>
-    const PREFS_KEY = "u30_day24_headshot_prefs_v2";
-    const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
-    const ALLOWED_IMG_EXT = /\.(jpe?g|png|webp|avif)$/i;
-
-    function safeReadStorage(k) {
-      try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
-    }
-    function safeWriteStorage(k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
-    }
-
-    const I18N = {
-      en: {
-        dayBadge: "Day 24/30",
-        bySalah: "by Salah Khenissi",
-        aiBtn: "Connect AI",
-        downloadHtml: "Download HTML",
-        eyebrow: "GALLERY LIGHTBOX · 85MM PORTRAIT STUDIO",
-        subtitle: "Frame, color-grade, and export crisp 1024×1024 circular LinkedIn or square portraits locally — with an optional AI Director for bespoke 85mm shoot prompts.",
-        privacy: "100% local canvas · Photos never leave your device",
-        dragHint: "Drag to pan · Scroll to zoom · Double-click to reset",
-        originalBadge: "ORIGINAL",
-        toggleGuides: "Guides: On",
-        toggleGuidesOff: "Guides: Off",
-        holdCompare: "Hold: Original",
-        resetFrame: "Reset Crop",
-        exportPng: "Export 1024×1024 PNG",
-        keyReset: "Reset",
-        keyGuides: "Guides",
-        keyCompare: "Hold Original",
-        keyNudge: "Nudge",
-        secPhoto: "1. Source Portrait",
-        maxSizeNote: "JPG, PNG, WebP · Max 20 MB",
-        dropStrong: "Drop a portrait photo",
-        dropRest: "or test every control with the studio demo portrait.",
-        choosePhoto: "Choose Photo",
-        demoPortrait: "Demo Portrait",
-        secFrame: "2. Framing, Ring & Studio Presets",
-        shapeCircle: "Circle (LinkedIn)",
-        shapeSquare: "Square (1:1)",
-        ringLbl: "Accent Ring:",
-        secGrade: "3. Studio Light & Color Grade",
-        lblZoom: "Zoom",
-        lblExp: "Exposure",
-        lblCon: "Contrast",
-        lblSat: "Saturation",
-        lblVig: "Vignette",
-        lblRingW: "Ring Width",
-        secAi: "4. Optional AI 85mm Prompt Director",
-        aiTextOnly: "Text only · Photo never sent",
-        dirRoleLbl: "Role / Vibe",
-        dirOutfitLbl: "Wardrobe",
-        dirLightLbl: "Lighting",
-        dirBgLbl: "Backdrop",
-        aiDirectBtn: "Run AI Director",
-        offlineDirBtn: "Instant Offline Prompt",
-        retouchTitle: "Retouch & Framing Notes",
-        applyGradeBtn: "Apply Grade",
-        promptTitle: "85mm Pro Studio Prompt",
-        copyBtn: "Copy",
-        copied: "Prompt copied!",
-        copyFailed: "Clipboard blocked — select and copy directly from the box.",
-        statusDemo: "Studio demo portrait loaded.",
-        statusPhoto: "Portrait loaded. Drag to align your eyes on the upper-third line.",
-        statusExported: "1024×1024 PNG exported.",
-        statusGradeApplied: "Studio grade applied to canvas.",
-        statusReset: "Framing reset to center.",
-        statusTooBig: "Image is over 20 MB. Compress or resize it first.",
-        statusBadType: "Unsupported image format. Use JPG, PNG, WebP, or AVIF.",
-        statusLoadErr: "Could not read that image file. Try another JPG or PNG.",
-        statusBadEndpoint: "Endpoint must start with https:// (or http://localhost).",
-        unfinishedTitle: "What's still unfinished",
-        unfin1: "True AI background segmentation (removing a messy room behind you) requires a ~15 MB WebGPU/WASM model; for now, you get studio framing, vignette, and color grading.",
-        unfin2: "The optional AI Director writes pro 85mm prompts and retouch grades, without running image-to-image pixel generation inside this single HTML file.",
-        unfin3: "No automatic eye-landmark centering yet — drag the portrait to place your eyes on the upper-third guide line.",
-        livesLbl: "Free Lives",
-        livesOwn: "Your own key, no limit",
-        livesOver: "Game over.",
-        livesOverMsg: "Plug in your own key — or use Instant Offline Prompt.",
-        livesBtn: "Use my own key",
-        modalTitle: "Connect your AI",
-        apiKeyLbl: "API Key (stored locally in your browser)",
-        modelLbl: "Model",
-        endpointLbl: "Endpoint",
-        clearKeyBtn: "Remove Key",
-        saveKeyBtn: "Save Key",
-        step1: "Pick a provider above and open its API key page:",
-        step2: "Create a secret key and paste it into the API Key field below.",
-        step3: "Click Save Key — it stays in localStorage and calls the provider directly.",
-        aiWorking: "Directing studio shoot…",
-        aiReady: "AI Director notes ready.",
-        aiTimeout: "AI request timed out — try Instant Offline Prompt."
-      },
-      fr: {
-        dayBadge: "Jour 24/30",
-        bySalah: "par Salah Khenissi",
-        aiBtn: "Connecter IA",
-        downloadHtml: "Télécharger HTML",
-        eyebrow: "TABLE LUMINEUSE · STUDIO PORTRAIT 85MM",
-        subtitle: "Cadrez, étalonnez et exportez des portraits 1024×1024 ronds (LinkedIn) ou carrés localement — avec un Directeur IA optionnel pour vos prompts 85mm.",
-        privacy: "100% local · Vos photos ne quittent jamais l'appareil",
-        dragHint: "Glissez pour cadrer · Molette pour zoomer · Double-clic : reset",
-        originalBadge: "ORIGINAL",
-        toggleGuides: "Repères : On",
-        toggleGuidesOff: "Repères : Off",
-        holdCompare: "Maintenir : Original",
-        resetFrame: "Réinitialiser",
-        exportPng: "Exporter PNG 1024×1024",
-        keyReset: "Reset",
-        keyGuides: "Repères",
-        keyCompare: "Original",
-        keyNudge: "Déplacer",
-        secPhoto: "1. Portrait Source",
-        maxSizeNote: "JPG, PNG, WebP · Max 20 Mo",
-        dropStrong: "Déposez un portrait",
-        dropRest: "ou testez chaque réglage avec le portrait démo.",
-        choosePhoto: "Choisir une photo",
-        demoPortrait: "Portrait Démo",
-        secFrame: "2. Cadrage, Anneau & Préréglages",
-        shapeCircle: "Rond (LinkedIn)",
-        shapeSquare: "Carré (1:1)",
-        ringLbl: "Anneau :",
-        secGrade: "3. Lumière & Étalonnage Studio",
-        lblZoom: "Zoom",
-        lblExp: "Exposition",
-        lblCon: "Contraste",
-        lblSat: "Saturation",
-        lblVig: "Vignettage",
-        lblRingW: "Épaisseur anneau",
-        secAi: "4. Directeur IA 85mm (Optionnel)",
-        aiTextOnly: "Texte seul · Photo jamais envoyée",
-        dirRoleLbl: "Rôle / Style",
-        dirOutfitLbl: "Tenue",
-        dirLightLbl: "Éclairage",
-        dirBgLbl: "Arrière-plan",
-        aiDirectBtn: "Lancer le Directeur IA",
-        offlineDirBtn: "Prompt Hors-ligne",
-        retouchTitle: "Conseils de Retouche & Cadrage",
-        applyGradeBtn: "Appliquer l'étalonnage",
-        promptTitle: "Prompt Studio Pro 85mm",
-        copyBtn: "Copier",
-        copied: "Prompt copié !",
-        copyFailed: "Presse-papiers bloqué — copiez directement depuis l'encadré.",
-        statusDemo: "Portrait démo studio chargé.",
-        statusPhoto: "Photo chargée. Glissez pour placer les yeux sur le tiers supérieur.",
-        statusExported: "PNG 1024×1024 exporté.",
-        statusGradeApplied: "Étalonnage studio appliqué au canvas.",
-        statusReset: "Cadrage recentré.",
-        statusTooBig: "Image supérieure à 20 Mo. Compressez-la d'abord.",
-        statusBadType: "Format non pris en charge. Utilisez JPG, PNG, WebP ou AVIF.",
-        statusLoadErr: "Impossible de lire cette image. Essayez un autre JPG ou PNG.",
-        statusBadEndpoint: "L'endpoint doit commencer par https:// (ou http://localhost).",
-        unfinishedTitle: "Ce qui reste inachevé",
-        unfin1: "Le détourage IA complet de l'arrière-plan nécessiterait un modèle WebGPU/WASM (~15 Mo) ; ici vous disposez du cadrage, vignettage et étalonnage.",
-        unfin2: "Le Directeur IA optionnel génère des prompts pro 85mm et réglages d'étalonnage, sans génération d'image dans ce fichier HTML.",
-        unfin3: "Pas encore de centrage automatique des yeux — glissez le canvas pour placer les yeux sur le tiers supérieur.",
-        livesLbl: "Vies gratuites",
-        livesOwn: "Votre propre clé, sans limite",
-        livesOver: "Game over.",
-        livesOverMsg: "Branchez votre clé — ou utilisez Prompt Hors-ligne.",
-        livesBtn: "Utiliser ma clé",
-        modalTitle: "Connecter votre IA",
-        apiKeyLbl: "Clé API (stockée localement dans votre navigateur)",
-        modelLbl: "Modèle",
-        endpointLbl: "Endpoint",
-        clearKeyBtn: "Supprimer la clé",
-        saveKeyBtn: "Enregistrer",
-        step1: "Choisissez un fournisseur ci-dessus et ouvrez sa page de clé API :",
-        step2: "Créez une clé secrète et collez-la dans le champ Clé API ci-dessous.",
-        step3: "Cliquez sur Enregistrer — la clé reste dans localStorage et appelle directement l'API.",
-        aiWorking: "Direction artistique en cours…",
-        aiReady: "Notes du Directeur IA prêtes.",
-        aiTimeout: "Délai dépassé — essayez Prompt Hors-ligne."
-      }
-    };
-
-    const PRESETS = {
-      editorial: { exp: 4, con: 8, sat: 105, vig: 22, bw: false },
-      bw:        { exp: 2, con: 24, sat: 0, vig: 32, bw: true },
-      tech:      { exp: 3, con: 10, sat: 94, vig: 18, bw: false },
-      golden:    { exp: 7, con: 6, sat: 118, vig: 16, bw: false },
-      highkey:   { exp: 14, con: -2, sat: 98, vig: 6, bw: false },
-      charcoal:  { exp: -4, con: 16, sat: 88, vig: 38, bw: false }
-    };
-
-    const state = {
-      lang: "en",
-      shape: "circle",
-      preset: "editorial",
-      ringColor: "none",
-      ringWidth: 16,
-      zoom: 1.05,
-      panX: 0,
-      panY: 0,
-      exp: 4,
-      con: 8,
-      sat: 105,
-      vig: 22,
-      bw: false,
-      showGuides: true,
-      compareOriginal: false,
-      suggestedGrade: null
-    };
-
-    let sourceImage = null;
-    let isDragging = false, dragStartX = 0, dragStartY = 0;
-
-    const canvas = document.getElementById("studioCanvas");
-    const statusLine = document.getElementById("statusLine");
-    const compareBtn = document.getElementById("compareBtn");
-    const compareBadge = document.getElementById("compareBadge");
-
-    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
-    function setStatus(msg, tone = "ok") {
-      statusLine.dataset.tone = tone;
-      statusLine.textContent = msg;
-    }
-
-    function persistPrefs() {
-      safeWriteStorage(PREFS_KEY, {
-        lang: state.lang,
-        shape: state.shape,
-        preset: state.preset,
-        ringColor: state.ringColor,
-        ringWidth: state.ringWidth,
-        showGuides: state.showGuides
-      });
-    }
-
-    function restorePrefs() {
-      const saved = safeReadStorage(PREFS_KEY);
-      if (!saved || typeof saved !== "object") return;
-      if (saved.lang === "en" || saved.lang === "fr") state.lang = saved.lang;
-      if (saved.shape === "circle" || saved.shape === "square") state.shape = saved.shape;
-      if (PRESETS[saved.preset]) {
-        state.preset = saved.preset;
-        Object.assign(state, PRESETS[saved.preset]);
-      }
-      if (typeof saved.ringColor === "string") state.ringColor = saved.ringColor;
-      if (typeof saved.ringWidth === "number" && saved.ringWidth >= 6 && saved.ringWidth <= 36) state.ringWidth = saved.ringWidth;
-      if (typeof saved.showGuides === "boolean") state.showGuides = saved.showGuides;
-    }
-
-    function createDemoPortraitCanvas() {
-      const c = document.createElement("canvas");
-      c.width = 1024; c.height = 1024;
-      const g = c.getContext("2d");
-
-      const bg = g.createRadialGradient(512, 360, 60, 512, 512, 680);
-      bg.addColorStop(0, "#3b4b6b");
-      bg.addColorStop(0.55, "#232a3d");
-      bg.addColorStop(1, "#12151f");
-      g.fillStyle = bg;
-      g.fillRect(0, 0, 1024, 1024);
-
-      const rim = g.createRadialGradient(512, 420, 40, 512, 420, 340);
-      rim.addColorStop(0, "rgba(255, 214, 165, 0.25)");
-      rim.addColorStop(1, "transparent");
-      g.fillStyle = rim;
-      g.fillRect(0, 0, 1024, 1024);
-
-      // Shoulders / Blazer
-      const blazerGrad = g.createLinearGradient(220, 620, 800, 1024);
-      blazerGrad.addColorStop(0, "#24304a");
-      blazerGrad.addColorStop(1, "#141a2b");
-      g.fillStyle = blazerGrad;
-      g.beginPath();
-      g.moveTo(150, 1024);
-      g.quadraticCurveTo(210, 690, 430, 660);
-      g.lineTo(594, 660);
-      g.quadraticCurveTo(814, 690, 874, 1024);
-      g.closePath();
-      g.fill();
-
-      // Shirt collar
-      g.fillStyle = "#f4f1ea";
-      g.beginPath();
-      g.moveTo(430, 660); g.lineTo(512, 850); g.lineTo(594, 660);
-      g.closePath();
-      g.fill();
-
-      // Neck
-      const neckGrad = g.createLinearGradient(448, 560, 576, 710);
-      neckGrad.addColorStop(0, "#d19c78");
-      neckGrad.addColorStop(1, "#b47d5a");
-      g.fillStyle = neckGrad;
-      g.beginPath();
-      if (g.roundRect) g.roundRect(452, 560, 120, 140, 40);
-      else g.rect(452, 560, 120, 140);
-      g.fill();
-
-      // Head
-      const faceGrad = g.createRadialGradient(480, 410, 30, 512, 460, 195);
-      faceGrad.addColorStop(0, "#eec09e");
-      faceGrad.addColorStop(0.7, "#d9a27e");
-      faceGrad.addColorStop(1, "#be8360");
-      g.fillStyle = faceGrad;
-      g.beginPath();
-      g.ellipse(512, 440, 142, 182, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Hair
-      const hairGrad = g.createLinearGradient(360, 230, 680, 440);
-      hairGrad.addColorStop(0, "#29211d");
-      hairGrad.addColorStop(1, "#15100e");
-      g.fillStyle = hairGrad;
-      g.beginPath();
-      g.ellipse(512, 315, 148, 105, -0.05, Math.PI, Math.PI * 2);
-      g.fill();
-      g.beginPath();
-      g.ellipse(382, 390, 24, 72, 0.12, 0, Math.PI * 2);
-      g.ellipse(642, 390, 24, 72, -0.12, 0, Math.PI * 2);
-      g.fill();
-
-      // Eyes & Smile
-      g.fillStyle = "#261d19";
-      g.beginPath();
-      g.ellipse(456, 432, 13, 8, 0, 0, Math.PI * 2);
-      g.ellipse(568, 432, 13, 8, 0, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = "#ffffff";
-      g.beginPath();
-      g.arc(460, 429, 3.2, 0, Math.PI * 2);
-      g.arc(572, 429, 3.2, 0, Math.PI * 2);
-      g.fill();
-
-      g.strokeStyle = "#8a4f3b";
-      g.lineWidth = 6;
-      g.lineCap = "round";
-      g.beginPath();
-      g.arc(512, 514, 34, 0.18 * Math.PI, 0.82 * Math.PI);
-      g.stroke();
-
-      return c;
-    }
-
-    function renderToCanvas(targetCanvas, includeGuides, bypassGrade = false) {
-      const size = targetCanvas.width;
-      const g = targetCanvas.getContext("2d");
-      g.clearRect(0, 0, size, size);
-
-      const scaleFactor = size / 1024;
-      const ringW = !bypassGrade && state.ringColor !== "none" ? state.ringWidth * scaleFactor : 0;
-      const isCircle = state.shape === "circle";
-
-      g.save();
-      if (isCircle) {
-        g.beginPath();
-        g.arc(size / 2, size / 2, size / 2 - ringW * 0.5, 0, Math.PI * 2);
-        g.clip();
-      }
-
-      g.fillStyle = "#18181b";
-      g.fillRect(0, 0, size, size);
-
-      if (sourceImage) {
-        const iw = sourceImage.naturalWidth || sourceImage.width;
-        const ih = sourceImage.naturalHeight || sourceImage.height;
-        const baseScale = Math.max(size / iw, size / ih);
-        const drawW = iw * baseScale * state.zoom;
-        const drawH = ih * baseScale * state.zoom;
-        const dx = (size - drawW) / 2 + state.panX * scaleFactor;
-        const dy = (size - drawH) / 2 + state.panY * scaleFactor;
-
-        if (!bypassGrade) {
-          const brightness = 100 + state.exp;
-          const contrast = 100 + state.con;
-          const saturate = state.bw ? 0 : state.sat;
-          g.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%)`;
-        }
-        g.drawImage(sourceImage, dx, dy, drawW, drawH);
-        g.filter = "none";
-      }
-
-      if (!bypassGrade && state.vig > 0) {
-        const vigGrad = g.createRadialGradient(size / 2, size / 2, size * 0.25, size / 2, size / 2, size * 0.65);
-        vigGrad.addColorStop(0, "transparent");
-        vigGrad.addColorStop(1, `rgba(10, 10, 14, ${(state.vig / 100).toFixed(2)})`);
-        g.fillStyle = vigGrad;
-        g.fillRect(0, 0, size, size);
-      }
-      g.restore();
-
-      if (!bypassGrade && state.ringColor !== "none") {
-        g.save();
-        g.strokeStyle = state.ringColor;
-        g.lineWidth = ringW;
-        if (isCircle) {
-          g.beginPath();
-          g.arc(size / 2, size / 2, size / 2 - ringW / 2, 0, Math.PI * 2);
-          g.stroke();
-        } else {
-          g.strokeRect(ringW / 2, ringW / 2, size - ringW, size - ringW);
-        }
-        g.restore();
-      }
-
-      if (includeGuides && state.showGuides) {
-        g.save();
-        g.strokeStyle = "rgba(255, 255, 255, 0.36)";
-        g.lineWidth = 1.25;
-        g.setLineDash([6, 6]);
-        g.beginPath();
-        g.moveTo(0, size * 0.36); g.lineTo(size, size * 0.36);
-        g.moveTo(size * 0.5, 0); g.lineTo(size * 0.5, size);
-        g.stroke();
-        g.restore();
-      }
-    }
-
-    function renderPreview() {
-      renderToCanvas(canvas, true, state.compareOriginal);
-    }
-
-    function setCompareOriginal(on) {
-      state.compareOriginal = on;
-      compareBtn.classList.toggle("active", on);
-      compareBadge.classList.toggle("show", on);
-      renderPreview();
-    }
-
-    function renderGuidesBtn() {
-      const btn = document.getElementById("guidesBtn");
-      btn.replaceChildren();
-      btn.append(document.createTextNode("⊞ "));
-      const sp = document.createElement("span");
-      sp.textContent = state.showGuides ? t("toggleGuides") : t("toggleGuidesOff");
-      btn.appendChild(sp);
-    }
-
-    function syncSlidersFromState() {
-      document.getElementById("zoomInput").value = state.zoom;
-      document.getElementById("zoomVal").textContent = state.zoom.toFixed(2) + "×";
-      document.getElementById("expInput").value = state.exp;
-      document.getElementById("expVal").textContent = (state.exp >= 0 ? "+" : "") + state.exp;
-      document.getElementById("conInput").value = state.con;
-      document.getElementById("conVal").textContent = (state.con >= 0 ? "+" : "") + state.con;
-      document.getElementById("satInput").value = state.sat;
-      document.getElementById("satVal").textContent = state.sat + "%";
-      document.getElementById("vigInput").value = state.vig;
-      document.getElementById("vigVal").textContent = state.vig + "%";
-      document.getElementById("ringWInput").value = state.ringWidth;
-      document.getElementById("ringWVal").textContent = state.ringWidth + "px";
-
-      document.querySelectorAll("#shapeGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === state.shape));
-      document.querySelectorAll("#presetGroup .preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === state.preset));
-      document.querySelectorAll(".ring-dot").forEach((b) => b.classList.toggle("active", b.dataset.ring === state.ringColor));
-    }
-
-    function applyPreset(key) {
-      const p = PRESETS[key];
-      if (!p) return;
-      state.preset = key;
-      state.exp = p.exp; state.con = p.con; state.sat = p.sat; state.vig = p.vig; state.bw = p.bw;
-      syncSlidersFromState();
-      renderPreview();
-      persistPrefs();
-    }
-
-    function resetFraming() {
-      state.panX = 0; state.panY = 0; state.zoom = 1.05;
-      syncSlidersFromState();
-      renderPreview();
-      setStatus(t("statusReset"), "ok");
-    }
-
-    function loadDemoPortrait() {
-      sourceImage = createDemoPortraitCanvas();
-      state.panX = 0; state.panY = 0; state.zoom = 1.05;
-      syncSlidersFromState();
-      renderPreview();
-      setStatus(t("statusDemo"), "ok");
-    }
-
-    function loadPhotoFile(file) {
-      if (!file) return;
-      const validType = (file.type && /^image\/(jpeg|png|webp|avif)$/i.test(file.type)) || ALLOWED_IMG_EXT.test(file.name || "");
-      if (!validType) {
-        setStatus(t("statusBadType"), "error");
-        return;
-      }
-      if (file.size > MAX_IMAGE_BYTES) {
-        setStatus(t("statusTooBig"), "error");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = () => setStatus(t("statusLoadErr"), "error");
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onerror = () => setStatus(t("statusLoadErr"), "error");
-        img.onload = () => {
-          sourceImage = img;
-          state.panX = 0; state.panY = 0; state.zoom = 1.08;
-          syncSlidersFromState();
-          renderPreview();
-          setStatus(t("statusPhoto"), "ok");
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function exportHighResPng() {
-      const out = document.createElement("canvas");
-      out.width = 1024; out.height = 1024;
-      renderToCanvas(out, false, false);
-      const url = out.toDataURL("image/png");
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `headshot-${state.shape}-1024x1024.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setStatus(t("statusExported"), "ok");
-    }
-
-    /* ================= U30AI MODULE (FREE LIVES + 5-PROVIDER BYOK) ================= */
-    const U30AI = (() => {
-      const APP_SLUG = "day-24-headshot-studio";
-      const CFG_KEY = "u30_ai_cfg_" + APP_SLUG;
-      const KEY_KEY = "u30_ai_key_" + APP_SLUG;
-      const PROV = {
-        gemini: { n: "Gemini", model: "gemini-2.5-flash", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", keyUrl: "https://aistudio.google.com/apikey", fmt: "gemini" },
-        anthropic: { n: "Anthropic", model: "claude-sonnet-4-20250514", url: "https://api.anthropic.com/v1/messages", keyUrl: "https://console.anthropic.com/settings/keys", fmt: "anthropic" },
-        openai: { n: "OpenAI", model: "gpt-4o-mini", url: "https://api.openai.com/v1/chat/completions", keyUrl: "https://platform.openai.com/api-keys", fmt: "openai" },
-        xai: { n: "Grok", model: "grok-3-mini", url: "https://api.x.ai/v1/chat/completions", keyUrl: "https://console.x.ai/", fmt: "openai" },
-        custom: { n: "Custom", model: "gpt-4o-mini", url: "https://api.openai.com/v1/chat/completions", keyUrl: "https://platform.openai.com/api-keys", fmt: "openai" }
-      };
-
-      const aiState = { prov: "gemini", model: PROV.gemini.model, endpoint: PROV.gemini.url, key: "", left: 0, total: 5, prevLeft: null, offline: false };
-      const HEART = [[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]];
-
-      function createHeartEl(cls) {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("class", "heart " + cls);
-        svg.setAttribute("viewBox", "0 0 7 6");
-        svg.setAttribute("aria-hidden", "true");
-        HEART.forEach(([x, y]) => {
-          const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-          r.setAttribute("x", String(x));
-          r.setAttribute("y", String(y));
-          r.setAttribute("width", "1");
-          r.setAttribute("height", "1");
-          svg.appendChild(r);
-        });
-        return svg;
-      }
-
-      function isSafeEndpoint(url) {
-        return /^https:\/\//i.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/i.test(url);
-      }
-
-      function loadSaved() {
-        try {
-          const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-          if (cfg && PROV[cfg.prov]) {
-            aiState.prov = cfg.prov;
-            aiState.model = cfg.model || PROV[cfg.prov].model;
-            aiState.endpoint = (cfg.endpoint && isSafeEndpoint(cfg.endpoint)) ? cfg.endpoint : PROV[cfg.prov].url;
-          }
-          aiState.key = localStorage.getItem(KEY_KEY) || "";
-        } catch (_) {}
-      }
-
-      function saveConfig(prov, model, endpoint, key) {
-        if (!isSafeEndpoint(endpoint)) {
-          setStatus(t("statusBadEndpoint"), "error");
-          return false;
-        }
-        aiState.prov = prov; aiState.model = model; aiState.endpoint = endpoint; aiState.key = key;
-        try {
-          localStorage.setItem(CFG_KEY, JSON.stringify({ prov, model, endpoint }));
-          if (key) localStorage.setItem(KEY_KEY, key);
-          else localStorage.removeItem(KEY_KEY);
-        } catch (_) {}
-        renderLives();
-        document.getElementById("aiDot").classList.toggle("on", !!aiState.key);
-        return true;
-      }
-
-      async function fetchFreeLives() {
-        try {
-          const r = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`, { cache: "no-store" });
-          if (!r.ok) throw new Error("offline");
-          const j = await r.json();
-          if (typeof j.left === "number") {
-            aiState.left = j.left; aiState.total = j.total || 5; aiState.offline = false;
-          } else { aiState.offline = true; aiState.left = 0; }
-        } catch (_) {
-          aiState.offline = true; aiState.left = 0;
-        }
-        renderLives();
-      }
-
-      function renderLives() {
-        const bar = document.getElementById("livesBar");
-        if (!bar) return;
-        bar.replaceChildren();
-        document.getElementById("aiDot").classList.toggle("on", !!aiState.key);
-
-        const leftWrap = document.createElement("div");
-        leftWrap.className = "lives-left";
-        const lbl = document.createElement("span");
-        lbl.className = "lv-lbl";
-        lbl.textContent = t("livesLbl");
-        leftWrap.appendChild(lbl);
-
-        if (aiState.key) {
-          bar.className = "lives-bar own";
-          const own = document.createElement("span");
-          own.className = "lv-own";
-          own.textContent = `∞ ${t("livesOwn")} (${PROV[aiState.prov].n})`;
-          leftWrap.appendChild(own);
-          bar.appendChild(leftWrap);
-          return;
-        }
-
-        const over = aiState.left <= 0 || aiState.offline;
-        bar.className = "lives-bar" + (over ? " over" : "");
-        const hs = document.createElement("span");
-        hs.className = "hearts";
-        for (let i = 0; i < aiState.total; i++) {
-          const full = i < aiState.left;
-          const popped = aiState.prevLeft != null && aiState.prevLeft > aiState.left && i >= aiState.left && i < aiState.prevLeft;
-          hs.appendChild(createHeartEl(full ? "full" : "lost" + (popped ? " pop" : "")));
-        }
-        const cnt = document.createElement("span");
-        cnt.className = "lv-count";
-        cnt.textContent = `${aiState.left}/${aiState.total}`;
-        leftWrap.append(hs, cnt);
-        bar.appendChild(leftWrap);
-
-        if (over) {
-          const msg = document.createElement("div");
-          msg.className = "lv-msg";
-          const sp = document.createElement("span");
-          const strong = document.createElement("strong");
-          strong.textContent = t("livesOver") + " ";
-          sp.append(strong, document.createTextNode(t("livesOverMsg")));
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn btn-sm btn-accent";
-          btn.textContent = t("livesBtn");
-          btn.addEventListener("click", openModal);
-          msg.append(sp, btn);
-          bar.appendChild(msg);
-        }
-        aiState.prevLeft = aiState.left;
-      }
-
-      function renderModal() {
-        const grid = document.getElementById("provGrid");
-        if (!grid) return;
-        grid.replaceChildren();
-        Object.keys(PROV).forEach((p) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "prov-btn" + (aiState.prov === p ? " on" : "");
-          b.textContent = PROV[p].n;
-          b.addEventListener("click", () => {
-            aiState.prov = p; aiState.model = PROV[p].model; aiState.endpoint = PROV[p].url;
-            document.getElementById("aiModelInput").value = aiState.model;
-            document.getElementById("aiEndpointInput").value = aiState.endpoint;
-            renderModal();
-          });
-          grid.appendChild(b);
-        });
-        document.getElementById("aiModelInput").value = aiState.model;
-        document.getElementById("aiEndpointInput").value = aiState.endpoint;
-        document.getElementById("aiKeyInput").value = aiState.key;
-
-        const cur = PROV[aiState.prov];
-        const steps = document.getElementById("modalSteps");
-        steps.replaceChildren();
-
-        const li1 = document.createElement("li");
-        li1.append(document.createTextNode(t("step1") + " "));
-        const a = document.createElement("a");
-        a.href = cur.keyUrl;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = `${cur.n} API Keys ↗`;
-        li1.appendChild(a);
-
-        const li2 = document.createElement("li");
-        li2.textContent = t("step2");
-        const li3 = document.createElement("li");
-        li3.textContent = t("step3");
-
-        steps.append(li1, li2, li3);
-      }
-
-      function openModal() { renderModal(); document.getElementById("aiModal").classList.add("open"); }
-      function closeModal() { document.getElementById("aiModal").classList.remove("open"); }
-
-      async function fetchWithTimeout(url, options, timeoutMs = 25000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-          return await fetch(url, { ...options, signal: controller.signal });
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      async function generate(prompt) {
-        if (!aiState.key && aiState.left > 0 && !aiState.offline) {
-          const r = await fetchWithTimeout("/api/ai", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => null);
-          if (j && typeof j.left === "number") { aiState.left = j.left; renderLives(); }
-          if (!r.ok || !j || typeof j.text !== "string") {
-            if (r.status === 429 || r.status === 503) { aiState.left = 0; renderLives(); }
-            throw new Error((j && j.error) || "Free tier unavailable");
-          }
-          return j.text;
-        }
-        if (!aiState.key) { openModal(); throw new Error("API key required"); }
-
-        const p = PROV[aiState.prov];
-        let url = aiState.endpoint.trim();
-        if (!isSafeEndpoint(url)) throw new Error(t("statusBadEndpoint"));
-        const model = aiState.model.trim();
-        const headers = { "content-type": "application/json" };
-        let body, pick;
-
-        if (p.fmt === "anthropic") {
-          Object.assign(headers, {
-            "x-api-key": aiState.key,
-            "anthropic-version": "2023-06-01",
-            "anthropic-dangerous-direct-browser-access": "true"
-          });
-          body = { model, max_tokens: 900, messages: [{ role: "user", content: prompt }] };
-          pick = (j) => (j.content || []).map((c) => c.text || "").join("");
-        } else if (p.fmt === "gemini") {
-          url = url.replace("{model}", encodeURIComponent(model));
-          headers["x-goog-api-key"] = aiState.key;
-          body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
-          pick = (j) => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || "").join("");
-        } else {
-          headers.authorization = "Bearer " + aiState.key;
-          body = { model, messages: [{ role: "user", content: prompt }] };
-          pick = (j) => (((j.choices || [])[0] || {}).message || {}).content || "";
-        }
-
-        const res = await fetchWithTimeout(url, { method: "POST", headers, body: JSON.stringify(body) });
-        const json = await res.json().catch(() => null);
-        if (!res.ok || !json) throw new Error((json && json.error && json.error.message) || `HTTP ${res.status}`);
-        return pick(json);
-      }
-
-      function init() {
-        loadSaved();
-        renderLives();
-        fetchFreeLives();
-        document.getElementById("openAiModalBtn").addEventListener("click", openModal);
-        document.getElementById("closeAiModalBtn").addEventListener("click", closeModal);
-        document.getElementById("aiModal").addEventListener("click", (e) => { if (e.target.id === "aiModal") closeModal(); });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-        document.getElementById("saveKeyBtn").addEventListener("click", () => {
-          const ok = saveConfig(
-            aiState.prov,
-            document.getElementById("aiModelInput").value.trim() || PROV[aiState.prov].model,
-            document.getElementById("aiEndpointInput").value.trim() || PROV[aiState.prov].url,
-            document.getElementById("aiKeyInput").value.trim()
-          );
-          if (ok) closeModal();
-        });
-        document.getElementById("clearKeyBtn").addEventListener("click", () => {
-          document.getElementById("aiKeyInput").value = "";
-          saveConfig(aiState.prov, aiState.model, aiState.endpoint, "");
-          closeModal();
-        });
-      }
-
-      return { init, renderLives, renderModal, generate };
-    })();
-
-    /* ================= AI DIRECTOR ================= */
-    function clampInt(val, min, max, fallback) {
-      const n = Number(val);
-      return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fallback;
-    }
-
-    function showDirectorOutput(notes, promptText, gradeObj) {
-      document.getElementById("retouchNotes").textContent = notes;
-      document.getElementById("studioPromptOut").textContent = promptText;
-      state.suggestedGrade = gradeObj ? {
-        exp: clampInt(gradeObj.exp, -35, 35, 6),
-        con: clampInt(gradeObj.con, -30, 40, 12),
-        sat: clampInt(gradeObj.sat, 0, 160, 104),
-        vig: clampInt(gradeObj.vig, 0, 70, 24)
-      } : { exp: 6, con: 12, sat: 104, vig: 24 };
-      document.getElementById("aiOutput").hidden = false;
-    }
-
-    function runOfflineDirector() {
-      const role = document.getElementById("dirRole").value;
-      const outfit = document.getElementById("dirOutfit").value;
-      const light = document.getElementById("dirLight").value;
-      const bg = document.getElementById("dirBg").value;
-      const notes = state.lang === "fr"
-        ? `Pour un profil ${role}, placez les yeux exactement sur la ligne du tiers supérieur. Un contraste (+12) et un léger vignettage (24%) détachent le visage du fond.`
-        : `For a ${role} portrait, align your eyes on the upper-third guide line. A +12 contrast lift and 24% vignette separate your silhouette cleanly.`;
-      const prompt = `Hyper-realistic editorial headshot of a ${role} wearing a ${outfit}, ${light} lighting, ${bg} background. Shot on 85mm f/1.8 lens, natural skin texture with visible pores, sharp catchlights in eyes, chest-up LinkedIn framing.\n\nNegative: cartoon, 3d render, airbrushed plastic skin, distorted eyes, watermark.`;
-      showDirectorOutput(notes, prompt, { exp: 6, con: 12, sat: 104, vig: 24 });
-    }
-
-    async function runAiDirector() {
-      const role = document.getElementById("dirRole").value;
-      const outfit = document.getElementById("dirOutfit").value;
-      const light = document.getElementById("dirLight").value;
-      const bg = document.getElementById("dirBg").value;
-      const btn = document.getElementById("aiDirectBtn");
-      btn.disabled = true;
-      setStatus(t("aiWorking"), "warn");
-
-      const prompt = `You are a master portrait photographer & retouch director. Return ONLY valid JSON with keys:
-- "notes": concise 2-sentence retouch & LinkedIn framing advice in ${state.lang === "fr" ? "French" : "English"}.
-- "prompt": a photorealistic 85mm f/1.8 studio headshot prompt (including skin realism & negative prompt).
-- "grade": object with integers "exp" (-15..20), "con" (0..25), "sat" (80..120), "vig" (10..40).
-Subject: ${role}, Wardrobe: ${outfit}, Lighting: ${light}, Backdrop: ${bg}.`;
-
-      try {
-        const raw = await U30AI.generate(prompt);
-        const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
-        let parsed = null;
-        try { parsed = JSON.parse(cleaned); } catch (_) {
-          const a = cleaned.indexOf("{"), b = cleaned.lastIndexOf("}");
-          if (a >= 0 && b > a) parsed = JSON.parse(cleaned.slice(a, b + 1));
-        }
-        if (parsed && parsed.notes && parsed.prompt) {
-          showDirectorOutput(parsed.notes, parsed.prompt, parsed.grade);
-          setStatus(t("aiReady"), "ok");
-        } else {
-          showDirectorOutput("AI Director response:", raw, { exp: 6, con: 12, sat: 104, vig: 24 });
-          setStatus(t("aiReady"), "ok");
-        }
-      } catch (err) {
-        const msg = err && err.name === "AbortError" ? t("aiTimeout") : (err.message || "AI unavailable — try Instant Offline Prompt.");
-        setStatus(msg, "error");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    /* ================= EVENTS & INIT ================= */
-    document.querySelectorAll("#shapeGroup .seg-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.shape = b.dataset.shape;
-        syncSlidersFromState();
-        renderPreview();
-        persistPrefs();
-      });
-    });
-
-    document.querySelectorAll("#presetGroup .preset-btn").forEach((b) => {
-      b.addEventListener("click", () => applyPreset(b.dataset.preset));
-    });
-
-    document.querySelectorAll(".ring-dot").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.ringColor = b.dataset.ring;
-        syncSlidersFromState();
-        renderPreview();
-        persistPrefs();
-      });
-    });
-
-    const bindSlider = (id, prop, valId, fmt) => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        state[prop] = parseFloat(e.target.value);
-        if (prop === "sat") state.bw = state.sat === 0;
-        document.getElementById(valId).textContent = fmt(state[prop]);
-        renderPreview();
-        if (prop === "ringWidth") persistPrefs();
-      });
-    };
-    bindSlider("zoomInput", "zoom", "zoomVal", (v) => v.toFixed(2) + "×");
-    bindSlider("expInput", "exp", "expVal", (v) => (v >= 0 ? "+" : "") + v);
-    bindSlider("conInput", "con", "conVal", (v) => (v >= 0 ? "+" : "") + v);
-    bindSlider("satInput", "sat", "satVal", (v) => v + "%");
-    bindSlider("vigInput", "vig", "vigVal", (v) => v + "%");
-    bindSlider("ringWInput", "ringWidth", "ringWVal", (v) => v + "px");
-
-    const stage = document.getElementById("canvasStage");
-    stage.addEventListener("pointerdown", (e) => {
-      isDragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
-      stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      state.panX += (e.clientX - dragStartX) * 1.6;
-      state.panY += (e.clientY - dragStartY) * 1.6;
-      dragStartX = e.clientX; dragStartY = e.clientY;
-      renderPreview();
-    });
-    stage.addEventListener("pointerup", () => { isDragging = false; });
-    stage.addEventListener("pointercancel", () => { isDragging = false; });
-    stage.addEventListener("dblclick", resetFraming);
-    stage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      state.zoom = Math.max(0.8, Math.min(2.5, state.zoom - e.deltaY * 0.001));
-      syncSlidersFromState();
-      renderPreview();
-    }, { passive: false });
-
-    document.getElementById("guidesBtn").addEventListener("click", () => {
-      state.showGuides = !state.showGuides;
-      renderGuidesBtn();
-      renderPreview();
-      persistPrefs();
-    });
-
-    // Hold-to-Compare Before/After
-    compareBtn.addEventListener("pointerdown", () => setCompareOriginal(true));
-    compareBtn.addEventListener("pointerup", () => setCompareOriginal(false));
-    compareBtn.addEventListener("pointerleave", () => setCompareOriginal(false));
-    compareBtn.addEventListener("pointercancel", () => setCompareOriginal(false));
-
-    document.getElementById("resetPosBtn").addEventListener("click", resetFraming);
-    document.getElementById("exportPngBtn").addEventListener("click", exportHighResPng);
-
-    // Keyboard shortcuts: R reset, G guides, C hold compare, Arrows nudge, +/- zoom
-    document.addEventListener("keydown", (e) => {
-      const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "r" || e.key === "R") {
-        e.preventDefault();
-        resetFraming();
-      } else if (e.key === "g" || e.key === "G") {
-        e.preventDefault();
-        state.showGuides = !state.showGuides;
-        renderGuidesBtn();
-        renderPreview();
-        persistPrefs();
-      } else if ((e.key === "c" || e.key === "C") && !e.repeat) {
-        setCompareOriginal(true);
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault(); state.panY -= 12; renderPreview();
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault(); state.panY += 12; renderPreview();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault(); state.panX -= 12; renderPreview();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault(); state.panX += 12; renderPreview();
-      } else if (e.key === "+" || e.key === "=") {
-        state.zoom = Math.min(2.5, state.zoom + 0.06); syncSlidersFromState(); renderPreview();
-      } else if (e.key === "-") {
-        state.zoom = Math.max(0.8, state.zoom - 0.06); syncSlidersFromState(); renderPreview();
-      }
-    });
-    document.addEventListener("keyup", (e) => {
-      if (e.key === "c" || e.key === "C") setCompareOriginal(false);
-    });
-
-    const dropzone = document.getElementById("dropzone");
-    const photoInput = document.getElementById("photoInput");
-    document.getElementById("browseBtn").addEventListener("click", (e) => { e.stopPropagation(); photoInput.click(); });
-    document.getElementById("demoBtn").addEventListener("click", (e) => { e.stopPropagation(); loadDemoPortrait(); });
-    dropzone.addEventListener("click", () => photoInput.click());
-    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault(); dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
-    });
-    photoInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) loadPhotoFile(e.target.files[0]);
-      photoInput.value = "";
-    });
-
-    document.getElementById("aiDirectBtn").addEventListener("click", runAiDirector);
-    document.getElementById("offlineDirBtn").addEventListener("click", runOfflineDirector);
-    document.getElementById("applyGradeBtn").addEventListener("click", () => {
-      if (!state.suggestedGrade) return;
-      state.exp = state.suggestedGrade.exp;
-      state.con = state.suggestedGrade.con;
-      state.sat = state.suggestedGrade.sat;
-      state.vig = state.suggestedGrade.vig;
-      state.bw = state.sat === 0;
-      syncSlidersFromState();
-      renderPreview();
-      setStatus(t("statusGradeApplied"), "ok");
-    });
-    document.getElementById("copyPromptBtn").addEventListener("click", () => {
-      const txt = document.getElementById("studioPromptOut").textContent;
-      if (navigator.clipboard && txt) {
-        navigator.clipboard.writeText(txt)
-          .then(() => setStatus(t("copied"), "ok"))
-          .catch(() => setStatus(t("copyFailed"), "warn"));
-      } else {
-        setStatus(t("copyFailed"), "warn");
-      }
-    });
-
-    function applyTranslations() {
-      document.documentElement.lang = state.lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        el.textContent = t(key);
-      });
-      document.getElementById("langBtn").textContent = state.lang === "en" ? "FR" : "EN";
-      renderGuidesBtn();
-      U30AI.renderLives();
-      U30AI.renderModal();
-    }
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "fr" : "en";
-      applyTranslations();
-      persistPrefs();
-    });
-
-    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "day-24-headshot-studio.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-    });
-
-    restorePrefs();
-    U30AI.init();
-    applyTranslations();
-    loadDemoPortrait();
-  </script>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It doesn't detect your face. Line it up with the dashed guide yourself.</li>
+      <li data-i18n="u2">The background swap is a person cut-out, not a studio retouch. Hair edges can look soft, and it needs a connection the first time.</li>
+      <li data-i18n="u3">It won't make a bad photo good. A window in front of you and the phone at eye level do more than any slider.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Your photo stays on your device.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const BGS={none:null,light:['#F1EEE8','#D9D3C7'],blue:['#DCE8F5','#9DB8D8'],sage:['#E3EBE1','#B3C5AE'],dark:['#3A3F45','#1E2226'],blur:'blur'};
+const T={
+en:{dl:'Download HTML',kick:'DAY 24 · HEADSHOT STUDIO',lede:'Your profile photo is mostly seen at 40 pixels, next to a comment. Make it work there.',story:"I look at a lot of LinkedIn profiles. The photos that fail are rarely ugly: they're too dark, too far away, or cut at the chin by the circle. This checks yours at every size it really appears, fixes the light, and frames it for the circle.",pick:'Choose a photo',dropT:'Drop a photo of you',dropH:'A phone selfie in daylight works. It never leaves your browser.',zoom:'Zoom',light:'Light',warm:'Warmth',contrast:'Contrast',sat:'Colour',auto:'✦ Auto-fix light & colour',reset:'Reset',guideL:'Face guide',sizesT:'Where people see it',sz1:'Profile',sz2:'Feed',sz3:'Comment',feedTxt:'Great post, thanks for sharing the template!',checkT:'Photo check',bgT:'Background',beta:'beta',bgNote:"Uses Google's MediaPipe person model (about 250 KB, downloaded once). The cut-out runs on your device.",expT:'Download',png:'Photo 800×800',jpg:'Smaller JPG',expH:'Square file. LinkedIn cuts it into the circle you see.',unfT:"What's still unfinished",u1:"It doesn't detect your face. Line it up with the dashed guide yourself.",u2:'The background swap is a person cut-out, not a studio retouch. Hair edges can look soft, and it needs a connection the first time.',u3:"It won't make a bad photo good. A window in front of you and the phone at eye level do more than any slider.",foot:'Your photo stays on your device.',
+ bgs:{none:'Original',light:'Light',blue:'Blue',sage:'Sage',dark:'Dark',blur:'Blur'},bgLoad:'Loading the person model…',bgFail:"The background model couldn't load (offline or blocked). The rest works.",
+ c:{res:['Resolution','At least 400 px on the face area. Yours: {v} px.'],sharp:['Sharpness','Blurry photos look worse when tiny. Use a steadier shot.'],bright:['Light','Your face area is dark. Face a window, or use Auto-fix.'],brightHi:['Light','Very bright. Lower Light a little.'],contrast:['Contrast','Flat image: it blends in at 32 px. Raise Contrast or Auto-fix.'],frame:['Framing','Head and shoulders should fill most of the circle: zoom in until your face fills the dashed guide.'],ok:'Good'}},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 24 · HEADSHOT STUDIO',lede:'Votre photo de profil est surtout vue à 40 pixels, à côté d\'un commentaire. Faites-la marcher là.',story:"Je regarde beaucoup de profils LinkedIn. Les photos qui ratent sont rarement moches : trop sombres, trop loin, ou coupées au menton par le cercle. Ceci vérifie la vôtre à toutes les tailles où elle apparaît vraiment, corrige la lumière, et la cadre pour le cercle.",pick:'Choisir une photo',dropT:'Déposez une photo de vous',dropH:'Un selfie au téléphone en lumière du jour suffit. Elle ne quitte jamais votre navigateur.',zoom:'Zoom',light:'Lumière',warm:'Chaleur',contrast:'Contraste',sat:'Couleur',auto:'✦ Corriger lumière et couleur',reset:'Réinitialiser',guideL:'Guide visage',sizesT:'Où les gens la voient',sz1:'Profil',sz2:'Fil',sz3:'Commentaire',feedTxt:'Super post, merci pour le modèle !',checkT:'Vérification',bgT:'Arrière-plan',beta:'bêta',bgNote:"Utilise le modèle de personne MediaPipe de Google (environ 250 Ko, téléchargé une fois). Le détourage tourne sur votre appareil.",expT:'Télécharger',png:'Photo 800×800',jpg:'JPG plus léger',expH:'Fichier carré. LinkedIn le découpe dans le cercle que vous voyez.',unfT:"Ce qui n'est pas fini",u1:"Il ne détecte pas votre visage. Alignez-le vous-même sur le guide en pointillés.",u2:"Le changement de fond est un détourage, pas une retouche studio. Les cheveux peuvent être flous, et il faut une connexion la première fois.",u3:"Il ne rendra pas bonne une mauvaise photo. Une fenêtre face à vous et le téléphone à hauteur des yeux font plus que n'importe quel curseur.",foot:'Votre photo reste sur votre appareil.',
+ bgs:{none:'Original',light:'Clair',blue:'Bleu',sage:'Sauge',dark:'Sombre',blur:'Flou'},bgLoad:'Chargement du modèle…',bgFail:"Le modèle d'arrière-plan n'a pas pu se charger (hors ligne ou bloqué). Le reste fonctionne.",
+ c:{res:['Résolution','Au moins 400 px sur la zone du visage. Vous : {v} px.'],sharp:['Netteté','Une photo floue est pire en tout petit. Prenez une photo plus stable.'],bright:['Lumière','Votre visage est sombre. Mettez-vous face à une fenêtre, ou utilisez Corriger.'],brightHi:['Lumière','Très lumineux. Baissez un peu la Lumière.'],contrast:['Contraste',"Image plate : elle se perd à 32 px. Montez le Contraste ou utilisez Corriger."],frame:['Cadrage','Tête et épaules doivent remplir le cercle : zoomez jusqu\'à ce que le visage remplisse le guide.'],ok:'Bien'}}
+};
+const t=k=>T[lang][k];
+
+let img=null,E={x:0,y:0,zoom:1.4,light:0,warm:0,contrast:0,sat:0,bg:'none'},mask=null,maskSrc=null,segmenter=null;
+const cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+
+function load(f){if(!f||!/^image\//.test(f.type))return;const im=new Image();im.onload=()=>{img=im;mask=null;E={x:0,y:0,zoom:1.4,light:0,warm:0,contrast:0,sat:0,bg:'none'};syncSliders();$('#app').hidden=false;$('#drop').hidden=true;bgChips();render()};im.src=URL.createObjectURL(f)}
+function syncSliders(){['zoom','light','warm','contrast','sat'].forEach(k=>$('#'+k).value=E[k])}
+/* crop geometry: base scale fits the short side to the canvas */
+function geom(size){const base=size/Math.min(img.width,img.height);const s=base*E.zoom;const w=img.width*s,h=img.height*s;return {s,x:(size-w)/2+E.x*size,y:(size-h)/2+E.y*size,w,h}}
+function filterStr(){return `brightness(${100+E.light}%) contrast(${100+E.contrast}%) saturate(${100+E.sat}%)`}
+function drawTo(c2,size){
+  const x=c2.getContext('2d');const g=geom(size);x.clearRect(0,0,size,size);
+  const bg=BGS[E.bg];
+  if(bg&&mask){
+    if(bg==='blur'){x.filter=`blur(${size/40}px) `+filterStr();x.drawImage(img,g.x,g.y,g.w,g.h)}
+    else{const gr=x.createRadialGradient(size/2,size*.35,size*.05,size/2,size/2,size*.75);gr.addColorStop(0,bg[0]);gr.addColorStop(1,bg[1]);x.fillStyle=gr;x.fillRect(0,0,size,size)}
+    x.filter='none';
+    const p=document.createElement('canvas');p.width=size;p.height=size;const px=p.getContext('2d');px.filter=filterStr();px.drawImage(img,g.x,g.y,g.w,g.h);px.filter='none';px.globalCompositeOperation='destination-in';px.drawImage(mask,g.x,g.y,g.w,g.h);
+    x.drawImage(p,0,0);
+  }else{x.filter=filterStr();x.drawImage(img,g.x,g.y,g.w,g.h);x.filter='none'}
+  if(E.warm){x.globalCompositeOperation='soft-light';x.fillStyle=E.warm>0?`rgba(255,150,60,${E.warm/100})`:`rgba(60,130,255,${-E.warm/100})`;x.fillRect(0,0,size,size);x.globalCompositeOperation='source-over'}
+}
+function render(){if(!img)return;drawTo(cv,1024);
+  [['#s400',120],['#s56',56],['#s32',32],['#sFeed',48]].forEach(([id,n])=>{const c=$(id);c.width=n*2;c.height=n*2;c.style.width=n+'px';c.style.height=n+'px';const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,n*2,n*2)});
+  clearTimeout(window._ck);window._ck=setTimeout(check,120)}
+
+/* ---------- checks ---------- */
+function check(){
+  const g=geom(1024);const visible=Math.min(img.width,img.height)/E.zoom;const faceArea=Math.round(visible*.6);
+  // stats on centre circle (face region approx)
+  const d=ctx.getImageData(312,180,400,520).data;let sum=0,sq=0,n=0;const lum=[];
+  for(let i=0;i<d.length;i+=16){const l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];sum+=l;sq+=l*l;n++;lum.push(l)}
+  const mean=sum/n,sd=Math.sqrt(sq/n-mean*mean);
+  // sharpness: variance of laplacian on a downscaled face crop
+  const W=200,H=260;const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tx=tmp.getContext('2d');tx.drawImage(cv,312,180,400,520,0,0,W,H);const td=tx.getImageData(0,0,W,H).data;
+  const gray=new Float32Array(W*H);for(let i=0;i<W*H;i++)gray[i]=.299*td[i*4]+.587*td[i*4+1]+.114*td[i*4+2];
+  let lv=0,lm=0,ln=0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const k=y*W+x;const v=4*gray[k]-gray[k-1]-gray[k+1]-gray[k-W]-gray[k+W];lm+=v;lv+=v*v;ln++}const lap=lv/ln-(lm/ln)**2;
+  const C=t('c'),items=[];
+  const add=(st,key,txt)=>items.push({st,t:key[0],d:txt||key[1]});
+  add(faceArea>=400?'ok':faceArea>=250?'warn':'bad',C.res,C.res[1].replace('{v}',faceArea));
+  add(lap>60?'ok':lap>25?'warn':'bad',C.sharp);
+  if(mean<95)add(mean<70?'bad':'warn',C.bright);else if(mean>200)add('warn',C.brightHi);else add('ok',[C.bright[0],C.ok]);
+  add(sd>42?'ok':sd>30?'warn':'bad',C.contrast);
+  add(E.zoom>=1.25?'ok':'warn',C.frame);
+  const score=items.reduce((a,i)=>a+(i.st==='ok'?20:i.st==='warn'?10:0),0);
+  $('#score').textContent=score;$('#score').style.color=score>=80?'var(--ok)':score>=60?'var(--warn)':'var(--bad)';
+  $('#checks').innerHTML=items.map(i=>`<div class="ck ${i.st}"><i>${i.st==='ok'?'✓':i.st==='warn'?'!':'✕'}</i><span><b>${esc(i.t)}</b>${i.st==='ok'?'':`<small>${esc(i.d)}</small>`}</span></div>`).join('');
+}
+function autoFix(){ // auto levels on the face region + gray-world warmth
+  const save={...E};E.light=0;E.contrast=0;E.sat=0;E.warm=0;drawTo(cv,1024);
+  const d=ctx.getImageData(312,180,400,520).data;const L=[];let r=0,g=0,b=0,n=0;
+  for(let i=0;i<d.length;i+=16){L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);r+=d[i];g+=d[i+1];b+=d[i+2];n++}
+  L.sort((a,c)=>a-c);const lo=L[Math.floor(L.length*.02)],hi=L[Math.floor(L.length*.98)],mid=L[Math.floor(L.length*.5)];
+  E.light=Math.max(-30,Math.min(40,Math.round((135-mid)/2.2)));E.contrast=Math.max(-10,Math.min(35,Math.round((200-(hi-lo))/5)));
+  const warmth=((r/n)-(b/n));E.warm=Math.max(-20,Math.min(20,Math.round((28-warmth)/3)));E.sat=6;E.zoom=save.zoom;E.x=save.x;E.y=save.y;E.bg=save.bg;syncSliders();render();
+}
+
+/* ---------- background (MediaPipe, optional) ---------- */
+async function ensureMask(){
+  if(mask&&maskSrc===img.src)return true;
+  $('#bgNote').textContent=t('bgLoad');
+  try{
+    if(!segmenter){const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';const vision=await import(V+'/vision_bundle.mjs');const fs=await vision.FilesetResolver.forVisionTasks(V+'/wasm');
+      segmenter=await vision.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})}
+    const res=segmenter.segment(img);const cm=res.confidenceMasks;const m=cm[cm.length>1?1:0];const w=m.width,h=m.height,a=m.getAsFloat32Array();
+    // person should be high at the centre: invert if not
+    const cen=a[Math.floor(h/2)*w+Math.floor(w/2)],cor=(a[0]+a[w-1]+a[(h-1)*w]+a[h*w-1])/4;const inv=cor>cen;
+    const mc=document.createElement('canvas');mc.width=w;mc.height=h;const id=mc.getContext('2d').createImageData(w,h);
+    for(let i=0;i<w*h;i++){let v=inv?1-a[i]:a[i];v=Math.max(0,Math.min(1,(v-.3)/.4));id.data[i*4+3]=v*255}
+    mc.getContext('2d').putImageData(id,0,0);mask=mc;maskSrc=img.src;cm.forEach(x=>x.close&&x.close());
+    $('#bgNote').textContent=t('bgNote');return true;
+  }catch(e){console.warn(e);$('#bgNote').textContent=t('bgFail');return false}
+}
+function bgChips(){$('#bgs').innerHTML=Object.entries(BGS).map(([k,v])=>`<button class="chip" data-bg="${k}" aria-pressed="${E.bg===k}"><i style="background:${v===null?'conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0)':v==='blur'?'radial-gradient(#999,#ddd)':'linear-gradient('+v[0]+','+v[1]+')'}"></i>${esc(t('bgs')[k])}</button>`).join('')}
+
+/* ---------- interaction ---------- */
+const crop=$('#crop');let drag=null,pts=new Map();
+crop.addEventListener('pointerdown',e=>{crop.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY,ex:E.x,ey:E.y,z:E.zoom,d:pts.size===2?dist():0}});
+crop.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=crop.getBoundingClientRect();
+  if(pts.size===2&&drag.d){E.zoom=Math.max(1,Math.min(4,drag.z*dist()/drag.d));$('#zoom').value=E.zoom}else{E.x=drag.ex+(e.clientX-drag.x)/r.width;E.y=drag.ey+(e.clientY-drag.y)/r.height}render()});
+const end=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null;else{const p=[...pts.values()][0];drag={x:p.x,y:p.y,ex:E.x,ey:E.y,z:E.zoom,d:0}}};
+crop.addEventListener('pointerup',end);crop.addEventListener('pointercancel',end);
+function dist(){const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1}
+crop.addEventListener('wheel',e=>{e.preventDefault();E.zoom=Math.max(1,Math.min(4,E.zoom*(e.deltaY<0?1.05:.95)));$('#zoom').value=E.zoom;render()},{passive:false});
+['zoom','light','warm','contrast','sat'].forEach(k=>$('#'+k).addEventListener('input',e=>{E[k]=+e.target.value;render()}));
+$('#auto').addEventListener('click',autoFix);
+$('#reset').addEventListener('click',()=>{Object.assign(E,{x:0,y:0,zoom:1.4,light:0,warm:0,contrast:0,sat:0});syncSliders();render()});
+$('#showGuide').addEventListener('change',e=>$('#guide').hidden=!e.target.checked);
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){lang=b.dataset.lang;applyLang();return}
+  if(b.dataset.bg){const k=b.dataset.bg;if(k!=='none'){b.disabled=true;const ok=await ensureMask();b.disabled=false;if(!ok)return}E.bg=k;bgChips();render()}});
+$('#pick').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();$('#drop').classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,()=>$('#drop').classList.remove('over')));
+document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){e.preventDefault();load(f)}});
+function exportImg(type,q){const c=document.createElement('canvas');c.width=800;c.height=800;drawTo(c,800);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='headshot.'+(type==='image/png'?'png':'jpg');a.click()},type,q)}
+$('#png').addEventListener('click',()=>exportImg('image/png'));
+$('#jpg').addEventListener('click',()=>exportImg('image/jpeg',.86));
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));$('#feedName').textContent=lang==='fr'?'Vous':'You';bgChips();if(img)check()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='headshot-studio-day-24.html';a.click()});
+applyLang();
+</script>
 </body>
 </html>
