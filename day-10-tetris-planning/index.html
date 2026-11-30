@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TetrisPlanning · Day 10/30 · The Unfinished 30</title>
+<meta name="description" content="Stack your team's working hours like Tetris blocks, find the slot that hurts nobody, and rotate recurring meetings so the same person is not always up at 6 a.m.">
+<meta property="og:title" content="TetrisPlanning · Who pays for this meeting?">
+<meta property="og:description" content="Find the slot that hurts nobody. Rotate the one that hurts somebody.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310131C'/%3E%3Crect x='5' y='17' width='7' height='7' fill='%2338E1E8'/%3E%3Crect x='12' y='17' width='7' height='7' fill='%2338E1E8'/%3E%3Crect x='12' y='10' width='7' height='7' fill='%23FFD23F'/%3E%3Crect x='19' y='17' width='7' height='7' fill='%23FF5D8F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF3; --card:#FFFFFF; --ink:#12141C; --muted:#5B6072; --line:#D5D9E3;
+  --screen:#10131C; --screen-2:#181C28; --grid:#232838; --dim:#3A4156;
+  --ok:#2FBF71; --warn:#F2A93B; --bad:#E5484D; --focus:#3B5BFF;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --px:"Silkscreen","IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* challenge bar */
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}
+.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{padding:36px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.kick{font:12px var(--px);letter-spacing:.04em;color:var(--muted)}
+h1{font-weight:900;font-size:clamp(40px,7vw,76px);line-height:.92;letter-spacing:-.03em;margin-top:8px}
+h1 .q{display:block;font-weight:600;font-size:.42em;letter-spacing:-.01em;color:var(--muted);margin-top:10px;line-height:1.15}
+.story{max-width:60ch;color:var(--muted);margin-top:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fld select,.fld input{height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:0 10px;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* answer */
+.answer{background:var(--ink);color:#fff;border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-bottom:18px}
+.answer .lbl{font:11px var(--px);color:#9AA3BF;letter-spacing:.04em}
+.answer .big{font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1;margin-top:6px;letter-spacing:-.02em}
+.answer .sub{color:#C9CEDD;margin-top:8px;max-width:52ch}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
+.v-ok{background:#163D2A;color:#7CF0AE}.v-warn{background:#43320F;color:#FFD27A}.v-bad{background:#4A1A1D;color:#FF9C9F}
+.people{display:flex;flex-direction:column;gap:6px}
+.pp{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#1B1F2C;border-radius:10px;padding:8px 10px;font-size:14px}
+.pp .sw{width:12px;height:12px;border-radius:3px}
+.pp .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp .nm small{font-weight:400;color:#9AA3BF;margin-left:6px}
+.pp .tm{font:600 14px var(--m)}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;text-transform:uppercase;letter-spacing:.03em}
+.t0{background:#163D2A;color:#7CF0AE}.t1{background:#43320F;color:#FFD27A}.t2{background:#3A2A12;color:#FFB36B}.t3{background:#4A1A1D;color:#FF9C9F}.t4{background:#3B1D4A;color:#E3A6FF}
+.alts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.alt{background:#1B1F2C;border:1px solid #2C3246;border-radius:10px;padding:8px 12px;color:#fff;text-align:left;font-size:13px}
+.alt b{display:block;font:600 15px var(--m)}
+.alt[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{height:42px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn.inv{background:#fff;color:var(--ink);border-color:#fff}
+.btn.ghost-d{background:transparent;color:#fff;border-color:#3A4156}
+.btn.pri{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(1px)}
+@media (max-width:860px){.answer{grid-template-columns:1fr}}
+
+/* board */
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:18px}
+.card h2{font-weight:900;font-size:24px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2 .n{font:12px var(--px);color:var(--muted)}
+.card .hint{color:var(--muted);font-size:14px;margin-top:4px}
+.screen{background:var(--screen);border-radius:14px;padding:12px;margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.board{display:grid;grid-template-columns:150px repeat(48,minmax(15px,1fr));gap:2px;min-width:880px;position:relative}
+.hd{font:10px var(--px);color:#7E86A1;text-align:left;padding:2px 0 6px;white-space:nowrap;overflow:visible}
+.hd.cur{color:#fff}
+.rn{position:sticky;left:0;z-index:2;background:var(--screen);display:flex;align-items:center;gap:8px;padding-right:8px;font-size:13px;color:#E8EBF4;min-height:30px}
+.rn .sw{width:10px;height:10px;border-radius:2px;flex:none}
+.rn .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rn .t small{display:block;color:#7E86A1;font:11px var(--m)}
+.rn.me .t{color:#fff;font-weight:800}
+.c{height:30px;border:0;border-radius:3px;background:var(--grid);padding:0;position:relative}
+.c.s0{background:var(--pc)}
+.c.s1{background:repeating-linear-gradient(135deg,var(--pc) 0 3px,color-mix(in srgb,var(--pc) 35%,var(--screen)) 3px 6px)}
+.c.s2{background:color-mix(in srgb,var(--pc) 22%,var(--screen-2))}
+.c.s3{background:var(--grid)}
+.c.s3::after{content:"";position:absolute;inset:12px 6px;border-radius:2px;background:#2E3447}
+.c.s4{background:#261B33}
+.c.sel{outline:2px solid #fff;outline-offset:-1px;z-index:1}
+.col-hit{grid-row:1/-1;border:0;background:transparent;border-radius:4px}
+.col-hit:hover{background:rgba(255,255,255,.06)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:2px}
+
+/* team */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.team{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.mrow{display:grid;grid-template-columns:14px minmax(0,1.1fr) minmax(0,1.3fr) 84px 84px 36px;gap:6px;align-items:center}
+.mrow .sw{width:14px;height:14px;border-radius:3px}
+.mrow input,.mrow select{height:40px;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;font-size:14px;min-width:0;width:100%}
+.mrow input:focus,.mrow select:focus{border-color:var(--ink);outline:none}
+.x{height:36px;width:36px;border:0;background:none;border-radius:8px;font-size:18px;color:var(--muted)}
+.x:hover{background:#F1F2F6;color:var(--bad)}
+.mhead{display:grid;grid-template-columns:14px minmax(0,1.1fr) minmax(0,1.3fr) 84px 84px 36px;gap:6px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:560px){.mrow,.mhead{grid-template-columns:10px minmax(0,1fr) 70px 70px 30px}.mrow .city,.mhead .city{grid-column:2/-1;grid-row:2}.mhead .city{display:none}}
+.row-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip:hover{border-color:var(--ink)}
+
+/* rotation */
+.rot-top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+.ledger{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.lg{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.lg .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:3px}
+.bar1{height:10px;border-radius:3px;background:#C9CDD8;min-width:2px}
+.bar2{height:10px;border-radius:3px;min-width:2px}
+.lg .v{font:600 13px var(--m);text-align:right}
+.lg .v small{display:block;color:var(--muted);font-weight:400}
+.rot-sum{margin-top:14px;font-weight:700}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:14px}
+.wk{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.wk b{display:block;font:600 14px var(--m)}
+.wk small{color:var(--muted)}
+
+.unf{border:2px dashed #B9BFCD;border-radius:18px;padding:18px;margin:6px 0 30px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:50;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 10/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 10 · TETRISPLANNING</p>
+      <h1>TetrisPlanning<span class="q" data-i18n="q">Who pays for this meeting?</span></h1>
+      <p class="story" data-i18n="story">I work from Bangkok with people in Europe and the US. Every "quick 30 minutes" lands on someone's 7 a.m. or 10 p.m. This board shows who, and if the meeting repeats, it rotates the pain so it's not always the same person.</p>
+    </div>
+    <div class="ctrls">
+      <label class="fld"><span data-i18n="viewAs">View as</span><select id="viewAs"></select></label>
+      <label class="fld"><span data-i18n="date">Date</span><input type="date" id="date"></label>
+      <label class="fld"><span data-i18n="dur">Length</span><select id="dur"></select></label>
+    </div>
+  </section>
+
+  <section class="answer" aria-live="polite">
+    <div>
+      <p class="lbl" data-i18n="bestLbl">BEST SLOT</p>
+      <p class="big" id="bigTime">–</p>
+      <p class="sub" id="bigSub"></p>
+      <span class="verdict" id="verdict"></span>
+      <div class="alts" id="alts" aria-label="Other good slots"></div>
+      <div class="acts">
+        <button class="btn inv" id="copyInvite" data-i18n="copyInvite">Copy invite text</button>
+        <button class="btn ghost-d" id="ics" data-i18n="ics">Add to calendar (.ics)</button>
+        <button class="btn ghost-d" id="share" data-i18n="share">Copy team link</button>
+      </div>
+    </div>
+    <div class="people" id="people"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">01</span><span data-i18n="boardT">The board</span></h2>
+    <p class="hint" data-i18n="boardH">One row per person, one column per half hour, shown in your time zone. Tap a column to try that start time. Arrow keys move it.</p>
+    <div class="screen"><div class="board" id="board" role="grid" aria-label="Team hours"></div></div>
+    <div class="legend">
+      <span><i style="background:#38E1E8"></i><b data-i18n="lgWork">Working hours</b></span>
+      <span><i style="background:repeating-linear-gradient(135deg,#38E1E8 0 3px,#1E4D57 3px 6px)"></i><span data-i18n="lgEdge">Stretch (2h around work)</span></span>
+      <span><i style="background:#1F3B41"></i><span data-i18n="lgOff">Awake, off work</span></span>
+      <span><i style="background:#232838"></i><span data-i18n="lgSleep">Sleep (23:00 to 07:00)</span></span>
+      <span><i style="background:#261B33"></i><span data-i18n="lgWe">Weekend</span></span>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2><span class="n">02</span><span data-i18n="teamT">The team</span></h2>
+      <p class="hint" data-i18n="teamH">Real hours, half-hour precision. Cities handle daylight saving for the date you pick.</p>
+      <div class="presets" id="presets"></div>
+      <div class="team">
+        <div class="mhead"><span></span><span data-i18n="cName">Name</span><span class="city" data-i18n="cCity">City</span><span data-i18n="cStart">Starts</span><span data-i18n="cEnd">Ends</span><span></span></div>
+        <div id="team" class="team" style="margin-top:0"></div>
+      </div>
+      <div class="row-acts">
+        <button class="btn" id="add" data-i18n="add">+ Add a person</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">03</span><span data-i18n="rotT">Recurring? Share the pain.</span></h2>
+      <p class="hint" data-i18n="rotH">Same slot every week means the same person suffers every week. The rotation alternates good slots so the bad hours are split.</p>
+      <div class="rot-top">
+        <label class="fld"><span data-i18n="weeks">Weeks</span><select id="weeks"></select></label>
+        <label class="fld" style="flex:1;min-width:180px"><span data-i18n="title">Meeting name</span><input id="title" maxlength="60"></label>
+      </div>
+      <div class="ledger" id="ledger"></div>
+      <p class="rot-sum" id="rotSum"></p>
+      <div class="weeks" id="weekList"></div>
+      <div class="row-acts"><button class="btn pri" id="rotIcs" data-i18n="rotIcs">Download the rotation (.ics)</button><button class="btn" id="rotCopy" data-i18n="rotCopy">Copy the schedule</button></div>
+    </section>
+  </div>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It reads working hours you type, not real calendars. Busy blocks and holidays are ignored.</li>
+      <li data-i18n="u2">The pain points (stretch 1, off-work 2, weekend 4, sleep 5) are my rule of thumb, not science.</li>
+      <li data-i18n="u3">The team link carries everything in the URL. Anyone with it sees names, cities and hours.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Nothing leaves your browser. The team lives in this page's link and local storage.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#38E1E8','#FFD23F','#FF5D8F','#7CF07C','#B98CFF','#FF9F45','#5B8CFF','#F25F5C'];
+const CITIES=[
+ ['Bangkok','Asia/Bangkok'],['Singapore','Asia/Singapore'],['Hong Kong','Asia/Hong_Kong'],['Shanghai','Asia/Shanghai'],['Tokyo','Asia/Tokyo'],['Seoul','Asia/Seoul'],['Manila','Asia/Manila'],['Jakarta','Asia/Jakarta'],['Ho Chi Minh City','Asia/Ho_Chi_Minh'],
+ ['Mumbai','Asia/Kolkata'],['Bangalore','Asia/Kolkata'],['Kathmandu','Asia/Kathmandu'],['Dubai','Asia/Dubai'],['Tel Aviv','Asia/Jerusalem'],['Istanbul','Europe/Istanbul'],
+ ['Sydney','Australia/Sydney'],['Melbourne','Australia/Melbourne'],['Adelaide','Australia/Adelaide'],['Perth','Australia/Perth'],['Auckland','Pacific/Auckland'],
+ ['Paris','Europe/Paris'],['London','Europe/London'],['Dublin','Europe/Dublin'],['Lisbon','Europe/Lisbon'],['Madrid','Europe/Madrid'],['Berlin','Europe/Berlin'],['Amsterdam','Europe/Amsterdam'],['Warsaw','Europe/Warsaw'],['Athens','Europe/Athens'],
+ ['Casablanca','Africa/Casablanca'],['Tunis','Africa/Tunis'],['Lagos','Africa/Lagos'],['Cairo','Africa/Cairo'],['Nairobi','Africa/Nairobi'],['Johannesburg','Africa/Johannesburg'],
+ ['New York','America/New_York'],['Toronto','America/Toronto'],['Chicago','America/Chicago'],['Denver','America/Denver'],['San Francisco','America/Los_Angeles'],['Mexico City','America/Mexico_City'],['Bogotá','America/Bogota'],['São Paulo','America/Sao_Paulo'],['Buenos Aires','America/Argentina/Buenos_Aires'],
+ ['St. John\'s','America/St_Johns'],['UTC','UTC']
+];
+const cityTz=name=>(CITIES.find(c=>c[0]===name)||['UTC','UTC'])[1];
+const PRESETS={
+  bkk:{en:'Bangkok + Paris + London + New York',fr:'Bangkok + Paris + Londres + New York',team:[['Salah','Bangkok',9,18],['Claire','Paris',9,18],['Tom','London',9,17.5],['Maya','New York',9,17.5]]},
+  apac:{en:'Europe + APAC',fr:'Europe + APAC',team:[['Léa','Paris',9,18],['Arjun','Bangalore',10,19],['Kenji','Tokyo',9.5,18.5],['Grace','Sydney',8.5,17]]},
+  amer:{en:'Americas + India',fr:'Amériques + Inde',team:[['Ana','São Paulo',9,18],['Sam','San Francisco',9,17],['Priya','Mumbai',10,19],['Ben','Toronto',8.5,17]]}
+};
+const DURS=[30,45,60,90];
+const COST={0:0,1:1,2:2,3:5,4:4};
+
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+let S={team:[],view:0,date:'',dur:60,weeks:8,title:'',pick:null};
+
+/* ---------- i18n ---------- */
+const T={
+ en:{dl:'Download HTML',kick:'DAY 10 · TETRISPLANNING',q:'Who pays for this meeting?',story:"I work from Bangkok with people in Europe and the US. Every \"quick 30 minutes\" lands on someone's 7 a.m. or 10 p.m. This board shows who, and if the meeting repeats, it rotates the pain so it's not always the same person.",viewAs:'View as',date:'Date',dur:'Length',bestLbl:'BEST SLOT',copyInvite:'Copy invite text',ics:'Add to calendar (.ics)',share:'Copy team link',boardT:'The board',boardH:'One row per person, one column per half hour, shown in your time zone. Tap a column to try that start time. Arrow keys move it.',lgWork:'Working hours',lgEdge:'Stretch (2h around work)',lgOff:'Awake, off work',lgSleep:'Sleep (23:00 to 07:00)',lgWe:'Weekend',teamT:'The team',teamH:'Real hours, half-hour precision. Cities handle daylight saving for the date you pick.',cName:'Name',cCity:'City',cStart:'Starts',cEnd:'Ends',add:'+ Add a person',rotT:'Recurring? Share the pain.',rotH:'Same slot every week means the same person suffers every week. The rotation alternates good slots so the bad hours are split.',weeks:'Weeks',title:'Meeting name',rotIcs:'Download the rotation (.ics)',rotCopy:'Copy the schedule',unfT:"What's still unfinished",u1:'It reads working hours you type, not real calendars. Busy blocks and holidays are ignored.',u2:'The pain points (stretch 1, off-work 2, weekend 4, sleep 5) are my rule of thumb, not science.',u3:'The team link carries everything in the URL. Anyone with it sees names, cities and hours.',foot:"Nothing leaves your browser. The team lives in this page's link and local storage.",
+  st:['in hours','stretch','off work','asleep','weekend'],
+  v0:'Nobody stretches. Book it.',v1:n=>`${n} ${n>1?'people stretch':'person stretches'} a little.`,v2:n=>`${n} ${n>1?'people':'person'} outside work.`,v3:n=>`${n} ${n>1?'people':'person'} would be asleep.`,
+  subAll:(t,ref)=>`${t} in ${ref}. Everyone else is listed on the right with their own time.`,
+  pick:'Your pick',alt:'Also good',min:'min',weekN:n=>`Week ${n}`,
+  fixed:'Same slot every week',rotate:'Rotated',
+  sum:(a,b,who)=>`Rotating cuts ${who}'s pain from ${a} to ${b} points over the period.`,
+  sumNone:'This team has a slot that works every week. No rotation needed.',
+  sumStuck:who=>`No slot spares everyone, and every good slot hurts the same people: ${who}. Rotation can't help here. Shorten the meeting or go async.`,
+  copied:'Copied.',linkCopied:'Team link copied. Anyone who opens it sees this board.',defTitle:'Weekly sync',needTwo:'Add at least two people.',newP:'New person',
+  inviteHead:(t,d)=>`${t} · ${d} min`,pts:'pts'},
+ fr:{dl:'Télécharger le HTML',kick:'JOUR 10 · TETRISPLANNING',q:'Qui paie pour cette réunion ?',story:"Je travaille depuis Bangkok avec des gens en Europe et aux États-Unis. Chaque « petit point de 30 minutes » tombe à 7 h ou 22 h pour quelqu'un. Ce tableau montre qui, et si la réunion revient chaque semaine, il fait tourner la corvée pour que ce ne soit pas toujours la même personne.",viewAs:'Vu par',date:'Date',dur:'Durée',bestLbl:'MEILLEUR CRÉNEAU',copyInvite:"Copier l'invitation",ics:'Ajouter au calendrier (.ics)',share:"Copier le lien d'équipe",boardT:'Le tableau',boardH:'Une ligne par personne, une colonne par demi-heure, dans votre fuseau. Touchez une colonne pour tester cette heure. Les flèches la déplacent.',lgWork:'Heures de travail',lgEdge:'Effort (2 h autour du travail)',lgOff:'Réveillé, hors travail',lgSleep:'Sommeil (23 h à 7 h)',lgWe:'Week-end',teamT:"L'équipe",teamH:"Vraies heures, à la demi-heure près. Les villes gèrent l'heure d'été pour la date choisie.",cName:'Nom',cCity:'Ville',cStart:'Début',cEnd:'Fin',add:'+ Ajouter une personne',rotT:'Réunion récurrente ? Partagez la corvée.',rotH:"Le même créneau chaque semaine, c'est la même personne qui souffre chaque semaine. La rotation alterne les bons créneaux pour répartir les heures pénibles.",weeks:'Semaines',title:'Nom de la réunion',rotIcs:'Télécharger la rotation (.ics)',rotCopy:'Copier le planning',unfT:"Ce qui n'est pas fini",u1:"Il lit les horaires que vous tapez, pas les vrais agendas. Créneaux occupés et jours fériés sont ignorés.",u2:"Les points de pénibilité (effort 1, hors travail 2, week-end 4, sommeil 5) sont ma règle empirique, pas de la science.",u3:"Le lien d'équipe met tout dans l'URL. Qui l'a voit les noms, villes et horaires.",foot:"Rien ne quitte votre navigateur. L'équipe vit dans le lien de la page et le stockage local.",
+  st:['au travail','effort','hors travail','endormi','week-end'],
+  v0:'Personne ne force. Réservez.',v1:n=>`${n} ${n>1?'personnes forcent':'personne force'} un peu.`,v2:n=>`${n} ${n>1?'personnes':'personne'} hors travail.`,v3:n=>`${n} ${n>1?'personnes dormiraient':'personne dormirait'}.`,
+  subAll:(t,ref)=>`${t} à ${ref}. Chacun voit son heure dans la liste à droite.`,
+  pick:'Votre choix',alt:'Aussi bien',min:'min',weekN:n=>`Semaine ${n}`,
+  fixed:'Même créneau chaque semaine',rotate:'Avec rotation',
+  sum:(a,b,who)=>`La rotation fait passer ${who} de ${a} à ${b} points de pénibilité sur la période.`,
+  sumNone:"Cette équipe a un créneau qui marche chaque semaine. Pas besoin de rotation.",
+  sumStuck:who=>`Aucun créneau n'épargne tout le monde, et chaque bon créneau pèse sur les mêmes : ${who}. La rotation n'y peut rien. Raccourcissez la réunion ou passez en asynchrone.`,
+  copied:'Copié.',linkCopied:"Lien copié. Qui l'ouvre voit ce tableau.",defTitle:'Point hebdo',needTwo:'Ajoutez au moins deux personnes.',newP:'Nouvelle personne',
+  inviteHead:(t,d)=>`${t} · ${d} min`,pts:'pts'}
+};
+const t=k=>T[lang][k];
+
+/* ---------- time zones ---------- */
+const offCache=new Map();
+function offsetMin(tz,ms){ // minutes east of UTC at instant ms
+  const key=tz+'|'+Math.floor(ms/1800000);
+  if(offCache.has(key))return offCache.get(key);
+  let o=0;
+  try{
+    const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms));
+    const g=k=>+p.find(x=>x.type===k).value;
+    const asUTC=Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'));
+    o=Math.round((asUTC-Math.floor(ms/60000)*60000)/60000);
+  }catch(e){}
+  offCache.set(key,o);return o;
+}
+function local(tz,ms){ // {min of day, weekday 0-6, dayDiff label date}
+  const d=new Date(ms+offsetMin(tz,ms)*60000);
+  return {m:d.getUTCHours()*60+d.getUTCMinutes(),wd:d.getUTCDay(),ymd:d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()};
+}
+function midnightIn(tz,ymd){ // UTC ms of 00:00 local on date "YYYY-MM-DD"
+  const [y,mo,da]=ymd.split('-').map(Number);
+  let guess=Date.UTC(y,mo-1,da);
+  for(let i=0;i<3;i++){guess=Date.UTC(y,mo-1,da)-offsetMin(tz,guess)*60000;}
+  return guess;
+}
+const hhmm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dayName=(wd)=>new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,7+wd)));
+const tzOfView=()=>S.team[S.view]?.tz||'UTC';
+
+/* ---------- scoring ---------- */
+function status(p,ms){
+  const L=local(p.tz,ms), s=p.start*60, e=p.end*60, m=L.m;
+  const inRange=(a,b)=>a<=b?(m>=a&&m<b):(m>=a||m<b);
+  if(L.wd===0||L.wd===6) return 4;
+  if(inRange(s,e)) return 0;
+  if(m>=23*60||m<7*60) return 3;
+  if(inRange(s-120,s)||inRange(e,e+120)) return 1;
+  return 2;
+}
+function slotCost(startMs,dur){
+  const steps=Math.ceil(dur/30), per=[];
+  let total=0;
+  S.team.forEach(p=>{
+    let worst=0;
+    for(let k=0;k<steps;k++){const st=status(p,startMs+k*1800000);if(COST[st]>COST[worst])worst=st;}
+    per.push(worst);total+=COST[worst];
+  });
+  return {total,per};
+}
+function dayStarts(ymd){
+  const base=midnightIn(tzOfView(),ymd);
+  return Array.from({length:48},(_,i)=>base+i*1800000);
+}
+function ranked(ymd){
+  const starts=dayStarts(ymd);
+  return starts.map((ms,i)=>({i,ms,...slotCost(ms,S.dur)}))
+    .sort((a,b)=>a.total-b.total||Math.max(...a.per.map(x=>COST[x]))-Math.max(...b.per.map(x=>COST[x]))||a.i-b.i);
+}
+function topDistinct(list,n){
+  const out=[];const steps=Math.ceil(S.dur/30);
+  for(const s of list){ if(out.every(o=>Math.abs(o.i-s.i)>=steps)) out.push(s); if(out.length>=n)break; }
+  return out;
+}
+
+/* ---------- state ---------- */
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nextWeekday(iso){const [y,m,d]=iso.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));while([0,6].includes(dt.getUTCDay()))dt.setUTCDate(dt.getUTCDate()+1);return dt.toISOString().slice(0,10)}
+function addDays(iso,n){const [y,m,d]=iso.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d+n));return dt.toISOString().slice(0,10)}
+function loadPreset(k){S.team=PRESETS[k].team.map((r,i)=>({name:r[0],city:r[1],tz:cityTz(r[1]),start:r[2],end:r[3],c:COLORS[i%COLORS.length]}));S.view=0;S.pick=null}
+function enc(){const o={v:1,d:S.dur,w:S.weeks,t:S.title,m:S.team.map(p=>[p.name,p.city,p.start,p.end])};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{const o=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));if(!o||!Array.isArray(o.m))return null;
+  const team=o.m.slice(0,16).map((r,i)=>{const city=CITIES.some(c=>c[0]===r[1])?r[1]:'UTC';const st=clampH(r[2],9),en=clampH(r[3],18);return {name:String(r[0]||'?').slice(0,30),city,tz:cityTz(city),start:st,end:en,c:COLORS[i%COLORS.length]}});
+  return {team,dur:DURS.includes(o.d)?o.d:60,weeks:[4,6,8,12].includes(o.w)?o.w:8,title:String(o.t||'').slice(0,60)};}catch(e){return null}}
+function clampH(v,d){v=Number(v);if(!isFinite(v))return d;return Math.max(0,Math.min(24,Math.round(v*2)/2))}
+function save(){try{localStorage.setItem('u30_day10_v2',JSON.stringify({team:S.team,dur:S.dur,weeks:S.weeks,title:S.title,view:S.view}))}catch(e){}
+  try{history.replaceState(null,'','#t='+enc())}catch(e){}}
+function load(){
+  const h=location.hash.match(/#t=([\w-]+)/);
+  const fromLink=h&&dec(h[1]);
+  if(fromLink){Object.assign(S,fromLink);S.view=0;return}
+  try{const o=JSON.parse(localStorage.getItem('u30_day10_v2')||'null');if(o&&Array.isArray(o.team)&&o.team.length){S.team=o.team.map((p,i)=>({...p,tz:cityTz(p.city),start:clampH(p.start,9),end:clampH(p.end,18),c:COLORS[i%COLORS.length]}));S.dur=o.dur||60;S.weeks=o.weeks||8;S.title=o.title||'';S.view=Math.min(o.view||0,S.team.length-1);return}}catch(e){}
+  loadPreset('bkk');
+}
+
+/* ---------- render ---------- */
+function timeOpts(sel){let h='';for(let i=0;i<=48;i++){const v=i/2;h+=`<option value="${v}"${v===sel?' selected':''}>${hhmm(i*30)}</option>`}return h}
+function cityOpts(sel){return CITIES.map(c=>`<option${c[0]===sel?' selected':''}>${esc(c[0])}</option>`).join('')}
+function renderTeam(){
+  $('#team').innerHTML=S.team.map((p,i)=>`<div class="mrow" data-i="${i}">
+    <span class="sw" style="background:${p.c}"></span>
+    <input aria-label="${t('cName')}" value="${esc(p.name)}" data-k="name" maxlength="30">
+    <select class="city" aria-label="${t('cCity')}" data-k="city">${cityOpts(p.city)}</select>
+    <select aria-label="${t('cStart')}" data-k="start">${timeOpts(p.start)}</select>
+    <select aria-label="${t('cEnd')}" data-k="end">${timeOpts(p.end)}</select>
+    <button class="x" aria-label="Remove ${esc(p.name)}" data-rm="${i}">×</button></div>`).join('');
+  $('#presets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button class="chip" data-preset="${k}">${esc(v[lang])}</button>`).join('');
+  $('#viewAs').innerHTML=S.team.map((p,i)=>`<option value="${i}"${i===S.view?' selected':''}>${esc(p.name)} · ${esc(p.city)}</option>`).join('');
+}
+function render(){
+  if(S.team.length<1){loadPreset('bkk')}
+  const ymd=S.date, ranks=ranked(ymd), tops=topDistinct(ranks,3);
+  const starts=dayStarts(ymd);
+  if(S.pick==null||S.pick.date!==ymd||S.pick.dur!==S.dur||S.pick.view!==S.view) S.pick={i:tops[0].i,date:ymd,dur:S.dur,view:S.view};
+  const pi=S.pick.i, pms=starts[pi], pc=slotCost(pms,S.dur), steps=Math.ceil(S.dur/30);
+  const vtz=tzOfView(), vL=local(vtz,pms);
+  // answer
+  $('#bigTime').textContent=`${dayName(vL.wd)} ${hhmm(vL.m)}–${hhmm(vL.m+S.dur)}`;
+  $('#bigSub').textContent=t('subAll')(S.team[S.view].name,S.team[S.view].city);
+  const counts=[0,0,0,0,0];pc.per.forEach(s=>counts[s]++);
+  const v=$('#verdict');
+  if(counts[3]){v.className='verdict v-bad';v.textContent='✗ '+t('v3')(counts[3])}
+  else if(counts[2]||counts[4]){v.className='verdict v-warn';v.textContent='! '+t('v2')(counts[2]+counts[4])}
+  else if(counts[1]){v.className='verdict v-warn';v.textContent='~ '+t('v1')(counts[1])}
+  else {v.className='verdict v-ok';v.textContent='✓ '+t('v0')}
+  $('#alts').innerHTML=tops.map((s,k)=>{const L=local(vtz,s.ms);return `<button class="alt" aria-pressed="${s.i===pi}" data-alt="${s.i}">${k===0?esc(lang==='fr'?'Meilleur':'Best'):esc(t('alt'))}<b>${hhmm(L.m)}</b>${s.total} ${t('pts')}</button>`}).join('');
+  $('#people').innerHTML=S.team.map((p,i)=>{const L=local(p.tz,pms);const st=pc.per[i];return `<div class="pp"><span class="sw" style="background:${p.c}"></span><span class="nm">${esc(p.name)}<small>${esc(p.city)}</small></span><span class="tm">${dayName(L.wd)} ${hhmm(L.m)}</span><span class="tag t${st}">${t('st')[st]}</span></div>`}).join('');
+  // board
+  let h=`<div class="hd"></div>`;
+  for(let c=0;c<48;c++){const m=local(vtz,starts[c]).m;h+=`<div class="hd${c>=pi&&c<pi+steps?' cur':''}">${m%120===0?String(m/60).padStart(2,'0'):''}</div>`}
+  S.team.forEach((p,r)=>{
+    h+=`<div class="rn${r===S.view?' me':''}"><span class="sw" style="background:${p.c}"></span><span class="t">${esc(p.name)}<small>${esc(p.city)} ${hhmm(local(p.tz,pms).m)}</small></span></div>`;
+    for(let c=0;c<48;c++){const st=status(p,starts[c]);const L=local(p.tz,starts[c]);
+      h+=`<button class="c s${st}${c>=pi&&c<pi+steps?' sel':''}" style="--pc:${p.c}" data-col="${c}" tabindex="${r===0&&c===pi?0:-1}" aria-label="${esc(p.name)} ${hhmm(L.m)} ${t('st')[st]}"></button>`}
+  });
+  $('#board').innerHTML=h;
+  renderRotation();
+  save();
+}
+function rotationPlan(){
+  const n=S.weeks, cand=[], days=[];
+  for(let w=0;w<n;w++){const d=addDays(S.date,7*w);const r=ranked(d);days.push({d,top:topDistinct(r,6)})}
+  // fixed: week-1 best slot index, same local view time each week
+  const fixedIdx=days[0].top[0].i;
+  const fixed=S.team.map(()=>0), rot=S.team.map(()=>0), plan=[];
+  days.forEach(({d,top})=>{
+    const starts=dayStarts(d);
+    slotCost(starts[fixedIdx],S.dur).per.forEach((s,i)=>fixed[i]+=COST[s]);
+    let best=null,bestKey=null;
+    top.forEach(s=>{
+      const after=rot.map((v,i)=>v+COST[s.per[i]]);
+      const key=[Math.max(...after),s.total];
+      if(!best||key[0]<bestKey[0]||(key[0]===bestKey[0]&&key[1]<bestKey[1])){best=s;bestKey=key}
+    });
+    best.per.forEach((s,i)=>rot[i]+=COST[s]);
+    plan.push({d,ms:best.ms,per:best.per,total:best.total});
+  });
+  return {fixed,rot,plan};
+}
+function renderRotation(){
+  const {fixed,rot,plan}=rotationPlan();
+  const mx=Math.max(1,...fixed,...rot);
+  $('#ledger').innerHTML=`<div class="lg" style="font-size:12px;color:var(--muted)"><span></span><span><i style="display:inline-block;width:12px;height:8px;background:#C9CDD8;border-radius:2px"></i> ${t('fixed')} &nbsp; <i style="display:inline-block;width:12px;height:8px;background:var(--ink);border-radius:2px"></i> ${t('rotate')}</span><span></span></div>`+
+    S.team.map((p,i)=>`<div class="lg"><span class="nm">${esc(p.name)}</span><span class="bars"><span class="bar1" style="width:${fixed[i]/mx*100}%"></span><span class="bar2" style="width:${rot[i]/mx*100}%;background:${p.c};outline:1px solid var(--ink)"></span></span><span class="v">${rot[i]}<small>${fixed[i]}</small></span></div>`).join('');
+  let worst=-1,wi=-1;fixed.forEach((v,i)=>{if(v>worst){worst=v;wi=i}});
+  const stuck=S.team.filter((p,i)=>fixed[i]>0&&rot[i]>=fixed[i]).map(p=>p.name);
+  $('#rotSum').textContent=worst<=0?t('sumNone'):(rot[wi]<fixed[wi]?t('sum')(fixed[wi],rot[wi],S.team[wi].name):t('sumStuck')(stuck.join(', ')));
+  const vtz=tzOfView();
+  $('#weekList').innerHTML=plan.map((w,k)=>{const L=local(vtz,w.ms);const bad=w.per.map((s,i)=>s>=2?S.team[i].name:null).filter(Boolean);return `<div class="wk"><small>${t('weekN')(k+1)} · ${w.d.slice(5).split('-').reverse().join('/')}</small><b>${dayName(L.wd)} ${hhmm(L.m)}</b><small>${bad.length?'⚠ '+esc(bad.join(', ')):'✓'}</small></div>`}).join('');
+  S._plan=plan;
+}
+function inviteText(ms){
+  const title=S.title||t('defTitle');
+  return [t('inviteHead')(title,S.dur),...S.team.map(p=>{const L=local(p.tz,ms);return `${p.name} (${p.city}): ${dayName(L.wd)} ${hhmm(L.m)}–${hhmm(L.m+S.dur)}`})].join('\n');
+}
+function icsDate(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
+function ics(events){
+  const now=icsDate(Date.now());
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//TetrisPlanning//EN','CALSCALE:GREGORIAN',
+   ...events.flatMap((e,k)=>['BEGIN:VEVENT',`UID:${now}-${k}@tetrisplanning`,`DTSTAMP:${now}`,`DTSTART:${icsDate(e.ms)}`,`DTEND:${icsDate(e.ms+S.dur*60000)}`,`SUMMARY:${icsEsc(S.title||t('defTitle'))}`,`DESCRIPTION:${icsEsc(inviteText(e.ms))}`,'END:VEVENT']),
+   'END:VCALENDAR'].join('\r\n');
+}
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast(msg||t('copied'))}
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('#dur').innerHTML=DURS.map(d=>`<option value="${d}"${d===S.dur?' selected':''}>${d} ${t('min')}</option>`).join('');
+  $('#weeks').innerHTML=[4,6,8,12].map(w=>`<option value="${w}"${w===S.weeks?' selected':''}>${w}</option>`).join('');
+  $('#title').placeholder=t('defTitle');
+  renderTeam();render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){lang=b.dataset.lang;applyLang();return}
+  if(b.dataset.col!=null){S.pick.i=+b.dataset.col;render();const n=document.querySelector(`.c[data-col="${b.dataset.col}"]`);n&&n.focus();return}
+  if(b.dataset.alt!=null){S.pick.i=+b.dataset.alt;render();return}
+  if(b.dataset.preset){loadPreset(b.dataset.preset);renderTeam();render();return}
+  if(b.dataset.rm!=null){if(S.team.length<=2){toast(t('needTwo'));return}S.team.splice(+b.dataset.rm,1);S.view=Math.min(S.view,S.team.length-1);S.team.forEach((p,i)=>p.c=COLORS[i%COLORS.length]);renderTeam();render();return}
+});
+$('#board').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+  let i=S.pick.i;if(e.key==='ArrowLeft')i--;if(e.key==='ArrowRight')i++;if(e.key==='Home')i=0;if(e.key==='End')i=47;
+  S.pick.i=Math.max(0,Math.min(47,i));render();const n=document.querySelector(`.c[data-col="${S.pick.i}"]`);n&&n.focus();
+});
+$('#team').addEventListener('change',e=>{
+  const row=e.target.closest('.mrow');if(!row)return;const p=S.team[+row.dataset.i];const k=e.target.dataset.k;
+  if(k==='name')p.name=e.target.value.trim()||'?';
+  if(k==='city'){p.city=e.target.value;p.tz=cityTz(p.city)}
+  if(k==='start')p.start=+e.target.value;
+  if(k==='end')p.end=+e.target.value;
+  S.pick=null;$('#viewAs').innerHTML=S.team.map((q,i)=>`<option value="${i}"${i===S.view?' selected':''}>${esc(q.name)} · ${esc(q.city)}</option>`).join('');render();
+});
+$('#add').addEventListener('click',()=>{if(S.team.length>=16)return;S.team.push({name:t('newP'),city:'London',tz:'Europe/London',start:9,end:18,c:COLORS[S.team.length%COLORS.length]});renderTeam();render();const ins=document.querySelectorAll('#team .mrow input');ins[ins.length-1].select()});
+$('#viewAs').addEventListener('change',e=>{S.view=+e.target.value;renderTeam();render()});
+$('#date').addEventListener('change',e=>{if(e.target.value){S.date=e.target.value;render()}});
+$('#dur').addEventListener('change',e=>{S.dur=+e.target.value;render()});
+$('#weeks').addEventListener('change',e=>{S.weeks=+e.target.value;render()});
+$('#title').addEventListener('input',e=>{S.title=e.target.value;save()});
+$('#copyInvite').addEventListener('click',()=>copy(inviteText(dayStarts(S.date)[S.pick.i])));
+$('#ics').addEventListener('click',()=>download('meeting.ics',ics([{ms:dayStarts(S.date)[S.pick.i]}]),'text/calendar'));
+$('#share').addEventListener('click',()=>{save();copy(location.href,t('linkCopied'))});
+$('#rotIcs').addEventListener('click',()=>download('rotation.ics',ics(S._plan),'text/calendar'));
+$('#rotCopy').addEventListener('click',()=>{const vtz=tzOfView();copy([(S.title||t('defTitle'))+' · '+t('rotate'),...S._plan.map((w,k)=>{return t('weekN')(k+1)+': '+S.team.map(p=>{const L=local(p.tz,w.ms);return `${p.name} ${dayName(L.wd)} ${hhmm(L.m)}`}).join(' · ')})].join('\n'))});
+$('#dl').addEventListener('click',async()=>{
+  let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}
+  download('tetris-planning-day-10.html',html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html');
+});
+
+/* ---------- boot ---------- */
+load();
+S.date=nextWeekday(todayISO());
+$('#date').value=S.date;$('#title').value=S.title;
+applyLang();
+</script>
+</body>
+</html>

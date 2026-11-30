@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BKK Yield · Day 28/30 · The Unfinished 30</title>
+<meta name="description" content="Is that Bangkok condo a good rental deal? Net yield after the costs agents don't mention: common fees, sinking fund, vacancy, transfer fee and the 3.3% tax if you sell within five years. Compare three deals side by side.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E3B43'/%3E%3Crect x='7' y='12' width='6' height='14' fill='%23F2E8CF'/%3E%3Crect x='15' y='6' width='6' height='20' fill='%23F2A541'/%3E%3Crect x='23' y='16' width='3' height='10' fill='%23F2E8CF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--card:#fff;--ink:#0E2A30;--muted:#5E7276;--line:#DCD6C8;--teal:#0E3B43;--amber:#F2A541;--good:#1F8A5B;--bad:#C2452D;
+--d1:#0E7C86;--d2:#F2A541;--d3:#8C5BD6;
+--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace;--s:"IBM Plex Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--d1);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-family:var(--s);font-weight:600;font-size:clamp(40px,6.6vw,74px);line-height:.95;letter-spacing:-.02em;margin-top:6px}
+h1 span{color:var(--d1)}
+.lede{font-size:19px;margin-top:10px;max-width:50ch}
+.story{color:var(--muted);margin-top:8px;max-width:64ch}
+.disc{font-size:13px;color:#7A5A12;background:#FFF4DA;border:1px solid #F0D38E;border-radius:10px;padding:8px 12px;margin-top:12px;max-width:72ch}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+@media (max-width:900px){.verdicts{grid-template-columns:1fr}}
+.vd{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px;display:grid;gap:4px}
+.vd input.nm{font-weight:700;font-size:17px;border:0;border-bottom:1.5px dashed transparent;background:none;width:100%}
+.vd input.nm:focus{border-color:var(--line);outline:none}
+.vd .big{font:600 40px/1 var(--m);color:var(--c)}
+.vd .big small{font-size:14px;color:var(--muted);margin-left:6px;font-family:var(--f)}
+.vd .row{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid #EEE9DE;padding-top:4px}
+.vd .row b{font-family:var(--m);font-weight:600}
+.vd .row b.neg{color:var(--bad)}.vd .row b.pos{color:var(--good)}
+.vd .say{font-size:13.5px;color:var(--muted);margin-top:4px}
+.grid{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:7px 10px;border-bottom:1px solid #EEE9DE;text-align:left;font-size:14px;vertical-align:middle}
+table{table-layout:fixed}
+th{font-weight:600;color:var(--muted)}
+tbody th,thead th:first-child{width:30%}
+th small{display:block;font-weight:400;font-size:12px;color:#8A9A9D}
+td input,td select{width:100%;height:36px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:500 14px var(--m);background:#FDFCF9;min-width:0}
+td input:focus{border-color:var(--ink);outline:none;background:#fff}
+thead th{background:#FAF8F3;font-weight:700;color:var(--ink);position:sticky;top:0}
+thead th i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+tr.sec th{background:#F7F4EC;color:var(--ink);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.chart{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.chart h2{font-family:var(--s);font-size:24px}
+.chart p{color:var(--muted);font-size:14px}
+.chart canvas{width:100%;height:300px;display:block;margin-top:10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:16px;height:3px;display:inline-block;background:var(--c)}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px}
+.unf{border:1.5px dashed #CFC6B2;border-radius:18px;padding:18px;margin:20px 0;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 28/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 28 · BKK YIELD</p>
+    <h1>BKK <span>Yield</span></h1>
+    <p class="lede" data-i18n="lede">The yield the agent quotes, and the one you'll actually get.</p>
+    <p class="story" data-i18n="story">Living in Bangkok, every expat dinner ends with someone's condo "doing 6%". That's gross rent over price. Take off the common fee, the sinking fund, a couple of empty months, the agent, the furniture and the tax, and it's often half. This puts the real numbers next to each other.</p>
+    <p class="disc" data-i18n="disc">Not financial or tax advice. The rules below are simplified (see "What's unfinished"). The starting numbers are examples, not real listings: replace them with yours.</p>
+  </section>
+
+  <section class="verdicts" id="verdicts"></section>
+  <section class="grid"><table><thead id="head"></thead><tbody id="body"></tbody></table></section>
+  <section class="chart"><h2 id="chT"></h2><p id="chH"></p><canvas id="ch" width="1200" height="300"></canvas><div class="legend" id="legend"></div></section>
+  <div class="tools"><button class="btn" id="reset" data-i18n="reset">Reset examples</button><button class="btn" id="csv" data-i18n="csv">Export CSV</button></div>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Thai taxes are simplified: specific business tax 3.3% if you sell within 5 years, otherwise 0.5% stamp duty; withholding tax on the sale is ignored; the 2% transfer fee is charged here on the price, while the Land Office uses the official appraised value (often lower); rental income tax is one flat rate you set.</li>
+      <li data-i18n="u2">Foreign buyers usually pay cash (Thai bank loans are rare) and must bring the money from abroad in foreign currency. The loan option is for comparison only.</li>
+      <li data-i18n="u3">No currency risk, no rent growth, no repairs beyond the yearly allowance you enter.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Calculated in your browser. Nothing is sent.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const COLORS=['var(--d1)','var(--d2)','var(--d3)'],HEX=['#0E7C86','#F2A541','#8C5BD6'];
+const EX=[
+ {name:'1BR 35 m² · Sukhumvit, near BTS',price:5200000,size:35,rent:22000,cam:70,sink:600,vacant:1.5,agent:1,furn:250000,repair:15000,transfer:50,tax:10,growth:2,years:7,loan:0,rate:6,loanYears:20,alt:4},
+ {name:'Studio 26 m² · new launch, off-plan',price:3400000,size:26,rent:15000,cam:60,sink:500,vacant:2,agent:1,furn:180000,repair:10000,transfer:50,tax:10,growth:1,years:4,loan:0,rate:6,loanYears:20,alt:4},
+ {name:'2BR 70 m² · resale, older building',price:6900000,size:70,rent:35000,cam:45,sink:0,vacant:1,agent:1,furn:120000,repair:25000,transfer:50,tax:10,growth:1.5,years:10,loan:0,rate:6,loanYears:20,alt:4}];
+let D=JSON.parse(JSON.stringify(EX));
+try{const o=JSON.parse(localStorage.getItem('u30_d28_v2')||'null');if(Array.isArray(o)&&o.length===3)D=o}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d28_v2',JSON.stringify(D))}catch(e){}};
+const T={
+en:{dl:'Download HTML',kick:'DAY 28 · BKK YIELD',lede:"The yield the agent quotes, and the one you'll actually get.",story:"Living in Bangkok, every expat dinner ends with someone's condo \"doing 6%\". That's gross rent over price. Take off the common fee, the sinking fund, a couple of empty months, the agent, the furniture and the tax, and it's often half. This puts the real numbers next to each other.",disc:'Not financial or tax advice. The rules below are simplified (see "What\'s unfinished"). The starting numbers are examples, not real listings: replace them with yours.',reset:'Reset examples',csv:'Export CSV',unfT:"What's still unfinished",u1:'Thai taxes are simplified: specific business tax 3.3% if you sell within 5 years, otherwise 0.5% stamp duty; withholding tax on the sale is ignored; the 2% transfer fee is charged here on the price, while the Land Office uses the official appraised value (often lower); rental income tax is one flat rate you set.',u2:'Foreign buyers usually pay cash (Thai bank loans are rare) and must bring the money from abroad in foreign currency. The loan option is for comparison only.',u3:'No currency risk, no rent growth, no repairs beyond the yearly allowance you enter.',foot:'Calculated in your browser. Nothing is sent.',
+ net:'net yield',gross:'Quoted (gross)',cash:'Cash in your pocket / month',total:(y)=>`Profit after ${y} years, all in`,vsAlt:'vs. keeping the cash invested',
+ say:{great:'Solid: the numbers work even after costs.',ok:'Fine, not exceptional. You\'re paid mostly by price growth.',poor:'Weak: after costs it barely beats a savings account.',neg:'Loses money every month. Only works if prices rise.'},
+ secs:{buy:'Buying',rent:'Renting it out',hold:'Holding & selling',loan:'Loan (comparison only)'},
+ f:{name:['Deal',''],price:['Price','THB'],size:['Size','m²'],furn:['Furniture & fit-out','THB, one-time'],transfer:['Your share of the 2% transfer fee','% (often 50)'],sink:['Sinking fund','THB per m², one-time'],rent:['Rent','THB / month'],vacant:['Empty months per year','tenant changes, repairs'],agent:['Agent fee','months of rent per year'],cam:['Common area fee','THB per m² / month'],repair:['Repairs & insurance','THB / year'],tax:['Tax on rent','% of rent'],growth:['Price growth','% per year'],years:['Years before selling',''],alt:['If you kept the cash instead','% per year elsewhere'],loan:['Loan','% of price'],rate:['Interest rate','% per year'],loanYears:['Loan length','years']},
+ chT:'Wealth over 10 years',chH:'What each deal is worth to you (equity + cash collected − costs), against leaving the same money invested elsewhere (dashed).',lgAlt:'same cash invested elsewhere',yr:'yr'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 28 · BKK YIELD',lede:"Le rendement annoncé par l'agent, et celui que vous aurez vraiment.",story:"À Bangkok, chaque dîner d'expats finit avec le condo de quelqu'un qui « fait du 6 % ». C'est le loyer brut sur le prix. Enlevez les charges de copropriété, le fonds de réserve, deux mois vides, l'agent, les meubles et l'impôt, et c'est souvent moitié moins. Ceci met les vrais chiffres côte à côte.",disc:"Ce n'est pas un conseil financier ou fiscal. Les règles sont simplifiées (voir « Ce qui n'est pas fini »). Les chiffres de départ sont des exemples, pas de vraies annonces : remplacez-les par les vôtres.",reset:'Remettre les exemples',csv:'Exporter en CSV',unfT:"Ce qui n'est pas fini",u1:"La fiscalité thaïe est simplifiée : taxe spécifique de 3,3 % si vous revendez avant 5 ans, sinon droit de timbre de 0,5 % ; la retenue à la source sur la vente est ignorée ; les 2 % de transfert sont calculés ici sur le prix, alors que le bureau foncier utilise la valeur officielle (souvent plus basse) ; l'impôt sur les loyers est un taux unique que vous fixez.",u2:"Les acheteurs étrangers paient en général comptant (les prêts bancaires thaïs sont rares) et doivent faire venir l'argent de l'étranger en devise. L'option prêt sert seulement à comparer.",u3:"Pas de risque de change, pas de hausse des loyers, pas de travaux au-delà du budget annuel saisi.",foot:'Calculé dans votre navigateur. Rien n\'est envoyé.',
+ net:'rendement net',gross:'Annoncé (brut)',cash:'Cash en poche / mois',total:(y)=>`Gain après ${y} ans, tout compris`,vsAlt:'vs. garder le cash placé',
+ say:{great:'Solide : ça tient même après les coûts.',ok:'Correct, sans plus. Vous êtes surtout payé par la hausse des prix.',poor:"Faible : après les coûts, ça bat à peine un livret.",neg:"Perd de l'argent chaque mois. Ne marche que si les prix montent."},
+ secs:{buy:'Achat',rent:'Location',hold:'Détention et revente',loan:'Prêt (pour comparer)'},
+ f:{name:['Bien',''],price:['Prix','THB'],size:['Surface','m²'],furn:['Meubles et aménagement','THB, une fois'],transfer:['Votre part des 2 % de frais de transfert','% (souvent 50)'],sink:['Fonds de réserve','THB par m², une fois'],rent:['Loyer','THB / mois'],vacant:['Mois vides par an','changements de locataire, travaux'],agent:["Frais d'agence",'mois de loyer par an'],cam:['Charges de copropriété','THB par m² / mois'],repair:['Réparations et assurance','THB / an'],tax:['Impôt sur les loyers','% du loyer'],growth:['Hausse des prix','% par an'],years:['Années avant revente',''],alt:["Si vous gardiez le cash",'% par an ailleurs'],loan:['Prêt','% du prix'],rate:["Taux d'intérêt",'% par an'],loanYears:['Durée du prêt','ans']},
+ chT:'Patrimoine sur 10 ans',chH:"Ce que chaque bien vous rapporte (capital + loyers encaissés − coûts), face au même argent laissé placé ailleurs (pointillés).",lgAlt:'même cash placé ailleurs',yr:'an'}
+};
+const t=k=>T[lang][k];
+const ROWS=[['buy',['name','price','size','furn','transfer','sink']],['rent',['rent','vacant','agent','cam','repair','tax']],['hold',['growth','years','alt']],['loan',['loan','rate','loanYears']]];
+const fmt=n=>Math.round(n).toLocaleString(lang==='fr'?'fr-FR':'en-US');
+const pct=n=>(n*100).toFixed(1).replace('.',lang==='fr'?',':'.')+'%';
+
+/* ---------- model ---------- */
+function calc(d,yearsOverride){
+  const loanAmt=d.price*d.loan/100,r=d.rate/100/12,n=d.loanYears*12;
+  const pay=loanAmt?(r?loanAmt*r/(1-Math.pow(1+r,-n)):loanAmt/n):0;
+  const upfront=d.price-loanAmt+d.furn+d.price*.02*d.transfer/100+d.sink*d.size;
+  const occ=Math.max(0,12-d.vacant);const grossRent=d.rent*occ;
+  const costs=d.cam*d.size*12+d.repair+d.rent*d.agent+grossRent*d.tax/100;
+  const noi=grossRent-costs;
+  const netYield=noi/(d.price+d.furn+d.price*.02*d.transfer/100+d.sink*d.size);
+  const grossQuoted=d.rent*12/d.price;
+  const monthly=(noi-pay*12)/12;
+  const Y=yearsOverride??d.years;
+  let bal=loanAmt;for(let m=0;m<Math.min(Y*12,n);m++){bal=bal*(1+r)-pay}if(Y*12>=n)bal=0;
+  const sale=d.price*Math.pow(1+d.growth/100,Y);const exitCost=sale*(Y<5?.033:.005)+sale*.02*d.transfer/100;
+  const cashCollected=(noi-pay*12)*Y;
+  const profit=sale-exitCost-bal+cashCollected-upfront;
+  const altProfit=upfront*(Math.pow(1+d.alt/100,Y)-1);
+  return {netYield,grossQuoted,monthly,profit,altProfit,upfront,pay,noi,sale,exitCost};
+}
+
+/* ---------- render ---------- */
+function render(){
+  $('#head').innerHTML=`<tr><th></th>${D.map((d,i)=>`<th style="--c:${COLORS[i]}"><i></i>#${i+1}</th>`).join('')}</tr>`;
+  let h='';ROWS.forEach(([sec,keys])=>{h+=`<tr class="sec"><th colspan="4">${esc(t('secs')[sec])}</th></tr>`;keys.forEach(k=>{const [l,u]=t('f')[k];h+=`<tr><th>${esc(l)}${u?`<small>${esc(u)}</small>`:''}</th>${D.map((d,i)=>`<td><input data-i="${i}" data-k="${k}" ${k==='name'?'type="text" maxlength="50"':'type="number" step="any" min="0"'} value="${esc(d[k])}" aria-label="${esc(l)} #${i+1}"></td>`).join('')}</tr>`})});
+  $('#body').innerHTML=h;verdicts();chart();
+}
+function verdicts(){
+  $('#verdicts').innerHTML=D.map((d,i)=>{const c=calc(d);let say=c.monthly<0?'neg':c.netYield>=.05?'great':c.netYield>=.035?'ok':'poor';
+    return `<article class="vd" style="--c:${COLORS[i]}"><input class="nm" data-i="${i}" data-k="name" value="${esc(d.name)}" aria-label="Name"><div class="big">${pct(c.netYield)}<small>${esc(t('net'))}</small></div>
+    <div class="row"><span>${esc(t('gross'))}</span><b>${pct(c.grossQuoted)}</b></div>
+    <div class="row"><span>${esc(t('cash'))}</span><b class="${c.monthly<0?'neg':'pos'}">${fmt(c.monthly)} ฿</b></div>
+    <div class="row"><span>${esc(t('total')(d.years))}</span><b class="${c.profit<0?'neg':'pos'}">${fmt(c.profit)} ฿</b></div>
+    <div class="row"><span>${esc(t('vsAlt'))}</span><b class="${c.profit<c.altProfit?'neg':'pos'}">${c.profit>=c.altProfit?'+':''}${fmt(c.profit-c.altProfit)} ฿</b></div>
+    <p class="say">${esc(t('say')[say])}</p></article>`}).join('');
+}
+function chart(){
+  $('#chT').textContent=t('chT');$('#chH').textContent=t('chH');
+  const cv=$('#ch'),r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=300*devicePixelRatio;const c=cv.getContext('2d');c.scale(devicePixelRatio,devicePixelRatio);const W=r.width,H=300,pl=70,pb=26,pt=10;
+  const series=D.map(d=>Array.from({length:11},(_,y)=>calc(d,y).profit)),alts=D.map(d=>Array.from({length:11},(_,y)=>calc(d,y).altProfit));
+  const all=[...series.flat(),...alts.flat(),0];const mn=Math.min(...all),mx=Math.max(...all);const X=y=>pl+(W-pl-10)*y/10,Yv=v=>pt+(H-pt-pb)*(1-(v-mn)/((mx-mn)||1));
+  c.font='12px "IBM Plex Mono",monospace';c.fillStyle='#5E7276';c.strokeStyle='#E6E1D5';c.lineWidth=1;
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;const y=Yv(v);c.beginPath();c.moveTo(pl,y);c.lineTo(W-10,y);c.stroke();c.fillText((v/1e6).toFixed(1)+'M',8,y+4)}
+  c.strokeStyle='#0E2A30';c.beginPath();c.moveTo(pl,Yv(0));c.lineTo(W-10,Yv(0));c.stroke();
+  for(let y=0;y<=10;y+=2)c.fillText(y+' '+t('yr'),X(y)-10,H-6);
+  series.forEach((s,i)=>{c.strokeStyle=HEX[i];c.lineWidth=3;c.setLineDash([]);c.beginPath();s.forEach((v,y)=>y?c.lineTo(X(y),Yv(v)):c.moveTo(X(y),Yv(v)));c.stroke();
+    c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();alts[i].forEach((v,y)=>y?c.lineTo(X(y),Yv(v)):c.moveTo(X(y),Yv(v)));c.stroke()});c.setLineDash([]);
+  $('#legend').innerHTML=D.map((d,i)=>`<span style="--c:${COLORS[i]}"><i></i>${esc(d.name)}</span>`).join('')+`<span style="--c:#0E2A30"><i class="dash"></i>${esc(t('lgAlt'))}</span>`;
+}
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.k==null)return;const d=D[+el.dataset.i];d[el.dataset.k]=el.dataset.k==='name'?el.value:Math.max(0,+el.value||0);save();
+  if(el.dataset.k==='name'){document.querySelectorAll(`[data-i="${el.dataset.i}"][data-k="name"]`).forEach(x=>{if(x!==el)x.value=el.value});chart();return}verdicts();chart()});
+$('#reset').addEventListener('click',()=>{D=JSON.parse(JSON.stringify(EX));save();render()});
+$('#csv').addEventListener('click',()=>{const keys=Object.keys(EX[0]);const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['field',...D.map((_,i)=>'#'+(i+1))].join(','),...keys.map(k=>[k,...D.map(d=>q(d[k]))].join(',')),...['netYield','grossQuoted','monthly','profit','altProfit'].map(k=>[k,...D.map(d=>calc(d)[k].toFixed(4))].join(','))];const b=new Blob([rows.join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bkk-yield.csv';a.click()});
+window.addEventListener('resize',chart);
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){lang=b.dataset.lang;applyLang()}});
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bkk-yield-day-28.html';a.click()});
+applyLang();
+</script>
+</body>
+</html>

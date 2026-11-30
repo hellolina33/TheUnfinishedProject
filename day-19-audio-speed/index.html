@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tighten · Day 19/30 · The Unfinished 30</title>
+<meta name="description" content="Make a long voice note short: cut the dead pauses, speed it up without the chipmunk voice, even out the volume. Runs in your browser, nothing uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 16h3M10 10v12M14 6v20M18 12v8M22 9v14M26 15v2' stroke='%23C6FF3D' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F0E;--panel:#1A1A18;--panel2:#242421;--line:#33332F;--ink:#F2F1EC;--muted:#9B998F;--lime:#C6FF3D;--cut:#FF5A3C;
+--d:"Unbounded",system-ui,sans-serif;--f:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.9;letter-spacing:-.04em;margin-top:6px}
+h1 span{color:var(--lime)}
+.lede{font-size:20px;margin-top:12px;max-width:38ch}
+.story{color:var(--muted);margin-top:8px;max-width:60ch}
+.in{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#111}
+.btn.rec{border-color:var(--cut);color:#FFB3A4}
+.btn.rec.on{background:var(--cut);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.drop{border:1.5px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center;color:var(--muted)}
+.drop b{display:block;color:var(--ink);font-family:var(--d);font-weight:500;font-size:22px;margin-bottom:6px}
+.drop.over{border-color:var(--lime);background:#1B2210}
+
+.studio{display:grid;gap:14px}
+.big{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px}
+.big .t{font-family:var(--d);font-weight:800;font-size:clamp(34px,6vw,60px);letter-spacing:-.03em;line-height:1}
+.big .t s{color:var(--muted);text-decoration-thickness:3px;font-weight:500}
+.big .arrow{color:var(--muted);font-size:28px}
+.big .t.new{color:var(--lime)}
+.big .save{font:500 15px var(--m);color:var(--muted);margin-left:auto}
+.big .save b{color:var(--ink)}
+.wave{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:12px;position:relative}
+.wave canvas{width:100%;height:150px;display:block;cursor:pointer;touch-action:none}
+.wave .leg{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.wave .leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.ctl{grid-template-columns:1fr 1fr}}
+.k{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.k label{font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.k label b{color:var(--ink);font:500 14px var(--m)}
+.k input[type=range]{width:100%;accent-color:var(--lime)}
+.k small{color:var(--muted);font-size:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sw input{width:22px;height:22px;accent-color:var(--lime)}
+.play{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.play .tc{font:500 15px var(--m);color:var(--muted);margin-left:6px}
+.status{font:500 13px var(--m);color:var(--lime);min-height:1.2em}
+
+.unf{border:1.5px dashed var(--line);border-radius:18px;padding:18px;margin:30px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--lime);color:#111;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 19/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 19 · TIGHTEN</p>
+      <h1>Tight<span>en</span></h1>
+      <p class="lede" data-i18n="lede">Same voice. Half the time.</p>
+      <p class="story" data-i18n="story">I record voice notes for my team and audio for my videos. The "uhm, so…" pauses make them twice as long as they need to be, and speeding them up turns me into a cartoon. This cuts the dead air, speeds up the speech without changing the pitch, and evens out the volume. On your device.</p>
+    </div>
+    <div class="in">
+      <button class="btn lime" id="pick" data-i18n="pick">Open audio</button>
+      <button class="btn rec" id="rec" data-i18n="rec">● Record</button>
+      <button class="btn" id="demo" data-i18n="demo">Demo</button>
+      <input type="file" id="file" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav,.webm" hidden>
+    </div>
+  </section>
+
+  <section class="drop" id="drop"><b data-i18n="dropT">Drop a voice note, a podcast clip, a meeting recording</b><span data-i18n="dropH">MP3, M4A, WAV, OGG, WebM. WhatsApp voice notes work in Chrome and Firefox.</span></section>
+
+  <section class="studio" id="studio" hidden>
+    <div class="big" aria-live="polite"><span class="t" id="tOld"></span><span class="arrow">→</span><span class="t new" id="tNew"></span><span class="save" id="save"></span></div>
+    <div class="wave"><canvas id="cv" aria-label="Waveform: drag to set start and end"></canvas>
+      <div class="leg"><span><i style="background:var(--lime)"></i><span data-i18n="lgKeep">kept</span></span><span><i style="background:var(--cut)"></i><span data-i18n="lgCut">pauses cut</span></span><span><i style="background:#3A3A35"></i><span data-i18n="lgTrim">trimmed (drag the edges)</span></span></div>
+    </div>
+    <div class="ctl">
+      <div class="k"><label for="spd"><span data-i18n="spd">Speed</span><b id="spdV"></b></label><input type="range" id="spd" min="1" max="2" step="0.05" value="1.25"><small data-i18n="spdH">Pitch stays the same.</small></div>
+      <div class="k"><label for="gap"><span data-i18n="gap">Longest pause</span><b id="gapV"></b></label><input type="range" id="gap" min="0.15" max="1.5" step="0.05" value="0.45"><small data-i18n="gapH">Longer silences get shortened to this.</small></div>
+      <div class="k"><label for="sens"><span data-i18n="sens">Silence level</span><b id="sensV"></b></label><input type="range" id="sens" min="1" max="6" step="0.25" value="2.5"><small data-i18n="sensH">Raise it if background noise stays.</small></div>
+      <div class="k"><div class="sw"><span data-i18n="norm" style="font-size:13px;color:var(--muted);font-weight:600">Even out the volume</span><input type="checkbox" id="norm" checked></div><small data-i18n="normH">Brings quiet and loud parts closer.</small><div class="sw"><span data-i18n="cutOn" style="font-size:13px;color:var(--muted);font-weight:600">Cut pauses</span><input type="checkbox" id="cutOn" checked></div></div>
+    </div>
+    <div class="play">
+      <button class="btn lime" id="pAfter" data-i18n="pAfter">▶ Play result</button>
+      <button class="btn" id="pBefore" data-i18n="pBefore">▶ Original</button>
+      <button class="btn" id="exp" data-i18n="exp">Download .wav</button>
+      <span class="tc" id="tc"></span>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Export is WAV (mono, 24 kHz). It's bigger than MP3. Most apps accept it, WhatsApp needs you to send it as a file.</li>
+      <li data-i18n="u2">The speed-up is tuned for speech. Music will sound a bit watery above 1.4×.</li>
+      <li data-i18n="u3">It removes silence, not "uhm". Filler words need speech recognition, which I didn't add.</li>
+      <li data-i18n="u4">Very long files (over an hour) can run out of memory on phones.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Your audio never leaves this tab.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const SR=24000;
+const T={
+en:{dl:'Download HTML',kick:'DAY 19 · TIGHTEN',lede:'Same voice. Half the time.',story:'I record voice notes for my team and audio for my videos. The "uhm, so…" pauses make them twice as long as they need to be, and speeding them up turns me into a cartoon. This cuts the dead air, speeds up the speech without changing the pitch, and evens out the volume. On your device.',pick:'Open audio',rec:'● Record',stop:'■ Stop',demo:'Demo',dropT:'Drop a voice note, a podcast clip, a meeting recording',dropH:'MP3, M4A, WAV, OGG, WebM. WhatsApp voice notes work in Chrome and Firefox.',lgKeep:'kept',lgCut:'pauses cut',lgTrim:'trimmed (drag the edges)',spd:'Speed',spdH:'Pitch stays the same.',gap:'Longest pause',gapH:'Longer silences get shortened to this.',sens:'Silence level',sensH:'Raise it if background noise stays.',norm:'Even out the volume',normH:'Brings quiet and loud parts closer.',cutOn:'Cut pauses',pAfter:'▶ Play result',pBefore:'▶ Original',stopP:'■ Stop',exp:'Download .wav',unfT:"What's still unfinished",u1:"Export is WAV (mono, 24 kHz). It's bigger than MP3. Most apps accept it, WhatsApp needs you to send it as a file.",u2:'The speed-up is tuned for speech. Music will sound a bit watery above 1.4×.',u3:'It removes silence, not "uhm". Filler words need speech recognition, which I didn\'t add.',u4:'Very long files (over an hour) can run out of memory on phones.',foot:'Your audio never leaves this tab.',
+ saved:(s,p,n)=>`<b>${s}</b> saved (${p}%) · ${n} pauses cut`,work:'Working…',ready:'Ready.',bad:"This file can't be decoded in this browser. Try Chrome, or convert it to MP3.",mic:'Microphone blocked. Allow it in the browser settings.',demoMade:'Demo: tone "speech" with long pauses. Try the sliders.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 19 · TIGHTEN',lede:'Même voix. Moitié moins de temps.',story:"J'enregistre des vocaux pour mon équipe et de l'audio pour mes vidéos. Les « euh, donc… » les rendent deux fois trop longs, et les accélérer me transforme en dessin animé. Ceci coupe les blancs, accélère la parole sans changer la hauteur de la voix, et égalise le volume. Sur votre appareil.",pick:'Ouvrir un audio',rec:'● Enregistrer',stop:'■ Arrêter',demo:'Démo',dropT:'Déposez un vocal, un extrait de podcast, un enregistrement de réunion',dropH:'MP3, M4A, WAV, OGG, WebM. Les vocaux WhatsApp marchent dans Chrome et Firefox.',lgKeep:'gardé',lgCut:'pauses coupées',lgTrim:'retiré (glissez les bords)',spd:'Vitesse',spdH:'La hauteur de voix ne change pas.',gap:'Pause la plus longue',gapH:'Les silences plus longs sont raccourcis à cette durée.',sens:'Niveau de silence',sensH:'Montez-le si le bruit de fond reste.',norm:'Égaliser le volume',normH:'Rapproche les passages faibles et forts.',cutOn:'Couper les pauses',pAfter:'▶ Écouter le résultat',pBefore:'▶ Original',stopP:'■ Stop',exp:'Télécharger le .wav',unfT:"Ce qui n'est pas fini",u1:"L'export est en WAV (mono, 24 kHz), plus lourd qu'un MP3. La plupart des applis l'acceptent, WhatsApp demande de l'envoyer comme fichier.",u2:"L'accélération est réglée pour la voix. La musique sonne un peu « mouillée » au-delà de 1,4×.",u3:"Ça enlève les silences, pas les « euh ». Il faudrait de la reconnaissance vocale, que je n'ai pas ajoutée.",u4:"Les très longs fichiers (plus d'une heure) peuvent saturer la mémoire d'un téléphone.",foot:'Votre audio ne quitte jamais cet onglet.',
+ saved:(s,p,n)=>`<b>${s}</b> gagnées (${p} %) · ${n} pauses coupées`,work:'Calcul…',ready:'Prêt.',bad:"Ce fichier ne peut pas être décodé dans ce navigateur. Essayez Chrome, ou convertissez-le en MP3.",mic:'Micro bloqué. Autorisez-le dans les réglages du navigateur.',demoMade:'Démo : une « voix » de bips avec de longues pauses. Jouez avec les curseurs.'}
+};
+const t=k=>T[lang][k];
+
+let src=null;      // Float32Array mono at SR
+let name='audio';
+let trimA=0,trimB=0; // samples
+let result=null,cuts=[],rms=null;
+
+/* ---------- decode ---------- */
+let actx=null;const AC=()=>actx||(actx=new (window.AudioContext||window.webkitAudioContext)());
+async function load(arrayBuf,nm){
+  status(t('work'));
+  try{
+    const dec=await AC().decodeAudioData(arrayBuf.slice(0));
+    const len=Math.ceil(dec.duration*SR);const off=new OfflineAudioContext(1,len,SR);
+    const b=off.createBufferSource();b.buffer=dec;b.connect(off.destination);b.start();
+    const r=await off.startRendering();setSource(r.getChannelData(0).slice(),nm);
+  }catch(e){console.error(e);status('');toast(t('bad'))}
+}
+function setSource(x,nm){src=x;name=(nm||'audio').replace(/\.[^.]+$/,'');trimA=0;trimB=src.length;$('#studio').hidden=false;$('#drop').hidden=true;computeRms();process();}
+
+/* ---------- analysis ---------- */
+const FR=Math.round(SR*0.02); // 20 ms frames
+function computeRms(){const n=Math.floor(src.length/FR);rms=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*FR;j<(i+1)*FR;j++)s+=src[j]*src[j];rms[i]=Math.sqrt(s/FR)}}
+function threshold(){const a=Array.from(rms.slice(Math.floor(trimA/FR),Math.floor(trimB/FR))).sort((x,y)=>x-y);const floor=a[Math.floor(a.length*.12)]||0.001;return Math.max(0.004,floor*+$('#sens').value)}
+
+/* silence: returns list of segments to keep [[a,b]] (samples) and cut ranges */
+function segments(){
+  const th=threshold(),maxGap=+$('#gap').value*SR,keepPad=Math.round(SR*0.06);
+  const fa=Math.floor(trimA/FR),fb=Math.floor(trimB/FR);
+  const keep=[];cuts=[];
+  if(!$('#cutOn').checked){keep.push([trimA,trimB]);return keep}
+  let i=fa,segStart=trimA;
+  while(i<fb){
+    if(rms[i]<th){let j=i;while(j<fb&&rms[j]<th)j++;
+      const a=i*FR,b=Math.min(j*FR,trimB),len=b-a;
+      const half=Math.round(maxGap/2),edge=Math.round(SR*0.12);
+      if(i===fa&&len>edge){cuts.push([a,b-edge]);segStart=b-edge}
+      else if(j>=fb&&len>edge){keep.push([segStart,a+edge]);cuts.push([a+edge,trimB]);segStart=trimB}
+      else if(len>maxGap){keep.push([segStart,a+half]);cuts.push([a+half,b-half]);segStart=b-half}
+      i=j}else i++;
+  }
+  keep.push([segStart,trimB]);return keep.filter(([a,b])=>b>a);
+}
+
+/* WSOLA time stretch, pitch preserved */
+function stretch(x,rate){
+  if(Math.abs(rate-1)<0.01)return x.slice();
+  const N=Math.round(SR*0.03)&~1,H=N/2,win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+  const outLen=Math.floor(x.length/rate)+N,out=new Float32Array(outLen),norm=new Float32Array(outLen);
+  const tol=Math.round(SR*0.008);let prevIn=0,k=0;
+  for(let outPos=0;outPos+N<outLen;outPos+=H,k++){
+    const nominal=Math.round(k*H*rate);if(nominal+N+tol>=x.length)break;
+    let best=0;
+    if(k>0){const nat=prevIn+H;let bestC=-Infinity;
+      for(let d=-tol;d<=tol;d+=2){const c0=nominal+d;if(c0<0)continue;let c=0;for(let j=0;j<H;j+=4)c+=x[nat+j]*x[c0+j];if(c>bestC){bestC=c;best=d}}}
+    const pos=Math.max(0,nominal+best);
+    for(let j=0;j<N;j++){out[outPos+j]+=x[pos+j]*win[j];norm[outPos+j]+=win[j]}
+    prevIn=pos;
+  }
+  for(let i=0;i<outLen;i++)if(norm[i]>1e-3)out[i]/=norm[i];
+  let end=outLen;while(end>0&&norm[end-1]<1e-3)end--;return out.subarray(0,end);
+}
+function level(x){ // gentle compression + peak normalise
+  const W=Math.round(SR*0.05);let env=0;const att=Math.exp(-1/(SR*0.005)),rel=Math.exp(-1/(SR*0.15));const target=.18;
+  const y=new Float32Array(x.length);
+  for(let i=0;i<x.length;i++){const a=Math.abs(x[i]);env=a>env?att*env+(1-att)*a:rel*env+(1-rel)*a;const g=env>0.02?Math.min(4,Math.pow(target/env,.5)):1;y[i]=x[i]*g}
+  let pk=0;for(let i=0;i<y.length;i++)pk=Math.max(pk,Math.abs(y[i]));const s=pk>0?0.89/pk:1;for(let i=0;i<y.length;i++)y[i]*=s;return y;
+}
+let busy=null;
+function process(){
+  clearTimeout(busy);status(t('work'));
+  busy=setTimeout(()=>{
+    const segs=segments();const fade=Math.round(SR*0.01);
+    let total=segs.reduce((a,[s,e])=>a+(e-s),0);const joined=new Float32Array(total);let o=0;
+    segs.forEach(([s,e],si)=>{for(let i=s;i<e;i++){let v=src[i];const p=i-s,q=e-1-i;if(si>0&&p<fade)v*=p/fade;if(si<segs.length-1&&q<fade)v*=q/fade;joined[o++]=v}});
+    let y=stretch(joined,+$('#spd').value);if($('#norm').checked)y=level(y);
+    result=y;drawStats();drawWave();status(t('ready'));
+  },60);
+}
+
+/* ---------- UI ---------- */
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function drawStats(){const before=(trimB-trimA)/SR,after=result.length/SR;$('#tOld').innerHTML=`<s>${fmt(before)}</s>`;$('#tNew').textContent=fmt(after);
+  const sv=before-after;$('#save').innerHTML=t('saved')(fmt(sv),Math.round(sv/before*100),cuts.length);
+  $('#spdV').textContent=(+$('#spd').value).toFixed(2)+'×';$('#gapV').textContent=(+$('#gap').value).toFixed(2)+' s';$('#sensV').textContent=(+$('#sens').value).toFixed(1)}
+const cv=$('#cv');
+function drawWave(playX){
+  const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);const per=src.length/W;
+  const isCut=new Uint8Array(W);cuts.forEach(([a,b])=>{for(let x=Math.floor(a/per);x<Math.ceil(b/per)&&x<W;x++)isCut[x]=1});
+  c.fillStyle='rgba(255,90,60,.16)';for(let x=0;x<W;x++)if(isCut[x])c.fillRect(x,0,1,H);
+  for(let x=0;x<W;x++){const a=Math.floor(x*per),b=Math.floor((x+1)*per);let mn=0,mx=0;for(let i=a;i<b;i+=Math.max(1,Math.floor(per/64))){const v=src[i];if(v<mn)mn=v;if(v>mx)mx=v}
+    const out=a<trimA||b>trimB;c.fillStyle=out?'#3A3A35':isCut[x]?'#FF5A3C':'#C6FF3D';const y0=H/2-mx*H*.48,y1=H/2-mn*H*.48;c.fillRect(x,y0,1,Math.max(1,y1-y0))}
+  c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,trimA/per,H);c.fillRect(trimB/per,0,W-trimB/per,H);
+  c.fillStyle='#F2F1EC';[trimA,trimB].forEach(p=>{c.fillRect(p/per-1.5*devicePixelRatio,0,3*devicePixelRatio,H)});
+  if(playX!=null){c.fillStyle='#fff';c.fillRect(playX*W,0,2*devicePixelRatio,H)}
+}
+let dragging=null;
+cv.addEventListener('pointerdown',e=>{if(!src)return;const r=cv.getBoundingClientRect();const p=(e.clientX-r.left)/r.width*src.length;dragging=Math.abs(p-trimA)<Math.abs(p-trimB)?'a':'b';cv.setPointerCapture(e.pointerId);move(e)});
+cv.addEventListener('pointermove',e=>{if(dragging)move(e)});
+cv.addEventListener('pointerup',()=>{if(dragging){dragging=null;process()}});
+function move(e){const r=cv.getBoundingClientRect();const p=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*src.length);if(dragging==='a')trimA=Math.min(p,trimB-SR*0.5);else trimB=Math.max(p,trimA+SR*0.5);drawWave()}
+['spd','gap','sens'].forEach(id=>$('#'+id).addEventListener('input',()=>{drawStats0();process()}));
+['norm','cutOn'].forEach(id=>$('#'+id).addEventListener('change',process));
+function drawStats0(){$('#spdV').textContent=(+$('#spd').value).toFixed(2)+'×';$('#gapV').textContent=(+$('#gap').value).toFixed(2)+' s';$('#sensV').textContent=(+$('#sens').value).toFixed(1)}
+
+/* ---------- playback ---------- */
+let node=null,raf=0,startAt=0,which=null;
+function stopPlay(){if(node){try{node.stop()}catch(e){}node=null}cancelAnimationFrame(raf);which=null;$('#pAfter').textContent=t('pAfter');$('#pBefore').textContent=t('pBefore');$('#tc').textContent='';drawWave()}
+function play(kind){
+  if(which===kind){stopPlay();return}stopPlay();const ctx=AC();ctx.resume();
+  const data=kind==='after'?result:src.subarray(trimA,trimB);const b=ctx.createBuffer(1,data.length,SR);b.copyToChannel(data,0);
+  node=ctx.createBufferSource();node.buffer=b;node.connect(ctx.destination);node.start();startAt=ctx.currentTime;which=kind;node.onended=()=>{if(which===kind)stopPlay()};
+  (kind==='after'?$('#pAfter'):$('#pBefore')).textContent=t('stopP');
+  const tick=()=>{const el=ctx.currentTime-startAt;$('#tc').textContent=fmt(el)+' / '+fmt(data.length/SR);if(kind==='before')drawWave((trimA/SR+el)/(src.length/SR));raf=requestAnimationFrame(tick)};tick();
+}
+$('#pAfter').addEventListener('click',()=>result&&play('after'));
+$('#pBefore').addEventListener('click',()=>src&&play('before'));
+
+/* ---------- export ---------- */
+function wav(x){const n=x.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,x[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true)}return new Blob([buf],{type:'audio/wav'})}
+$('#exp').addEventListener('click',()=>{if(!result)return;const a=document.createElement('a');a.href=URL.createObjectURL(wav(result));a.download=name+'-tight.wav';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)});
+
+/* ---------- inputs ---------- */
+$('#pick').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f){stopPlay();await load(await f.arrayBuffer(),f.name)}});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();$('#drop').classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,()=>$('#drop').classList.remove('over')));
+document.addEventListener('drop',async e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){e.preventDefault();stopPlay();await load(await f.arrayBuffer(),f.name)}});
+let mr=null,chunks=[];
+$('#rec').addEventListener('click',async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});chunks=[];mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=async()=>{st.getTracks().forEach(x=>x.stop());$('#rec').classList.remove('on');$('#rec').textContent=t('rec');const b=new Blob(chunks,{type:mr.mimeType});await load(await b.arrayBuffer(),'recording')};
+    mr.start();$('#rec').classList.add('on');$('#rec').textContent=t('stop')}catch(e){toast(t('mic'))}
+});
+$('#demo').addEventListener('click',()=>{ // "speech" bursts with long pauses
+  const dur=40,x=new Float32Array(dur*SR);let p=0.4*SR;let k=0;
+  while(p<x.length-SR){const len=Math.round((0.6+Math.random()*1.6)*SR);const f0=120+Math.random()*60;
+    for(let i=0;i<len&&p+i<x.length;i++){const tt=i/SR;const syl=Math.max(0,Math.sin(Math.PI*((tt*4.5)%1)));const env=Math.min(1,i/800,(len-i)/800);const v=(Math.sin(2*Math.PI*f0*tt)+.5*Math.sin(2*Math.PI*f0*2*tt)+.25*Math.sin(2*Math.PI*f0*3*tt))*syl*env*(k%3===2?.08:.28);x[p+i]=v+(Math.random()-.5)*.004}
+    p+=len+Math.round((k%4===0?2.2:0.25+Math.random()*1.4)*SR);k++}
+  for(let i=0;i<x.length;i++)if(!x[i])x[i]=(Math.random()-.5)*.004;
+  stopPlay();setSource(x,'demo');toast(t('demoMade'));
+});
+
+function status(m){$('#status').textContent=m}
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3000)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));if(result)drawStats();drawStats0()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){lang=b.dataset.lang;applyLang()}});
+window.addEventListener('resize',()=>src&&drawWave());
+document.addEventListener('keydown',e=>{if(e.key===' '&&src&&!e.target.matches('input,button')){e.preventDefault();play('after')}});
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tighten-day-19.html';a.click()});
+applyLang();
+</script>
+</body>
+</html>

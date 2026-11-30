@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoLaunch · Day 20/30 · The Unfinished 30</title>
+<meta name="description" content="Fill one short form about your side project. Get a landing page you can publish today, five launch posts, a two-week plan in your calendar and a launch checklist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3EFE6'/%3E%3Cpath d='M16 4c5 3 7 9 6 15l-6 4-6-4c-1-6 1-12 6-15z' fill='%23FF4F1F' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='2.5' fill='%23fff' stroke='%23141414' stroke-width='1.5'/%3E%3Cpath d='M12 24l4 5 4-5' fill='%23FFC53D' stroke='%23141414' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EFE6;--card:#fff;--ink:#141414;--muted:#69645B;--line:#D9D2C3;--hot:#FF4F1F;--ok:#14A44D;
+--n:"Archivo Narrow",system-ui,sans-serif;--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 18px;max-width:860px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-family:var(--n);font-weight:700;font-size:clamp(48px,8vw,100px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;margin-top:6px}
+h1 span{color:var(--hot)}
+.lede{font-size:20px;margin-top:12px;max-width:46ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.app{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.app{grid-template-columns:1fr}}
+.form{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+@media (max-width:1000px){.form{position:static;max-height:none}}
+.form h2{font-family:var(--n);font-size:22px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.form label{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.form label small{font-weight:400;text-transform:none;letter-spacing:0}
+.form input,.form textarea,.form select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;font-weight:500;color:var(--ink);background:#FDFCF9;text-transform:none;letter-spacing:0}
+.form textarea{min-height:58px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--ink);outline:none;background:#fff}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.form input,.form textarea,.form select{width:100%;min-width:0}
+.lint{font-size:13px;display:grid;gap:4px}
+.lint span{display:block;border-radius:8px;padding:5px 8px;background:#FFF2E0;color:#8A4B00}
+.lint span.ok{background:#E3F6EA;color:#0E6B33}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{height:32px;font-size:13px;padding:0 10px;border-width:1.5px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.tab b{font:500 12px var(--m);background:var(--bg);border-radius:99px;padding:1px 7px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab[aria-selected=true] b{background:#333;color:#fff}
+.pane{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;min-height:400px}
+.ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{font-family:var(--n);font-size:24px;text-transform:uppercase;margin-right:auto}
+.themes{display:flex;gap:6px}
+.th{height:32px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px}
+.th[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.frame{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.frame .chrome{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#EFEBE2;border-bottom:1px solid var(--line);font:12px var(--m);color:var(--muted)}
+.frame .chrome i{width:10px;height:10px;border-radius:50%;background:#D5CDBB}
+.frame iframe{width:100%;height:640px;border:0;display:block;background:#fff}
+.posts{display:grid;gap:12px}
+.post{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.post .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.post .h b{font-family:var(--n);font-size:18px;text-transform:uppercase}
+.post .h span{font:12px var(--m);color:var(--muted)}
+.post .h .cnt{margin-left:auto}
+.post .h .cnt.over{color:var(--hot)}
+.post textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.5px;line-height:1.55;background:#FDFCF9;resize:vertical}
+.post .tip{font-size:13px;color:var(--muted)}
+.plan{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:70px 110px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.day.launch{border-color:var(--hot);background:#FFF1EB}
+.day .d{font:500 13px var(--m)}
+.day .w{font-size:13px;color:var(--muted)}
+.day .x{font-weight:600}
+.day .ch{font:12px var(--m);color:var(--muted)}
+@media (max-width:620px){.day{grid-template-columns:56px minmax(0,1fr)}.day .w,.day .ch{display:none}}
+.check{display:grid;gap:14px}
+.check h4{font-family:var(--n);font-size:18px;text-transform:uppercase}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--ok);margin-top:2px;flex:none}
+.ck.done{background:#F1FAF4;color:var(--muted);text-decoration:line-through}
+.meter{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+
+.unf{border:2px dashed #CBC2AF;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 20/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 20 · AUTOLAUNCH</p>
+    <h1>Auto<span>Launch</span></h1>
+    <p class="lede" data-i18n="lede">One short form. A landing page you can publish today, the posts, the plan.</p>
+    <p class="story" data-i18n="story">I've built around 100 side projects and launched almost none. Building was never the blocker. The blank page after building was: what do I write, where, when. This challenge is me launching one a day, and this is the kit I use, turned into a tool.</p>
+  </section>
+
+  <div class="app">
+    <form class="form" id="form" autocomplete="off" onsubmit="return false">
+      <h2><span data-i18n="formT">Your project</span><button type="button" class="btn sm" id="ex" data-i18n="ex">Example</button></h2>
+      <div class="g2"><label><span data-i18n="fName">Name</span><input name="name" maxlength="40"></label><label><span data-i18n="fDate">Launch day</span><input name="date" type="date"></label></div>
+      <label><span data-i18n="fLine">What it does, in one line</span><input name="line" maxlength="110"></label>
+      <label><span data-i18n="fWho">Who it's for</span><input name="who" maxlength="80"></label>
+      <label><span data-i18n="fBefore">Their life before</span> <small data-i18n="fBeforeH">(the annoying, concrete moment)</small><textarea name="before" maxlength="240"></textarea></label>
+      <label><span data-i18n="fAfter">Their life after</span><textarea name="after" maxlength="240"></textarea></label>
+      <label><span data-i18n="fFeat">Three things it does</span> <small data-i18n="fFeatH">(one per line)</small><textarea name="feats" maxlength="300" style="min-height:76px"></textarea></label>
+      <div class="g2"><label><span data-i18n="fPrice">Price</span><input name="price" maxlength="40"></label><label><span data-i18n="fCta">Button text</span><input name="cta" maxlength="30"></label></div>
+      <label><span data-i18n="fLink">Link (signup, app, store)</span><input name="link" type="url" maxlength="300"></label>
+      <label><span data-i18n="fWhy">Why you built it</span> <small data-i18n="fWhyH">(true story, two lines)</small><textarea name="why" maxlength="300"></textarea></label>
+      <label><span data-i18n="fUnf">What's still unfinished</span><input name="unf" maxlength="140"></label>
+      <div class="g2"><label><span data-i18n="fMaker">Your name</span><input name="maker" maxlength="40"></label><label><span data-i18n="fCh">Main channel</span><select name="ch"><option>LinkedIn</option><option>X</option><option>Instagram</option><option>Newsletter</option></select></label></div>
+      <div class="lint" id="lint" aria-live="polite"></div>
+    </form>
+
+    <section>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="page" aria-selected="true"><span data-i18n="tPage">Landing page</span></button>
+        <button class="tab" role="tab" data-tab="posts" aria-selected="false"><span data-i18n="tPosts">Posts</span><b>5</b></button>
+        <button class="tab" role="tab" data-tab="plan" aria-selected="false"><span data-i18n="tPlan">2-week plan</span><b>15</b></button>
+        <button class="tab" role="tab" data-tab="check" aria-selected="false"><span data-i18n="tCheck">Checklist</span><b id="ckN">0%</b></button>
+      </div>
+      <div class="pane" id="p-page">
+        <div class="ph"><h3 data-i18n="pageT">Your page</h3><div class="themes" id="themes"></div><button class="btn hot" id="dlPage" data-i18n="dlPage">Download index.html</button></div>
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><span id="url">yourproject.vercel.app</span></div><iframe id="frame" title="Landing page preview" sandbox="allow-same-origin"></iframe></div>
+        <p class="story" style="font-size:13px" data-i18n="pageH">One file, no dependencies. Drag it onto vercel.com/new, Netlify Drop or GitHub Pages and it's live in two minutes.</p>
+      </div>
+      <div class="pane" id="p-posts" hidden><div class="ph"><h3 data-i18n="postsT">Five posts, in order</h3></div><div class="posts" id="posts"></div></div>
+      <div class="pane" id="p-plan" hidden><div class="ph"><h3 data-i18n="planT">Two weeks around launch day</h3><button class="btn ink" id="ics" data-i18n="ics">Add to my calendar (.ics)</button></div><div class="plan" id="plan"></div></div>
+      <div class="pane" id="p-check" hidden><div class="ph"><h3 data-i18n="checkT">Before you press publish</h3></div><div class="meter"><i id="meter"></i></div><div class="check" id="check" style="margin-top:14px"></div></div>
+    </section>
+  </div>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It writes from your answers with templates, not AI. Vague answers give vague copy: the hints on the left tell you where.</li>
+      <li data-i18n="u2">It doesn't publish or schedule posts. You copy them, and you post them yourself.</li>
+      <li data-i18n="u3">The landing page has no email capture built in. Point the button at a Tally, Google Form or Gumroad link.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Saved in this browser. Nothing is sent.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const FIELDS=['name','date','line','who','before','after','feats','price','cta','link','why','unf','maker','ch'];
+let D={theme:'paper',tab:'page',done:{}};FIELDS.forEach(f=>D[f]='');
+try{Object.assign(D,JSON.parse(localStorage.getItem('u30_d20')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d20',JSON.stringify(D))}catch(e){}};
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 20 · AUTOLAUNCH',lede:'One short form. A landing page you can publish today, the posts, the plan.',story:"I've built around 100 side projects and launched almost none. Building was never the blocker. The blank page after building was: what do I write, where, when. This challenge is me launching one a day, and this is the kit I use, turned into a tool.",formT:'Your project',ex:'Example',fName:'Name',fDate:'Launch day',fLine:'What it does, in one line',fWho:"Who it's for",fBefore:'Their life before',fBeforeH:'(the annoying, concrete moment)',fAfter:'Their life after',fFeat:'Three things it does',fFeatH:'(one per line)',fPrice:'Price',fCta:'Button text',fLink:'Link (signup, app, store)',fWhy:'Why you built it',fWhyH:'(true story, two lines)',fUnf:"What's still unfinished",fMaker:'Your name',fCh:'Main channel',tPage:'Landing page',tPosts:'Posts',tPlan:'2-week plan',tCheck:'Checklist',pageT:'Your page',dlPage:'Download index.html',pageH:"One file, no dependencies. Drag it onto vercel.com/new, Netlify Drop or GitHub Pages and it's live in two minutes.",postsT:'Five posts, in order',planT:'Two weeks around launch day',ics:'Add to my calendar (.ics)',checkT:'Before you press publish',unfT:"What's still unfinished",u1:"It writes from your answers with templates, not AI. Vague answers give vague copy: the hints on the left tell you where.",u2:"It doesn't publish or schedule posts. You copy them, and you post them yourself.",u3:'The landing page has no email capture built in. Point the button at a Tally, Google Form or Gumroad link.',foot:'Saved in this browser. Nothing is sent.',
+ themes:{paper:'Paper',bold:'Bold',calm:'Calm'},copy:'Copy',copied:'Copied.',chars:n=>`${n} characters`,
+ lint:{name:'Give it a name people can say out loud.',line:'Your one line is long. Under 70 characters reads in one glance.',lineEmpty:'Write the one line first. Everything else is built from it.',who:'"Everyone" is no one. Name a group: "new managers", "parents of toddlers".',before:'Describe a moment, not a category: "Sunday night, 40 unread emails" beats "productivity issues".',feats:'Three features, one per line.',buzz:w=>`"${w}" sounds like every other launch. Say what it actually does.`,link:'Add the link, or the button goes nowhere.',ok:'Clear and specific. Ready to ship.'},
+ buzz:['revolutionary','game-changer','game changer','seamless','leverage','unlock','supercharge','cutting-edge','next-level','synergy','empower','disrupt','all-in-one','effortless'],
+ posts:[['Teaser','3 days before'],['Launch','Launch day, morning'],['Demo','Launch day + 1'],['The story','Launch day + 3'],['One week later','Launch day + 7']],
+ tip:['Ask for a comment, not a like. Comments tell the algorithm people care.','Link in the first comment. Reply to every comment in the first hour.','Post the 45-second screen recording natively, not a link.','The most-read post is usually the honest one. Keep it.','Fill in the [brackets] with real numbers, even small ones.'],
+ plan:[[-7,'Landing page live, button tested on your phone','Page'],[-6,'Write the five posts (this tab)','Write'],[-5,'Record a 45-second screen demo','Video'],[-4,'List 20 people who have the problem','People'],[-3,'Teaser post','Post'],[-2,'Message 10 of the 20, one by one','DM'],[-1,'Test the whole signup flow, then rest','Test'],[0,'Launch post at your best hour. Stay 2 hours to reply','Launch'],[1,'Demo video post','Post'],[2,'Thank everyone who reacted, privately','DM'],[3,'The story post','Post'],[4,'Fix the top 3 pieces of feedback','Build'],[5,'Share in 2 communities where your people are','Share'],[6,'Write down numbers: visits, signups, replies','Data'],[7,'One-week results post','Post']],
+ dlabel:n=>n===0?'LAUNCH':n<0?`D${n}`:`D+${n}`,
+ check:[['Page',['The one line says what it does, not what it is','The button works on a phone','Price or "free" is visible without scrolling','Your face or name is on the page','A way to reach you is on the page']],['Content',['45-second demo recorded','Five posts written','First comment with the link ready','One screenshot that makes sense without text']],['People',['20 people listed','10 messaged personally','2 communities chosen']],['After',['Numbers to track written down','Time blocked to reply on launch day']]],
+ fb:{name:'Your project',line:'One line about what it does.',who:'people like you',before:'The annoying moment before.',after:'The moment after.',cta:'Try it free',price:'Free',maker:'Your name',unf:'Some edges are still rough.'},
+ pt:{
+  teaser:d=>`${d.before}\n\nI'm fixing that this week.\n\n${d.name} goes live on ${d.dateLong}. ${d.line}\n\nWant to try it first? Comment "in" and I'll send you the link before everyone else.`,
+  launch:d=>`${d.before}\n\nToday I'm launching ${d.name}.\n\n${d.line}\n\nIt's for ${d.who}.\n\nWhat it does:\n${d.featList.map(f=>'→ '+f).join('\n')}\n\nStill unfinished: ${d.unf}\n\n${d.price}. Link in the first comment.\n\nWhat would you use it for first?`,
+  demo:d=>`${d.name} in 45 seconds.\n\n[video]\n\n${d.after}\n\nThat's the whole idea. Link in the first comment if you want to try it.`,
+  story:d=>`Why I built ${d.name}.\n\n${d.why}\n\nI could have kept it for myself. I'd rather put it out unfinished and learn from you.\n\nWhat's the small problem you keep meaning to fix for yourself?`,
+  week:d=>`One week since I launched ${d.name}.\n\n[X] people tried it.\n[X] came back a second time.\nThe most common feedback: [ ].\n\nWhat surprised me: [ ].\nWhat I'm changing this week: [ ].\n\nThank you to everyone who commented, shared or sent a message. Building in public is less scary with you around.`}},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 20 · AUTOLAUNCH',lede:"Un court formulaire. Une page à publier aujourd'hui, les posts, le plan.",story:"J'ai construit une centaine de projets perso et j'en ai lancé presque aucun. Construire n'a jamais été le problème. La page blanche après, si : quoi écrire, où, quand. Ce défi, c'est moi qui en lance un par jour, et voici le kit que j'utilise, transformé en outil.",formT:'Votre projet',ex:'Exemple',fName:'Nom',fDate:'Jour du lancement',fLine:'Ce que ça fait, en une ligne',fWho:"Pour qui",fBefore:'Leur vie avant',fBeforeH:'(le moment pénible, concret)',fAfter:'Leur vie après',fFeat:'Trois choses que ça fait',fFeatH:'(une par ligne)',fPrice:'Prix',fCta:'Texte du bouton',fLink:'Lien (inscription, appli, boutique)',fWhy:"Pourquoi vous l'avez fait",fWhyH:'(histoire vraie, deux lignes)',fUnf:"Ce qui n'est pas fini",fMaker:'Votre nom',fCh:'Canal principal',tPage:"Page d'accueil",tPosts:'Posts',tPlan:'Plan 2 semaines',tCheck:'Checklist',pageT:'Votre page',dlPage:'Télécharger index.html',pageH:"Un seul fichier, sans dépendance. Glissez-le sur vercel.com/new, Netlify Drop ou GitHub Pages et elle est en ligne en deux minutes.",postsT:'Cinq posts, dans l\'ordre',planT:'Deux semaines autour du lancement',ics:'Ajouter à mon agenda (.ics)',checkT:'Avant d\'appuyer sur publier',unfT:"Ce qui n'est pas fini",u1:"Il écrit à partir de vos réponses avec des modèles, pas avec de l'IA. Des réponses floues donnent un texte flou : les conseils à gauche vous disent où.",u2:"Il ne publie pas et ne programme pas les posts. Vous les copiez et les publiez vous-même.",u3:"La page n'a pas de formulaire e-mail intégré. Faites pointer le bouton vers un Tally, un Google Form ou un Gumroad.",foot:'Enregistré dans ce navigateur. Rien n\'est envoyé.',
+ themes:{paper:'Papier',bold:'Franc',calm:'Calme'},copy:'Copier',copied:'Copié.',chars:n=>`${n} caractères`,
+ lint:{name:'Donnez-lui un nom qu\'on peut dire à voix haute.',line:'Votre ligne est longue. Sous 70 caractères, elle se lit d\'un coup d\'œil.',lineEmpty:'Écrivez la ligne d\'abord. Tout le reste en découle.',who:'« Tout le monde », c\'est personne. Nommez un groupe : « nouveaux managers », « parents de tout-petits ».',before:'Décrivez un moment, pas une catégorie : « dimanche soir, 40 mails non lus » plutôt que « problèmes de productivité ».',feats:'Trois fonctionnalités, une par ligne.',buzz:w=>`« ${w} » sonne comme tous les lancements. Dites ce que ça fait vraiment.`,link:'Ajoutez le lien, sinon le bouton ne mène nulle part.',ok:'Clair et précis. Prêt à lancer.'},
+ buzz:['révolutionnaire','révolutionne','game changer','sans effort','tout-en-un','booster','disruptif','fluide','innovant','synergie','levier','next level'],
+ posts:[['Teaser','3 jours avant'],['Lancement','Jour J, le matin'],['Démo','Jour J + 1'],["L'histoire",'Jour J + 3'],['Une semaine après','Jour J + 7']],
+ tip:["Demandez un commentaire, pas un like. Les commentaires montrent à l'algorithme que ça intéresse.",'Lien en premier commentaire. Répondez à chaque commentaire dans la première heure.','Publiez la vidéo de 45 secondes directement, pas un lien.',"Le post le plus lu est souvent le plus honnête. Gardez-le.",'Remplissez les [crochets] avec de vrais chiffres, même petits.'],
+ plan:[[-7,'Page en ligne, bouton testé sur téléphone','Page'],[-6,'Écrire les cinq posts (cet onglet)','Écrire'],[-5,'Enregistrer une démo écran de 45 secondes','Vidéo'],[-4,'Lister 20 personnes qui ont le problème','Gens'],[-3,'Post teaser','Post'],[-2,'Écrire à 10 des 20, un par un','DM'],[-1,"Tester tout le parcours d'inscription, puis se reposer",'Test'],[0,'Post de lancement à votre meilleure heure. Rester 2 heures pour répondre','Lancement'],[1,'Post vidéo démo','Post'],[2,'Remercier en privé ceux qui ont réagi','DM'],[3,"Post de l'histoire",'Post'],[4,'Corriger les 3 premiers retours','Build'],[5,'Partager dans 2 communautés où sont vos gens','Partage'],[6,'Noter les chiffres : visites, inscriptions, réponses','Data'],[7,'Post bilan à une semaine','Post']],
+ dlabel:n=>n===0?'JOUR J':n<0?`J${n}`:`J+${n}`,
+ check:[['Page',["La ligne dit ce que ça fait, pas ce que c'est",'Le bouton marche sur téléphone','Le prix ou « gratuit » est visible sans défiler','Votre visage ou votre nom est sur la page','On peut vous contacter depuis la page']],['Contenu',['Démo de 45 secondes enregistrée','Cinq posts écrits','Premier commentaire avec le lien prêt','Une capture compréhensible sans texte']],['Gens',['20 personnes listées','10 contactées personnellement','2 communautés choisies']],['Après',['Chiffres à suivre notés','Temps bloqué pour répondre le jour J']]],
+ fb:{name:'Votre projet',line:'Une ligne sur ce que ça fait.',who:'des gens comme vous',before:'Le moment pénible avant.',after:'Le moment après.',cta:'Essayer gratuitement',price:'Gratuit',maker:'Votre nom',unf:'Il reste des angles à polir.'},
+ pt:{
+  teaser:d=>`${d.before}\n\nJe règle ça cette semaine.\n\n${d.name} sort le ${d.dateLong}. ${d.line}\n\nVous voulez l'essayer en premier ? Commentez « in » et je vous envoie le lien avant tout le monde.`,
+  launch:d=>`${d.before}\n\nAujourd'hui je lance ${d.name}.\n\n${d.line}\n\nC'est pour ${d.who}.\n\nCe que ça fait :\n${d.featList.map(f=>'→ '+f).join('\n')}\n\nPas encore fini : ${d.unf}\n\n${d.price}. Lien en premier commentaire.\n\nVous l'utiliseriez pour quoi en premier ?`,
+  demo:d=>`${d.name} en 45 secondes.\n\n[vidéo]\n\n${d.after}\n\nC'est toute l'idée. Lien en premier commentaire si vous voulez essayer.`,
+  story:d=>`Pourquoi j'ai fait ${d.name}.\n\n${d.why}\n\nJ'aurais pu le garder pour moi. Je préfère le sortir pas fini et apprendre de vous.\n\nC'est quoi le petit problème que vous voulez régler pour vous-même depuis longtemps ?`,
+  week:d=>`Une semaine depuis le lancement de ${d.name}.\n\n[X] personnes l'ont essayé.\n[X] sont revenues une deuxième fois.\nLe retour le plus fréquent : [ ].\n\nCe qui m'a surpris : [ ].\nCe que je change cette semaine : [ ].\n\nMerci à tous ceux qui ont commenté, partagé ou écrit. Construire en public fait moins peur avec vous.`}}
+};
+const t=k=>T[lang][k];
+
+/* ---------- data ---------- */
+function data(){const fb=t('fb');const g=k=>(D[k]||'').trim()||fb[k]||'';
+  const feats=(D.feats||'').split('\n').map(s=>s.replace(/^[-•→*\s]+/,'').trim()).filter(Boolean).slice(0,3);
+  const date=D.date?new Date(D.date+'T09:00'):null;
+  return {name:g('name'),line:g('line'),who:g('who'),before:g('before'),after:g('after'),featList:feats.length?feats:[fb.line],price:g('price'),cta:g('cta'),link:(D.link||'').trim()||'#',why:(D.why||'').trim()||g('before'),unf:g('unf'),maker:g('maker'),ch:D.ch||'LinkedIn',
+    dateLong:date?date.toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{weekday:'long',day:'numeric',month:'long'}):(lang==='fr'?'bientôt':'soon')}}
+
+/* ---------- lint ---------- */
+function lint(){const L=t('lint'),out=[];
+  if(!D.name.trim())out.push(L.name);
+  if(!D.line.trim())out.push(L.lineEmpty);else if(D.line.length>70)out.push(L.line);
+  if(/every(one|body)|tout le monde|n'importe qui/i.test(D.who))out.push(L.who);
+  if(D.before&&D.before.split(/\s+/).length<6)out.push(L.before);
+  if((D.feats||'').split('\n').filter(s=>s.trim()).length<3)out.push(L.feats);
+  const all=FIELDS.map(f=>D[f]).join(' ').toLowerCase();t('buzz').forEach(w=>{if(all.includes(w))out.push(L.buzz(w))});
+  if(!D.link.trim())out.push(L.link);
+  $('#lint').innerHTML=out.length?out.slice(0,4).map(x=>`<span>${esc(x)}</span>`).join(''):`<span class="ok">✓ ${esc(L.ok)}</span>`;
+}
+
+/* ---------- landing page ---------- */
+const THEMES={
+ paper:{bg:'#FBF8F1',ink:'#1D1A16',mut:'#6B6458',acc:'#C2410C',card:'#FFFFFF',line:'#E7E0D2',font:"Georgia,'Times New Roman',serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'6px'},
+ bold:{bg:'#111111',ink:'#FFFFFF',mut:'#A3A3A3',acc:'#FACC15',card:'#1C1C1C',line:'#2E2E2E',font:"'Arial Black','Helvetica Neue',Arial,sans-serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'0px'},
+ calm:{bg:'#F2F6FB',ink:'#0F2540',mut:'#5B6B80',acc:'#2563EB',card:'#FFFFFF',line:'#DCE5F0',font:"-apple-system,'Segoe UI',Roboto,sans-serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'16px'}};
+function page(){const d=data(),th=THEMES[D.theme],fr=lang==='fr';
+ const L=fr?{for:'Pour',before:'Avant',after:'Après',what:'Ce que ça fait',faq:'Questions',q1:'Combien ça coûte ?',q2:'Qui est derrière ?',a2:`${esc(d.maker)}. Je l'ai fait parce que j'avais le problème moi-même.`,q3:"C'est fini ?",made:'Fait par'}:{for:'For',before:'Before',after:'After',what:'What it does',faq:'Questions',q1:'How much is it?',q2:"Who's behind it?",a2:`${esc(d.maker)}. I built it because I had the problem myself.`,q3:'Is it finished?',made:'Made by'};
+ return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)}: ${esc(d.line)}</title><meta name="description" content="${esc(d.line)}"><meta property="og:title" content="${esc(d.name)}"><meta property="og:description" content="${esc(d.line)}">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:${th.bg};color:${th.ink};font:17px/1.6 ${th.body}}a{color:inherit}.w{max-width:960px;margin:0 auto;padding:0 22px}
+header{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center}header b{font-family:${th.font};font-size:20px}
+.btn{display:inline-block;background:${th.acc};color:${D.theme==='bold'?'#111':'#fff'};text-decoration:none;font-weight:700;padding:14px 24px;border-radius:${th.rad};font-size:17px}
+.hero{padding-top:60px;padding-bottom:50px}.hero p.k{color:${th.mut};font-size:15px;margin-bottom:12px}.hero h1{font-family:${th.font};font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:16ch}.hero p.s{font-size:20px;color:${th.mut};margin:18px 0 28px;max-width:46ch}.hero small{display:block;color:${th.mut};margin-top:12px;font-size:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:30px;padding-bottom:30px}.ba div{background:${th.card};border:1px solid ${th.line};border-radius:${th.rad};padding:22px}.ba h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:${th.mut};margin-bottom:8px}.ba .a{border-color:${th.acc}}
+.f{padding-top:40px;padding-bottom:40px}.f h2,.q h2{font-family:${th.font};font-size:30px;margin-bottom:18px}.f ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.f li{background:${th.card};border:1px solid ${th.line};border-radius:${th.rad};padding:22px;font-size:17px}.f li b{display:block;font-family:${th.font};font-size:34px;color:${th.acc};margin-bottom:6px}
+.q{padding-top:30px;padding-bottom:30px}.q details{border-top:1px solid ${th.line};padding:16px 0}.q summary{cursor:pointer;font-weight:700}.q details p{color:${th.mut};margin-top:8px}
+.end{text-align:center;padding-top:60px;padding-bottom:60px}.end h2{font-family:${th.font};font-size:32px;margin-bottom:20px}footer{border-top:1px solid ${th.line};padding-top:24px;padding-bottom:24px;color:${th.mut};font-size:14px}
+@media(max-width:700px){.ba,.f ol{grid-template-columns:1fr}}</style></head><body>
+<header class="w"><b>${esc(d.name)}</b><a class="btn" style="padding:10px 16px;font-size:15px" href="${esc(d.link)}">${esc(d.cta)}</a></header>
+<section class="w hero"><p class="k">${L.for} ${esc(d.who)}</p><h1>${esc(d.line)}</h1><p class="s">${esc(d.after)}</p><a class="btn" href="${esc(d.link)}">${esc(d.cta)} →</a><small>${esc(d.price)}</small></section>
+<section class="w ba"><div><h3>${L.before}</h3><p>${esc(d.before)}</p></div><div class="a"><h3>${L.after}</h3><p>${esc(d.after)}</p></div></section>
+<section class="w f"><h2>${L.what}</h2><ol>${d.featList.map((f,i)=>`<li><b>${i+1}</b>${esc(f)}</li>`).join('')}</ol></section>
+<section class="w q"><h2>${L.faq}</h2><details><summary>${L.q1}</summary><p>${esc(d.price)}.</p></details><details><summary>${L.q2}</summary><p>${L.a2}</p></details><details><summary>${L.q3}</summary><p>${esc(d.unf)}</p></details></section>
+<section class="w end"><h2>${esc(d.line)}</h2><a class="btn" href="${esc(d.link)}">${esc(d.cta)} →</a></section>
+<footer class="w">${L.made} ${esc(d.maker)} · ${new Date().getFullYear()}</footer></body></html>`;}
+function drawPage(){const html=page();$('#frame').srcdoc=html;$('#url').textContent=(data().name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'yourproject')+'.vercel.app';
+  $('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button class="th" data-theme="${k}" aria-pressed="${D.theme===k}">${esc(t('themes')[k])}</button>`).join('')}
+
+/* ---------- posts ---------- */
+const PKEYS=['teaser','launch','demo','story','week'];
+function drawPosts(){const d=data();const lim=d.ch==='X'?280:3000;
+  $('#posts').innerHTML=PKEYS.map((k,i)=>{const txt=t('pt')[k](d);return `<div class="post"><div class="h"><b>${esc(t('posts')[i][0])}</b><span>${esc(t('posts')[i][1])}</span><span class="cnt${txt.length>lim?' over':''}" data-cnt="${i}">${esc(t('chars')(txt.length))}</span><button class="btn sm" data-copyp="${i}">${esc(t('copy'))}</button></div><textarea data-post="${i}" aria-label="${esc(t('posts')[i][0])}">${esc(txt)}</textarea><p class="tip">💡 ${esc(t('tip')[i])}</p></div>`}).join('')}
+
+/* ---------- plan ---------- */
+function planDays(){const base=D.date?new Date(D.date+'T09:00'):new Date(Date.now()+7*864e5);return t('plan').map(([n,txt,ch])=>{const dt=new Date(base);dt.setDate(dt.getDate()+n);return {n,txt,ch,dt}})}
+function drawPlan(){$('#plan').innerHTML=planDays().map(p=>`<div class="day${p.n===0?' launch':''}"><span class="d">${esc(t('dlabel')(p.n))}</span><span class="w">${esc(p.dt.toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{weekday:'short',day:'numeric',month:'short'}))}</span><span class="x">${esc(p.txt)}</span><span class="ch">${esc(p.ch)}</span></div>`).join('')}
+function ics(){const d=data();const fmt=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=planDays().map((p,i)=>{const e=new Date(p.dt);e.setDate(e.getDate()+1);return ['BEGIN:VEVENT',`UID:${now}-${i}@autolaunch`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${fmt(p.dt)}`,`DTEND;VALUE=DATE:${fmt(e)}`,`SUMMARY:${(d.name+' · '+t('dlabel')(p.n)+': '+p.txt).replace(/[,;]/g,m=>'\\'+m)}`,'END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//AutoLaunch//EN',...ev,'END:VCALENDAR'].join('\r\n')}
+
+/* ---------- checklist ---------- */
+function drawCheck(){let tot=0,dn=0;$('#check').innerHTML=t('check').map(([h,items],gi)=>`<div><h4>${esc(h)}</h4>${items.map((x,ii)=>{const k=gi+'.'+ii;tot++;const on=!!D.done[k];if(on)dn++;return `<label class="ck${on?' done':''}"><input type="checkbox" data-ck="${k}"${on?' checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+  const p=Math.round(dn/tot*100);$('#meter').style.width=p+'%';$('#ckN').textContent=p+'%'}
+
+/* ---------- wiring ---------- */
+function drawAll(){lint();drawPage();drawPosts();drawPlan();drawCheck();save()}
+const form=$('#form');
+function fillForm(){FIELDS.forEach(f=>{const el=form.elements[f];if(el)el.value=D[f]||''})}
+let tm;form.addEventListener('input',e=>{const n=e.target.name;if(!n)return;D[n]=e.target.value;clearTimeout(tm);tm=setTimeout(drawAll,250)});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.tab){D.tab=d.tab;showTab();save();return}
+  if(d.theme){D.theme=d.theme;drawPage();save();return}
+  if(d.copyp!=null){const ta=document.querySelector(`[data-post="${d.copyp}"]`);try{await navigator.clipboard.writeText(ta.value)}catch(_){}toast(t('copied'));return}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.post!=null){const n=e.target.value.length;const el=document.querySelector(`[data-cnt="${e.target.dataset.post}"]`);el.textContent=t('chars')(n);el.classList.toggle('over',n>(D.ch==='X'?280:3000))}});
+document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k){D.done[k]=e.target.checked;drawCheck();save()}});
+function showTab(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===D.tab));['page','posts','plan','check'].forEach(k=>$('#p-'+k).hidden=k!==D.tab)}
+function dlFile(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600)}
+$('#dlPage').addEventListener('click',()=>dlFile('index.html',page(),'text/html'));
+$('#ics').addEventListener('click',()=>dlFile('launch-plan.ics',ics(),'text/calendar'));
+$('#ex').addEventListener('click',()=>{const fr=lang==='fr';const nd=new Date(Date.now()+10*864e5).toISOString().slice(0,10);
+  Object.assign(D,fr?{name:'Tighten',date:nd,line:'Vos vocaux deux fois plus courts, avec la même voix.',who:'les managers qui envoient des vocaux à leur équipe',before:"Vous écoutez un vocal de 6 minutes dont 2 minutes de « euh, donc ».",after:'Le même message en 3 minutes, sans les blancs, sans voix de dessin animé.',feats:'Coupe les pauses trop longues\nAccélère sans changer la voix\nÉgalise le volume',price:'Gratuit',cta:'Essayer',link:'https://the-unfinished-30.vercel.app/day-19-audio-speed/',why:"J'enregistre des vocaux pour mon équipe tous les jours. Ils étaient deux fois trop longs.",unf:'Export en WAV seulement pour l\'instant.',maker:'Salah Khenissi',ch:'LinkedIn'}:
+   {name:'Tighten',date:nd,line:'Your voice notes, half as long, same voice.',who:'managers who send voice notes to their team',before:"You listen to a 6-minute voice note and 2 minutes of it are \"uhm, so\".",after:'The same message in 3 minutes, without the dead air or a cartoon voice.',feats:'Cuts the long pauses\nSpeeds up without changing the voice\nEvens out the volume',price:'Free',cta:'Try it',link:'https://the-unfinished-30.vercel.app/day-19-audio-speed/',why:'I record voice notes for my team every day. They were twice as long as they needed to be.',unf:'WAV export only for now.',maker:'Salah Khenissi',ch:'LinkedIn'});fillForm();drawAll()});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawAll()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlFile('autolaunch-day-20.html',html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html')});
+fillForm();showTab();applyLang();
+</script>
+</body>
+</html>

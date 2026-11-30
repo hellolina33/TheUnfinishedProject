@@ -230,15 +230,110 @@ const DAYS = [
     img: 'images/day-08-card.svg', alt: 'A red vending machine stocked with video snacks labelled with view counts, a link on a phone and a free coin',
     app: '/day-08-snack-machine/', dlUrl: '/day-08-snack-machine/index.html', dl: 'snack-machine-day-08.html', post: '',
     todo: "It reads the latest 60 videos of a profile, not the whole history. Stats are TikTok's public counters at that moment. On X it only sees the ~100 posts X shows publicly for an account, and ranks them by likes because X hides view counts there. Private accounts and slideshows are skipped. The zip is built in the browser, so bags stop at 25 clips." },
+  { n: 9, unlock: '2026-11-29', name: 'ZenFlow', line: 'Pick what you need between two meetings, breathe with the circle for two minutes, and see if your tension actually dropped.', tags: ['Breathing', 'Before/after', 'English & French'], emo: '🪷', c: 'var(--mint)',
+    img: 'images/day-09-card.svg', alt: 'Concentric pastel breathing rings and a calm lotus wave on a mint card',
+    app: '/day-09-zenflow/', dlUrl: '/day-09-zenflow/index.html', dl: 'zenflow-day-09.html', post: '',
+    todo: 'Before/after is self-rated, not a medical measure. Vibration works on Android only. Voice cues depend on the voices installed on your device.' },
+  { n: 10, unlock: '2026-11-30', name: 'TetrisPlanning', line: 'Who pays for this meeting? Find the slot that hurts nobody, then rotate the pain fairly across your team over the weeks.', tags: ['Remote teams', 'Fair rotation', 'English & French'], emo: '🧱', c: 'var(--sky)',
+    img: 'images/day-10-card.svg', alt: 'Colourful timezone blocks stacked like Tetris pieces across a 24-hour grid',
+    app: '/day-10-tetris-planning/', dlUrl: '/day-10-tetris-planning/index.html', dl: 'tetris-planning-day-10.html', post: '',
+    todo: 'Uses today\'s timezone offsets, so daylight-saving changes weeks ahead are not simulated. The team lives in the link and in this browser, no account.' },
+  { n: 11, unlock: '2026-12-01', name: 'PDFBoard', line: 'Every page of every PDF on one light table. Reorder, rotate, delete, sign, number and watermark, then export, without uploading anything.', tags: ['PDF editing', '100% local', 'English & French'], emo: '🧩', c: 'var(--lilac)',
+    img: 'images/day-11-card.svg', alt: 'Connected pastel workflow nodes processing PDF pages',
+    app: '/day-11-pdfboard/', dlUrl: '/day-11-pdfboard/index.html', dl: 'pdfboard-day-11.html', post: '',
+    todo: 'Loads pdf-lib and pdf.js from a CDN. Password-protected PDFs are not supported, and very large scans can be slow on phones.' },
+  { n: 12, unlock: '2026-12-02', name: 'Grease Pencil', line: 'Draw on the exact video frame, tag notes as fix, idea or love, and send a review sheet with snapshots. No upload.', tags: ['Video review', 'Draw on frame', 'English & French'], emo: '🎬', c: 'var(--peach)',
+    img: 'images/day-12-card.svg', alt: 'A minimalist video player timeline with colourful timestamped comment pins',
+    app: '/day-12-vibeio/', dlUrl: '/day-12-vibeio/index.html', dl: 'grease-pencil-day-12.html', post: '',
+    todo: 'No live multi-user sync: reviewers merge notes with a JSON file. The video stays on your device and has to be reopened after closing the tab.' },
+  { n: 13, unlock: '2026-12-03', name: 'Workshop Facilitator', line: 'Build a timed workshop from a template, run it live with a big room clock, and let the app fix your timing when you run late.', tags: ['Workshops', 'Live room screen', 'English & French'], emo: '🧭', c: 'var(--mint)',
+    img: 'images/day-13-card.svg', alt: 'A structured workshop board with timed sticky blocks and a room clock',
+    app: '/day-13-workshop-facilitator/', dlUrl: '/day-13-workshop-facilitator/index.html', dl: 'workshop-facilitator-day-13.html', post: '',
+    todo: 'The room screen syncs between tabs of the same browser, not across devices. No live polling or Miro sync.' },
+  { n: 14, unlock: '2026-12-04', name: 'Listen Later', line: 'Drop a PDF and listen to it while you walk: headers and page numbers cleaned up, chapters detected, your place remembered.', tags: ['PDF to audio', 'Sleep timer', 'English & French'], emo: '🎧', c: 'var(--lemon)',
+    img: 'images/day-14-card.svg', alt: 'A document page turning into sound waves beside warm headphones',
+    app: '/day-14-viberead/', dlUrl: '/day-14-viberead/index.html', dl: 'listen-later-day-14.html', post: '',
+    todo: 'Voices come from your device and vary a lot between phones. Scanned PDFs without text are skipped, there is no OCR.' },
+  { n: 15, unlock: '2026-12-05', name: 'CommuniDeck', line: 'Checked phrase cards for Thailand, Japan and Spain: food, allergies, symptoms, taxi addresses. Tap one and show your phone.', tags: ['Travel', 'Thai, Japanese, Spanish', 'Offline ready'], emo: '🗺️', c: 'var(--sky)',
+    img: 'images/day-15-card.svg', alt: 'Illustrated visual travel phrase cards fanned out over a sky-blue background',
+    app: '/day-15-communideck/', dlUrl: '/day-15-communideck/index.html', dl: 'communideck-day-15.html', post: '',
+    todo: 'Everyday phrases, not a medical translator. Pronunciation depends on the voices installed on your phone.' },
+  { n: 16, unlock: '2026-12-06', name: 'DreamCast', line: 'A calm bedtime story starring your child in 20 seconds, for a hard day, a new baby or a fear of the dark. Read aloud, then the sound fades out.', tags: ['Bedtime stories', 'Sleep fade', 'English & French'], emo: '🌙', c: 'var(--pink)',
+    img: 'images/day-16-card.svg', alt: 'A glowing crescent moon, starry book and sleepy fox on a pastel night card',
+    app: '/day-16-dreamcast/', dlUrl: '/day-16-dreamcast/index.html', dl: 'dreamcast-day-16.html', post: '',
+    todo: 'Offline stories come from a seeded story engine. The free AI version has a small daily limit. Narration quality depends on your device\'s voices.' },
+  { n: 17, unlock: '2026-12-07', name: 'CareerOS', line: 'Your job search, run like a sales pipeline: who to follow up today, the message already drafted, and how well your CV matches the job post.', tags: ['Job search', 'Follow-ups', 'English & French'], emo: '💼', c: 'var(--lilac)',
+    img: 'images/day-17-card.svg', alt: 'A clean Kanban board with pastel opportunity cards and checkmarks',
+    app: '/day-17-careeros/', dlUrl: '/day-17-careeros/index.html', dl: 'careeros-day-17.html', post: '',
+    todo: 'Everything stays in this browser. The CV match counts keywords, it does not read between the lines. Export JSON or CSV if you switch devices.' },
+  { n: 18, unlock: '2026-12-08', name: 'Le test des saboteurs', line: 'Eighteen statements, two minutes: find out which inner saboteur is running your week and how much battery you have left.', tags: ['Self-check', 'Share card', 'French & English'], emo: '🐹', c: 'var(--peach)',
+    img: 'images/day-18-card.svg', alt: 'A playful hamster wheel speedometer needle pointing between calm and redline',
+    app: '/day-18-burnout-hamster/', dlUrl: '/day-18-burnout-hamster/index.html', dl: 'burnout-hamster-day-18.html', post: '',
+    todo: 'A reflection tool, not a clinical assessment. If your battery is very low, the test tells you to talk to someone, and it means it.' },
+  { n: 19, unlock: '2026-12-09', name: 'Tighten', line: 'Drop a voice note or podcast clip. It shortens the silences, speeds you up without the chipmunk voice and evens the volume. Export WAV.', tags: ['Audio cleanup', 'WAV export', 'English & French'], emo: '🎚️', c: 'var(--mint)',
+    img: 'images/day-19-card.svg', alt: 'A crisp audio waveform with trim handles and a speed dial',
+    app: '/day-19-audio-speed/', dlUrl: '/day-19-audio-speed/index.html', dl: 'tighten-day-19.html', post: '',
+    todo: 'Exports WAV, which is bigger than MP3. Files over 30 minutes can use a lot of memory on phones.' },
+  { n: 20, unlock: '2026-12-10', name: 'AutoLaunch', line: 'Fill one form, get a landing page you can download, five launch posts, a 15-day plan in your calendar and a pre-launch checklist.', tags: ['Makers', 'Landing page', 'English & French'], emo: '🚀', c: 'var(--lemon)',
+    img: 'images/day-20-card.svg', alt: 'A cheerful rocket lifting off from a launchpad checklist',
+    app: '/day-20-autolaunch/', dlUrl: '/day-20-autolaunch/index.html', dl: 'autolaunch-day-20.html', post: '',
+    todo: 'The copy is template-based, so rewrite it in your own voice. Nothing is posted or scheduled for you.' },
+  { n: 21, unlock: '2026-12-11', name: 'HabitQuest', line: 'Never miss twice: three to five habits, a tiny version for bad days, one rest day a week, and a chain you can actually keep.', tags: ['Habits', 'Never miss twice', 'English & French'], emo: '🛡️', c: 'var(--sky)',
+    img: 'images/day-21-card.svg', alt: 'A pastel RPG shield, XP progress bar and quest checkmarks',
+    app: '/day-21-habitquest/', dlUrl: '/day-21-habitquest/index.html', dl: 'habitquest-day-21.html', post: '',
+    todo: 'One browser only, with a JSON backup. Reminders are a calendar file, not push notifications.' },
+  { n: 22, unlock: '2026-12-12', name: 'Audiogram', line: 'Turn a voice clip into a captioned video for LinkedIn or Reels: timed captions, your photo, 4:5, 1:1 or 9:16, export MP4 or WebM.', tags: ['Captions', 'Video export', 'English & French'], emo: '🌊', c: 'var(--pink)',
+    img: 'images/day-22-card.svg', alt: 'Animated neon waveform bars inside a rounded social video frame',
+    app: '/day-22-vibe-visualizer/', dlUrl: '/day-22-vibe-visualizer/index.html', dl: 'audiogram-day-22.html', post: '',
+    todo: 'Captions are timed from the audio or imported from an SRT file, there is no speech recognition. Export records in real time.' },
+  { n: 23, unlock: '2026-12-13', name: 'Tuner', line: 'A precise tuner for guitar, bass, ukulele and violin that tells you in plain words which way to turn, plus reference tones.', tags: ['Pitch detection', '5 instruments', 'English & French'], emo: '🎸', c: 'var(--peach)',
+    img: 'images/day-23-card.svg', alt: 'A pastel guitar headstock beside an analog tuning needle gauge',
+    app: '/day-23-guitar-tuner/', dlUrl: '/day-23-guitar-tuner/index.html', dl: 'tuner-day-23.html', post: '',
+    todo: 'Noisy rooms make the needle jump. The microphone starts only when you press Start, and nothing is recorded.' },
+  { n: 24, unlock: '2026-12-14', name: 'Headshot Studio', line: 'Check your photo at the sizes LinkedIn really shows it, get a score with fixes, crop to the circle and export an 800 px headshot.', tags: ['LinkedIn photo', 'Photo check', 'English & French'], emo: '📸', c: 'var(--lilac)',
+    img: 'images/day-24-card.svg', alt: 'A circular studio portrait frame surrounded by warm lighting badges',
+    app: '/day-24-headshot-studio/', dlUrl: '/day-24-headshot-studio/index.html', dl: 'headshot-studio-day-24.html', post: '',
+    todo: 'Background blur and replace load a model from a CDN and were not tested on every phone. Everything else runs offline.' },
+  { n: 25, unlock: '2026-12-15', name: 'Odyssey 1-6-4', line: 'One North Star, six dated milestones and four weekly non-negotiables, on one page you can print and actually look at.', tags: ['Yearly plan', 'Printable', 'English & French'], emo: '🗺️', c: 'var(--mint)',
+    img: 'images/day-25-card.svg', alt: 'A serene compass and three-tier 1-6-4 planning cards',
+    app: '/day-25-odyssey/', dlUrl: '/day-25-odyssey/index.html', dl: 'odyssey-day-25.html', post: '',
+    todo: 'One plan at a time. Reminders are calendar files, no sync.' },
+  { n: 26, unlock: '2026-12-16', name: 'LogoMotion Studio', line: 'Make a simple logo, see it as a tab icon, an avatar and on dark, animate a 3-second intro, and download the whole brand kit.', tags: ['Brand kit', 'MP4 intro', 'English & French'], emo: '✨', c: 'var(--lemon)',
+    img: 'images/day-26-card.svg', alt: 'A geometric emblem with motion trails and an export badge',
+    app: '/day-26-logomotion/', dlUrl: '/day-26-logomotion/index.html', dl: 'logomotion-day-26.html', post: '',
+    todo: 'Eight geometric marks, not a drawing tool. Video export depends on your browser\'s recorder.' },
+  { n: 27, unlock: '2026-12-17', name: 'Focus FM', line: 'A radio host for your deep work: generative music, a voice that tells you when you are a third in, halfway and almost done, then sends you on a break.', tags: ['Deep work', 'Generative music', 'English & French'], emo: '📻', c: 'var(--sky)',
+    img: 'images/day-27-card.svg', alt: 'A retro pastel FM radio dial with glowing sound waves',
+    app: '/day-27-vibe-fm/', dlUrl: '/day-27-vibe-fm/index.html', dl: 'focus-fm-day-27.html', post: '',
+    todo: 'The music is synthesised, not recorded. The host uses your device\'s voices, and phones pause audio when the screen locks.' },
+  { n: 28, unlock: '2026-12-18', name: 'BKK Yield', line: 'See what a Bangkok condo really earns after fees, vacancy and taxes, and what you keep if you sell after N years.', tags: ['Real estate', 'Net yield', 'English & French'], emo: '🏙️', c: 'var(--peach)',
+    img: 'images/day-28-card.svg', alt: 'Stylised skyline towers beside a bold yield percentage gauge',
+    app: '/day-28-condo-alpha/', dlUrl: '/day-28-condo-alpha/index.html', dl: 'bkk-yield-day-28.html', post: '',
+    todo: 'A simplified model with editable assumptions. Taxes and fees change, check them with a lawyer. Not financial advice.' },
+  { n: 29, unlock: '2026-12-19', name: 'Infinite Webtoon', line: 'Turn a work moment into a 4-panel comic in a minute, then export it as a LinkedIn carousel PDF, a 4:5 image or a vertical strip.', tags: ['Comic maker', 'Carousel PDF', 'English & French'], emo: '💬', c: 'var(--pink)',
+    img: 'images/day-29-card.svg', alt: 'Four pastel comic panels with speech bubbles and a comic burst',
+    app: '/day-29-infinite-webtoon/', dlUrl: '/day-29-infinite-webtoon/index.html', dl: 'infinite-webtoon-day-29.html', post: '',
+    todo: 'Two characters, five expressions and six scenes. Very long lines get small, keep them short.' },
+  { n: 30, unlock: '2026-12-20', name: 'Tu n\'es pas paresseux, tu es cramé', line: 'The companion to my upcoming book: eight chapters, eight missions, one per week, with a battery curve and a toolbox to say no.', tags: ['Book companion', '8 missions', 'French & English'], emo: '🕊️', c: 'var(--lemon)',
+    img: 'images/day-30-card.svg', alt: 'An open warm cream book with a golden bookmark and gentle sparkles',
+    app: '/day-30-guide-inverse/', dlUrl: '/day-30-guide-inverse/index.html', dl: 'carnet-8-missions-day-30.html', post: '',
+    todo: 'The book itself is not out yet. Everything stays in your browser, with a backup file. Not a substitute for a doctor.' },
 ];
 /* ============================================ */
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const dateOf0 = n => { const d = new Date(START + 'T08:00:00+07:00'); d.setDate(d.getDate() + n - 1); return d; };
-const byN = new Map(DAYS.filter(d => d.name && !d.hidden && (d.n === 1 || Date.now() >= dateOf0(d.n).getTime())).map(d => [d.n, d]));
+const dayEntry = n => DAYS.find(d => d.n === n);
+const dateOf = n => {
+  const entry = dayEntry(n);
+  if (entry && entry.unlock) return new Date(entry.unlock + 'T08:00:00+07:00');
+  const d = new Date(START + 'T08:00:00+07:00');
+  d.setDate(d.getDate() + n - 1);
+  return d;
+};
+const previewAll = new URLSearchParams(location.search).get('preview') === 'all';
+const byN = new Map(DAYS.filter(d => d.name && !d.hidden && (previewAll || d.n === 1 || Date.now() >= dateOf(d.n).getTime())).map(d => [d.n, d]));
 const latest = Math.max(1, ...byN.keys());
-const dateOf = n => { const d = new Date(START + 'T08:00:00+07:00'); d.setDate(d.getDate() + n - 1); return d; };
 const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 $('#todayChip').textContent = `Day ${latest} is live`;

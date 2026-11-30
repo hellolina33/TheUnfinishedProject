@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le test des saboteurs · Day 18/30 · The Unfinished 30</title>
+<meta name="description" content="Two minutes, eighteen statements: which inner saboteur is running your week, how full is your battery, and three small brakes to try this week.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE45C'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M16 17l5-4' stroke='%23111' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBF0;--card:#fff;--ink:#111;--muted:#5F5A50;--line:#111;
+--ham:#FFC94A;--ele:#9FC6FF;--can:#FFB0D0;--bat:#C9B2FF;--mar:#8FE3B0;--bad:#FF5A4E;
+--d:"Bowlby One","Arial Black",Impact,sans-serif;--f:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:3px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:800;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:clamp(18px,4vw,34px)}
+.btn{min-height:50px;padding:0 22px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:16px;box-shadow:3px 3px 0 var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.y{background:var(--ham)}
+.btn.k{background:var(--ink);color:#fff}
+
+/* intro */
+.intro{padding:34px 0 20px;text-align:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(40px,8vw,86px);line-height:.95;margin:10px 0 0;text-transform:uppercase}
+h1 span{display:inline-block;background:var(--ham);padding:0 .15em;border:3px solid var(--line);transform:rotate(-2deg)}
+.lede{font-size:clamp(18px,2.4vw,22px);margin:16px auto 0;max-width:36ch}
+.cast{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.cast span{width:62px;height:62px;border:3px solid var(--line);border-radius:18px;display:grid;place-items:center;font-size:32px;background:var(--c)}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* quiz */
+.quiz{padding:24px 0}
+.prog{height:14px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:#fff;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--ham);transition:width .3s}
+.qn{font-size:13px;font-weight:800;color:var(--muted)}
+.qt{font-size:clamp(22px,3.4vw,32px);font-weight:800;line-height:1.25;margin:8px 0 22px;min-height:3.2em}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.ans{grid-template-columns:1fr 1fr}}
+.ans button{min-height:72px;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--line);padding:8px}
+.ans button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ans button:hover{background:#FFF3C4}
+.ans button[aria-pressed=true]{background:var(--ham)}
+.qnav{display:flex;justify-content:space-between;margin-top:18px}
+.qnav button{background:none;border:0;font-weight:800;text-decoration:underline;color:var(--muted)}
+
+/* result */
+.res{padding:24px 0;display:grid;gap:18px}
+.hero2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:620px){.hero2{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.face{width:130px;height:130px;border:3px solid var(--line);border-radius:30px;display:grid;place-items:center;font-size:70px;background:var(--c);box-shadow:5px 5px 0 var(--line);transform:rotate(-3deg)}
+.res h2{font-family:var(--d);font-weight:400;font-size:clamp(28px,4.4vw,44px);line-height:1;text-transform:uppercase}
+.res .lab{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res .desc{font-size:18px;margin-top:8px}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:10px;align-items:center;font-weight:600;font-size:14px}
+@media (max-width:620px){.br{grid-template-columns:130px minmax(0,1fr) 34px;font-size:13px}}
+.br .tr{height:20px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.br .tr i{display:block;height:100%;background:var(--c)}
+.br b{text-align:right}
+.batt{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cell{width:150px;height:58px;border:3px solid var(--line);border-radius:12px;position:relative;padding:4px;background:#fff}
+.cell::after{content:"";position:absolute;right:-12px;top:16px;width:8px;height:20px;border:3px solid var(--line);border-left:0;border-radius:0 5px 5px 0;background:#fff}
+.cell i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.batt b{font-family:var(--d);font-weight:400;font-size:40px}
+.warn{background:#FFE1DE;border:3px solid var(--bad);border-radius:16px;padding:14px 16px;font-size:15px}
+.brakes{display:grid;gap:10px;margin-top:10px}
+.brake{display:flex;gap:12px;align-items:flex-start;border:2.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:left;font-size:15px}
+.brake .ck{flex:none;width:26px;height:26px;border:2.5px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:800}
+.brake[aria-pressed=true]{background:#E6FFF0}
+.brake[aria-pressed=true] .ck{background:var(--mar)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.book{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(18px,4vw,30px);display:grid;gap:10px}
+.book h3{font-family:var(--d);font-weight:400;font-size:clamp(22px,3.4vw,32px);line-height:1.05;text-transform:uppercase}
+.book p{color:#D6D0C4}
+.book .btn{background:var(--ham);color:var(--ink);border-color:var(--ham);box-shadow:none;justify-self:start}
+
+.unf{border:3px dashed #CFC6B2;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 18/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Télécharger le HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="intro">
+    <p class="kick" data-i18n="kick">JOUR 18 · LE TEST DES SABOTEURS</p>
+    <h1><span data-i18n="h1a">Qui tient</span><br><span data-i18n="h1b">la télécommande ?</span></h1>
+    <p class="lede" data-i18n="lede">Dans ta tête, une équipe entière gère ta semaine. Deux minutes pour savoir qui a pris le pouvoir, et combien il te reste de batterie.</p>
+    <div class="cast" id="cast"></div>
+    <button class="btn y" id="start" data-i18n="start">Commencer le test (2 min)</button>
+    <p class="small" data-i18n="small">18 phrases. Pas de compte, rien n'est envoyé. Ce n'est pas un diagnostic médical.</p>
+  </section>
+
+  <section class="quiz" id="quiz" hidden>
+    <div class="box">
+      <div class="prog"><i id="pg"></i></div>
+      <p class="qn" id="qn"></p>
+      <p class="qt" id="qt" aria-live="polite"></p>
+      <div class="ans" id="ans" role="group"></div>
+      <div class="qnav"><button id="prev" data-i18n="prev">← Retour</button><button id="quit" data-i18n="quit">Recommencer</button></div>
+    </div>
+  </section>
+
+  <section class="res" id="res" hidden aria-live="polite"></section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">Ce qui n'est pas fini</h3>
+    <ul>
+      <li data-i18n="u1">C'est un miroir, pas un diagnostic. Le burn-out se diagnostique avec un médecin, pas avec un quiz.</li>
+      <li data-i18n="u2">Cinq saboteurs sur les neuf de la Team Intérieure du livre. Les autres arrivent avec lui.</li>
+      <li data-i18n="u3">Les réponses restent dans ce navigateur. Pas de suivi dans le temps pour l'instant : refais le test dans un mois pour comparer.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Si tu te sens au bout du rouleau, parles-en à un médecin, à la médecine du travail, ou à quelqu'un de confiance. Aujourd'hui.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'fr').toLowerCase().startsWith('en')?'en':'fr';
+try{const l=localStorage.getItem('u30_d18_lang');if(l)lang=l}catch(e){}
+
+const SAB=[
+ {id:'ham',e:'🐹',c:'var(--ham)',fr:'Le Hamster sous Stéroïdes',en:'The Hamster on Steroids',
+  dfr:"Il court dans sa roue et appelle ça de l'ambition. Plus il va vite, plus il a l'impression d'avancer.",den:"He runs in his wheel and calls it ambition. The faster he goes, the more he feels he's getting somewhere.",
+  q:[["Je dis oui à un nouveau projet avant d'avoir fini le précédent.","I say yes to a new project before finishing the last one."],["Une journée sans être « productif·ve » me donne l'impression d'avoir perdu mon temps.","A day without being \"productive\" feels like a wasted day."],["Ma liste de choses à faire n'a jamais été vide. Jamais.","My to-do list has never been empty. Ever."]],
+  b:[["Avant chaque nouveau oui, écris ce que tu arrêtes à la place.","Before every new yes, write down what you stop doing instead."],["Une liste du jour de trois lignes, pas plus. Le reste attend demain.","A daily list of three lines, no more. The rest waits for tomorrow."],["Bloque 30 minutes de « rien » dans l'agenda. Défends-les comme une réunion avec ton PDG.","Block 30 minutes of \"nothing\" in your calendar. Defend them like a meeting with your CEO."]]},
+ {id:'ele',e:'🐘',c:'var(--ele)',fr:"L'Éléphant dans l'Open Space",en:'The Elephant in the Open Space',
+  dfr:"Il est énorme, il est au milieu de la pièce, et tout le monde fait comme s'il n'était pas là. Toi le premier.",den:"He is huge, he's in the middle of the room, and everyone pretends he isn't there. You first.",
+  q:[["Je dors mal, je suis à cran, mais « ça va, c'est juste une grosse période ».","I sleep badly and I'm on edge, but \"it's fine, just a busy period\"."],["On m'a dit que j'avais l'air fatigué·e, et j'ai changé de sujet.","Someone told me I look tired, and I changed the subject."],["La « grosse période » dure depuis plus de trois mois.","The \"busy period\" has lasted more than three months."]],
+  b:[["Note ton sommeil et ton humeur de 1 à 5, sept soirs de suite. Les chiffres ne négocient pas.","Rate your sleep and mood from 1 to 5, seven evenings in a row. Numbers don't negotiate."],["Demande à un proche : « Tu me trouves comment en ce moment ? » Écoute, sans te défendre.","Ask someone close: \"How do I seem to you lately?\" Listen, without defending yourself."],["Donne une date de fin à la grosse période. Sans date, ce n'est plus une période, c'est ta vie.","Give the busy period an end date. Without one, it's not a period, it's your life."]]},
+ {id:'can',e:'🐩',c:'var(--can)',fr:'Le Caniche Corporate',en:'The Corporate Poodle',
+  dfr:"Il attend la caresse. Un « super, merci ! » du manager et la journée est sauvée. Un silence, et elle est fichue.",den:"He waits for the pat on the head. A \"great, thanks!\" from the manager and the day is saved. Silence, and it's ruined.",
+  q:[["Un message de mon manager sans emoji me fait relire tout ce que j'ai envoyé.","A message from my manager without an emoji makes me re-read everything I sent."],["J'ai du mal à dire non, même quand je n'ai pas le temps.","I find it hard to say no, even when I don't have the time."],["Je me sens coupable de me déconnecter avant les autres.","I feel guilty logging off before everyone else."]],
+  b:[["Attends 20 minutes avant de répondre à un message « urgent ». Compte ceux qui l'étaient vraiment.","Wait 20 minutes before answering an \"urgent\" message. Count how many really were."],["Dis un non cette semaine. Poli, court, sans trois paragraphes de justification.","Say one no this week. Polite, short, without three paragraphs of justification."],["Déconnecte-toi à l'heure une fois. Sans t'excuser.","Log off on time once. Without apologising."]]},
+ {id:'bat',e:'🦇',c:'var(--bat)',fr:'Le Batman qui fait sa compta',en:'Batman Doing His Own Taxes',
+  dfr:"Il sauve tout le monde la nuit et fait sa compta le jour. Personne d'autre ne peut le faire. Enfin, c'est ce qu'il dit.",den:"He saves everyone at night and does his own accounting by day. Nobody else can do it. At least, that's what he says.",
+  q:[["Je refais le travail des autres parce que « ce sera plus rapide ».","I redo other people's work because \"it'll be faster\"."],["Si je pars une semaine, des choses importantes s'arrêtent.","If I'm away for a week, important things stop."],["Demander de l'aide, c'est admettre que je n'y arrive pas.","Asking for help feels like admitting I can't cope."]],
+  b:[["Choisis une tâche que tu refais toujours. Délègue-la et accepte 80 % de ta qualité.","Pick one task you always redo. Delegate it and accept 80% of your quality."],["Écris la notice de ce que toi seul·e sais faire. Une page suffit.","Write the manual for the thing only you know how to do. One page is enough."],["Demande de l'aide pour un truc minuscule. C'est un muscle, entraîne-le.","Ask for help with something tiny. It's a muscle: train it."]]},
+ {id:'mar',e:'🕯️',c:'var(--mar)',fr:"Le Martyr de l'Open Space",en:'The Open-Space Martyr',
+  dfr:"Il sacrifie le sommeil, le sport et les amis, et attend une médaille qui ne vient jamais.",den:"He sacrifices sleep, sport and friends, and waits for a medal that never comes.",
+  q:[["Mon déjeuner se mange devant l'écran. Quand il existe.","Lunch happens in front of the screen. When it happens."],["Ce mois-ci, j'ai annulé du sport, un dîner ou une soirée pour le travail.","This month I cancelled sport, a dinner or an evening for work."],["Mes vacances commencent par deux jours de mails.","My holidays start with two days of emails."]],
+  b:[["Un déjeuner par jour loin de l'écran. Même quinze minutes.","One lunch a day away from the screen. Even fifteen minutes."],["Remets dans l'agenda ce que tu as annulé, avant les réunions.","Put back in the calendar what you cancelled, before the meetings."],["Coupe les notifications pro le soir pendant une semaine. Juste pour voir.","Turn off work notifications in the evening for a week. Just to see."]]}
+];
+const BATT=[["Le dimanche soir, j'ai une boule au ventre.","On Sunday evening I get a knot in my stomach."],["Des tâches simples me demandent une énergie folle.","Simple tasks take a crazy amount of energy."],["Je me sens vide, détaché·e ou cynique face à mon travail.","I feel empty, detached or cynical about my work."]];
+// interleave so the same saboteur never comes twice in a row
+const QS=[];for(let k=0;k<3;k++){SAB.forEach(s=>QS.push({s:s.id,t:s.q[k]}));QS.push({s:'batt',t:BATT[k]})}
+
+const T={
+fr:{dl:'Télécharger le HTML',kick:'JOUR 18 · LE TEST DES SABOTEURS',h1a:'Qui tient',h1b:'la télécommande ?',lede:"Dans ta tête, une équipe entière gère ta semaine. Deux minutes pour savoir qui a pris le pouvoir, et combien il te reste de batterie.",start:'Commencer le test (2 min)',small:"18 phrases. Pas de compte, rien n'est envoyé. Ce n'est pas un diagnostic médical.",prev:'← Retour',quit:'Recommencer',unfT:"Ce qui n'est pas fini",u1:"C'est un miroir, pas un diagnostic. Le burn-out se diagnostique avec un médecin, pas avec un quiz.",u2:'Cinq saboteurs sur les neuf de la Team Intérieure du livre. Les autres arrivent avec lui.',u3:"Les réponses restent dans ce navigateur. Pas de suivi dans le temps pour l'instant : refais le test dans un mois pour comparer.",foot:"Si tu te sens au bout du rouleau, parles-en à un médecin, à la médecine du travail, ou à quelqu'un de confiance. Aujourd'hui.",
+ scale:[['Jamais',''],['Parfois',''],['Souvent',''],['Tout le temps','']],qn:(a,b)=>`Phrase ${a} sur ${b}`,
+ chief:'Ton saboteur en chef',team:'Ta Team Intérieure cette semaine',batt:'Ta batterie',
+ bt:[[70,'Ça tient. Garde un œil sur le Hamster.'],[45,'Mode économie d\'énergie. Ralentis avant que ce soit le corps qui décide.'],[25,'Batterie faible. Ce n\'est plus une grosse période, c\'est un signal.'],[0,'Batterie à 1 %. Le moment de parler à quelqu\'un, pas de tenir encore un peu.']],
+ warn:"Tes réponses montrent de l'épuisement, du vide ou du cynisme assez souvent. Ce test ne pose pas de diagnostic, mais ça mérite une vraie conversation : ton médecin, la médecine du travail, ou une personne de confiance. Cette semaine, pas « quand ça ira mieux ».",
+ brakesT:'Trois freins pour cette semaine',brakesH:'Coche celui que tu essaies. Un seul suffit.',
+ share:"Télécharger ma carte",copy:'Copier le résultat',again:'Refaire le test',copied:'Copié.',
+ bookT:"Ce test est le chapitre 0 de mon livre",bookP:"« Tu n'es pas paresseux, tu es cramé » : un guide drôle et sans bullshit sur le burn-out et les saboteurs dans ta tête. Il n'est pas encore sorti.",bookB:'Me suivre pour la sortie',
+ shareTxt:(s,b)=>`Mon saboteur en chef : ${s}. Batterie : ${b} %. Et toi, qui tient ta télécommande ?`,cardBy:'Le test des saboteurs · The Unfinished 30',cardQ:'Mon saboteur en chef'},
+en:{dl:'Download HTML',kick:'DAY 18 · THE SABOTEUR TEST',h1a:"Who's holding",h1b:'the remote?',lede:"Inside your head, a whole team runs your week. Two minutes to find out who took over, and how much battery you have left.",start:'Start the test (2 min)',small:'18 statements. No account, nothing is sent. This is not a medical diagnosis.',prev:'← Back',quit:'Start over',unfT:"What's still unfinished",u1:"It's a mirror, not a diagnosis. Burnout is diagnosed by a doctor, not by a quiz.",u2:'Five of the nine saboteurs from the book\'s Inner Team. The others come with the book.',u3:'Answers stay in this browser. No tracking over time yet: take it again in a month to compare.',foot:'If you feel at the end of your rope, talk to a doctor, occupational health, or someone you trust. Today.',
+ scale:[['Never',''],['Sometimes',''],['Often',''],['All the time','']],qn:(a,b)=>`Statement ${a} of ${b}`,
+ chief:'Your chief saboteur',team:'Your Inner Team this week',batt:'Your battery',
+ bt:[[70,'Holding up. Keep an eye on the Hamster.'],[45,'Power-saving mode. Slow down before your body decides for you.'],[25,"Low battery. This isn't a busy period anymore, it's a signal."],[0,'1% battery. Time to talk to someone, not to hold on a bit longer.']],
+ warn:"Your answers show exhaustion, emptiness or cynicism quite often. This test doesn't diagnose anything, but it deserves a real conversation: your doctor, occupational health, or someone you trust. This week, not \"when things calm down\".",
+ brakesT:'Three brakes for this week',brakesH:'Tick the one you try. One is enough.',
+ share:'Download my card',copy:'Copy my result',again:'Take it again',copied:'Copied.',
+ bookT:'This test is chapter 0 of my book',bookP:"\"You're not lazy, you're burnt out\" (original title: « Tu n'es pas paresseux, tu es cramé »): a funny, no-nonsense guide to burnout and the saboteurs in your head. It's not out yet.",bookB:'Follow me for the launch',
+ shareTxt:(s,b)=>`My chief saboteur: ${s}. Battery: ${b}%. Who's holding your remote?`,cardBy:'The Saboteur Test · The Unfinished 30',cardQ:'My chief saboteur'}
+};
+const t=k=>T[lang][k];
+
+let A=Array(QS.length).fill(null),qi=0,picked=null;
+try{const o=JSON.parse(localStorage.getItem('u30_d18')||'null');if(o&&Array.isArray(o.A)&&o.A.length===QS.length){A=o.A;picked=o.picked??null}}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d18',JSON.stringify({A,picked}))}catch(e){}};
+
+function drawIntro(){$('#cast').innerHTML=SAB.map(s=>`<span style="--c:${s.c}" title="${esc(s[lang])}" aria-label="${esc(s[lang])}">${s.e}</span>`).join('')}
+function drawQ(){
+  const q=QS[qi];$('#pg').style.width=(qi/QS.length*100)+'%';$('#qn').textContent=t('qn')(qi+1,QS.length);
+  $('#qt').textContent=q.t[lang==='fr'?0:1];
+  $('#ans').innerHTML=t('scale').map((s,v)=>`<button data-v="${v}" aria-pressed="${A[qi]===v}">${esc(s[0])}</button>`).join('');
+  $('#prev').style.visibility=qi?'visible':'hidden';
+  $('#ans button')&&$('#ans button').focus({preventScroll:true});
+}
+function score(){
+  const sc={};SAB.forEach(s=>sc[s.id]=0);let bt=0;
+  QS.forEach((q,i)=>{const v=A[i]||0;if(q.s==='batt')bt+=v;else sc[q.s]+=v});
+  const total=Object.values(sc).reduce((a,b)=>a+b,0);
+  // battery: 100% minus load from saboteurs (max 45) and exhaustion signals (max 9)
+  const battery=Math.max(1,Math.round(100-(total/45)*45-(bt/9)*54));
+  return {sc,bt,battery};
+}
+function drawRes(){
+  const {sc,bt,battery}=score();
+  const order=SAB.slice().sort((a,b)=>sc[b.id]-sc[a.id]);const top=order[0];
+  const level=t('bt').find(([m])=>battery>=m);const bc=battery>=70?'var(--mar)':battery>=45?'var(--ham)':battery>=25?'#FF9F45':'var(--bad)';
+  const b=top.b.map(x=>x[lang==='fr'?0:1]);
+  $('#res').innerHTML=`
+   <div class="box"><div class="hero2"><div class="face" style="--c:${top.c}">${top.e}</div><div><p class="lab">${esc(t('chief'))}</p><h2>${esc(top[lang])}</h2><p class="desc">${esc(lang==='fr'?top.dfr:top.den)}</p></div></div></div>
+   ${bt>=6?`<div class="warn" role="note">${esc(t('warn'))}</div>`:''}
+   <div class="box"><p class="lab">${esc(t('batt'))}</p><div class="batt" style="margin-top:8px"><div class="cell"><i style="width:${battery}%;--c:${bc}"></i></div><b>${battery}%</b><span style="flex:1;min-width:200px">${esc(level[1])}</span></div></div>
+   <div class="box"><p class="lab" style="margin-bottom:12px">${esc(t('team'))}</p><div class="bars">${order.map(s=>`<div class="br"><span>${s.e} ${esc(s[lang])}</span><span class="tr"><i style="width:${sc[s.id]/9*100}%;--c:${s.c}"></i></span><b>${sc[s.id]}/9</b></div>`).join('')}</div></div>
+   <div class="box"><p class="lab">${esc(t('brakesT'))}</p><p class="small" style="margin-top:2px">${esc(t('brakesH'))}</p><div class="brakes">${b.map((x,i)=>`<button class="brake" data-brake="${i}" aria-pressed="${picked===i}"><span class="ck">${picked===i?'✓':''}</span><span>${esc(x)}</span></button>`).join('')}</div></div>
+   <div class="acts"><button class="btn y" id="card">${esc(t('share'))}</button><button class="btn" id="copy">${esc(t('copy'))}</button><button class="btn" id="again">${esc(t('again'))}</button></div>
+   <div class="book"><h3>${esc(t('bookT'))}</h3><p>${esc(t('bookP'))}</p><a class="btn" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">${esc(t('bookB'))}</a></div>`;
+  $('#res').dataset.top=top.id;$('#res').dataset.batt=battery;
+}
+function show(which){$('#intro').hidden=which!=='intro';$('#quiz').hidden=which!=='quiz';$('#res').hidden=which!=='res';if(which==='quiz')drawQ();if(which==='res'){drawRes();window.scrollTo({top:0,behavior:'smooth'})}}
+
+function card(){
+  const s=SAB.find(x=>x.id===$('#res').dataset.top),bat=+$('#res').dataset.batt;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#FFFBF0';x.fillRect(0,0,1080,1350);
+  x.lineWidth=10;x.strokeStyle='#111';
+  const col=getComputedStyle(document.documentElement).getPropertyValue(s.c.slice(4,-1)).trim()||'#FFC94A';
+  x.fillStyle='#111';x.fillRect(90,170,900,900);x.fillStyle=col;x.fillRect(70,150,900,900);x.strokeRect(70,150,900,900);
+  x.font='300px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.fillText(s.e,520,520);
+  x.fillStyle='#111';x.font='800 40px Lexend,system-ui,sans-serif';x.fillText(t('cardQ').toUpperCase(),520,650);
+  x.font='400 74px "Bowlby One","Arial Black",sans-serif';wrap(x,s[lang].toUpperCase(),520,750,820,84);
+  x.font='800 46px Lexend,system-ui,sans-serif';x.fillText(lang==='fr'?'Batterie : '+bat+' %':'Battery: '+bat+'%',520,1000);
+  x.font='600 34px Lexend,system-ui,sans-serif';x.fillStyle='#5F5A50';x.fillText(t('cardBy'),540,1200);x.fillText('the-unfinished-30.vercel.app',540,1250);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mon-saboteur.png';a.click()},'image/png');
+}
+function wrap(x,txt,cx,y,w,lh){const ws=txt.split(' ');let line='';for(const word of ws){const tt=line?line+' '+word:word;if(x.measureText(tt).width>w&&line){x.fillText(line,cx,y);line=word;y+=lh}else line=tt}x.fillText(line,cx,y)}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('u30_d18_lang',lang)}catch(_){}applyLang();return}
+  if(b.dataset.v!=null){A[qi]=+b.dataset.v;save();b.setAttribute('aria-pressed','true');setTimeout(()=>{if(qi<QS.length-1){qi++;drawQ()}else show('res')},180);return}
+  if(b.dataset.brake!=null){picked=picked===+b.dataset.brake?null:+b.dataset.brake;save();drawRes();return}
+  if(b.id==='start'){qi=A.findIndex(v=>v===null);if(qi<0){show('res');return}show('quiz');return}
+  if(b.id==='prev'){if(qi>0){qi--;drawQ()}return}
+  if(b.id==='quit'||b.id==='again'){A=Array(QS.length).fill(null);picked=null;save();qi=0;show('quiz');return}
+  if(b.id==='card'){card();return}
+  if(b.id==='copy'){const s=SAB.find(x=>x.id===$('#res').dataset.top);try{await navigator.clipboard.writeText(t('shareTxt')(s[lang],$('#res').dataset.batt)+' https://the-unfinished-30.vercel.app/day-18-burnout-hamster/')}catch(_){}b.textContent=t('copied');return}
+});
+document.addEventListener('keydown',e=>{if($('#quiz').hidden)return;const n=+e.key;if(n>=1&&n<=4){document.querySelector(`#ans [data-v="${n-1}"]`).click()}if(e.key==='Backspace'||e.key==='ArrowLeft')$('#prev').click()});
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawIntro();if(!$('#quiz').hidden)drawQ();if(!$('#res').hidden)drawRes()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='saboteur-test-day-18.html';a.click()});
+applyLang();
+if(A.every(v=>v!==null))show('res');
+</script>
+</body>
+</html>

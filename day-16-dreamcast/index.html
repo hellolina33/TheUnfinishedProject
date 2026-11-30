@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DreamCast · Day 16/30 · The Unfinished 30</title>
+<meta name="description" content="A new bedtime story in 20 seconds, with your child's name and the small worry of the day: the dark, a new baby, the first day of school. Read it, or let it be read in a slow, calm voice.">
+<meta name="theme-color" content="#101531">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101531'/%3E%3Cpath d='M21 7a10 10 0 1 0 4 15A8 8 0 0 1 21 7z' fill='%23F6CD6B'/%3E%3Ccircle cx='9' cy='9' r='1.3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101531;--bg2:#171E44;--card:#1E2756;--line:#2E3A75;--ink:#F5F0E6;--muted:#AEB4D6;--gold:#F6CD6B;--rose:#F7A6B9;--mint:#9EE6C9;
+--serif:"Fraunces",Georgia,serif;--f:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);min-height:100vh;
+ background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 72% 9%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 42% 34%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 40%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 25% 62%,#fff5 50%,transparent 51%);background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:700}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:800;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 18px;text-align:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,8vw,88px);line-height:.95;letter-spacing:-.02em;margin-top:8px}
+h1 span{color:var(--gold)}
+.lede{font-family:var(--serif);font-size:21px;margin:12px auto 0;max-width:34ch}
+.story{color:var(--muted);margin:10px auto 0;max-width:58ch}
+
+.maker{background:var(--bg2);border:1.5px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);display:grid;gap:18px;margin-top:18px}
+.q{display:grid;gap:8px}
+.q>label,.q>span{font-weight:800;font-size:15px}
+.q small{color:var(--muted);font-weight:500;margin-left:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+input.name{height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:20px;font-weight:800;width:100%}
+input.name:focus{border-color:var(--gold);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.opt .e{font-size:20px}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#3A3320;color:#FFF3CF}
+.opt.big{flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;text-align:left}
+.opt.big small{font-weight:500;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.opt.big{flex:1 1 45%;min-width:0}}
+.opt.big[aria-pressed=true] small{color:#E8D9A8}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding-top:4px}
+.btn{height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1B1A10}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ai{font-size:13px;color:var(--muted);text-align:center}
+.ai b{color:var(--ink)}
+.ai button{background:none;border:0;text-decoration:underline;color:var(--ink);font-size:13px}
+
+.result{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.result{grid-template-columns:1fr}}
+.book{background:#FFF8EA;color:#2A2433;border-radius:22px;padding:clamp(18px,4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.book h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.1}
+.book .sub{color:#7B7286;font-size:14px;margin:6px 0 18px}
+.book p{font-family:var(--serif);font-size:20px;line-height:1.7;margin-bottom:14px}
+.book p.ref{font-style:italic;color:#8A5A12}
+.book .bacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.book .bacts .btn{background:#fff;border-color:#E3D8C3;color:#2A2433}
+.book .bacts .btn.gold{background:#2A2433;color:#FFF8EA;border-color:#2A2433}
+.shelf{background:var(--bg2);border:1.5px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:8px}
+.shelf h3{font-size:15px}
+.shelf button.it{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.shelf button.it small{display:block;color:var(--muted);font-size:12px}
+.shelf .none{color:var(--muted);font-size:14px}
+
+/* night reader */
+.night{position:fixed;inset:0;background:#0A0D1F;color:#F3E7CF;z-index:80;display:grid;grid-template-rows:auto 1fr auto}
+.night header,.night footer{display:flex;gap:8px;align-items:center;padding:12px max(14px,env(safe-area-inset-left))}
+.night header .sp,.night footer .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.night .nb{height:46px;min-width:46px;padding:0 14px;border-radius:999px;border:1.5px solid #2A2F55;background:#12163A;color:#F3E7CF;font-weight:800}
+.night .nb[aria-pressed=true]{background:#3A3320;border-color:var(--gold)}
+.night select{height:46px;border-radius:999px;border:1.5px solid #2A2F55;background:#12163A;color:#F3E7CF;padding:0 12px;font-weight:700}
+.page{display:flex;align-items:center;justify-content:center;padding:20px clamp(20px,8vw,120px);text-align:center;overflow:auto;cursor:pointer}
+.page p{font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);line-height:1.55;max-width:30ch;transition:opacity .6s}
+.page p.fade{opacity:0}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:#2A2F55}
+.dots i.on{background:var(--gold)}
+.dim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:85;opacity:0;transition:opacity 2s}
+
+.unf{border:1.5px dashed var(--line);border-radius:18px;padding:18px;margin:30px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer.pg{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer.pg a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--gold);color:#1B1A10;padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .25s;z-index:95;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media print{body{background:#fff;color:#000}.bar,.hero,.maker,.shelf,.unf,footer.pg,.bacts,.toast{display:none!important}.result{display:block}.book{box-shadow:none;padding:0;background:#fff}.book p{page-break-inside:avoid;font-size:22px;margin:0 0 1.2em}.book p.pb{page-break-before:always}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 16/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 16 · DREAMCAST</p>
+    <h1>Dream<span>Cast</span></h1>
+    <p class="lede" data-i18n="lede">A new bedtime story in 20 seconds, about tonight's little worry.</p>
+    <p class="story" data-i18n="story">At 8 p.m. the request is always the same: a new story, with my name in it. My imagination is gone by then. And some nights there's something behind the request: the dark, a new school, a parent away. This makes the story, and quietly helps with the worry.</p>
+  </section>
+
+  <section class="maker" aria-label="Story settings">
+    <div class="two">
+      <div class="q"><label for="nm" data-i18n="qName">Who is the story for?</label><input class="name" id="nm" maxlength="24" autocomplete="off" data-i18n-ph="namePh" placeholder="First name"></div>
+      <div class="q"><span data-i18n="qPron">Says</span><div class="opts" id="pron"></div></div>
+    </div>
+    <div class="q"><span data-i18n="qTheme">Anything on their mind tonight?</span><div class="opts" id="theme"></div></div>
+    <div class="two">
+      <div class="q"><span data-i18n="qFriend">With a friend</span><div class="opts" id="friend"></div></div>
+      <div class="q"><span data-i18n="qPlace">Going to</span><div class="opts" id="place"></div></div>
+    </div>
+    <div class="q"><span data-i18n="qAge">Age</span><div class="opts" id="age"></div></div>
+    <div class="cta">
+      <button class="btn gold" id="make" data-i18n="make">✦ Make tonight's story</button>
+      <button class="btn" id="aiMake" hidden data-i18n="aiMake">✨ Write it with AI</button>
+    </div>
+    <p class="ai" id="aiLine"></p>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <article class="book" id="book" aria-live="polite"></article>
+    <aside class="shelf"><h3 data-i18n="shelfT">Story shelf</h3><div id="shelf"></div></aside>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">The offline stories are built from hand-written parts. Kind and calm, but after a few weeks you will recognise some sentences.</li>
+      <li data-i18n="u2">The voice is your device's voice. Some are lovely, some sound like a GPS.</li>
+      <li data-i18n="u3">It helps a small worry. It is not therapy, and a real conversation with your child matters more than any story.</li>
+      <li data-i18n="u4">The AI version sends the first name, age and theme to the AI provider. The offline version sends nothing.</li>
+    </ul>
+  </section>
+  <footer class="pg"><span data-i18n="foot">Stories are saved in this browser only.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<div class="night" id="night" hidden role="dialog" aria-modal="true" aria-label="Night reading">
+  <header><button class="nb" id="nClose" aria-label="Close">✕</button><span id="nTitle" style="font-family:var(--serif);font-size:18px"></span>
+    <div class="sp"><button class="nb" id="nVoice" aria-pressed="false" data-i18n="nVoice">🔈 Read to us</button><select id="nSound" aria-label="Sound"></select></div></header>
+  <div class="page" id="nPage"><p id="nText"></p></div>
+  <footer><button class="nb" id="nPrev" aria-label="Previous">←</button><div class="dots" id="nDots" style="flex:1"></div><button class="nb" id="nNext" aria-label="Next">→</button></footer>
+</div>
+<div class="dim" id="dim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+let S={name:'',pron:'she',theme:'calm',friend:'fox',place:'forest',age:'5',shelf:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d16')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d16',JSON.stringify(S))}catch(e){}};
+
+/* ---------- seeded random ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+
+/* ---------- story material ---------- */
+const FR_FRIEND={fox:['un petit renard','le petit renard','Roux'],owl:['une chouette','la chouette','Plume'],turtle:['une tortue','la tortue','Lenteur'],dragon:['un tout petit dragon','le petit dragon','Braise'],bear:['un ourson','l\'ourson','Miel']};
+const EN_FRIEND={fox:['a little fox','the little fox','Russet'],owl:['an owl','the owl','Feather'],turtle:['a turtle','the turtle','Slowpoke'],dragon:['a very small dragon','the small dragon','Ember'],bear:['a bear cub','the bear cub','Honey']};
+const PLACES={
+ en:{forest:{to:'the whispering forest',d:['where the trees hum softly when the wind passes','where the moss is as soft as a pillow','where fireflies draw little paths in the air']},
+     sea:{to:'the quiet sea',d:['where the waves go shhh, shhh, shhh','where the moon makes a silver road on the water','where shells keep the sound of the waves inside']},
+     sky:{to:'the top of the sky',d:['where the clouds are as soft as warm socks','where the stars blink hello','where the moon keeps a lamp lit for travellers']},
+     city:{to:'the rooftops of the sleeping city',d:['where the windows turn off one by one','where the cats keep watch on the chimneys','where the streetlights hum a slow song']}},
+ fr:{forest:{to:'la forêt qui chuchote',d:['où les arbres fredonnent quand le vent passe','où la mousse est douce comme un oreiller','où les lucioles dessinent des petits chemins dans l\'air']},
+     sea:{to:'la mer tranquille',d:['où les vagues font chhh, chhh, chhh','où la lune trace une route d\'argent sur l\'eau','où les coquillages gardent le bruit des vagues']},
+     sky:{to:'le haut du ciel',d:['où les nuages sont doux comme des chaussettes chaudes','où les étoiles clignent pour dire bonjour','où la lune garde une lampe allumée pour les voyageurs']},
+     city:{to:'les toits de la ville endormie',d:['où les fenêtres s\'éteignent une à une','où les chats veillent sur les cheminées','où les lampadaires chantonnent une chanson lente']}}
+};
+// theme beats: problem (friend has it), tool (what the child shares), lesson (one sentence)
+const THEMES={
+ en:{calm:{e:'🌙',l:'Just a calm night',s:'no worry, just a gentle trip',problem:'{F} had lost the way home, and the night felt very big.',tool:'{N} said: "Let\'s look up. The brightest star always points home." And it did.',lesson:'Even a very big night has a little light that shows the way.'},
+  dark:{e:'🔦',l:'Afraid of the dark',s:'shadows, night noises',problem:'{F} was shaking. "The dark is full of things I can\'t see," {f} whispered.',tool:'{N} held out a hand. "In the dark, the things are the same as in the day. They are just sleeping. Listen: that sound is only the wind tucking in the trees." {F} listened, and the dark became soft.',lesson:'The dark is just the day, resting with its eyes closed.'},
+  school:{e:'🎒',l:'New school or class',s:'first days, new faces',problem:'{F} was starting at a new school tomorrow and had a knot in {fpos} tummy. "What if nobody wants to play with me?"',tool:'{N} said: "Here is a trick. Find one person, just one, and ask their name. That\'s all you need for the first day." {F} practised, and the knot got smaller.',lesson:'New places become friendly places, one name at a time.'},
+  baby:{e:'🍼',l:'A new baby at home',s:'big sibling feelings',problem:'{F} had a new little sister who cried a lot and took all the cuddles. "Maybe there is no love left for me," {f} said quietly.',tool:'{N} said: "Love is not like a cake that gets smaller when you share it. It\'s like a candle: you light another one, and there is more light, not less."',lesson:'When a family gets bigger, the love gets bigger too.'},
+  missing:{e:'🧳',l:'Missing someone',s:'a parent away, a goodbye',problem:'{F}\'s mum was far away for a few days, and {f} missed her so much that {fpro} couldn\'t sleep.',tool:'{N} pointed at the moon. "Your mum can see the same moon tonight. Say goodnight to it, and it will carry your goodnight to her." {F} whispered goodnight, and smiled.',lesson:'People we love are never too far for a goodnight.'},
+  dream:{e:'💭',l:'Bad dreams',s:'scary dreams',problem:'{F} had had a scary dream and didn\'t want to close {fpos} eyes again.',tool:'{N} said: "You can choose your dream before you fall asleep. Pick something nice and hold it in your head like a warm stone." {F} chose a field of strawberries, and held it tight.',lesson:'You can carry a good dream into sleep, like a warm stone in your pocket.'},
+  angry:{e:'🌋',l:'Big angry feelings',s:'a hard day, a fight',problem:'{F} was so angry that {fpos} face was hot and {fpro} stamped {fpos} feet. "Everything went wrong today!"',tool:'{N} said: "Let\'s be a balloon. Breathe in slowly, big and round. Now let the air out, very slowly, shhhh." They did it three times. The hot feeling floated away.',lesson:'Big feelings are like waves: they rise, and then they go back to the sea.'}},
+ fr:{calm:{e:'🌙',l:'Juste une nuit calme',s:'aucun souci, un doux voyage',problem:'{F} avait perdu le chemin de la maison, et la nuit semblait immense.',tool:'{N} a dit : « Regarde en haut. L\'étoile la plus brillante montre toujours la maison. » Et c\'était vrai.',lesson:'Même la plus grande nuit a une petite lumière qui montre le chemin.'},
+  dark:{e:'🔦',l:'Peur du noir',s:'ombres, bruits de la nuit',problem:'{F} tremblait. « Le noir est plein de choses que je ne vois pas », chuchota{tsub}.',tool:'{N} a tendu la main. « Dans le noir, les choses sont les mêmes que le jour. Elles dorment, c\'est tout. Écoute : ce bruit, c\'est juste le vent qui borde les arbres. » {F} a écouté, et le noir est devenu doux.',lesson:'Le noir, c\'est juste le jour qui se repose les yeux fermés.'},
+  school:{e:'🎒',l:'Nouvelle école ou classe',s:'premiers jours, nouveaux visages',problem:'{F} commençait une nouvelle école le lendemain et avait un nœud dans le ventre. « Et si personne ne voulait jouer avec moi ? »',tool:'{N} a dit : « J\'ai une astuce. Trouve une personne, juste une, et demande son prénom. C\'est tout ce qu\'il faut pour le premier jour. » {F} s\'est entraîné{fe}, et le nœud est devenu tout petit.',lesson:'Les nouveaux endroits deviennent amis, un prénom à la fois.'},
+  baby:{e:'🍼',l:'Un bébé à la maison',s:'sentiments de grand frère ou grande sœur',problem:'{F} avait une petite sœur toute neuve qui pleurait beaucoup et prenait tous les câlins. « Il n\'y a peut-être plus d\'amour pour moi », dit{dsub} tout bas.',tool:'{N} a dit : « L\'amour, ce n\'est pas un gâteau qui rapetisse quand on le partage. C\'est une bougie : on en allume une autre, et il y a plus de lumière, pas moins. »',lesson:'Quand une famille grandit, l\'amour grandit aussi.'},
+  missing:{e:'🧳',l:'Quelqu\'un nous manque',s:'un parent en voyage, un au revoir',problem:'La maman de {F} était loin pour quelques jours, et elle lui manquait tellement que {fsub} n\'arrivait pas à dormir.',tool:'{N} a montré la lune. « Ta maman voit la même lune ce soir. Dis-lui bonne nuit, et la lune lui portera ton bonne nuit. » {F} a chuchoté bonne nuit, et a souri.',lesson:'Les gens qu\'on aime ne sont jamais trop loin pour un bonne nuit.'},
+  dream:{e:'💭',l:'Mauvais rêves',s:'rêves qui font peur',problem:'{F} avait fait un rêve qui faisait peur et ne voulait plus fermer les yeux.',tool:'{N} a dit : « Tu peux choisir ton rêve avant de t\'endormir. Prends quelque chose de doux et garde-le dans ta tête comme une pierre chaude. » {F} a choisi un champ de fraises, et l\'a serré fort.',lesson:'On peut emporter un beau rêve dans le sommeil, comme une pierre chaude dans sa poche.'},
+  angry:{e:'🌋',l:'Grosse colère',s:'une journée difficile, une dispute',problem:'{F} était tellement en colère que son visage était tout chaud et {fsub} tapait des pieds. « Tout est allé de travers aujourd\'hui ! »',tool:'{N} a dit : « On va faire le ballon. Inspire doucement, gros et rond. Maintenant laisse sortir l\'air, tout doucement, chhhh. » Ils l\'ont fait trois fois. La chaleur s\'est envolée.',lesson:'Les grosses émotions sont comme des vagues : elles montent, puis elles retournent à la mer.'}}
+};
+const AGES={'3':{en:'3–4',fr:'3–4 ans',pages:5},'5':{en:'5–7',fr:'5–7 ans',pages:7},'8':{en:'8–10',fr:'8–10 ans',pages:8}};
+const PRON={en:{she:['she','her','her'],he:['he','him','his'],they:['they','them','their']},fr:{she:['elle','e'],he:['il',''],they:['iel','·e']}};
+
+function makeStory(seed){
+  const r=rng(seed);const L=lang;const N=(S.name||(L==='fr'?'Petit Loup':'Little One')).trim();
+  const fr=L==='fr';const FR=fr?FR_FRIEND[S.friend]:EN_FRIEND[S.friend];const fname=FR[2];
+  const P=PLACES[L][S.place];const th=THEMES[L][S.theme];const pr=PRON[L][S.pron];
+  const fsub=fr?(['owl','turtle'].includes(S.friend)?'elle':'il'):(['owl','turtle'].includes(S.friend)?'she':'he');
+  const fpos=fr?'':(fsub==='she'?'her':'his');
+  const fill=s=>s.replace(/\{N\}/g,N).replace(/\{F\}/g,fname).replace(/\{f\}/g,fsub).replace(/\{fsub\}/g,fsub).replace(/\{fpos\}/g,fpos).replace(/\{fpro\}/g,fsub).replace(/\{fe\}/g,fr&&fsub==='elle'?'e':'').replace(/\{tsub\}/g,'-t-'+fsub).replace(/\{dsub\}/g,'-'+fsub);
+  const refrainEN=pick(r,[`Soft and slow, slow and soft, ${N} and ${fname} floated on.`,`One step, two steps, three soft steps, the night was kind.`,`Hush, hush, said the night. Everything is all right.`]);
+  const refrainFR=pick(r,[`Doux et lent, lent et doux, ${N} et ${fname} avançaient.`,`Un pas, deux pas, trois pas tout doux, la nuit était gentille.`,`Chut, chut, disait la nuit. Tout va bien, mon petit.`]);
+  const ref=fr?refrainFR:refrainEN;
+  const he=pr[0];
+  const open=fr?pick(r,[
+    `Ce soir-là, quand la lumière de la chambre fut éteinte, ${N} entendit un petit bruit à la fenêtre. Toc, toc, toc.`,
+    `Il était une fois, pas très loin d'ici, un enfant qui s'appelait ${N}. Ce soir, son oreiller était encore plus doux que d'habitude.`,
+    `La maison était calme. Le pyjama de ${N} sentait la lessive propre, et la nuit attendait derrière les rideaux.`]):pick(r,[
+    `That night, when the bedroom light was off, ${N} heard a small sound at the window. Tap, tap, tap.`,
+    `Once upon a time, not far from here, there was a child called ${N}. Tonight, ${pr[2]} pillow was even softer than usual.`,
+    `The house was quiet. ${N}'s pyjamas smelled of clean laundry, and the night was waiting behind the curtains.`]);
+  const meet=fr?`C'était ${FR[0]} qui s'appelait ${fname}. « Bonsoir ${N}, j'ai besoin d'aide. Tu veux venir avec moi jusqu'à ${P.to} ? »`:`It was ${FR[0]} called ${fname}. "Good evening, ${N}. I need some help. Will you come with me to ${P.to}?"`;
+  const d1=pick(r,P.d),d2=pick(r,P.d.filter(x=>x!==d1));
+  const go=fr?`${N} mit ses chaussons les plus doux et suivit ${fname} jusqu'à ${P.to}, ${d1}.`:`${N} put on ${pr[2]} softest slippers and followed ${fname} all the way to ${P.to}, ${d1}.`;
+  const look=fr?`Là-bas, tout était tranquille. C'était l'endroit ${d2}.`:`Everything there was peaceful. It was the place ${d2}.`;
+  const prob=fill(th.problem);
+  const tool=fill(th.tool);
+  const back=fr?`Puis ${fname} bâilla, un grand bâillement tout rond. ${N} bâilla aussi. « Il est temps de rentrer », dit ${fname}.`:`Then ${fname} yawned, a big round yawn. ${N} yawned too. "It's time to go home," said ${fname}.`;
+  const home=fr?`Ils rentrèrent tout doucement, et ${fname} raccompagna ${N} jusqu'à son lit. « Merci, ${N}. Tu as été ${S.pron==='she'?'très courageuse':S.pron==='he'?'très courageux':'très courageux·se'} ce soir. »`:`They floated home very slowly, and ${fname} walked ${N} all the way back to bed. "Thank you, ${N}. You were very brave tonight."`;
+  const end=fr?`${th.lesson} Bonne nuit, ${N}. Ferme les yeux. ${fname} veille sur toi.`:`${th.lesson} Goodnight, ${N}. Close your eyes. ${fname} is watching over you.`;
+  let pages=[open,meet,go,ref,prob,tool,ref,back,home,end];
+  const n=AGES[S.age].pages;
+  if(n<=5)pages=[open+' '+meet,go,prob+' '+tool,ref,end];
+  else if(n===7)pages=[open,meet,go+' '+ref,prob,tool,back+' '+home,end];
+  else pages=[open,meet,go,look,prob,tool,ref,back+' '+home,end].slice(0,9);
+  const title=fr?`${N} et ${fname}`:`${N} and ${fname}`;
+  return {id:'s'+seed,title,pages,refrain:ref,meta:`${th.e} ${th.l} · ${FR[2]} · ${AGES[S.age][L]}`,lang:L,at:Date.now()};
+}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- UI text ---------- */
+const T={
+en:{dl:'Download HTML',kick:'DAY 16 · DREAMCAST',lede:"A new bedtime story in 20 seconds, about tonight's little worry.",story:"At 8 p.m. the request is always the same: a new story, with my name in it. My imagination is gone by then. And some nights there's something behind the request: the dark, a new school, a parent away. This makes the story, and quietly helps with the worry.",qName:'Who is the story for?',namePh:'First name',qPron:'Says',qTheme:'Anything on their mind tonight?',qFriend:'With a friend',qPlace:'Going to',qAge:'Age',make:"✦ Make tonight's story",aiMake:'✨ Write it with AI',shelfT:'Story shelf',unfT:"What's still unfinished",u1:'The offline stories are built from hand-written parts. Kind and calm, but after a few weeks you will recognise some sentences.',u2:'The voice is your device\'s voice. Some are lovely, some sound like a GPS.',u3:'It helps a small worry. It is not therapy, and a real conversation with your child matters more than any story.',u4:'The AI version sends the first name, age and theme to the AI provider. The offline version sends nothing.',foot:'Stories are saved in this browser only.',nVoice:'🔈 Read to us',
+ pron:{she:'she',he:'he',they:'they'},friends:{fox:'🦊 Fox',owl:'🦉 Owl',turtle:'🐢 Turtle',dragon:'🐉 Dragon',bear:'🐻 Bear cub'},places:{forest:'🌲 Forest',sea:'🌊 Sea',sky:'☁️ Sky',city:'🏙️ Rooftops'},
+ read:'🌙 Read in the dark',again:'↻ Another version',saveS:'☆ Keep on the shelf',savedS:'★ On the shelf',print:'Print as a booklet',none:'No saved stories yet.',minutes:m=>`about ${m} min read aloud`,
+ aiOn:n=>`<b>${n}</b> free AI stories left on this device, or <button data-key>use your own Gemini key</button>.`,aiOff:'The offline story engine works without any account. <button data-key>Add a Gemini key</button> for AI-written stories.',aiKey:'Using your own Gemini key. <button data-forget>Forget key</button>',
+ keyAsk:'Paste a Gemini API key (it stays in this browser):',aiWait:'Writing the story…',aiFail:'The AI did not answer. Here is an offline story instead.',sounds:{off:'No sound',rain:'Soft rain',sea:'Ocean',hum:'Warm hum'},end:'The end. Sleep tight.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 16 · DREAMCAST',lede:'Une nouvelle histoire du soir en 20 secondes, sur le petit souci du jour.',story:"À 20 h, la demande est toujours la même : une nouvelle histoire, avec mon prénom dedans. À cette heure-là, je n'ai plus d'imagination. Et certains soirs, il y a quelque chose derrière la demande : le noir, une nouvelle école, un parent loin. Ceci fabrique l'histoire, et aide doucement avec le souci.",qName:"Pour qui est l'histoire ?",namePh:'Prénom',qPron:'Dit',qTheme:'Quelque chose le ou la tracasse ce soir ?',qFriend:'Avec un ami',qPlace:'Pour aller',qAge:'Âge',make:"✦ Créer l'histoire de ce soir",aiMake:"✨ L'écrire avec l'IA",shelfT:'Étagère à histoires',unfT:"Ce qui n'est pas fini",u1:'Les histoires hors ligne sont faites de morceaux écrits à la main. Douces et calmes, mais au bout de quelques semaines vous reconnaîtrez des phrases.',u2:"La voix est celle de votre appareil. Certaines sont belles, d'autres ressemblent à un GPS.",u3:"Ça aide pour un petit souci. Ce n'est pas une thérapie, et une vraie discussion avec votre enfant compte plus que n'importe quelle histoire.",u4:"La version IA envoie le prénom, l'âge et le thème au fournisseur d'IA. La version hors ligne n'envoie rien.",foot:'Les histoires sont gardées dans ce navigateur uniquement.',nVoice:'🔈 Lis-nous',
+ pron:{she:'elle',he:'il',they:'iel'},friends:{fox:'🦊 Renard',owl:'🦉 Chouette',turtle:'🐢 Tortue',dragon:'🐉 Dragon',bear:'🐻 Ourson'},places:{forest:'🌲 Forêt',sea:'🌊 Mer',sky:'☁️ Ciel',city:'🏙️ Toits'},
+ read:'🌙 Lire dans le noir',again:'↻ Une autre version',saveS:"☆ Garder sur l'étagère",savedS:"★ Sur l'étagère",print:'Imprimer en livret',none:'Aucune histoire gardée.',minutes:m=>`environ ${m} min lue à voix haute`,
+ aiOn:n=>`<b>${n}</b> histoires IA gratuites restantes sur cet appareil, ou <button data-key>utilisez votre clé Gemini</button>.`,aiOff:"Les histoires hors ligne marchent sans compte. <button data-key>Ajoutez une clé Gemini</button> pour des histoires écrites par l'IA.",aiKey:'Votre clé Gemini est utilisée. <button data-forget>Oublier la clé</button>',
+ keyAsk:'Collez une clé API Gemini (elle reste dans ce navigateur) :',aiWait:"Écriture de l'histoire…",aiFail:"L'IA n'a pas répondu. Voici une histoire hors ligne.",sounds:{off:'Sans son',rain:'Pluie douce',sea:'Océan',hum:'Ronron chaud'},end:'Fin. Fais de beaux rêves.'}
+};
+const t=k=>T[lang][k];
+
+/* ---------- form ---------- */
+function opts(id,key,items,big){$(id).innerHTML=Object.entries(items).map(([k,v])=>big?`<button class="opt big" data-${key}="${k}" aria-pressed="${S[key]===k}"><span><span class="e">${v.e}</span> ${esc(v.l)}</span><small>${esc(v.s)}</small></button>`:`<button class="opt" data-${key}="${k}" aria-pressed="${S[key]===k}">${esc(v)}</button>`).join('')}
+function drawForm(){
+  $('#nm').value=S.name;
+  opts('#pron','pron',t('pron'));opts('#theme','theme',THEMES[lang],true);opts('#friend','friend',t('friends'));opts('#place','place',t('places'));
+  opts('#age','age',Object.fromEntries(Object.entries(AGES).map(([k,v])=>[k,v[lang]])));
+}
+
+/* ---------- render story ---------- */
+let story=null;
+function showStory(st){
+  story=st;$('#result').hidden=false;
+  const words=st.pages.join(' ').split(/\s+/).length;const inShelf=S.shelf.some(x=>x.id===st.id);
+  $('#book').innerHTML=`<h2>${esc(st.title)}</h2><p class="sub">${esc(st.meta)} · ${esc(t('minutes')(Math.max(1,Math.round(words/110))))}</p>
+   ${st.pages.map((p,i)=>`<p class="${p===st.refrain?'ref':''}${i?' pb':''}">${esc(p)}</p>`).join('')}
+   <div class="bacts"><button class="btn gold sm" id="read">${esc(t('read'))}</button><button class="btn sm" id="again">${esc(t('again'))}</button><button class="btn sm" id="keep">${esc(inShelf?t('savedS'):t('saveS'))}</button><button class="btn sm" id="print">${esc(t('print'))}</button></div>`;
+  drawShelf();
+}
+function drawShelf(){$('#shelf').innerHTML=S.shelf.length?S.shelf.slice().reverse().map(s=>`<button class="it" data-open="${s.id}">${esc(s.title)}<small>${esc(s.meta)}</small></button>`).join(''):`<p class="none">${esc(t('none'))}</p>`}
+function make(){S.name=$('#nm').value.trim();save();showStory(makeStory((Math.random()*1e9)|0));$('#result').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ---------- AI (optional, never blocks) ---------- */
+const AI={left:0,off:true,key:''};
+try{AI.key=localStorage.getItem('u30_d16_key')||''}catch(e){}
+async function aiStatus(){
+  if(!AI.key){try{const r=await fetch('/api/ai?app=day-16-dreamcast',{cache:'no-store'});if(r.ok){const j=await r.json();AI.left=j.left||0;AI.off=!(AI.left>0)}else AI.off=true}catch(e){AI.off=true}}
+  drawAI();
+}
+function drawAI(){const line=$('#aiLine');if(AI.key){line.innerHTML=t('aiKey');$('#aiMake').hidden=false}else if(!AI.off&&AI.left>0){line.innerHTML=t('aiOn')(AI.left);$('#aiMake').hidden=false}else{line.innerHTML=t('aiOff');$('#aiMake').hidden=true}}
+function aiPrompt(){const N=S.name||'the child';const th=THEMES.en[S.theme];return `Language: ${lang}. Child's first name: ${N}. Pronoun: ${S.pron}. Age: ${AGES[S.age].en}. Companion: ${EN_FRIEND[S.friend][0]}. Setting: ${PLACES.en[S.place].to}. Gentle theme to address: ${th.l} (${th.s}). Write ${AGES[S.age].pages} short paragraphs, one per page, separated by a blank line. First line: a short title. Calm, kind, no danger, sleepy ending, use the child's name. Plain text only.`}
+async function aiMake(){
+  S.name=$('#nm').value.trim();save();const btn=$('#aiMake');btn.disabled=true;btn.textContent=t('aiWait');
+  let text='';
+  try{
+    if(AI.key){
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(AI.key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'You are a gentle children\'s bedtime storyteller. '+aiPrompt()}]}],generationConfig:{temperature:.8,maxOutputTokens:1400}})});
+      const j=await r.json();text=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+    }else{
+      const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:'day-16-dreamcast',prompt:aiPrompt()})});
+      const j=await r.json().catch(()=>({}));if(typeof j.left==='number'){AI.left=j.left;AI.off=AI.left<=0}text=j.text||'';
+    }
+  }catch(e){}
+  btn.disabled=false;btn.textContent=t('aiMake');drawAI();
+  const parts=text.replace(/\*\*|#+ /g,'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length<3){toast(t('aiFail'));make();return}
+  const title=parts.shift().replace(/^title:\s*/i,'').slice(0,80);
+  showStory({id:'a'+Date.now(),title,pages:parts.slice(0,10),refrain:'',meta:`✨ AI · ${THEMES[lang][S.theme].e} ${THEMES[lang][S.theme].l}`,lang,at:Date.now()});
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- night reader ---------- */
+let pi=0,reading=false,gen=0;
+function openNight(){pi=0;$('#night').hidden=false;document.body.style.overflow='hidden';$('#nTitle').textContent=story.title;$('#nSound').innerHTML=Object.entries(t('sounds')).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');$('#nSound').value=soundKind;drawPage();try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>window._wl=l).catch(()=>{})}catch(e){}$('#nNext').focus()}
+function closeNight(){stopVoice();setSound('off',true);$('#night').hidden=true;document.body.style.overflow='';$('#dim').style.opacity=0;try{window._wl&&window._wl.release()}catch(e){}}
+function drawPage(){const p=$('#nText');p.classList.add('fade');setTimeout(()=>{p.textContent=pi<story.pages.length?story.pages[pi]:t('end');p.classList.remove('fade')},250);
+  $('#nDots').innerHTML=story.pages.map((_,i)=>`<i class="${i===pi?'on':''}"></i>`).join('');if(reading)speakPage()}
+function go(d){const n=pi+d;if(n<0||n>story.pages.length)return;pi=n;drawPage();if(pi===story.pages.length)sleepFade()}
+function voice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(story.lang));return vs.find(v=>/female|samantha|amelie|audrey|natural|google/i.test(v.name))||vs[0]}
+function speakPage(){if(!window.speechSynthesis)return;const my=++gen;speechSynthesis.cancel();if(pi>=story.pages.length)return;const u=new SpeechSynthesisUtterance(story.pages[pi]);const v=voice();if(v){u.voice=v;u.lang=v.lang}u.rate=.82;u.pitch=1.02;
+  u.onend=()=>{if(my!==gen||!reading)return;setTimeout(()=>{if(my===gen&&reading)go(1)},1600)};speechSynthesis.speak(u)}
+function stopVoice(){reading=false;gen++;try{speechSynthesis.cancel()}catch(e){}$('#nVoice').setAttribute('aria-pressed','false')}
+function sleepFade(){stopVoice();let v=1;const iv=setInterval(()=>{v-=.05;if(master)master.gain.value=Math.max(0,v*.18);if(v<=0){clearInterval(iv);setSound('off',true)}},1500);$('#dim').style.opacity=.75}
+
+/* ---------- ambient sound ---------- */
+let actx=null,master=null,src=null,soundKind='off';
+function setSound(k,silent){soundKind=k;try{if(src){src.forEach(n=>{try{n.stop()}catch(e){}});src=null}if(k==='off')return;
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();master=actx.createGain();master.gain.value=.18;master.connect(actx.destination);
+  const len=actx.sampleRate*4,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);let b0=0,b1=0,b2=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0527;d[i]=(b0+b1+b2+w*.1848)*.12}
+  const n=actx.createBufferSource();n.buffer=buf;n.loop=true;const f=actx.createBiquadFilter();
+  if(k==='rain'){f.type='highpass';f.frequency.value=900;n.connect(f).connect(master);n.start();src=[n]}
+  else if(k==='sea'){f.type='lowpass';f.frequency.value=600;const g=actx.createGain();g.gain.value=.5;const lfo=actx.createOscillator();lfo.frequency.value=.09;const lg=actx.createGain();lg.gain.value=.45;lfo.connect(lg).connect(g.gain);n.connect(f).connect(g).connect(master);n.start();lfo.start();src=[n,lfo]}
+  else{const o=actx.createOscillator(),o2=actx.createOscillator();o.frequency.value=110;o2.frequency.value=165.5;const g=actx.createGain();g.gain.value=.25;f.type='lowpass';f.frequency.value=400;o.connect(g);o2.connect(g);g.connect(f).connect(master);n.connect(actx.createGain()).connect(master);o.start();o2.start();src=[o,o2]}
+ }catch(e){}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  for(const k of ['pron','theme','friend','place','age'])if(d[k]){S[k]=d[k];save();drawForm();return}
+  if(b.id==='read'){openNight();return}
+  if(b.id==='again'){showStory(makeStory((Math.random()*1e9)|0));return}
+  if(b.id==='keep'){if(!S.shelf.some(x=>x.id===story.id)){S.shelf.push(story);if(S.shelf.length>30)S.shelf.shift();save()}showStory(story);return}
+  if(b.id==='print'){window.print();return}
+  if(d.open){const s=S.shelf.find(x=>x.id===d.open);if(s)showStory(s);return}
+  if(d.key!==undefined){const k=prompt(t('keyAsk'));if(k&&k.trim()){AI.key=k.trim();try{localStorage.setItem('u30_d16_key',AI.key)}catch(_){}drawAI()}return}
+  if(d.forget!==undefined){AI.key='';try{localStorage.removeItem('u30_d16_key')}catch(_){}aiStatus();return}
+});
+$('#make').addEventListener('click',make);
+$('#aiMake').addEventListener('click',aiMake);
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')make()});
+$('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('#nClose').addEventListener('click',closeNight);
+$('#nNext').addEventListener('click',()=>go(1));
+$('#nPrev').addEventListener('click',()=>go(-1));
+$('#nPage').addEventListener('click',()=>go(1));
+$('#nVoice').addEventListener('click',()=>{if(reading){stopVoice()}else{reading=true;$('#nVoice').setAttribute('aria-pressed','true');speakPage()}});
+$('#nSound').addEventListener('change',e=>setSound(e.target.value));
+document.addEventListener('keydown',e=>{if($('#night').hidden)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeNight()});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3000)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawForm();drawAI();if(story)showStory(story);else drawShelf()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dreamcast-day-16.html';a.click()});
+applyLang();aiStatus();
+</script>
+</body>
+</html>

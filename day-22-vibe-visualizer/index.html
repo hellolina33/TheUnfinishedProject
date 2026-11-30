@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audiogram · Day 22/30 · The Unfinished 30</title>
+<meta name="description" content="Turn a voice clip into a captioned video for LinkedIn, Instagram or TikTok. Paste the transcript, it syncs the words to the speech. Rendered in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF3D7F'/%3E%3Cpath d='M7 16v0M11 12v8M15 8v16M19 11v10M23 14v4' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6F0;--card:#fff;--ink:#1A1020;--muted:#76687A;--line:#F0DDD3;--pink:#FF3D7F;
+--f:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-weight:900;font-size:clamp(42px,7vw,80px);line-height:.92;letter-spacing:-.04em;margin-top:6px}
+h1 span{color:var(--pink)}
+.lede{font-size:19px;margin-top:10px;max-width:46ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:18px;align-items:start}
+@media (max-width:960px){.app{grid-template-columns:1fr}}
+.col{display:grid;gap:12px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px;display:grid;gap:10px}
+.box h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box h2 .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.box p.h{color:var(--muted);font-size:13.5px;margin-top:-6px}
+.btn{height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.file{font:13px var(--m);color:var(--muted)}
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:15px;resize:vertical;background:#FFFCFA}
+input[type=text]{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px;width:100%;background:#FFFCFA}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.l{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.stage{position:sticky;top:14px;display:grid;gap:10px}
+@media (max-width:960px){.stage{position:static}}
+.cvwrap{background:#1A1020;border-radius:18px;padding:14px;display:grid;place-items:center}
+canvas#cv{max-width:100%;max-height:62vh;border-radius:10px;display:block}
+.prog{height:8px;background:#F0DDD3;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pink)}
+.status{font:13px var(--m);color:var(--muted);min-height:1.2em}
+.unf{border:2px dashed #E9C9BB;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 22/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 22 · AUDIOGRAM</p>
+    <h1>Audio<span>gram</span></h1>
+    <p class="lede" data-i18n="lede">Your voice clip, as a video people can read with the sound off.</p>
+    <p class="story" data-i18n="story">Most people scroll LinkedIn with the sound off. A voice clip with a bouncing waveform and no words gets skipped. Paste what you said and the words appear as you say them, big, in the middle of the screen.</p>
+  </section>
+  <div class="app">
+    <div class="col">
+      <section class="box"><h2><span class="n">1</span><span data-i18n="s1">Your audio</span></h2>
+        <div class="row"><button class="btn pink" id="pick" data-i18n="pick">Choose audio</button><button class="btn" id="demo" data-i18n="demo">Use a demo voice</button><span class="file" id="fname"></span></div>
+        <input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.webm" hidden></section>
+      <section class="box"><h2><span class="n">2</span><span data-i18n="s2">What you say</span></h2><p class="h" data-i18n="s2h">Paste the transcript. Words get spread over the parts where you speak. Got an .srt? Import it for exact timing.</p>
+        <textarea id="txt" data-i18n-ph="txtPh" placeholder="Paste your transcript here…"></textarea>
+        <div class="row"><button class="btn" id="srtBtn" data-i18n="srt">Import .srt</button><input type="file" id="srt" accept=".srt,.vtt" hidden><span class="file" id="syncInfo"></span></div></section>
+      <section class="box"><h2><span class="n">3</span><span data-i18n="s3">Look</span></h2>
+        <div class="g2"><label class="l"><span data-i18n="title">Title</span><input type="text" id="title" maxlength="60"></label><label class="l"><span data-i18n="name">Name / handle</span><input type="text" id="who" maxlength="40"></label></div>
+        <label class="l"><span data-i18n="fmt">Format</span></label><div class="chips" id="fmts"></div>
+        <label class="l"><span data-i18n="sty">Style</span></label><div class="chips" id="stys"></div>
+        <div class="row"><button class="btn" id="photoBtn" data-i18n="photo">Add your photo</button><input type="file" id="photo" accept="image/*" hidden><button class="btn" id="photoX" hidden data-i18n="photoX">Remove photo</button></div></section>
+    </div>
+    <div class="stage">
+      <div class="cvwrap"><canvas id="cv" width="1080" height="1350" aria-label="Video preview"></canvas></div>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="row"><button class="btn ink" id="play" data-i18n="play">▶ Preview</button><button class="btn pink" id="rec" data-i18n="rec">Export video</button></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It doesn't transcribe. You paste the words; it times them on the speech it detects. Long pauses or music can shift the timing: import an .srt for exact sync.</li>
+      <li data-i18n="u2">Export records in real time: a 60-second clip takes 60 seconds. Keep the tab in front while it runs.</li>
+      <li data-i18n="u3">MP4 where the browser can (recent Chrome, Safari), WebM otherwise. LinkedIn takes both; Instagram prefers MP4.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Rendered in your browser. Your audio is never uploaded.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const FMT={'4:5':[1080,1350],'1:1':[1080,1080],'9:16':[1080,1920]};
+const STY={sun:{bg:'#FFE8D6',bg2:'#FFC9B0',ink:'#1A1020',acc:'#FF3D7F',hi:'#1A1020',hiInk:'#FFE8D6'},night:{bg:'#14101F',bg2:'#2A1F45',ink:'#F4EEFF',acc:'#9B7BFF',hi:'#FFD84D',hiInk:'#14101F'},paper:{bg:'#F6F3EC',bg2:'#E9E3D5',ink:'#151515',acc:'#151515',hi:'#151515',hiInk:'#F6F3EC'}};
+let S={fmt:'4:5',sty:'sun',title:'',who:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d22')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d22',JSON.stringify(S))}catch(e){}};
+const T={
+en:{dl:'Download HTML',kick:'DAY 22 · AUDIOGRAM',lede:'Your voice clip, as a video people can read with the sound off.',story:'Most people scroll LinkedIn with the sound off. A voice clip with a bouncing waveform and no words gets skipped. Paste what you said and the words appear as you say them, big, in the middle of the screen.',s1:'Your audio',pick:'Choose audio',demo:'Use a demo voice',s2:'What you say',s2h:'Paste the transcript. Words get spread over the parts where you speak. Got an .srt? Import it for exact timing.',txtPh:'Paste your transcript here…',srt:'Import .srt',s3:'Look',title:'Title',name:'Name / handle',fmt:'Format',sty:'Style',photo:'Add your photo',photoX:'Remove photo',play:'▶ Preview',stop:'■ Stop',rec:'Export video',unfT:"What's still unfinished",u1:"It doesn't transcribe. You paste the words; it times them on the speech it detects. Long pauses or music can shift the timing: import an .srt for exact sync.",u2:'Export records in real time: a 60-second clip takes 60 seconds. Keep the tab in front while it runs.',u3:'MP4 where the browser can (recent Chrome, Safari), WebM otherwise. LinkedIn takes both; Instagram prefers MP4.',foot:'Rendered in your browser. Your audio is never uploaded.',
+ fmts:{'4:5':'4:5 feed','1:1':'1:1 square','9:16':'9:16 story'},stys:{sun:'Sunrise',night:'Night',paper:'Paper'},
+ needAudio:'Choose an audio file first.',recording:s=>`Recording… ${s}s left. Keep this tab in front.`,done:f=>`Done: ${f}`,bad:"This audio can't be decoded here. Try MP3 or WAV.",
+ synced:(w,s)=>`${w} words timed over ${s} speech segments.`,srtOk:n=>`${n} captions imported with exact timing.`,demoTxt:'This is a demo voice. Paste your own words here, and they will show up while you talk, one short line at a time.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 22 · AUDIOGRAM',lede:'Votre extrait audio, en vidéo lisible sans le son.',story:"La plupart des gens font défiler LinkedIn sans le son. Un extrait vocal avec une onde qui bouge et pas de mots, on le passe. Collez ce que vous dites et les mots apparaissent au moment où vous les dites, en grand, au milieu de l'écran.",s1:'Votre audio',pick:'Choisir un audio',demo:'Utiliser une voix de démo',s2:'Ce que vous dites',s2h:'Collez la transcription. Les mots sont répartis sur les moments où vous parlez. Vous avez un .srt ? Importez-le pour un timing exact.',txtPh:'Collez votre transcription ici…',srt:'Importer un .srt',s3:'Style',title:'Titre',name:'Nom / pseudo',fmt:'Format',sty:'Thème',photo:'Ajouter votre photo',photoX:'Retirer la photo',play:'▶ Aperçu',stop:'■ Stop',rec:'Exporter la vidéo',unfT:"Ce qui n'est pas fini",u1:"Il ne transcrit pas. Vous collez les mots, il les cale sur la parole qu'il détecte. Les longues pauses ou la musique peuvent décaler : importez un .srt pour une synchro exacte.",u2:"L'export enregistre en temps réel : un extrait de 60 secondes prend 60 secondes. Gardez l'onglet au premier plan.",u3:"MP4 quand le navigateur le permet (Chrome récent, Safari), WebM sinon. LinkedIn accepte les deux, Instagram préfère le MP4.",foot:'Rendu dans votre navigateur. Votre audio n\'est jamais envoyé.',
+ fmts:{'4:5':'4:5 fil','1:1':'1:1 carré','9:16':'9:16 story'},stys:{sun:'Aube',night:'Nuit',paper:'Papier'},
+ needAudio:"Choisissez d'abord un fichier audio.",recording:s=>`Enregistrement… encore ${s} s. Gardez cet onglet au premier plan.`,done:f=>`Terminé : ${f}`,bad:'Cet audio ne peut pas être décodé ici. Essayez MP3 ou WAV.',
+ synced:(w,s)=>`${w} mots calés sur ${s} passages parlés.`,srtOk:n=>`${n} sous-titres importés avec un timing exact.`,demoTxt:"Ceci est une voix de démo. Collez vos propres mots ici, et ils apparaîtront pendant que vous parlez, une petite ligne à la fois."}
+};
+const t=k=>T[lang][k];
+
+let actx=null,buf=null,caps=[],env=null,photo=null,srtMode=false;
+const AC=()=>actx||(actx=new (window.AudioContext||window.webkitAudioContext)());
+/* ---------- audio ---------- */
+async function loadAudio(ab,name){try{buf=await AC().decodeAudioData(ab.slice(0));$('#fname').textContent=name+' · '+Math.round(buf.duration)+'s';analyse();sync();draw(0)}catch(e){status(t('bad'))}}
+function analyse(){const d=buf.getChannelData(0),fr=Math.round(buf.sampleRate/30);const n=Math.ceil(d.length/fr);env=new Float32Array(n);let mx=0;for(let i=0;i<n;i++){let s=0;for(let j=i*fr;j<Math.min(d.length,(i+1)*fr);j++)s+=d[j]*d[j];env[i]=Math.sqrt(s/fr);mx=Math.max(mx,env[i])}for(let i=0;i<n;i++)env[i]/=mx||1}
+function speechSegments(){ // on 30fps envelope
+  const sorted=Array.from(env).sort((a,b)=>a-b);const th=Math.max(.06,sorted[Math.floor(sorted.length*.2)]*2.5);const segs=[];let i=0;
+  while(i<env.length){if(env[i]>th){let j=i;let quiet=0;while(j<env.length&&quiet<9){if(env[j]>th)quiet=0;else quiet++;j++}segs.push([i/30,(j-quiet)/30]);i=j}else i++}
+  return segs.filter(s=>s[1]-s[0]>.15);
+}
+function chunkWords(words){const out=[];let cur=[];words.forEach(w=>{cur.push(w);const len=cur.join(' ').length;if(len>22||/[.!?…:;]$/.test(w)&&cur.length>1){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out}
+function sync(){
+  if(srtMode||!buf)return;const text=$('#txt').value.trim();if(!text){caps=[];$('#syncInfo').textContent='';return}
+  const words=text.split(/\s+/);const segs=speechSegments();const total=segs.reduce((a,s)=>a+s[1]-s[0],0)||buf.duration;
+  // map word index -> time by speaking-time proportion (weighted by word length)
+  const wts=words.map(w=>Math.max(2,w.replace(/[^\p{L}\p{N}]/gu,'').length)+1);const W=wts.reduce((a,b)=>a+b,0);
+  const at=x=>{let rem=x*total;for(const [a,b] of segs.length?segs:[[0,buf.duration]]){const L=b-a;if(rem<=L)return a+rem;rem-=L}return buf.duration};
+  caps=[];let acc=0,wi=0;
+  chunkWords(words).forEach(ch=>{const start=at(acc/W);ch.forEach(()=>{acc+=wts[wi++]});const end=at(acc/W);caps.push({a:start,b:end,t:ch.join(' ')})});
+  $('#syncInfo').textContent=t('synced')(words.length,segs.length);
+}
+function parseSrt(s){const out=[];s.replace(/\r/g,'').split(/\n\n+/).forEach(b=>{const m=b.match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/);if(!m)return;const ts=(h,mi,se,ms)=>+h*3600+ +mi*60+ +se+ +ms/1000;const txt=b.split('\n').filter(l=>!/-->/.test(l)&&!/^\d+$/.test(l.trim())&&!/^WEBVTT/.test(l)).join(' ').trim();if(txt)out.push({a:ts(m[1],m[2],m[3],m[4]),b:ts(m[5],m[6],m[7],m[8]),t:txt})});return out}
+
+/* ---------- drawing ---------- */
+const cv=$('#cv'),c=cv.getContext('2d');
+function wrap(text,maxW){const ws=text.split(' ');const lines=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(c.measureText(tt).width>maxW&&l){lines.push(l);l=w}else l=tt});if(l)lines.push(l);return lines}
+function draw(time,live){
+  const [W,H]=FMT[S.fmt];if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const st=STY[S.sty];const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,st.bg);g.addColorStop(1,st.bg2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const pad=80;c.textAlign='left';
+  // header
+  let y=pad+10;
+  if(photo){const r=56;c.save();c.beginPath();c.arc(pad+r,y+r-10,r,0,7);c.clip();const s=Math.max(2*r/photo.width,2*r/photo.height);c.drawImage(photo,pad+r-photo.width*s/2,y+r-10-photo.height*s/2,photo.width*s,photo.height*s);c.restore()}
+  const hx=photo?pad+140:pad;c.fillStyle=st.ink;c.font='800 44px Outfit,system-ui,sans-serif';c.fillText(S.title||' ',hx,y+30);c.globalAlpha=.65;c.font='500 32px Outfit,system-ui,sans-serif';c.fillText(S.who||' ',hx,y+76);c.globalAlpha=1;
+  // caption
+  const cap=caps.find(k=>time>=k.a&&time<k.b)||(time<0.01&&caps[0]?{t:caps[0].t,ghost:1}:null);
+  const cy=H*.5;
+  if(cap){c.font=`900 ${S.fmt==='1:1'?78:88}px Outfit,system-ui,sans-serif`;const lines=wrap(cap.t,W-pad*2-40);const lh=S.fmt==='1:1'?92:104;const top=cy-lines.length*lh/2;
+    lines.forEach((l,i)=>{const w=c.measureText(l).width;const x=(W-w)/2,yy=top+i*lh;c.fillStyle=st.hi;c.globalAlpha=cap.ghost?.25:1;c.fillRect(x-18,yy-6,w+36,lh-6);c.fillStyle=st.hiInk;c.fillText(l,x,yy+lh*.72);c.globalAlpha=1})}
+  // waveform
+  const wy=H-pad-170,bars=40,bw=(W-pad*2)/bars;const fi=Math.floor(time*30);
+  for(let i=0;i<bars;i++){const k=fi-bars/2+i;let v=env&&k>=0&&k<env.length?env[k]:0;v=Math.max(.04,v);const h=v*150;c.fillStyle=st.acc;c.globalAlpha=i<bars/2?1:.35;const r=bw*.32;c.beginPath();c.roundRect?c.roundRect(pad+i*bw+bw*.15,wy+75-h/2,bw*.7,h,r):c.rect(pad+i*bw+bw*.15,wy+75-h/2,bw*.7,h);c.fill()}
+  c.globalAlpha=1;
+  // progress
+  const dur=buf?buf.duration:1;c.fillStyle=st.ink;c.globalAlpha=.15;c.fillRect(pad,H-pad,W-pad*2,8);c.globalAlpha=1;c.fillStyle=st.acc;c.fillRect(pad,H-pad,(W-pad*2)*Math.min(1,time/dur),8);
+  $('#prog').style.width=(time/dur*100)+'%';
+}
+
+/* ---------- playback & export ---------- */
+let node=null,t0=0,raf=0,rec=null;
+function stop(){if(node){try{node.stop()}catch(e){}node=null}cancelAnimationFrame(raf);$('#play').textContent=t('play');if(rec&&rec.state==='recording')rec.stop()}
+function play(toRecorder){
+  if(!buf){status(t('needAudio'));return null}stop();const ctx=AC();ctx.resume();node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination);
+  let dest=null;if(toRecorder){dest=ctx.createMediaStreamDestination();node.connect(dest)}
+  node.start();t0=ctx.currentTime;$('#play').textContent=t('stop');
+  const loop=()=>{const tt=ctx.currentTime-t0;draw(tt);if(toRecorder)status(t('recording')(Math.max(0,Math.ceil(buf.duration-tt))));if(tt<buf.duration)raf=requestAnimationFrame(loop);else{stop();draw(buf.duration)}};loop();
+  node.onended=()=>{};return dest;
+}
+$('#play').addEventListener('click',()=>{node?stop():play(false)});
+$('#rec').addEventListener('click',()=>{
+  if(!buf){status(t('needAudio'));return}
+  const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const type=types.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';
+  draw(0);const vs=cv.captureStream(30);const dest=play(true);const stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);
+  const chunks=[];rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:6e6}:undefined);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{const ext=(rec.mimeType||type).includes('mp4')?'mp4':'webm';const b=new Blob(chunks,{type:rec.mimeType||type});const a=document.createElement('a');const nm=`audiogram-${S.fmt.replace(':','x')}.${ext}`;a.href=URL.createObjectURL(b);a.download=nm;a.click();status(t('done')(nm));$('#rec').disabled=false};
+  rec.start(200);$('#rec').disabled=true;
+});
+
+/* ---------- inputs ---------- */
+$('#pick').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)await loadAudio(await f.arrayBuffer(),f.name)});
+$('#txt').addEventListener('input',()=>{srtMode=false;clearTimeout(window._st);window._st=setTimeout(()=>{sync();draw(0)},300)});
+$('#srtBtn').addEventListener('click',()=>$('#srt').click());
+$('#srt').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;caps=parseSrt(await f.text());srtMode=true;$('#txt').value=caps.map(k=>k.t).join(' ');$('#syncInfo').textContent=t('srtOk')(caps.length);draw(0)});
+$('#photoBtn').addEventListener('click',()=>$('#photo').click());
+$('#photo').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{photo=im;$('#photoX').hidden=false;draw(0)};im.src=URL.createObjectURL(f)});
+$('#photoX').addEventListener('click',()=>{photo=null;$('#photoX').hidden=true;draw(0)});
+['title','who'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;save();draw(0)}));
+$('#demo').addEventListener('click',()=>{ // synthesized "voice": vowel-like formant bursts
+  const sr=AC().sampleRate,dur=9,b=AC().createBuffer(1,sr*dur,sr),d=b.getChannelData(0);let p=Math.round(.3*sr);
+  while(p<d.length-sr*.5){const L=Math.round((.25+Math.random()*.35)*sr),f0=110+Math.random()*40;for(let i=0;i<L;i++){const tt=i/sr,e=Math.sin(Math.PI*i/L);d[p+i]=(Math.sin(2*Math.PI*f0*tt)*.5+Math.sin(2*Math.PI*f0*2.02*tt)*.25+Math.sin(2*Math.PI*700*tt)*.06)*e*.6}p+=L+Math.round((Math.random()<.2?.7:.08)*sr)}
+  buf=b;$('#fname').textContent='demo · 9s';if(!$('#txt').value.trim())$('#txt').value=t('demoTxt');if(!S.title){S.title=lang==='fr'?'Une idée en 9 secondes':'One idea in 9 seconds';$('#title').value=S.title}analyse();srtMode=false;sync();draw(0)});
+function chips(){
+  $('#fmts').innerHTML=Object.keys(FMT).map(k=>`<button class="chip" data-fmt="${k}" aria-pressed="${S.fmt===k}">${t('fmts')[k]}</button>`).join('');
+  $('#stys').innerHTML=Object.entries(STY).map(([k,v])=>`<button class="chip" data-sty="${k}" aria-pressed="${S.sty===k}"><i style="background:linear-gradient(135deg,${v.bg},${v.acc})"></i>${t('stys')[k]}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lang){lang=b.dataset.lang;applyLang()}if(b.dataset.fmt){S.fmt=b.dataset.fmt;chips();save();draw(0)}if(b.dataset.sty){S.sty=b.dataset.sty;chips();save();draw(0)}});
+function status(m){$('#status').textContent=m}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));chips();draw(0)}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='audiogram-day-22.html';a.click()});
+$('#title').value=S.title;$('#who').value=S.who;
+document.fonts&&document.fonts.ready.then(()=>draw(0));
+applyLang();
+</script>
+</body>
+</html>

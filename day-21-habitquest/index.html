@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HabitQuest · Day 21/30 · The Unfinished 30</title>
+<meta name="description" content="A habit tracker built on one rule: never miss twice. Every habit has a two-minute version that still counts. One tap a day, no account.">
+<meta name="theme-color" content="#F4F1FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B3DF5'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FF;--card:#fff;--ink:#17122E;--muted:#6C6788;--line:#E1DBF7;--pur:#5B3DF5;--full:#2BC48A;--tiny:#A6E9C9;--miss:#FF6B6B;--rest:#FFD166;--none:#ECE8FA;
+--f:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-weight:800;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:-.03em;margin-top:6px}
+h1 span{color:var(--pur)}
+.lede{font-size:19px;margin-top:10px;max-width:42ch}
+.story{color:var(--muted);margin-top:8px;max-width:60ch}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;margin:14px 0}
+.lvl .badge{width:54px;height:54px;border-radius:16px;background:var(--pur);display:grid;place-items:center;font:700 22px var(--m)}
+.lvl b{font-size:17px}
+.lvl small{color:#B9B2DA;display:block}
+.xp{height:10px;background:#2E2650;border-radius:99px;overflow:hidden;margin-top:6px}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--pur),var(--full));transition:width .4s}
+.lvl .date{font:700 14px var(--m);text-align:right}
+.lvl .date small{font-weight:400}
+.list{display:grid;gap:12px}
+.h{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px}
+.h.done{border-color:var(--full)}
+.h .top{display:flex;gap:10px;align-items:flex-start}
+.h .ic{font-size:28px;line-height:1}
+.h .nm{flex:1;min-width:0}
+.h .nm b{font-size:18px;display:block}
+.h .nm small{color:var(--muted)}
+.h .chain{font:700 13px var(--m);text-align:right;white-space:nowrap}
+.h .chain.warn{color:#D6455B}
+.acts{display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px}
+.acts button{min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:15px;padding:6px 10px;line-height:1.2}
+.acts button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.acts .fu[aria-pressed=true]{background:var(--full);border-color:var(--full);color:#fff}
+.acts .fu[aria-pressed=true] small{color:#E6FFF4}
+.acts .ti[aria-pressed=true]{background:var(--tiny);border-color:var(--full)}
+.acts .re[aria-pressed=true]{background:var(--rest);border-color:#E7B53A}
+.acts .re{min-width:64px}
+.grid{display:grid;grid-template-columns:repeat(28,1fr);gap:3px}
+.grid i{aspect-ratio:1;border-radius:3px;background:var(--none)}
+.grid i.f{background:var(--full)}.grid i.t{background:var(--tiny)}.grid i.r{background:var(--rest)}.grid i.m{background:#FFD3D3}.grid i.today{outline:2px solid var(--ink);outline-offset:1px}
+.alert{background:#FFF0F0;border:2px solid var(--miss);border-radius:14px;padding:8px 12px;font-size:14px}
+.more{display:flex;gap:6px;justify-content:flex-end}
+.more button{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+.add{background:var(--card);border:2px dashed #C9C0F0;border-radius:20px;padding:14px;display:grid;gap:8px}
+.add .row{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+@media (max-width:620px){.add .row{grid-template-columns:60px minmax(0,1fr)}.add .row .tinyin{grid-column:1/-1}}
+.add input{height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;background:#fff;min-width:0}
+.add input:focus{border-color:var(--pur);outline:none}
+.btn{height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:15px}
+.btn.pur{background:var(--pur);border-color:var(--pur);color:#fff}
+.btn.sm{height:36px;font-size:13px;padding:0 12px;border-width:1.5px}
+.ideas{display:flex;gap:6px;flex-wrap:wrap}
+.ideas button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font-size:13px}
+.rule{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rule div{font-size:14px;color:var(--muted)}
+.rule b{display:block;color:var(--ink);font-size:16px}
+@media (max-width:620px){.rule{grid-template-columns:1fr}}
+.week{background:#fff;border:2px solid var(--pur);border-radius:20px;padding:16px;margin:16px 0}
+.week h3{font-size:18px}
+.week textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:15px;margin-top:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.unf{border:2px dashed #CFC6EE;border-radius:18px;padding:18px;margin:20px 0;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 21/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 21 · HABITQUEST</p>
+    <h1>Habit<span>Quest</span></h1>
+    <p class="lede" data-i18n="lede">One rule: never miss twice. One trick: the two-minute version counts.</p>
+    <p class="story" data-i18n="story">My habits never die on a bad day. They die on the day after, when one miss becomes "I've already broken it". So here, missing once is fine and planned for. Missing twice is the only thing that breaks a chain. And on hard days, the tiny version still counts.</p>
+  </section>
+
+  <section class="lvl" aria-live="polite"><div class="badge" id="lv">1</div><div><b id="title"></b><small id="xpTxt"></small><div class="xp"><i id="xpBar"></i></div></div><div class="date" id="today"></div></section>
+  <div id="alerts"></div>
+  <section class="list" id="list"></section>
+
+  <section class="add" id="addBox">
+    <div class="row"><input id="aIcon" maxlength="4" value="🏃" aria-label="Icon"><input id="aName" maxlength="40" data-i18n-ph="aName" placeholder="Habit (e.g. Run)"><input class="tinyin" id="aTiny" maxlength="60" data-i18n-ph="aTiny" placeholder="Tiny version (e.g. shoes on, 2 min)"><button class="btn pur" id="addBtn" data-i18n="add">Add</button></div>
+    <div class="ideas" id="ideas"></div>
+  </section>
+
+  <section class="rule">
+    <div><b data-i18n="r1T">Full ✓</b><span data-i18n="r1">You did the real thing. +10 XP.</span></div>
+    <div><b data-i18n="r2T">Tiny ✓</b><span data-i18n="r2">Two minutes, the smallest version. +5 XP. The chain lives.</span></div>
+    <div><b data-i18n="r3T">Rest</b><span data-i18n="r3">A planned day off (sick, travel). Doesn't count as a miss. Max one a week.</span></div>
+  </section>
+
+  <section class="week" id="week" hidden>
+    <h3 data-i18n="wT">Sunday check: what made it easy, what made it hard?</h3>
+    <textarea id="wNote" data-i18n-ph="wPh" placeholder="One line is enough."></textarea>
+  </section>
+
+  <div class="tools">
+    <button class="btn sm" id="ics" data-i18n="ics">Daily reminder in my calendar</button>
+    <button class="btn sm" id="exp" data-i18n="exp">Backup (.json)</button>
+    <button class="btn sm" id="imp" data-i18n="imp">Restore</button><input type="file" id="impF" accept=".json" hidden>
+  </div>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">No push notifications. The calendar reminder is the workaround.</li>
+      <li data-i18n="u2">Your history lives in this browser. Back it up if you change phone.</li>
+      <li data-i18n="u3">The XP and levels are a nudge, not the point. If they annoy you, ignore the purple bar.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">No account. Nothing leaves this browser.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayAdd=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const TODAY=iso(new Date());
+let S={habits:[],weeks:{}};
+try{const o=JSON.parse(localStorage.getItem('u30_d21_v2')||'null');if(o&&Array.isArray(o.habits))S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d21_v2',JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 21 · HABITQUEST',lede:'One rule: never miss twice. One trick: the two-minute version counts.',story:'My habits never die on a bad day. They die on the day after, when one miss becomes "I\'ve already broken it". So here, missing once is fine and planned for. Missing twice is the only thing that breaks a chain. And on hard days, the tiny version still counts.',aName:'Habit (e.g. Run)',aTiny:'Tiny version (e.g. shoes on, 2 min)',add:'Add',r1T:'Full ✓',r1:'You did the real thing. +10 XP.',r2T:'Tiny ✓',r2:'Two minutes, the smallest version. +5 XP. The chain lives.',r3T:'Rest',r3:"A planned day off (sick, travel). Doesn't count as a miss. Max one a week.",wT:'Sunday check: what made it easy, what made it hard?',wPh:'One line is enough.',ics:'Daily reminder in my calendar',exp:'Backup (.json)',imp:'Restore',unfT:"What's still unfinished",u1:'No push notifications. The calendar reminder is the workaround.',u2:'Your history lives in this browser. Back it up if you change phone.',u3:'The XP and levels are a nudge, not the point. If they annoy you, ignore the purple bar.',foot:'No account. Nothing leaves this browser.',
+ full:'Done',fullS:'the real thing',tiny:'Tiny',rest:'Rest',chain:n=>`${n} day${n===1?'':'s'} chain`,start:'start today',
+ warnOne:h=>`You missed ${h} yesterday. Today is the day that matters: even the tiny version keeps it alive.`,
+ titles:['Beginner','Apprentice','Regular','Steady','Reliable','Unshakeable','Machine','Legend'],xp:(x,n)=>`${x} XP · ${n} XP to next level`,
+ del:'Remove',edit:'Rename',confirmDel:h=>`Remove "${h}" and its history?`,restLimit:'Only one rest day per week per habit. Try the tiny version.',
+ ideas:[['🏃','Run','Shoes on, 2 min outside'],['📖','Read','One page'],['🧘','Breathe','3 slow breaths'],['🇹🇭','Thai','5 flashcards'],['💧','Water','One glass now'],['✍️','Write','One sentence']],
+ nice:['Nice.','Chain alive.','Logged.','That counts.'],empty:'Add one habit. Just one, to start.',remindAt:'Reminder time (HH:MM)?',reminder:h=>`HabitQuest: ${h}`,imported:'Restored.',bad:'Not a HabitQuest backup.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 21 · HABITQUEST',lede:'Une règle : ne jamais rater deux fois. Une astuce : la version de deux minutes compte.',story:"Mes habitudes ne meurent jamais un mauvais jour. Elles meurent le lendemain, quand un raté devient « de toute façon c'est cassé ». Ici, rater une fois est normal et prévu. Seul le deuxième raté d'affilée casse la chaîne. Et les jours difficiles, la version minuscule compte quand même.",aName:'Habitude (ex. Courir)',aTiny:'Version minuscule (ex. baskets aux pieds, 2 min)',add:'Ajouter',r1T:'Fait ✓',r1:'La vraie version. +10 XP.',r2T:'Mini ✓',r2:'Deux minutes, la plus petite version. +5 XP. La chaîne tient.',r3T:'Repos',r3:"Un jour off prévu (malade, voyage). Ce n'est pas un raté. Un par semaine maximum.",wT:'Bilan du dimanche : qu\'est-ce qui a aidé, qu\'est-ce qui a bloqué ?',wPh:'Une ligne suffit.',ics:'Rappel quotidien dans mon agenda',exp:'Sauvegarde (.json)',imp:'Restaurer',unfT:"Ce qui n'est pas fini",u1:"Pas de notifications push. Le rappel dans l'agenda est la solution de secours.",u2:"Votre historique vit dans ce navigateur. Sauvegardez-le si vous changez de téléphone.",u3:"L'XP et les niveaux sont un coup de pouce, pas le but. S'ils vous agacent, ignorez la barre violette.",foot:'Pas de compte. Rien ne quitte ce navigateur.',
+ full:'Fait',fullS:'la vraie version',tiny:'Mini',rest:'Repos',chain:n=>`chaîne de ${n} jour${n>1?'s':''}`,start:"commencez aujourd'hui",
+ warnOne:h=>`Vous avez raté ${h} hier. C'est aujourd'hui qui compte : même la version minuscule garde la chaîne.`,
+ titles:['Débutant','Apprenti','Régulier','Stable','Fiable','Inébranlable','Machine','Légende'],xp:(x,n)=>`${x} XP · encore ${n} XP`,
+ del:'Supprimer',edit:'Renommer',confirmDel:h=>`Supprimer « ${h} » et son historique ?`,restLimit:'Un seul jour de repos par semaine et par habitude. Essayez la version mini.',
+ ideas:[['🏃','Courir','Baskets aux pieds, 2 min dehors'],['📖','Lire','Une page'],['🧘','Respirer','3 respirations lentes'],['🇹🇭','Thaï','5 cartes'],['💧','Eau','Un verre maintenant'],['✍️','Écrire','Une phrase']],
+ nice:['Bien.','Chaîne vivante.','Noté.','Ça compte.'],empty:'Ajoutez une habitude. Une seule, pour commencer.',remindAt:'Heure du rappel (HH:MM) ?',reminder:h=>`HabitQuest : ${h}`,imported:'Restauré.',bad:"Ce n'est pas une sauvegarde HabitQuest."}
+};
+const t=k=>T[lang][k];
+
+/* ---------- logic ---------- */
+// status per day: 'f' full, 't' tiny, 'r' rest, undefined = nothing
+function chain(h){ // count kept days backwards; break only on two consecutive misses
+  let d=h.log[TODAY]?TODAY:dayAdd(TODAY,-1),n=0,miss=0;
+  const start=h.created||TODAY;
+  while(d>=start){const s=h.log[d];if(s==='f'||s==='t'){n++;miss=0}else if(s==='r'){miss=0}else{miss++;if(miss>=2)break}d=dayAdd(d,-1)}
+  return n;
+}
+function missedYesterday(h){const y=dayAdd(TODAY,-1);return (h.created||TODAY)<=y&&!h.log[y]&&!h.log[TODAY]}
+function restsThisWeek(h,except){const d=new Date(TODAY+'T12:00');const dow=(d.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const k=dayAdd(TODAY,-i);if(k!==except&&h.log[k]==='r')n++}return n}
+function xpTotal(){return S.habits.reduce((a,h)=>a+Object.values(h.log).reduce((b,s)=>b+(s==='f'?10:s==='t'?5:0),0),0)}
+function level(x){let lv=1,need=50,acc=0;while(x>=acc+need){acc+=need;lv++;need=Math.round(need*1.35)}return {lv,into:x-acc,need}}
+
+/* ---------- render ---------- */
+function render(){
+  const x=xpTotal(),L=level(x);$('#lv').textContent=L.lv;$('#title').textContent=t('titles')[Math.min(L.lv-1,t('titles').length-1)];
+  $('#xpTxt').textContent=t('xp')(x,L.need-L.into);$('#xpBar').style.width=(L.into/L.need*100)+'%';
+  $('#today').innerHTML=new Date().toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{weekday:'long'})+'<small><br>'+new Date().toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'})+'</small>';
+  const miss=S.habits.filter(missedYesterday);
+  $('#alerts').innerHTML=miss.length?`<p class="alert">⚠ ${esc(t('warnOne')(miss.map(h=>h.name).join(', ')))}</p>`:'';
+  $('#list').innerHTML=S.habits.length?S.habits.map(h=>{const s=h.log[TODAY];const c=chain(h);const warn=missedYesterday(h);
+    let g='';for(let i=27;i>=0;i--){const d=dayAdd(TODAY,-i);const v=h.log[d];const before=d<(h.created||TODAY);g+=`<i class="${v||(before||i===0?'':'m')}${i===0?' today':''}" title="${d}"></i>`}
+    return `<article class="h${s==='f'||s==='t'?' done':''}" data-id="${h.id}"><div class="top"><span class="ic">${esc(h.icon)}</span><span class="nm"><b>${esc(h.name)}</b><small>${esc(t('tiny'))}: ${esc(h.tiny||'2 min')}</small></span><span class="chain${warn?' warn':''}">${c?'🔗 '+esc(t('chain')(c)):esc(t('start'))}</span></div>
+      <div class="acts"><button class="fu" data-mark="f" aria-pressed="${s==='f'}">${esc(t('full'))} ✓<small>${esc(t('fullS'))}</small></button><button class="ti" data-mark="t" aria-pressed="${s==='t'}">${esc(t('tiny'))} ✓<small>${esc(h.tiny||'2 min')}</small></button><button class="re" data-mark="r" aria-pressed="${s==='r'}">${esc(t('rest'))}</button></div>
+      <div class="grid" aria-hidden="true">${g}</div>
+      <div class="more"><button data-ren="${h.id}">${esc(t('edit'))}</button><button data-del="${h.id}">${esc(t('del'))}</button></div></article>`}).join(''):`<p class="alert" style="background:#fff;border-color:var(--line)">${esc(t('empty'))}</p>`;
+  $('#ideas').innerHTML=t('ideas').filter(i=>!S.habits.some(h=>h.name===i[1])).map((i,k)=>`<button data-idea="${k}">${i[0]} ${esc(i[1])}</button>`).join('');
+  const sunday=new Date().getDay()===0;$('#week').hidden=!sunday||!S.habits.length;$('#wNote').value=S.weeks[TODAY]||'';
+  save();
+}
+function mark(id,v,btn){const h=S.habits.find(x=>x.id===id);if(h.log[TODAY]===v){delete h.log[TODAY];render();return}
+  if(v==='r'&&restsThisWeek(h,TODAY)>=1){toast(t('restLimit'));return}
+  h.log[TODAY]=v;render();const card=document.querySelector(`[data-id="${id}"]`);card&&card.classList.add('pop');if(v!=='r')toast(t('nice')[Math.floor(Math.random()*4)]);
+  try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function addHabit(icon,name,tiny){name=name.trim();if(!name)return;S.habits.push({id:uid(),icon:icon||'⭐',name,tiny:tiny.trim(),created:TODAY,log:{}});$('#aName').value='';$('#aTiny').value='';render()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.mark){mark(b.closest('.h').dataset.id,d.mark,b);return}
+  if(d.idea){const i=t('ideas')[+d.idea];addHabit(i[0],i[1],i[2]);return}
+  if(d.del){const h=S.habits.find(x=>x.id===d.del);if(confirm(t('confirmDel')(h.name))){S.habits=S.habits.filter(x=>x!==h);render()}return}
+  if(d.ren){const h=S.habits.find(x=>x.id===d.ren);const n=prompt(t('edit'),h.name);if(n&&n.trim()){h.name=n.trim().slice(0,40);const ti=prompt(t('tiny'),h.tiny||'');if(ti!=null)h.tiny=ti.trim().slice(0,60);render()}return}
+});
+$('#addBtn').addEventListener('click',()=>addHabit($('#aIcon').value,$('#aName').value,$('#aTiny').value));
+$('#aName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addBtn').click()});
+$('#wNote').addEventListener('input',e=>{S.weeks[TODAY]=e.target.value;save()});
+function dlFile(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600)}
+$('#ics').addEventListener('click',()=>{const at=prompt(t('remindAt'),'08:00');if(!at||!/^\d{1,2}:\d{2}$/.test(at))return;const [hh,mm]=at.split(':').map(Number);const d=new Date();d.setHours(hh,mm,0,0);const p=n=>String(n).padStart(2,'0');
+  const loc=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(hh)}${p(mm)}00`;const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const names=S.habits.map(h=>h.icon+' '+h.name).join(' · ')||'HabitQuest';
+  dlFile('habitquest-reminder.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//HabitQuest//EN','BEGIN:VEVENT',`UID:${now}@habitquest`,`DTSTAMP:${now}`,`DTSTART:${loc}`,'DURATION:PT5M','RRULE:FREQ=DAILY',`SUMMARY:${t('reminder')(names).replace(/[,;]/g,m=>'\\'+m)}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:HabitQuest','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),'text/calendar')});
+$('#exp').addEventListener('click',()=>dlFile('habitquest-backup.json',JSON.stringify({app:'habitquest',v:2,...S}),'application/json'));
+$('#imp').addEventListener('click',()=>$('#impF').click());
+$('#impF').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='habitquest'||!Array.isArray(o.habits))throw 0;S={habits:o.habits,weeks:o.weeks||{}};render();toast(t('imported'))}catch(_){toast(t('bad'))}});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));render()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlFile('habitquest-day-21.html',html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html')});
+applyLang();
+</script>
+</body>
+</html>
