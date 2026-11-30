@@ -1,1960 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burnout: Le Hamster sous Stéroïdes — Interactive Chapter &amp; Self-Check | The Unfinished 30 · Day 18</title>
-  <meta name="description" content="An interactive digital book chapter and 2-minute Wheel Speed Self-Check on Stage 1 of burnout: uncontrolled over-ambition. 100% private in your browser." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --paper: #F6F4EF;
-      --paper-card: #FFFFFF;
-      --paper-warm: #ECE8DF;
-      --ink: #0D0D0D;
-      --ink-muted: #45423E;
-      --border: #0D0D0D;
-      --border-soft: #CFCBC2;
-      --accent: #D92626;
-      --peach: #D92626;
-      --peach-soft: #FDE8E8;
-      --sage: #14532D;
-      --sage-soft: #E6F4EA;
-      --amber: #92400E;
-      --amber-soft: #FEF3C7;
-      --red: #D92626;
-      --red-soft: #FEE2E2;
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --radius-lg: 2px;
-      --radius-md: 2px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le test des saboteurs · Day 18/30 · The Unfinished 30</title>
+<meta name="description" content="Two minutes, eighteen statements: which inner saboteur is running your week, how full is your battery, and three small brakes to try this week.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE45C'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M16 17l5-4' stroke='%23111' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBF0;--card:#fff;--ink:#111;--muted:#5F5A50;--line:#111;
+--ham:#FFC94A;--ele:#9FC6FF;--can:#FFB0D0;--bat:#C9B2FF;--mar:#8FE3B0;--bad:#FF5A4E;
+--d:"Bowlby One","Arial Black",Impact,sans-serif;--f:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:3px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:800;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:clamp(18px,4vw,34px)}
+.btn{min-height:50px;padding:0 22px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:16px;box-shadow:3px 3px 0 var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.y{background:var(--ham)}
+.btn.k{background:var(--ink);color:#fff}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .u30-heart.pop { animation: none !important; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    }
+/* intro */
+.intro{padding:34px 0 20px;text-align:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(40px,8vw,86px);line-height:.95;margin:10px 0 0;text-transform:uppercase}
+h1 span{display:inline-block;background:var(--ham);padding:0 .15em;border:3px solid var(--line);transform:rotate(-2deg)}
+.lede{font-size:clamp(18px,2.4vw,22px);margin:16px auto 0;max-width:36ch}
+.cast{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.cast span{width:62px;height:62px;border:3px solid var(--line);border-radius:18px;display:grid;place-items:center;font-size:32px;background:var(--c)}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
 
-    /* Challenge Top Bar */
-    .challenge-bar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: #0D0D0D;
-      color: #F6F4EF;
-      padding: 10px 18px;
-      border-bottom: 2px solid var(--accent);
-    }
-    .challenge-bar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .challenge-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-left a { color: #F6F4EF; text-decoration: none; font-weight: 700; font-family: var(--font-mono); font-size: 12px; }
-    .challenge-left a:hover { color: var(--accent); }
-    .challenge-sep { opacity: 0.35; }
-    .challenge-right { display: flex; align-items: center; gap: 8px; }
-    .bar-btn {
-      appearance: none;
-      border: 1px solid rgba(246, 244, 239, 0.35);
-      background: transparent;
-      color: #F6F4EF;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-    .bar-btn:hover { border-color: var(--accent); color: #fff; background: var(--accent); }
+/* quiz */
+.quiz{padding:24px 0}
+.prog{height:14px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:#fff;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--ham);transition:width .3s}
+.qn{font-size:13px;font-weight:800;color:var(--muted)}
+.qt{font-size:clamp(22px,3.4vw,32px);font-weight:800;line-height:1.25;margin:8px 0 22px;min-height:3.2em}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.ans{grid-template-columns:1fr 1fr}}
+.ans button{min-height:72px;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--line);padding:8px}
+.ans button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ans button:hover{background:#FFF3C4}
+.ans button[aria-pressed=true]{background:var(--ham)}
+.qnav{display:flex;justify-content:space-between;margin-top:18px}
+.qnav button{background:none;border:0;font-weight:800;text-decoration:underline;color:var(--muted)}
 
-    /* Layout */
-    .book-layout {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 18px 72px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 270px;
-      gap: 34px;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .book-layout { grid-template-columns: 1fr; gap: 22px; }
-    }
-    @media (max-width: 420px) {
-      .book-layout { padding: 20px 12px 56px; }
-      .selfcheck-section { padding: 18px 14px; }
-      .slider-poles { flex-direction: column; gap: 4px; }
-      .pole-right { text-align: left; }
-    }
+/* result */
+.res{padding:24px 0;display:grid;gap:18px}
+.hero2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:620px){.hero2{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.face{width:130px;height:130px;border:3px solid var(--line);border-radius:30px;display:grid;place-items:center;font-size:70px;background:var(--c);box-shadow:5px 5px 0 var(--line);transform:rotate(-3deg)}
+.res h2{font-family:var(--d);font-weight:400;font-size:clamp(28px,4.4vw,44px);line-height:1;text-transform:uppercase}
+.res .lab{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res .desc{font-size:18px;margin-top:8px}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:10px;align-items:center;font-weight:600;font-size:14px}
+@media (max-width:620px){.br{grid-template-columns:130px minmax(0,1fr) 34px;font-size:13px}}
+.br .tr{height:20px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.br .tr i{display:block;height:100%;background:var(--c)}
+.br b{text-align:right}
+.batt{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cell{width:150px;height:58px;border:3px solid var(--line);border-radius:12px;position:relative;padding:4px;background:#fff}
+.cell::after{content:"";position:absolute;right:-12px;top:16px;width:8px;height:20px;border:3px solid var(--line);border-left:0;border-radius:0 5px 5px 0;background:#fff}
+.cell i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.batt b{font-family:var(--d);font-weight:400;font-size:40px}
+.warn{background:#FFE1DE;border:3px solid var(--bad);border-radius:16px;padding:14px 16px;font-size:15px}
+.brakes{display:grid;gap:10px;margin-top:10px}
+.brake{display:flex;gap:12px;align-items:flex-start;border:2.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:left;font-size:15px}
+.brake .ck{flex:none;width:26px;height:26px;border:2.5px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:800}
+.brake[aria-pressed=true]{background:#E6FFF0}
+.brake[aria-pressed=true] .ck{background:var(--mar)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.book{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(18px,4vw,30px);display:grid;gap:10px}
+.book h3{font-family:var(--d);font-weight:400;font-size:clamp(22px,3.4vw,32px);line-height:1.05;text-transform:uppercase}
+.book p{color:#D6D0C4}
+.book .btn{background:var(--ham);color:var(--ink);border-color:var(--ham);box-shadow:none;justify-self:start}
 
-    /* Sticky Zine Wheel Meter */
-    .wheel-rail {
-      position: sticky;
-      top: 66px;
-      background: var(--paper-card);
-      border: 2px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 18px;
-      text-align: center;
-    }
-    @media (max-width: 920px) {
-      .wheel-rail {
-        order: -1;
-        position: sticky;
-        top: 48px;
-        z-index: 30;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        text-align: left;
-        padding: 10px 14px;
-        box-shadow: 3px 3px 0 var(--ink);
-      }
-      .wheel-svg-wrap { width: 64px !important; height: 64px !important; margin: 0 !important; flex-shrink: 0; }
-      .wheel-extra { display: none; }
-    }
-    .wheel-svg-wrap {
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 10px;
-    }
-    .rpm-readout {
-      font-family: var(--font-mono);
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .rpm-sub {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-    .zone-pill {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border: 2px solid currentColor;
-      transform: rotate(-1.5deg);
-      margin-bottom: 10px;
-    }
-    .zone-cruising { background: var(--sage-soft); color: var(--sage); }
-    .zone-overheating { background: var(--amber-soft); color: var(--amber); }
-    .zone-redline { background: var(--red-soft); color: var(--red); }
-
-    .rail-btn {
-      width: 100%;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      min-height: 38px;
-      padding: 7px 10px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .rail-btn:hover { background: var(--ink); color: #F6F4EF; }
-
-    /* Editorial Punk Zine Cover */
-    .book-cover {
-      border-bottom: 3px solid var(--ink);
-      padding-bottom: 26px;
-      margin-bottom: 30px;
-    }
-    .chapter-kicker {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .privacy-pill {
-      background: var(--ink);
-      color: #F6F4EF;
-      padding: 3px 9px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .book-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 4.8vw, 3.5rem);
-      font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-    .book-title em { color: var(--accent); font-style: italic; }
-    .book-deck {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      color: var(--ink-muted);
-      max-width: 640px;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-    .cover-nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn {
-      appearance: none;
-      border: 2px solid var(--ink);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      min-height: 42px;
-      padding: 10px 16px;
-      border-radius: 2px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: all 0.14s;
-    }
-    .btn-primary { background: var(--ink); color: #F6F4EF; box-shadow: 3px 3px 0 var(--accent); }
-    .btn-primary:hover { background: var(--accent); border-color: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
-    .btn-secondary { background: var(--paper-card); color: var(--ink); }
-    .btn-secondary:hover { background: var(--ink); color: #F6F4EF; }
-
-    /* Reading Sections */
-    .chapter-card {
-      margin-bottom: 34px;
-      padding-bottom: 28px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .ch-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .ch-heading {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-      font-weight: 500;
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-    .ch-body p {
-      font-family: var(--font-serif);
-      font-size: 1.13rem;
-      line-height: 1.78;
-      color: #2A2420;
-      margin-bottom: 14px;
-    }
-    .pull-quote {
-      border-left: 3px solid var(--accent);
-      padding: 6px 0 6px 18px;
-      margin: 18px 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.22rem;
-      color: var(--ink);
-    }
-
-    /* Expandable Pause & Reflect */
-    .reflect-box {
-      margin-top: 16px;
-      background: var(--paper-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .reflect-toggle {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-    }
-    .reflect-toggle:hover { background: var(--paper-warm); }
-    .reflect-content {
-      display: none;
-      padding: 0 16px 16px;
-      border-top: 1px solid #EFE5D6;
-    }
-    .reflect-box.open .reflect-content { display: block; }
-    .reflect-prompt {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--ink-muted);
-      margin: 12px 0 10px;
-    }
-    .reflect-textarea {
-      width: 100%;
-      min-height: 82px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      color: var(--ink);
-      resize: vertical;
-      outline: none;
-    }
-    .reflect-textarea:focus { border-color: var(--accent); background: #fff; }
-    .saved-badge {
-      font-size: 11px;
-      color: var(--sage);
-      font-weight: 600;
-    }
-
-    /* Wheel Speed Self-Check */
-    .selfcheck-section {
-      background: var(--paper-card);
-      border: 2px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
-      padding: 26px 24px;
-      margin-top: 12px;
-    }
-    .slider-row {
-      padding: 14px 0;
-      border-bottom: 1px dashed var(--border-soft);
-    }
-    .slider-row:last-of-type { border-bottom: none; }
-    .slider-poles {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .pole-left { color: var(--sage); }
-    .pole-right { color: var(--accent); text-align: right; }
-    .slider-control {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .slider-control input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .slider-num {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      width: 34px;
-      text-align: right;
-      color: var(--ink);
-    }
-
-    /* Result Box */
-    .result-panel {
-      margin-top: 22px;
-      padding: 20px;
-      background: var(--paper);
-      border: 2px solid var(--ink);
-    }
-    .result-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .result-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    .saboteur-stamp {
-      margin: 12px 0 14px;
-      padding: 10px 14px;
-      background: #0D0D0D;
-      color: #F6F4EF;
-      border-left: 4px solid var(--accent);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    .saboteur-stamp strong {
-      color: #FCA5A5;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .brakes-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .brake-card {
-      background: var(--paper-card);
-      border: 1.5px solid var(--ink);
-      border-left: 5px solid var(--accent);
-      padding: 12px 14px;
-    }
-    .brake-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
-    .brake-card span { font-size: 13px; color: var(--ink-muted); }
-
-    /* Downloadable Reflection Card */
-    .card-export-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 2px solid var(--ink);
-    }
-    .promise-input {
-      width: 100%;
-      background: var(--paper-card);
-      border: 2px solid var(--ink);
-      padding: 10px 12px;
-      font-family: var(--font-serif);
-      font-size: 15px;
-      color: var(--ink);
-      margin: 8px 0 14px;
-      outline: none;
-    }
-    .promise-input:focus { border-color: var(--accent); }
-    .card-preview {
-      background: #0D0D0D;
-      color: #F6F4EF;
-      padding: 22px;
-      margin-bottom: 14px;
-      border: 3px solid var(--accent);
-      box-shadow: 5px 5px 0 var(--ink);
-    }
-    .card-preview-top {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #FCA5A5;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .card-preview h4 {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-    }
-    .card-preview ul {
-      padding-left: 18px;
-      font-size: 13px;
-      color: #E5E0D8;
-      display: grid;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-    .card-preview-promise {
-      font-family: var(--font-serif);
-      font-style: italic;
-      color: #FCA5A5;
-      font-size: 14.5px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.28);
-      padding-top: 10px;
-    }
-
-    /* Unfinished */
-    .unfinished {
-      margin-top: 38px;
-      background: var(--paper-card);
-      border: 2px dashed var(--ink);
-      padding: 20px 22px;
-    }
-    .unfinished h3 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 8px; }
-    .unfinished p, .unfinished li { font-size: 13.5px; color: var(--ink-muted); }
-    .unfinished ul { padding-left: 18px; margin-top: 8px; display: grid; gap: 6px; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 120;
-      background: #0D0D0D;
-      color: #F6F4EF;
-      border: 2px solid var(--accent);
-      padding: 10px 16px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* U30AI Free Lives Bar */
-    .lives-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      margin: 0 0 24px;
-      padding: 12px 16px;
-      background: #0D0D0D;
-      color: #F6F4EF;
-      border: 2px solid #0D0D0D;
-    }
-    .lives-lbl {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FFB894;
-    }
-    .lives-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #FF6B6B; }
-    .u30-heart.lost rect { fill: rgba(255,255,255,0.18); }
-    .u30-heart.pop { animation: u30pop 0.65s ease-out; }
-    @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
-    .lives-count { font-weight: 800; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
-    .lives-msg { font-size: 13px; color: #D7CCC0; flex: 1; min-width: 180px; }
-    .lives-bar.over { border: 2px solid #FB7185; }
-    .lives-bar.over .lives-msg { color: #FECDD3; font-weight: 600; }
-    .lives-own { font-size: 13.5px; font-weight: 700; color: #6EE7B7; }
-
-    /* AI Saboteur Coach Box */
-    .ai-coach-wrap {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed #DFCEBD;
-    }
-    .ai-coach-box {
-      margin-top: 12px;
-      background: #FFF9F2;
-      border: 1px solid #F3D1B8;
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      display: none;
-    }
-    .ai-coach-box.show { display: block; }
-
-    /* Connect AI Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(29, 24, 21, 0.72);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: var(--paper-card);
-      border: 1px solid #DFCEBD;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-    }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-head h3 { font-family: var(--font-serif); font-size: 1.3rem; }
-    .close-btn { background: transparent; border: 1px solid #DFCEBD; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; }
-    .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-pill {
-      appearance: none;
-      border: 1px solid #DFCEBD;
-      background: #FAF5EC;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .prov-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .key-steps {
-      background: #FAF5EC;
-      border: 1px solid #E8D9C8;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-    .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
-    .key-link { color: var(--accent); font-weight: 700; text-decoration: underline; }
-    .m-field { display: grid; gap: 4px; margin-bottom: 10px; }
-    .m-field label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
-    .m-input { width: 100%; border: 1px solid #DFCEBD; border-radius: 10px; padding: 9px 12px; font: inherit; background: #fff; }
-  </style>
+.unf{border:3px dashed #CFC6B2;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <!-- Challenge Top Bar -->
-  <header class="challenge-bar">
-    <div class="challenge-bar-inner">
-      <div class="challenge-left">
-        <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 18/30</a>
-        <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
-      </div>
-      <div class="challenge-right">
-        <button class="bar-btn" id="langToggle" type="button">FR</button>
-        <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">⬇ Download HTML</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="book-layout">
-    <!-- Main Book Column -->
-    <article>
-      <header class="book-cover">
-        <div class="chapter-kicker">
-          <span data-i18n="kicker">Interactive Book Chapter · Stage I of Burnout</span>
-          <span class="privacy-pill">🔒 <span data-i18n="privacyPill">100% Private · Zero Tracking</span></span>
-        </div>
-        <h1 class="book-title" data-i18n-html="bookTitle">Burnout: <em>The Hamster on Steroids</em></h1>
-        <p class="book-deck" data-i18n="bookDeck">
-          Burnout rarely starts with exhaustion. It starts with applause, adrenaline, and a quiet belief that if you run just a little faster, you will finally feel caught up.
-        </p>
-        <div class="cover-nav">
-          <a href="#chapters" class="btn btn-primary" data-i18n="startReading">Read the 4 Sections</a>
-          <a href="#selfcheck" class="btn btn-secondary" data-i18n="jumpCheck">Jump to 2-Min Self-Check ↓</a>
-          <button type="button" class="btn btn-secondary" id="openByokBtn">🔑 <span data-i18n="connectAiBtn">Connect AI</span></button>
-        </div>
-      </header>
-
-      <!-- U30AI Free Lives Bar -->
-      <div class="lives-bar" id="u30LivesBar"></div>
-
-      <!-- 4 Reading Sections -->
-      <div id="chapters"></div>
-
-      <!-- 2-Minute Wheel Speed Self-Check -->
-      <section class="selfcheck-section" id="selfcheck">
-        <div class="ch-num" data-i18n="checkKicker">Interactive Self-Check · 2 Minutes</div>
-        <h2 class="ch-heading" data-i18n="checkTitle">How fast is your wheel spinning right now?</h2>
-        <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:14px;" data-i18n="checkSub">
-          Move each slider honestly based on the last two weeks. Nothing is uploaded or tracked—this stays strictly inside your browser.
-        </p>
-
-        <div id="slidersContainer"></div>
-
-        <div class="result-panel" id="resultPanel">
-          <div class="result-head">
-            <div>
-              <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted);" data-i18n="currentZone">CURRENT WHEEL ZONE</div>
-              <div class="result-title" id="resultZoneTitle">Overheating · 62 RPM</div>
-            </div>
-            <span class="zone-pill zone-overheating" id="resultZonePill">Overheating</span>
-          </div>
-          <p id="resultDiagnosis" style="font-family:var(--font-serif); font-size:1.05rem; color:var(--ink);"></p>
-          <div class="saboteur-stamp" id="localSaboteurStamp"></div>
-
-          <div style="margin-top:16px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent);" data-i18n="brakesHeading">
-            3 Gentle Micro-Brakes to Pull This Week
-          </div>
-          <div class="brakes-list" id="brakesList"></div>
-
-          <!-- AI Inner Saboteur Coach -->
-          <div class="ai-coach-wrap">
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn btn-primary" id="askAiCoachBtn">🤖 <span data-i18n="askAiCoachBtn">AI Inner Saboteur Coach</span></button>
-              <span style="font-size:12.5px; color:var(--ink-muted);" data-i18n="aiCoachSub">Optional AI deep-dive on your reflections &amp; 3 custom micro-brakes.</span>
-            </div>
-            <div class="ai-coach-box" id="aiCoachBox"></div>
-          </div>
-
-          <!-- Downloadable Reflection Card -->
-          <div class="card-export-box">
-            <label for="promiseInput" style="font-size:13px; font-weight:600; display:block;" data-i18n="promiseLabel">
-              Optional: Write one gentle promise to yourself for this week
-            </label>
-            <input id="promiseInput" class="promise-input" type="text" placeholder="This week, I will close my laptop at 18:30 twice without guilt." />
-
-            <div class="card-preview" id="cardPreview">
-              <div class="card-preview-top">
-                <span>BURNOUT · STAGE I REFLECTION CARD</span>
-                <span id="previewDate"></span>
-              </div>
-              <h4 id="previewHeadline"></h4>
-              <ul id="previewBrakes"></ul>
-              <div class="card-preview-promise" id="previewPromise"></div>
-            </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn btn-primary" id="downloadCardBtn">⬇ <span data-i18n="downloadCard">Download PNG Card</span></button>
-              <button type="button" class="btn btn-secondary" id="exportMdBtn">📄 <span data-i18n="exportMd">Export Notes (.md)</span></button>
-              <button type="button" class="btn btn-secondary" id="resetAllBtn" data-i18n="resetPrivate">Reset My Private Answers</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Honest Unfinished Section -->
-      <section class="unfinished">
-        <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
-        <p data-i18n="unfinishedIntro">
-          This interactive chapter is a one-day prototype inspired by Salah Khenissi's writing on burnout. A few honest boundaries:
-        </p>
-        <ul>
-          <li data-i18n="unfin1">This is a self-reflection mirror, not a clinical diagnostic tool. If you feel persistently depleted, numb, or anxious, please talk to a doctor or therapist.</li>
-          <li data-i18n="unfin2">Only Stage I ("The Hamster on Steroids") is written here—the later stages of the burnout arc (cynicism, quiet detachment, and recovery) are still in draft form.</li>
-          <li data-i18n="unfin3">Reflections are stored only in browser localStorage with no multi-week trend chart yet.</li>
-        </ul>
-      </section>
-    </article>
-
-    <!-- Sticky Animated SVG Hamster-Wheel Speedometer -->
-    <aside class="wheel-rail" aria-label="Hamster wheel speed indicator">
-      <div class="wheel-svg-wrap">
-        <svg viewBox="0 0 180 180" width="100%" height="100%" aria-hidden="true">
-          <!-- Stand -->
-          <path d="M52 162 L82 95 L98 95 L128 162" fill="none" stroke="#1D1815" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="34" y="156" width="112" height="14" rx="7" fill="#FFB894" stroke="#1D1815" stroke-width="4"/>
-          <!-- Outer ring -->
-          <circle cx="90" cy="84" r="68" fill="#FFFDF8" stroke="#1D1815" stroke-width="6"/>
-          <circle cx="90" cy="84" r="56" fill="#FAF5EC" stroke="#1D1815" stroke-width="3"/>
-          <!-- Rotating spokes group -->
-          <g id="wheelSpokes" transform="rotate(0 90 84)">
-            <line x1="90" y1="28" x2="90" y2="140" stroke="#1D1815" stroke-width="4" stroke-linecap="round"/>
-            <line x1="34" y1="84" x2="146" y2="84" stroke="#1D1815" stroke-width="4" stroke-linecap="round"/>
-            <line x1="50" y1="44" x2="130" y2="124" stroke="#1D1815" stroke-width="4" stroke-linecap="round"/>
-            <line x1="50" y1="124" x2="130" y2="44" stroke="#1D1815" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="90" cy="34" r="6" fill="#D85334"/>
-            <circle cx="140" cy="84" r="5" fill="#FFB894"/>
-            <circle cx="90" cy="134" r="5" fill="#387559"/>
-            <circle cx="40" cy="84" r="5" fill="#C77A14"/>
-          </g>
-          <!-- Center hub -->
-          <circle cx="90" cy="84" r="11" fill="#D85334" stroke="#1D1815" stroke-width="4"/>
-        </svg>
-      </div>
-      <div>
-        <div class="rpm-readout" id="railRpm">54 RPM</div>
-        <div class="rpm-sub" id="railSourceLabel" data-i18n="wheelSpeed">Wheel Speed</div>
-        <span class="zone-pill zone-overheating" id="railZonePill">Overheating</span>
-        <div class="wheel-extra">
-          <p style="font-size:12px; color:var(--ink-muted); line-height:1.45; margin-top:4px;" data-i18n="wheelNote">
-            Spins faster as you scroll or slide higher on the self-check.
-          </p>
-          <button type="button" class="rail-btn" id="toggleMotionBtn" data-i18n="pauseWheel">⏸ Pause Wheel</button>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Connect Your AI (BYOK) Modal -->
-  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 data-i18n="byokModalTitle">Connect your AI</h3>
-        <button type="button" class="close-btn" id="closeByokModal">✕</button>
-      </div>
-      <p style="font-size:12.5px; color:#1D6344; background:#E9F7F0; padding:10px 12px; border-radius:10px; margin-bottom:12px;" data-i18n="byokPrivacy">
-        🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.
-      </p>
-      <div class="prov-pills" id="provPills">
-        <button type="button" class="prov-pill active" data-prov="gemini">Gemini</button>
-        <button type="button" class="prov-pill" data-prov="anthropic">Anthropic</button>
-        <button type="button" class="prov-pill" data-prov="openai">OpenAI</button>
-        <button type="button" class="prov-pill" data-prov="grok">Grok</button>
-        <button type="button" class="prov-pill" data-prov="custom">Custom</button>
-      </div>
-      <div class="key-steps" id="keyStepsBox"></div>
-      <div class="m-field" id="customEndpointGroup" style="display:none;">
-        <label for="aiEndpointInput" data-i18n="endpointLabel">API Endpoint URL</label>
-        <input id="aiEndpointInput" class="m-input" type="text" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-      <div class="m-field">
-        <label for="aiModelInput" data-i18n="modelLabel">Model</label>
-        <input id="aiModelInput" class="m-input" type="text" />
-      </div>
-      <div class="m-field">
-        <label for="aiKeyInput">API Key</label>
-        <input id="aiKeyInput" class="m-input" type="password" placeholder="AIza... / sk-ant-... / sk-..." />
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" class="btn btn-primary" id="saveAndCoachBtn" data-i18n="saveAndCoachBtn">Save Key &amp; Run Coach</button>
-        <button type="button" class="btn btn-secondary" id="saveKeyOnlyBtn" data-i18n="saveKeyOnly">Save Key</button>
-        <button type="button" class="btn btn-secondary" id="clearAiKeyBtn" data-i18n="clearKey">Clear Key</button>
-      </div>
-      <div id="aiErrBox" style="color:#B42318; font-size:12.5px; margin-top:10px;"></div>
-    </div>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 18/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Télécharger le HTML</button>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'burnout_hamster_v1';
-
-      const CONTENT = {
-        en: {
-          barTitle: 'The Unfinished 30 · Day 18/30',
-          barAuthor: 'by Salah Khenissi',
-          downloadHtml: '⬇ Download HTML',
-          kicker: 'Interactive Book Chapter · Stage I of Burnout',
-          privacyPill: '100% Private · Zero Tracking',
-          bookTitle: 'Burnout: <em>The Hamster on Steroids</em>',
-          bookDeck: 'Burnout rarely starts with exhaustion. It starts with applause, adrenaline, and a quiet belief that if you run just a little faster, you will finally feel caught up.',
-          startReading: 'Read the 4 Sections',
-          jumpCheck: 'Jump to 2-Min Self-Check ↓',
-          connectAiBtn: 'Connect AI',
-          askAiCoachBtn: 'AI Inner Saboteur Coach',
-          aiCoachSub: 'Names your dominant inner voice & gives 3 custom micro-brakes.',
-          byokModalTitle: 'Connect your AI',
-          byokPrivacy: '🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.',
-          endpointLabel: 'API Endpoint URL',
-          modelLabel: 'Model',
-          saveAndCoachBtn: 'Save Key & Run Coach',
-          saveKeyOnly: 'Save Key',
-          clearKey: 'Clear Key',
-          wheelSpeed: 'Wheel Speed',
-          wheelNote: 'Spins faster as you scroll or slide higher on the self-check.',
-          pauseWheel: '⏸ Pause Wheel',
-          resumeWheel: '▶ Resume Wheel',
-          pauseReflectBtn: 'Pause & reflect',
-          savedLocal: 'Saved locally ✓',
-          checkKicker: 'Interactive Self-Check · 2 Minutes',
-          checkTitle: 'How fast is your wheel spinning right now?',
-          checkSub: 'Move each slider honestly based on the last two weeks. Nothing is uploaded or tracked—this stays strictly inside your browser.',
-          currentZone: 'CURRENT WHEEL ZONE',
-          brakesHeading: '3 Gentle Micro-Brakes to Pull This Week',
-          promiseLabel: 'Optional: Write one gentle promise to yourself for this week',
-          promisePlaceholder: 'This week, I will close my laptop at 18:30 twice without guilt.',
-          downloadCard: 'Download PNG Card',
-          exportMd: 'Export Notes (.md)',
-          resetPrivate: 'Reset My Private Answers',
-          confirmReset: 'Confirm Erase?',
-          resetDoneToast: 'Private answers cleared ✓',
-          cardDoneToast: 'Reflection PNG downloaded ✓',
-          mdDoneToast: 'Private notes exported (.md) ✓',
-          storageWarn: 'Could not save to browser storage (private mode or full).',
-          saboteurLabel: 'DETECTED INNER SABOTEUR (OFFLINE)',
-          saboteurs: {
-            overachiever: {
-              name: 'The Compulsive Overachiever',
-              note: 'Moves every goalpost the second you cross it. Treats rest like a moral failure.'
-            },
-            perfectionist: {
-              name: 'The Anxious Perfectionist',
-              note: 'Polishes slide 47 at 11 PM so nobody can ever catch a flaw.'
-            },
-            pleaser: {
-              name: 'The Corporate People-Pleaser',
-              note: 'Says yes in 12 seconds, then quietly burns out carrying everyone else’s urgency.'
-            }
-          },
-          unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: "This interactive zine chapter is a Day-18 prototype built from Salah Khenissi's writing on burnout. Chapter 1, local saboteur diagnosis, self-check, PNG card, and Markdown export all run offline—a few honest boundaries:",
-          unfin1: 'Self-reflection mirror, NOT a clinical diagnostic tool. If you feel persistently depleted, numb, or anxious, please talk to a doctor or therapist.',
-          unfin2: 'Only Stage I ("The Hamster on Steroids") is published here—later stages (cynicism, quiet detachment, recovery) are still in draft form.',
-          unfin3: 'Reflections stay strictly in browser localStorage with no multi-week trend chart yet (use Export Notes .md to keep a copy).',
-          zones: {
-            cruising: {
-              label: 'Cruising',
-              cls: 'zone-cruising',
-              diag: 'Your ambition still has steering. You can push when it matters and step off the wheel without guilt. Protect this rhythm fiercely—it is easier to maintain than to rebuild.'
-            },
-            overheating: {
-              label: 'Overheating',
-              cls: 'zone-overheating',
-              diag: 'You are in classic Stage I territory: productive from the outside, quietly wired on the inside. Your drive is starting to outpace your recovery. Small micro-brakes right now prevent a hard crash later.'
-            },
-            redline: {
-              label: 'Redline',
-              cls: 'zone-redline',
-              diag: 'The wheel is running you, not the other way around. Even rest feels like an unfinished task. You do not need a dramatic life overhaul tonight—you need one honest, protected pause this week.'
-            }
-          },
-          chapters: [
-            {
-              num: 'Phase 1 · The Electroshock',
-              title: 'Friday 11:00 PM & the Canary Insurance Pie Chart',
-              paragraphs: [
-                'It is 11:00 PM on a Friday. Outside, normal humans are having drinks, falling in love, or arguing over whether pineapple on pizza is a crime against humanity. Inside, bathed in the blue glow of my MacBook, I am negotiating with myself over the exact shade of blue on a pie chart on slide 47.',
-                'My client sells pet insurance and wants to "disrupt the canary healthcare market." In one corner of my brain, The Compulsive Overachiever yells: "Come on! That blue is too dull! Find a blue that screams innovation yet whispers trust! Your career depends on it!" Beside him, The Anxious Perfectionist panics: "Slide 47? We haven’t even approved the font on slide 12! And the logo is 0.01 pixels off-center—we’re all going to die."',
-                'Welcome to Uncontrolled Over-Ambition. On your CV it is listed as "proactive, committed, results-driven." In reality it belongs under "sprints very fast toward a brick wall without asking why."'
-              ],
-              quote: '“Come on! Find a blue that screams innovation yet whispers trust—a blue that went to an Ivy League business school!” — The Compulsive Overachiever',
-              prompt: 'What is your "slide 47 pie chart" right now—something you are over-polishing late at night that nobody will stare at for more than 4 seconds?'
-            },
-            {
-              num: 'Phase 2 · Autopsy of the Mechanism',
-              title: 'The 3-Ingredient Self-Sabotage Cocktail',
-              paragraphs: [
-                'Ingredient #1: The Myth of "Unlimited Potential." It sounds like a Disney movie, but in real life it is a trap: if your potential is unlimited and you aren’t Bill Gates or Beyoncé yet, it must be your fault. Like a fitness app grafted onto your skull, it never says "Good job, go eat a pizza." It always asks for 10 more push-ups.',
-                'Ingredient #2: Slow-Poison Comparison. You are not comparing your life to theirs—you are comparing your messy backstage to their perfectly lit stage. Ingredient #3: "Passion" as a Trojan Horse. Whether you are a Parisian consultant, a hospital nurse pulling 12-hour shifts, a craftsperson redoing a piece three times, or a new parent aiming for organic perfection, a beautiful ideal pushed to the extreme becomes a cage.'
-              ],
-              quote: '“You are comparing your messy backstage to someone else’s perfectly lit stage. It is a rigged match from the start.”',
-              prompt: 'Which beautiful ideal (excellence, passion, caring, reliability) has quietly turned into a cage for you lately?'
-            },
-            {
-              num: 'Phase 3 · The Insurrection',
-              title: 'Aim for Impact, Write a Not-To-Do List & Your Zone of Sufficient Genius',
-              paragraphs: [
-                '1. Aim for Impact, not Effort: Think like an intelligent slacker. By Pareto’s 80/20 rule, 20% of your actions produce 80% of your results. Stop burning your nervous system on the 80% that only exists to prove you "work hard."',
-                '2. The Not-To-Do List: Your declaration of independence. No emails after 8 PM; no meetings without an agenda; never say "yes" in under an hour; no 47-slide decks when 10 will do; no lowering freelance rates out of fear.',
-                '3. Define Your "Zone of Sufficient Genius": Pick the ONE thing where you truly want to be brilliant (e.g. facilitating creative workshops). For everything else—Excel reports, admin—aim for "good enough." Strategy is choosing where NOT to be a perfectionist.'
-              ],
-              quote: '“Choosing to be merely ‘good enough’ in low-stakes areas is not mediocrity—it is strategy.”',
-              prompt: 'What is your ONE Zone of Genius, and what are two tasks you can deliberately downgrade to "good enough"?'
-            },
-            {
-              num: 'Phase 4 · The 7-Day Mission',
-              title: 'Three Lines on a Sticky Note',
-              paragraphs: [
-                'Do not be over-ambitious about curing your over-ambition (the irony!). Pick just THREE things you commit to NOT doing for the next 7 days and stick them on your laptop or fridge: "I don’t check email before 9 AM." "I don’t eat lunch in front of my screen." "I don’t say yes without taking 5 minutes to think."',
-                'Your Compulsive Overachiever will scream. Your Anxious Perfectionist will panic. Hold the line. Every time you honor a line on your Not-To-Do List, you do not lose an opportunity—you win back a minute of your actual life.'
-              ],
-              quote: '“Every time you honor a line on your Not-To-Do List, you win back a minute of your actual life.”',
-              prompt: 'Write 3 things you will put on your Not-To-Do List for the next 7 days:'
-            }
-          ],
-          sliders: [
-            {
-              left: 'I celebrate wins and let them sink in',
-              right: 'I move the goalpost immediately',
-              brakeTitle: 'The 24-Hour Done Rule',
-              brakeDesc: 'After your next milestone, write down 3 things that went well and wait 24 hours before starting the next big sprint.'
-            },
-            {
-              left: 'Rest feels nourishing and normal',
-              right: 'Rest feels like falling behind',
-              brakeTitle: 'Schedule One Guilt-Free Hour',
-              brakeDesc: 'Block 60 minutes this week labeled "Non-Productive Time"—no podcasts, no optimizing, no side-project tinkering.'
-            },
-            {
-              left: 'My calendar has breathing room',
-              right: 'Back-to-back is my default state',
-              brakeTitle: 'Insert Two 15-Min Buffers',
-              brakeDesc: 'Shorten two 60-minute meetings to 45 minutes and spend the extra 15 minutes away from every screen.'
-            },
-            {
-              left: 'I say no cleanly when full',
-              right: 'I say yes, then quietly resent it',
-              brakeTitle: 'Use the 24-Hour Pause Script',
-              brakeDesc: 'Reply "Let me check my bandwidth and get back to you tomorrow" to the next non-urgent request.'
-            },
-            {
-              left: 'My mood is separate from my output',
-              right: 'A slow day makes me feel worthless',
-              brakeTitle: 'Track One Non-Work Anchor',
-              brakeDesc: 'Pick one daily ritual unrelated to achievement (a walk, cooking, reading fiction) and treat it as non-negotiable.'
-            },
-            {
-              left: 'Work ends when I close my laptop',
-              right: 'My brain keeps rehearsing tasks at night',
-              brakeTitle: '5-Minute Shutdown Dump',
-              brakeDesc: 'Write tomorrow’s top 3 tasks on paper at 18:00, close the notebook, and tell your brain the shift is officially over.'
-            },
-            {
-              left: 'Good enough ships peacefully',
-              right: 'Everything must be 110% or I spiral',
-              brakeTitle: 'Ship One Deliberate B+',
-              brakeDesc: 'Pick one low-stakes deliverable this week and intentionally stop polishing at 85%.'
-            },
-            {
-              left: 'I notice fatigue early and slow down',
-              right: 'I push harder when I feel tired',
-              brakeTitle: 'Respect the First Yawn',
-              brakeDesc: 'The next time you reach for late-day caffeine to force another hour, close the tab and take a 15-minute walk instead.'
-            }
-          ]
-        },
-        fr: {
-          barTitle: 'The Unfinished 30 · Jour 18/30',
-          barAuthor: 'par Salah Khenissi',
-          downloadHtml: '⬇ Télécharger HTML',
-          kicker: 'Chapitre de Livre Interactif · Stade I du Burnout',
-          privacyPill: '100% Privé · Zéro Tracking',
-          bookTitle: 'Burnout : <em>Le Hamster sous Stéroïdes</em>',
-          bookDeck: 'Le burnout commence rarement par l’épuisement. Il commence par les applaudissements, l’adrénaline, et la croyance silencieuse qu’en courant juste un peu plus vite, on finira enfin par respirer.',
-          startReading: 'Lire les 4 sections',
-          jumpCheck: 'Faire le test en 2 min ↓',
-          connectAiBtn: 'Connecter mon IA',
-          askAiCoachBtn: 'Coach IA Saboteur Intérieur',
-          aiCoachSub: 'Identifie votre saboteur dominant & propose 3 micro-freins sur mesure.',
-          byokModalTitle: 'Connecter votre IA',
-          byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur.',
-          endpointLabel: 'URL de l’API',
-          modelLabel: 'Modèle',
-          saveAndCoachBtn: 'Enregistrer & Lancer le Coach',
-          saveKeyOnly: 'Enregistrer la clé',
-          clearKey: 'Effacer la clé',
-          wheelSpeed: 'Vitesse de la Roue',
-          wheelNote: 'Accélère selon votre lecture et vos curseurs d’auto-évaluation.',
-          pauseWheel: '⏸ Mettre en pause',
-          resumeWheel: '▶ Relancer la roue',
-          pauseReflectBtn: 'Pause & réflexion',
-          savedLocal: 'Enregistré localement ✓',
-          checkKicker: 'Auto-évaluation · 2 Minutes',
-          checkTitle: 'À quelle vitesse tourne votre roue en ce moment ?',
-          checkSub: 'Placez chaque curseur honnêtement sur vos deux dernières semaines. Rien n’est envoyé ni tracé : tout reste dans votre navigateur.',
-          currentZone: 'ZONE ACTUELLE DE LA ROUE',
-          brakesHeading: '3 Micro-Freins Doux à Tirer Cette Semaine',
-          promiseLabel: 'Optionnel : Écrivez une petite promesse réaliste pour cette semaine',
-          promisePlaceholder: 'Cette semaine, je ferme mon ordinateur à 18h30 deux fois sans culpabiliser.',
-          downloadCard: 'Télécharger la Carte PNG',
-          exportMd: 'Exporter mes Notes (.md)',
-          resetPrivate: 'Effacer mes réponses privées',
-          confirmReset: 'Confirmer ?',
-          resetDoneToast: 'Réponses privées effacées ✓',
-          cardDoneToast: 'Carte PNG téléchargée ✓',
-          mdDoneToast: 'Notes privées exportées (.md) ✓',
-          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).',
-          saboteurLabel: 'SABOTEUR INTÉRIEUR DÉTECTÉ (HORS-LIGNE)',
-          saboteurs: {
-            overachiever: {
-              name: 'L’Ambitieux Compulsif',
-              note: 'Déplace la ligne d’arrivée dès que vous la franchissez. Traite le repos comme une faute.'
-            },
-            perfectionist: {
-              name: 'Le Perfectionniste Anxieux',
-              note: 'Retouche la slide 47 à 23h pour que personne ne trouve jamais de faille.'
-            },
-            pleaser: {
-              name: 'Le Caniche Corporate',
-              note: 'Dit oui en 12 secondes, puis s’épuise à porter les urgences des autres.'
-            }
-          },
-          unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'Ce chapitre-zine est un prototype du Jour 18 issu des écrits de Salah Khenissi. Chapitre 1, diagnostic local, auto-test, carte PNG et export Markdown tournent hors-ligne — quelques limites honnêtes :',
-          unfin1: 'Miroir de réflexion, PAS un diagnostic médical. Si vous vous sentez durablement vidé, anxieux ou détaché, parlez-en à un médecin ou un thérapeute.',
-          unfin2: 'Seul le Stade I (« Le Hamster sous Stéroïdes ») est publié ici : les étapes suivantes (cynisme, effacement, reconstruction) sont encore en brouillon.',
-          unfin3: 'Vos réflexions restent dans le localStorage sans courbe multi-semaines (utilisez Exporter mes Notes .md pour archiver).',
-          zones: {
-            cruising: {
-              label: 'Vitesse de Croisière',
-              cls: 'zone-cruising',
-              diag: 'Votre ambition a encore un volant. Vous savez accélérer quand ça compte et descendre de la roue sans culpabilité. Protégez ce rythme : il est bien plus facile à préserver qu’à reconstruire.'
-            },
-            overheating: {
-              label: 'Surchauffe',
-              cls: 'zone-overheating',
-              diag: 'Vous êtes en plein Stade I : performant vu de l’extérieur, constamment sous tension à l’intérieur. Votre élan dépasse votre récupération. Quelques micro-freins maintenant évitent le mur plus tard.'
-            },
-            redline: {
-              label: 'Zone Rouge',
-              cls: 'zone-redline',
-              diag: 'C’est la roue qui vous pilote, plus l’inverse. Même le repos ressemble à une tâche inachevée. Vous n’avez pas besoin de tout changer ce soir — mais d’une vraie pause protégée cette semaine.'
-            }
-          },
-          chapters: [
-            {
-              num: 'Phase 1 · L’Électrochoc',
-              title: 'Vendredi 23h et le camembert de la mutuelle pour canaris',
-              paragraphs: [
-                'Il est 23h, un vendredi. Dehors, des gens normaux boivent des verres ou débattent pour savoir si la pizza ananas est un crime contre l’humanité. Moi, éclairé par mon MacBook, je négocie avec moi-même la couleur d’un camembert sur la slide 47 pour un client qui veut « disrupter le marché de la mutuelle pour canaris ».',
-                'Dans un coin de mon cerveau, L’Ambitieux Compulsif hurle : « Vas-y Salah ! Trouve un bleu qui crie innovation mais murmure confiance ! Un bleu qui a fait HEC ! » À côté, Le Perfectionniste Anxieux panique : « La slide 47 ? Le logo est décalé de 0,01 pixel vers la gauche, on va tous mourir ! »',
-                'Bienvenue dans la Sur-Ambition Non Contrôlée. Sur votre CV, c’est écrit « engagé, proactif, orienté résultats ». En réalité, ça devrait être classé dans « sait courir très vite vers un mur sans se poser de questions ».'
-              ],
-              quote: '« Vas-y Salah ! Ce bleu est trop fade ! Trouve un bleu qui crie “innovation” mais qui murmure “confiance” ! Un bleu qui a fait HEC ! » — L’Ambitieux Compulsif',
-              prompt: 'Quel est votre « camembert de la slide 47 » en ce moment — ce détail sur lequel vous vous acharnez tard le soir alors que personne ne le regardera plus de 4 secondes ?'
-            },
-            {
-              num: 'Phase 2 · L’Autopsie du Mécanisme',
-              title: 'Le cocktail d’auto-sabotage en 3 ingrédients',
-              paragraphs: [
-                'Ingrédient n°1 : Le Mythe du « Potentiel Illimité ». Si ton potentiel est illimité et que tu n’es pas encore Bill Gates ou Beyoncé, c’est forcément de ta faute. Comme une appli de sport greffée au cerveau, votre ambition ne vous dit jamais « va manger une pizza », elle rajoute toujours 10 pompes.',
-                'Ingrédient n°2 : La Comparaison, ce poison lent — vous comparez votre coulisse bordélique à la scène parfaitement éclairée des autres. Ingrédient n°3 : La « Passion », ce cheval de Troie. De l’infirmière qui enchaîne les gardes à l’artisan qui refait trois fois une pièce ou au jeune parent qui vise la perfection bio : c’est toujours une belle idée poussée à l’extrême qui devient une cage.'
-              ],
-              quote: '« Vous ne comparez pas votre vie à la leur. Vous comparez votre coulisse bordélique à leur scène parfaitement éclairée. »',
-              prompt: 'Quelle belle idée (l’excellence, la passion, le soin, la fiabilité) est devenue une cage pour vous ces derniers temps ?'
-            },
-            {
-              num: 'Phase 3 · L’Insurrection',
-              title: 'Viser l’Impact, la Not-To-Do List & la Zone de Génie Suffisante',
-              paragraphs: [
-                '1. Visez l’Impact, pas l’Effort : pensez comme un fainéant intelligent. La loi de Pareto (80/20) dit que 20 % de vos actions produisent 80 % de vos résultats. Arrêtez de brûler votre énergie sur les 80 % restants.',
-                '2. L’Outil de Sabotage — La « Not-To-Do List » : votre déclaration d’indépendance. Ne plus répondre aux mails après 20h, refuser les réunions sans ordre du jour, ne plus dire « oui » dans la minute, ne plus faire de PowerPoint de plus de 10 slides.',
-                '3. Définir sa « Zone de Génie Suffisante » : choisissez le SEUL domaine où vous voulez vraiment exceller (ex. animer des ateliers créatifs). Pour tout le reste (reportings Excel, administratif), visez le « suffisant ». Choisir d’être juste bon ailleurs, c’est de la stratégie.'
-              ],
-              quote: '« Choisir d’être “juste bon” ou “passable” dans certains domaines, ce n’est pas de la médiocrité. C’est de la stratégie. »',
-              prompt: 'Quelle est votre unique Zone de Génie, et quelles sont deux tâches que vous pouvez décider de laisser en mode « suffisant » ?'
-            },
-            {
-              num: 'Phase 4 · La Mission (7 jours)',
-              title: 'Trois lignes sur un post-it',
-              paragraphs: [
-                'Ne soyez pas trop ambitieux pour soigner votre sur-ambition (l’ironie…). Choisissez TROIS choses que vous vous engagez à NE PLUS FAIRE cette semaine et collez-les sur votre ordinateur : « Je ne lis plus mes mails avant 9h. » « Je ne mange plus devant mon écran. » « Je ne dis plus oui sans prendre 5 minutes pour réfléchir. »',
-                'Votre Ambitieux va crier. Votre Perfectionniste va paniquer. Tenez bon. Chaque fois que vous respectez une ligne de votre Not-To-Do List, vous ne perdez pas une opportunité : vous gagnez une minute de vie.'
-              ],
-              quote: '« Chaque fois que vous respecterez une ligne de votre Not-To-Do List, vous gagnerez une minute de vie. »',
-              prompt: 'Écrivez les 3 lignes de votre Not-To-Do List pour les 7 prochains jours :'
-            }
-          ],
-          sliders: [
-            {
-              left: 'Je savoure mes réussites',
-              right: 'Je déplace l’objectif aussitôt',
-              brakeTitle: 'La Règle des 24h de Pause',
-              brakeDesc: 'Après votre prochain jalon, notez 3 choses réussies et attendez 24h avant de lancer le sprint suivant.'
-            },
-            {
-              left: 'Le repos me recharge naturellement',
-              right: 'Me reposer me donne l’impression de prendre du retard',
-              brakeTitle: 'Bloquer 1h Sans Culpabilité',
-              brakeDesc: 'Inscrivez 60 minutes « Temps Non-Productif » cette semaine — sans podcast, sans optimisation, sans écran.'
-            },
-            {
-              left: 'Mon agenda respire',
-              right: 'Les réunions s’enchaînent sans pause',
-              brakeTitle: 'Insérer Deux Tampons de 15 min',
-              brakeDesc: 'Raccourcissez deux réunions d’une heure à 45 minutes et passez les 15 minutes gagnées loin de l’écran.'
-            },
-            {
-              left: 'Je dis non clairement quand je suis plein',
-              right: 'Je dis oui puis j’en veux à tout le monde',
-              brakeTitle: 'Le Script des 24 Heures',
-              brakeDesc: 'Répondez « Je vérifie ma charge et je te réponds demain » à la prochaine demande non urgente.'
-            },
-            {
-              left: 'Mon humeur ne dépend pas de ma productivité',
-              right: 'Une journée lente me fait douter de ma valeur',
-              brakeTitle: 'Ancrer Un Rituel Hors-Travail',
-              brakeDesc: 'Choisissez un rituel quotidien zéro-performance (marche, cuisine, roman) et traitez-le comme sacré.'
-            },
-            {
-              left: 'Le travail s’arrête quand je ferme le PC',
-              right: 'Mon cerveau continue de mouliner le soir',
-              brakeTitle: 'Sas de Décompression 5 min',
-              brakeDesc: 'Notez sur papier vos 3 priorités de demain à 18h, fermez le carnet, et signalez la fin de journée.'
-            },
-            {
-              left: 'Le « assez bien » me suffit',
-              right: 'Tout doit être à 110 % sinon je stresse',
-              brakeTitle: 'Livrer Un B+ Assumé',
-              brakeDesc: 'Choisissez un livrable à faible enjeu cette semaine et arrêtez volontairement de polir à 85 %.'
-            },
-            {
-              left: 'J’écoute ma fatigue tôt',
-              right: 'J’accélère encore plus quand je suis fatigué',
-              brakeTitle: 'Respecter le Premier Bâillement',
-              brakeDesc: 'La prochaine fois que vous prenez un café tardif pour forcer 1h de plus, marchez 15 minutes à la place.'
-            }
-          ]
-        }
-      };
-
-      const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-      const state = {
-        lang: 'en',
-        sliders: [4, 3, 4, 3, 3, 4, 3, 3], // Preloaded realistic Overheating demo (~62 RPM)
-        reflections: ['', '', '', ''],
-        promise: '',
-        scrollBoost: 0,
-        motionPaused: prefersReducedMotion
-      };
-
-      const $ = (id) => document.getElementById(id);
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = $('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-      }
-
-      const safeStore = {
-        get(key, fallback = null) {
-          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
-          catch (_) { return fallback; }
-        },
-        set(key, val) {
-          try { localStorage.setItem(key, val); return true; }
-          catch (_) { showToast(CONTENT[state.lang].storageWarn); return false; }
-        },
-        remove(key) {
-          try { localStorage.removeItem(key); } catch (_) {}
-        }
-      };
-
-      function loadSaved() {
-        try {
-          const raw = safeStore.get(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.sliders) && parsed.sliders.length === 8) state.sliders = parsed.sliders.map(v => Math.max(1, Math.min(5, parseInt(v, 10) || 3)));
-          if (Array.isArray(parsed.reflections) && parsed.reflections.length === 4) state.reflections = parsed.reflections.map(r => String(r || ''));
-          if (typeof parsed.promise === 'string') state.promise = parsed.promise;
-        } catch (_) {}
-      }
-
-      function saveLocal() {
-        safeStore.set(STORAGE_KEY, JSON.stringify({
-          sliders: state.sliders,
-          reflections: state.reflections,
-          promise: state.promise
-        }));
-      }
-
-      function computeRpm() {
-        // 8 sliders each 1..5 -> sum 8..40 mapped to 12..100 RPM
-        const sum = state.sliders.reduce((a, b) => a + b, 0);
-        return Math.round(((sum - 8) / 32) * 88 + 12);
-      }
-
-      function getZoneKey(rpm) {
-        if (rpm <= 42) return 'cruising';
-        if (rpm <= 72) return 'overheating';
-        return 'redline';
-      }
-
-      function getLocalSaboteurKey() {
-        // Map slider groups to the 3 archetypes from Salah's manifesto
-        const overachiever = state.sliders[0] + state.sliders[1] + state.sliders[7];
-        const perfectionist = state.sliders[4] + state.sliders[5] + state.sliders[6];
-        const pleaser = state.sliders[2] + state.sliders[3] + state.sliders[5];
-        if (perfectionist >= overachiever && perfectionist >= pleaser) return 'perfectionist';
-        if (pleaser >= overachiever && pleaser >= perfectionist) return 'pleaser';
-        return 'overachiever';
-      }
-
-      function getTopBrakes() {
-        const slidersMeta = CONTENT[state.lang].sliders;
-        return state.sliders
-          .map((val, idx) => ({ val, idx }))
-          .sort((a, b) => b.val - a.val || a.idx - b.idx)
-          .slice(0, 3)
-          .map(item => slidersMeta[item.idx]);
-      }
-
-      // ---------- Render Chapters ----------
-      function renderChapters() {
-        const c = CONTENT[state.lang];
-        const container = $('chapters');
-        container.innerHTML = '';
-
-        c.chapters.forEach((ch, idx) => {
-          const sec = document.createElement('section');
-          sec.className = 'chapter-card';
-          const hasNote = Boolean((state.reflections[idx] || '').trim());
-
-          sec.innerHTML = `
-            <div class="ch-num">${escapeHtml(ch.num)}</div>
-            <h2 class="ch-heading">${escapeHtml(ch.title)}</h2>
-            <div class="ch-body">
-              ${ch.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
-              <blockquote class="pull-quote">${escapeHtml(ch.quote)}</blockquote>
-            </div>
-            <div class="reflect-box${hasNote ? ' open' : ''}">
-              <button type="button" class="reflect-toggle" aria-expanded="${hasNote ? 'true' : 'false'}">
-                <span>✍️ ${escapeHtml(c.pauseReflectBtn)}</span>
-                <span class="saved-badge" data-badge="${idx}">${escapeHtml(hasNote ? c.savedLocal : '▾')}</span>
-              </button>
-              <div class="reflect-content">
-                <p class="reflect-prompt">${escapeHtml(ch.prompt)}</p>
-                <textarea class="reflect-textarea" data-idx="${idx}" placeholder="..."></textarea>
-              </div>
-            </div>
-          `;
-
-          const box = sec.querySelector('.reflect-box');
-          const toggleBtn = sec.querySelector('.reflect-toggle');
-          toggleBtn.addEventListener('click', () => {
-            const isOpen = box.classList.toggle('open');
-            toggleBtn.setAttribute('aria-expanded', String(isOpen));
-          });
-          const ta = sec.querySelector('.reflect-textarea');
-          ta.value = state.reflections[idx] || '';
-          ta.addEventListener('input', () => {
-            state.reflections[idx] = ta.value;
-            saveLocal();
-            sec.querySelector(`[data-badge="${idx}"]`).textContent = ta.value.trim() ? c.savedLocal : '▾';
-          });
-
-          container.appendChild(sec);
-        });
-      }
-
-      // ---------- Render Sliders ----------
-      function renderSliders() {
-        const c = CONTENT[state.lang];
-        const box = $('slidersContainer');
-        box.innerHTML = '';
-
-        c.sliders.forEach((sl, idx) => {
-          const row = document.createElement('div');
-          row.className = 'slider-row';
-          row.innerHTML = `
-            <div class="slider-poles">
-              <span class="pole-left">${escapeHtml(sl.left)}</span>
-              <span class="pole-right">${escapeHtml(sl.right)}</span>
-            </div>
-            <div class="slider-control">
-              <input type="range" min="1" max="5" step="1" value="${state.sliders[idx]}" data-sidx="${idx}" aria-label="${escapeHtml(sl.left)} vs ${escapeHtml(sl.right)}" />
-              <span class="slider-num" id="snum_${idx}">${state.sliders[idx]}/5</span>
-            </div>
-          `;
-          const input = row.querySelector('input');
-          input.addEventListener('input', () => {
-            state.sliders[idx] = parseInt(input.value, 10);
-            $(`snum_${idx}`).textContent = `${state.sliders[idx]}/5`;
-            saveLocal();
-            updateScoreUI();
-          });
-          box.appendChild(row);
-        });
-      }
-
-      // ---------- Update Score, Brakes & Preview Card ----------
-      function updateScoreUI() {
-        const c = CONTENT[state.lang];
-        const rpm = computeRpm();
-        const zoneKey = getZoneKey(rpm);
-        const zone = c.zones[zoneKey];
-        const brakes = getTopBrakes();
-        const sab = c.saboteurs[getLocalSaboteurKey()];
-
-        // Update rail
-        $('railRpm').textContent = `${rpm} RPM`;
-        const railPill = $('railZonePill');
-        railPill.textContent = zone.label;
-        railPill.className = `zone-pill ${zone.cls}`;
-
-        // Update result panel
-        $('resultZoneTitle').textContent = `${zone.label} · ${rpm} RPM`;
-        const resPill = $('resultZonePill');
-        resPill.textContent = zone.label;
-        resPill.className = `zone-pill ${zone.cls}`;
-        $('resultDiagnosis').textContent = zone.diag;
-
-        const stamp = $('localSaboteurStamp');
-        if (stamp && sab) {
-          stamp.innerHTML = `<strong>[${escapeHtml(c.saboteurLabel)}] ${escapeHtml(sab.name)}</strong><br/>${escapeHtml(sab.note)}`;
-        }
-
-        const bList = $('brakesList');
-        bList.innerHTML = '';
-        brakes.forEach(b => {
-          const card = document.createElement('div');
-          card.className = 'brake-card';
-          card.innerHTML = `<strong>${escapeHtml(b.brakeTitle)}</strong><span>${escapeHtml(b.brakeDesc)}</span>`;
-          bList.appendChild(card);
-        });
-
-        // Update Reflection Card Preview
-        const todayStr = new Date().toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-        $('previewDate').textContent = todayStr;
-        $('previewHeadline').textContent = `${zone.label} (${rpm} RPM) · ${sab.name}`;
-        $('previewBrakes').innerHTML = brakes.map(b => `<li><strong>${escapeHtml(b.brakeTitle)}:</strong> ${escapeHtml(b.brakeDesc)}</li>`).join('');
-        const promiseText = state.promise.trim() || c.promisePlaceholder;
-        $('previewPromise').textContent = `“${promiseText}”`;
-      }
-
-      function escapeHtml(s) {
-        return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-      }
-
-      // ---------- Animated SVG Wheel Loop ----------
-      let wheelAngle = 0;
-      let lastTs = 0;
-      const spokesEl = $('wheelSpokes');
-
-      function animateWheel(ts) {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
-        lastTs = ts;
-
-        if (!state.motionPaused) {
-          const baseRpm = computeRpm();
-          const effectiveRpm = Math.min(115, baseRpm + state.scrollBoost);
-          // Degrees per second scaled gently for visual clarity
-          const degPerSec = effectiveRpm * 2.8;
-          wheelAngle = (wheelAngle + degPerSec * dt) % 360;
-          spokesEl.setAttribute('transform', `rotate(${wheelAngle.toFixed(1)} 90 84)`);
-        }
-        requestAnimationFrame(animateWheel);
-      }
-
-      window.addEventListener('scroll', () => {
-        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(1, Math.max(0, window.scrollY / docH));
-        state.scrollBoost = Math.round(pct * 24);
-      }, { passive: true });
-
-      $('toggleMotionBtn').addEventListener('click', () => {
-        state.motionPaused = !state.motionPaused;
-        const c = CONTENT[state.lang];
-        $('toggleMotionBtn').textContent = state.motionPaused ? c.resumeWheel : c.pauseWheel;
-      });
-
-      // ---------- Download Reflection Card as PNG ----------
-      function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-        const words = text.split(' ');
-        let line = '';
-        let curY = y;
-        for (let n = 0; n < words.length; n++) {
-          const testLine = line + words[n] + ' ';
-          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-            ctx.fillText(line.trim(), x, curY);
-            line = words[n] + ' ';
-            curY += lineHeight;
-          } else {
-            line = testLine;
-          }
-        }
-        if (line.trim()) ctx.fillText(line.trim(), x, curY);
-        return curY + lineHeight;
-      }
-
-      $('downloadCardBtn').addEventListener('click', () => {
-        const c = CONTENT[state.lang];
-        const rpm = computeRpm();
-        const zone = c.zones[getZoneKey(rpm)];
-        const sab = c.saboteurs[getLocalSaboteurKey()];
-        const brakes = getTopBrakes();
-        const promiseText = state.promise.trim() || c.promisePlaceholder;
-        const todayStr = new Date().toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 1200;
-        canvas.height = 760;
-        const ctx = canvas.getContext('2d');
-
-        // Stark zine black background
-        ctx.fillStyle = '#0D0D0D';
-        ctx.fillRect(0, 0, 1200, 760);
-
-        // Hazard red border frame
-        ctx.strokeStyle = '#D92626';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(26, 26, 1148, 708);
-
-        // Header metadata
-        ctx.fillStyle = '#FCA5A5';
-        ctx.font = '700 19px monospace';
-        ctx.fillText('BURNOUT · LE HAMSTER SOUS STÉROÏDES · STAGE I ZINE', 72, 88);
-        ctx.textAlign = 'right';
-        ctx.fillText(todayStr, 1128, 88);
-        ctx.textAlign = 'left';
-
-        // Main zone headline + saboteur stamp
-        ctx.fillStyle = '#F6F4EF';
-        ctx.font = '700 46px Georgia, serif';
-        ctx.fillText(`${zone.label} — ${rpm} RPM`, 72, 156);
-        ctx.fillStyle = '#D92626';
-        ctx.font = '700 20px monospace';
-        ctx.fillText(`[${sab.name.toUpperCase()}]`, 72, 192);
-
-        // Divider
-        ctx.fillStyle = '#F6F4EF';
-        ctx.fillRect(72, 214, 1056, 2);
-
-        // Brakes section
-        ctx.fillStyle = '#FCA5A5';
-        ctx.font = '700 19px monospace';
-        ctx.fillText(c.brakesHeading.toUpperCase(), 72, 256);
-
-        let y = 298;
-        brakes.forEach((b, i) => {
-          ctx.fillStyle = '#F6F4EF';
-          ctx.font = '700 24px sans-serif';
-          ctx.fillText(`${i + 1}. ${b.brakeTitle}`, 72, y);
-          y += 32;
-          ctx.fillStyle = '#D4CFC7';
-          ctx.font = '400 20px sans-serif';
-          y = wrapText(ctx, b.brakeDesc, 98, y, 1010, 28) + 12;
-        });
-
-        // Personal promise box
-        ctx.fillStyle = 'rgba(217, 38, 38, 0.16)';
-        ctx.fillRect(72, 578, 1056, 102);
-        ctx.strokeStyle = '#D92626';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(72, 578, 1056, 102);
-        ctx.fillStyle = '#F6F4EF';
-        ctx.font = 'italic 25px Georgia, serif';
-        wrapText(ctx, `“${promiseText}”`, 96, 622, 1008, 34);
-
-        // Footer
-        ctx.fillStyle = '#A8A29E';
-        ctx.font = '600 16px monospace';
-        ctx.fillText('the-unfinished-30.vercel.app · Day 18/30 · 100% private local card', 72, 712);
-
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = 'burnout-reflection-card.png';
-        a.click();
-        showToast(c.cardDoneToast);
-      });
-
-      // ---------- Export Private Notes (.md) ----------
-      $('exportMdBtn').addEventListener('click', () => {
-        const c = CONTENT[state.lang];
-        const rpm = computeRpm();
-        const zone = c.zones[getZoneKey(rpm)];
-        const sab = c.saboteurs[getLocalSaboteurKey()];
-        const brakes = getTopBrakes();
-        const lines = [
-          `# Burnout: Stage I Self-Check (${new Date().toISOString().slice(0, 10)})`,
-          '',
-          `- **Wheel Speed**: ${rpm} RPM (${zone.label})`,
-          `- **Dominant Inner Saboteur**: ${sab.name} — ${sab.note}`,
-          `- **Weekly Promise**: ${state.promise.trim() || c.promisePlaceholder}`,
-          '',
-          '## 3 Micro-Brakes',
-          ...brakes.map((b, i) => `${i + 1}. **${b.brakeTitle}** — ${b.brakeDesc}`),
-          '',
-          '## Private Chapter Reflections',
-          ...c.chapters.flatMap((ch, idx) => [
-            `### ${ch.num}: ${ch.title}`,
-            `> ${ch.prompt}`,
-            '',
-            (state.reflections[idx] || '').trim() || '_No note written yet._',
-            ''
-          ])
-        ];
-        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'burnout-stage1-notes.md';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast(c.mdDoneToast);
-      });
-
-      // ---------- Promise & Reset ----------
-      $('promiseInput').addEventListener('input', (e) => {
-        state.promise = e.target.value;
-        saveLocal();
-        updateScoreUI();
-      });
-
-      const resetAllBtn = $('resetAllBtn');
-      resetAllBtn.addEventListener('click', () => {
-        if (resetAllBtn.dataset.armed !== '1') {
-          resetAllBtn.dataset.armed = '1';
-          resetAllBtn.textContent = CONTENT[state.lang].confirmReset;
-          setTimeout(() => {
-            resetAllBtn.dataset.armed = '0';
-            resetAllBtn.textContent = CONTENT[state.lang].resetPrivate;
-          }, 3000);
-          return;
-        }
-        resetAllBtn.dataset.armed = '0';
-        resetAllBtn.textContent = CONTENT[state.lang].resetPrivate;
-        safeStore.remove(STORAGE_KEY);
-        state.sliders = [3, 3, 3, 3, 3, 3, 3, 3];
-        state.reflections = ['', '', '', ''];
-        state.promise = '';
-        $('promiseInput').value = '';
-        renderChapters();
-        renderSliders();
-        updateScoreUI();
-        showToast(CONTENT[state.lang].resetDoneToast);
-      });
-
-      // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
-      const STORAGE_BYOK = 'burnout_hamster_byok_v1';
-      const U30_PROVS = {
-        gemini:    { name: 'Google Gemini', model: 'gemini-2.5-flash', url: 'https://aistudio.google.com/apikey', placeholder: 'AIza...' },
-        anthropic: { name: 'Anthropic Claude', model: 'claude-sonnet-4-20250514', url: 'https://console.anthropic.com/settings/keys', placeholder: 'sk-ant-...' },
-        openai:    { name: 'OpenAI', model: 'gpt-4o-mini', url: 'https://platform.openai.com/api-keys', placeholder: 'sk-...' },
-        grok:      { name: 'xAI Grok', model: 'grok-3-mini', url: 'https://console.x.ai/', placeholder: 'xai-...' },
-        custom:    { name: 'Custom OpenAI-Compatible', model: 'gpt-4o-mini', url: '', placeholder: 'sk-...' }
-      };
-
-      const U30AI = {
-        app: 'day-18-burnout-hamster',
-        left: 0,
-        total: 5,
-        offline: false,
-        prov: 'gemini',
-        model: 'gemini-2.5-flash',
-        endpoint: '',
-        key: '',
-
-        loadConfig() {
-          try {
-            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
-            if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
-            this.model = cfg.model || U30_PROVS[this.prov].model;
-            this.endpoint = cfg.endpoint || '';
-            this.key = cfg.key || '';
-          } catch (_) {}
-        },
-
-        saveConfig() {
-          safeStore.set(STORAGE_BYOK, JSON.stringify({
-            provider: this.prov,
-            model: this.model,
-            endpoint: this.endpoint,
-            key: this.key
-          }));
-        },
-
-        async fetchLives() {
-          try {
-            const r = await fetch(`/api/ai?app=${encodeURIComponent(this.app)}`, { cache: 'no-store' });
-            if (!r.ok) { this.offline = true; this.left = 0; this.renderLives(); return; }
-            const j = await r.json();
-            if (typeof j.left === 'number') {
-              this.left = j.left;
-              this.total = j.total || 5;
-              this.offline = false;
-            }
-          } catch (_) {
-            this.offline = true;
-            this.left = 0;
-          }
-          this.renderLives();
-        },
-
-        heartSvg(full, pop) {
-          return `<svg class="u30-heart ${full ? 'full' : 'lost'}${pop ? ' pop' : ''}" viewBox="0 0 11 10" aria-hidden="true"><rect x="1" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="0" y="2" width="5" height="3"/><rect x="6" y="2" width="5" height="3"/><rect x="1" y="5" width="9" height="2"/><rect x="2" y="7" width="7" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg>`;
-        },
-
-        renderLives(popIdx = -1) {
-          const bar = $('u30LivesBar');
-          if (!bar) return;
-          const isFr = state.lang === 'fr';
-          this.loadConfig();
-
-          if (this.key) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">AI CREDITS</span>
-              <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
-              <button type="button" class="btn btn-secondary" id="livesChangeKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
-            `;
-            $('livesChangeKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          if (this.offline) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'ZINE HORS-LIGNE' : 'OFFLINE ZINE'}</span>
-              <span class="lives-msg">${isFr ? 'Chapitre, diagnostic saboteur et carte PNG fonctionnent en local. Ajoutez votre clé pour le Coach IA.' : 'Chapter, saboteur diagnosis & PNG card work locally. Plug in your key for the AI Coach.'}</span>
-              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          const hearts = Array.from({ length: this.total }, (_, i) => this.heartSvg(i < this.left, i === popIdx)).join('');
-          if (this.left > 0) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'VIES GRATUITES IA' : 'FREE AI LIVES'}</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">${this.left}/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Débloquez le Coach IA Saboteur Intérieur ci-dessous.' : 'Unlock the AI Inner Saboteur Coach in the self-check below.'}</span>
-              <button type="button" class="btn btn-secondary" id="livesUseKeyBtn" style="padding:6px 12px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          } else {
-            bar.className = 'lives-bar over';
-            bar.innerHTML = `
-              <span class="lives-lbl">GAME OVER</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Le test local reste actif, ou ajoutez votre clé.' : 'Out of free AI lives. Local self-check still works, or plug in your own key.'}</span>
-              <button type="button" class="btn btn-primary" id="livesUseKeyBtn" style="padding:6px 14px;font-size:12px;">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          }
-        },
-
-        async call(prompt) {
-          this.loadConfig();
-          if (this.key) {
-            const p = this.prov;
-            const m = this.model || U30_PROVS[p].model;
-            if (p === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.key },
-                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Gemini error');
-              return j.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('') || '';
-            }
-            if (p === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': this.key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({ model: m, max_tokens: 900, messages: [{ role: 'user', content: prompt }] })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
-              return j.content?.map(c => c.text || '').join('') || '';
-            }
-            let url = 'https://api.openai.com/v1/chat/completions';
-            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
-            else if (p === 'custom' && this.endpoint) {
-              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
-                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
-              }
-              url = this.endpoint;
-            }
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
-              body: JSON.stringify({ model: m, messages: [{ role: 'user', content: prompt }] })
-            });
-            const j = await r.json();
-            if (!r.ok) throw new Error(j.error?.message || 'AI error');
-            return j.choices?.[0]?.message?.content || '';
-          }
-
-          if (this.left <= 0) {
-            openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour lancer le Coach IA.' : 'Plug in your own API key to run the AI Coach.');
-          }
-
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: this.app, prompt })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (typeof j.left === 'number') {
-            const lostIdx = j.left;
-            this.left = j.left;
-            this.renderLives(lostIdx);
-          }
-          if (!r.ok) {
-            if (r.status === 429) { this.left = 0; this.renderLives(); openByokModal(); }
-            throw new Error(j.error || 'AI service unavailable');
-          }
-          return j.text || '';
-        }
-      };
-
-      function renderModalProvider() {
-        const p = U30AI.prov;
-        const info = U30_PROVS[p];
-        const isFr = state.lang === 'fr';
-        $('provPills').querySelectorAll('.prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p));
-        $('customEndpointGroup').style.display = p === 'custom' ? 'grid' : 'none';
-        $('aiModelInput').value = U30AI.model || info.model;
-        $('aiKeyInput').placeholder = info.placeholder;
-        $('aiEndpointInput').value = U30AI.endpoint || '';
-        const linkHtml = info.url
-          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
-          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
-        $('keyStepsBox').innerHTML = `
-          <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
-          <ol>
-            <li>${linkHtml}</li>
-            <li>${isFr ? 'Copiez et collez votre clé API ci-dessous.' : 'Copy and paste your API key below.'}</li>
-            <li>${isFr ? 'Enregistrez : elle reste dans votre navigateur (localStorage).' : 'Save: it stays in your browser localStorage only.'}</li>
-          </ol>
-        `;
-      }
-
-      function openByokModal() {
-        U30AI.loadConfig();
-        $('aiKeyInput').value = U30AI.key;
-        $('aiErrBox').textContent = '';
-        renderModalProvider();
-        $('byokModal').classList.add('open');
-      }
-
-      $('provPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('.prov-pill');
-        if (!btn) return;
-        U30AI.prov = btn.dataset.prov;
-        U30AI.model = U30_PROVS[U30AI.prov].model;
-        renderModalProvider();
-      });
-
-      $('openByokBtn').addEventListener('click', openByokModal);
-      $('closeByokModal').addEventListener('click', () => $('byokModal').classList.remove('open'));
-      $('byokModal').addEventListener('click', (e) => { if (e.target === $('byokModal')) $('byokModal').classList.remove('open'); });
-
-      $('saveKeyOnlyBtn').addEventListener('click', () => {
-        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = $('aiEndpointInput').value.trim();
-        U30AI.key = $('aiKeyInput').value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        $('byokModal').classList.remove('open');
-        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
-      });
-
-      $('clearAiKeyBtn').addEventListener('click', () => {
-        safeStore.remove(STORAGE_BYOK);
-        U30AI.key = '';
-        $('aiKeyInput').value = '';
-        U30AI.renderLives();
-        showToast(state.lang === 'fr' ? 'Clé API supprimée' : 'API key cleared');
-      });
-
-      // ---------- Keyboard Shortcuts ----------
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
-        if (e.key === 'Escape') {
-          if ($('byokModal').classList.contains('open')) $('byokModal').classList.remove('open');
-          return;
-        }
-        if (typing) return;
-        if (e.key.toLowerCase() === 'p') {
-          $('toggleMotionBtn').click();
-        }
-      });
-
-      async function runAiSaboteurCoach() {
-        const c = CONTENT[state.lang];
-        const rpm = computeRpm();
-        const zone = c.zones[getZoneKey(rpm)];
-        const scoresSummary = c.sliders.map((s, i) => `${s.right}: ${state.sliders[i]}/5`).join('; ');
-        const langName = state.lang === 'fr' ? 'French' : 'English';
-        const prompt = `Respond in ${langName}. You are a direct, witty, compassionate burnout coach inspired by Salah Khenissi's "Le Guide Inversé du Burn-Out".
-User Wheel Speed: ${rpm} RPM (${zone.label}).
-Self-check scores (1-5): ${scoresSummary}.
-User's Not-To-Do / promise: "${state.promise || state.reflections.filter(Boolean).join(' | ') || 'none'}".
-1) Name their dominant Inner Saboteur (L'Ambitieux Compulsif, Le Perfectionniste Anxieux, or Le Caniche Corporate) and explain why in 2 sharp sentences.
-2) Give 3 concrete, realistic micro-brakes (and 1 Not-To-Do Line) for this week. Keep it warm, lucid, zero clichés.`;
-
-        const btn = $('askAiCoachBtn');
-        const oldHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = '⏳…';
-        $('aiErrBox').textContent = '';
-
-        try {
-          const reply = await U30AI.call(prompt);
-          $('aiCoachBox').textContent = reply.trim();
-          $('aiCoachBox').classList.add('show');
-          $('byokModal').classList.remove('open');
-        } catch (err) {
-          $('aiErrBox').textContent = err.message;
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = oldHtml;
-        }
-      }
-
-      $('askAiCoachBtn').addEventListener('click', runAiSaboteurCoach);
-      $('saveAndCoachBtn').addEventListener('click', () => {
-        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = $('aiEndpointInput').value.trim();
-        U30AI.key = $('aiKeyInput').value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        runAiSaboteurCoach();
-      });
-
-      // ---------- Language & Download HTML ----------
-      function applyLanguage() {
-        const c = CONTENT[state.lang];
-        document.documentElement.lang = state.lang;
-        $('langToggle').textContent = state.lang === 'en' ? 'FR' : 'EN';
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.dataset.i18n;
-          if (c[k]) el.textContent = c[k];
-        });
-        document.querySelectorAll('[data-i18n-html]').forEach(el => {
-          const k = el.dataset.i18nHtml;
-          if (c[k]) el.innerHTML = c[k];
-        });
-        $('promiseInput').placeholder = c.promisePlaceholder;
-        $('promiseInput').value = state.promise;
-        $('toggleMotionBtn').textContent = state.motionPaused ? c.resumeWheel : c.pauseWheel;
-
-        renderChapters();
-        renderSliders();
-        updateScoreUI();
-        U30AI.renderLives();
-      }
-
-      $('langToggle').addEventListener('click', () => {
-        state.lang = state.lang === 'en' ? 'fr' : 'en';
-        applyLanguage();
-      });
-
-      $('downloadHtmlBtn').addEventListener('click', () => {
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'day-18-burnout-hamster.html';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      // ---------- Init ----------
-      loadSaved();
-      U30AI.loadConfig();
-      U30AI.fetchLives();
-      applyLanguage();
-      requestAnimationFrame(animateWheel);
-    })();
-  </script>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="intro">
+    <p class="kick" data-i18n="kick">JOUR 18 · LE TEST DES SABOTEURS</p>
+    <h1><span data-i18n="h1a">Qui tient</span><br><span data-i18n="h1b">la télécommande ?</span></h1>
+    <p class="lede" data-i18n="lede">Dans ta tête, une équipe entière gère ta semaine. Deux minutes pour savoir qui a pris le pouvoir, et combien il te reste de batterie.</p>
+    <div class="cast" id="cast"></div>
+    <button class="btn y" id="start" data-i18n="start">Commencer le test (2 min)</button>
+    <p class="small" data-i18n="small">18 phrases. Pas de compte, rien n'est envoyé. Ce n'est pas un diagnostic médical.</p>
+  </section>
+
+  <section class="quiz" id="quiz" hidden>
+    <div class="box">
+      <div class="prog"><i id="pg"></i></div>
+      <p class="qn" id="qn"></p>
+      <p class="qt" id="qt" aria-live="polite"></p>
+      <div class="ans" id="ans" role="group"></div>
+      <div class="qnav"><button id="prev" data-i18n="prev">← Retour</button><button id="quit" data-i18n="quit">Recommencer</button></div>
+    </div>
+  </section>
+
+  <section class="res" id="res" hidden aria-live="polite"></section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">Ce qui n'est pas fini</h3>
+    <ul>
+      <li data-i18n="u1">C'est un miroir, pas un diagnostic. Le burn-out se diagnostique avec un médecin, pas avec un quiz.</li>
+      <li data-i18n="u2">Cinq saboteurs sur les neuf de la Team Intérieure du livre. Les autres arrivent avec lui.</li>
+      <li data-i18n="u3">Les réponses restent dans ce navigateur. Pas de suivi dans le temps pour l'instant : refais le test dans un mois pour comparer.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Si tu te sens au bout du rouleau, parles-en à un médecin, à la médecine du travail, ou à quelqu'un de confiance. Aujourd'hui.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'fr').toLowerCase().startsWith('en')?'en':'fr';
+try{const l=localStorage.getItem('u30_d18_lang');if(l)lang=l}catch(e){}
+
+const SAB=[
+ {id:'ham',e:'🐹',c:'var(--ham)',fr:'Le Hamster sous Stéroïdes',en:'The Hamster on Steroids',
+  dfr:"Il court dans sa roue et appelle ça de l'ambition. Plus il va vite, plus il a l'impression d'avancer.",den:"He runs in his wheel and calls it ambition. The faster he goes, the more he feels he's getting somewhere.",
+  q:[["Je dis oui à un nouveau projet avant d'avoir fini le précédent.","I say yes to a new project before finishing the last one."],["Une journée sans être « productif·ve » me donne l'impression d'avoir perdu mon temps.","A day without being \"productive\" feels like a wasted day."],["Ma liste de choses à faire n'a jamais été vide. Jamais.","My to-do list has never been empty. Ever."]],
+  b:[["Avant chaque nouveau oui, écris ce que tu arrêtes à la place.","Before every new yes, write down what you stop doing instead."],["Une liste du jour de trois lignes, pas plus. Le reste attend demain.","A daily list of three lines, no more. The rest waits for tomorrow."],["Bloque 30 minutes de « rien » dans l'agenda. Défends-les comme une réunion avec ton PDG.","Block 30 minutes of \"nothing\" in your calendar. Defend them like a meeting with your CEO."]]},
+ {id:'ele',e:'🐘',c:'var(--ele)',fr:"L'Éléphant dans l'Open Space",en:'The Elephant in the Open Space',
+  dfr:"Il est énorme, il est au milieu de la pièce, et tout le monde fait comme s'il n'était pas là. Toi le premier.",den:"He is huge, he's in the middle of the room, and everyone pretends he isn't there. You first.",
+  q:[["Je dors mal, je suis à cran, mais « ça va, c'est juste une grosse période ».","I sleep badly and I'm on edge, but \"it's fine, just a busy period\"."],["On m'a dit que j'avais l'air fatigué·e, et j'ai changé de sujet.","Someone told me I look tired, and I changed the subject."],["La « grosse période » dure depuis plus de trois mois.","The \"busy period\" has lasted more than three months."]],
+  b:[["Note ton sommeil et ton humeur de 1 à 5, sept soirs de suite. Les chiffres ne négocient pas.","Rate your sleep and mood from 1 to 5, seven evenings in a row. Numbers don't negotiate."],["Demande à un proche : « Tu me trouves comment en ce moment ? » Écoute, sans te défendre.","Ask someone close: \"How do I seem to you lately?\" Listen, without defending yourself."],["Donne une date de fin à la grosse période. Sans date, ce n'est plus une période, c'est ta vie.","Give the busy period an end date. Without one, it's not a period, it's your life."]]},
+ {id:'can',e:'🐩',c:'var(--can)',fr:'Le Caniche Corporate',en:'The Corporate Poodle',
+  dfr:"Il attend la caresse. Un « super, merci ! » du manager et la journée est sauvée. Un silence, et elle est fichue.",den:"He waits for the pat on the head. A \"great, thanks!\" from the manager and the day is saved. Silence, and it's ruined.",
+  q:[["Un message de mon manager sans emoji me fait relire tout ce que j'ai envoyé.","A message from my manager without an emoji makes me re-read everything I sent."],["J'ai du mal à dire non, même quand je n'ai pas le temps.","I find it hard to say no, even when I don't have the time."],["Je me sens coupable de me déconnecter avant les autres.","I feel guilty logging off before everyone else."]],
+  b:[["Attends 20 minutes avant de répondre à un message « urgent ». Compte ceux qui l'étaient vraiment.","Wait 20 minutes before answering an \"urgent\" message. Count how many really were."],["Dis un non cette semaine. Poli, court, sans trois paragraphes de justification.","Say one no this week. Polite, short, without three paragraphs of justification."],["Déconnecte-toi à l'heure une fois. Sans t'excuser.","Log off on time once. Without apologising."]]},
+ {id:'bat',e:'🦇',c:'var(--bat)',fr:'Le Batman qui fait sa compta',en:'Batman Doing His Own Taxes',
+  dfr:"Il sauve tout le monde la nuit et fait sa compta le jour. Personne d'autre ne peut le faire. Enfin, c'est ce qu'il dit.",den:"He saves everyone at night and does his own accounting by day. Nobody else can do it. At least, that's what he says.",
+  q:[["Je refais le travail des autres parce que « ce sera plus rapide ».","I redo other people's work because \"it'll be faster\"."],["Si je pars une semaine, des choses importantes s'arrêtent.","If I'm away for a week, important things stop."],["Demander de l'aide, c'est admettre que je n'y arrive pas.","Asking for help feels like admitting I can't cope."]],
+  b:[["Choisis une tâche que tu refais toujours. Délègue-la et accepte 80 % de ta qualité.","Pick one task you always redo. Delegate it and accept 80% of your quality."],["Écris la notice de ce que toi seul·e sais faire. Une page suffit.","Write the manual for the thing only you know how to do. One page is enough."],["Demande de l'aide pour un truc minuscule. C'est un muscle, entraîne-le.","Ask for help with something tiny. It's a muscle: train it."]]},
+ {id:'mar',e:'🕯️',c:'var(--mar)',fr:"Le Martyr de l'Open Space",en:'The Open-Space Martyr',
+  dfr:"Il sacrifie le sommeil, le sport et les amis, et attend une médaille qui ne vient jamais.",den:"He sacrifices sleep, sport and friends, and waits for a medal that never comes.",
+  q:[["Mon déjeuner se mange devant l'écran. Quand il existe.","Lunch happens in front of the screen. When it happens."],["Ce mois-ci, j'ai annulé du sport, un dîner ou une soirée pour le travail.","This month I cancelled sport, a dinner or an evening for work."],["Mes vacances commencent par deux jours de mails.","My holidays start with two days of emails."]],
+  b:[["Un déjeuner par jour loin de l'écran. Même quinze minutes.","One lunch a day away from the screen. Even fifteen minutes."],["Remets dans l'agenda ce que tu as annulé, avant les réunions.","Put back in the calendar what you cancelled, before the meetings."],["Coupe les notifications pro le soir pendant une semaine. Juste pour voir.","Turn off work notifications in the evening for a week. Just to see."]]}
+];
+const BATT=[["Le dimanche soir, j'ai une boule au ventre.","On Sunday evening I get a knot in my stomach."],["Des tâches simples me demandent une énergie folle.","Simple tasks take a crazy amount of energy."],["Je me sens vide, détaché·e ou cynique face à mon travail.","I feel empty, detached or cynical about my work."]];
+// interleave so the same saboteur never comes twice in a row
+const QS=[];for(let k=0;k<3;k++){SAB.forEach(s=>QS.push({s:s.id,t:s.q[k]}));QS.push({s:'batt',t:BATT[k]})}
+
+const T={
+fr:{dl:'Télécharger le HTML',kick:'JOUR 18 · LE TEST DES SABOTEURS',h1a:'Qui tient',h1b:'la télécommande ?',lede:"Dans ta tête, une équipe entière gère ta semaine. Deux minutes pour savoir qui a pris le pouvoir, et combien il te reste de batterie.",start:'Commencer le test (2 min)',small:"18 phrases. Pas de compte, rien n'est envoyé. Ce n'est pas un diagnostic médical.",prev:'← Retour',quit:'Recommencer',unfT:"Ce qui n'est pas fini",u1:"C'est un miroir, pas un diagnostic. Le burn-out se diagnostique avec un médecin, pas avec un quiz.",u2:'Cinq saboteurs sur les neuf de la Team Intérieure du livre. Les autres arrivent avec lui.',u3:"Les réponses restent dans ce navigateur. Pas de suivi dans le temps pour l'instant : refais le test dans un mois pour comparer.",foot:"Si tu te sens au bout du rouleau, parles-en à un médecin, à la médecine du travail, ou à quelqu'un de confiance. Aujourd'hui.",
+ scale:[['Jamais',''],['Parfois',''],['Souvent',''],['Tout le temps','']],qn:(a,b)=>`Phrase ${a} sur ${b}`,
+ chief:'Ton saboteur en chef',team:'Ta Team Intérieure cette semaine',batt:'Ta batterie',
+ bt:[[70,'Ça tient. Garde un œil sur le Hamster.'],[45,'Mode économie d\'énergie. Ralentis avant que ce soit le corps qui décide.'],[25,'Batterie faible. Ce n\'est plus une grosse période, c\'est un signal.'],[0,'Batterie à 1 %. Le moment de parler à quelqu\'un, pas de tenir encore un peu.']],
+ warn:"Tes réponses montrent de l'épuisement, du vide ou du cynisme assez souvent. Ce test ne pose pas de diagnostic, mais ça mérite une vraie conversation : ton médecin, la médecine du travail, ou une personne de confiance. Cette semaine, pas « quand ça ira mieux ».",
+ brakesT:'Trois freins pour cette semaine',brakesH:'Coche celui que tu essaies. Un seul suffit.',
+ share:"Télécharger ma carte",copy:'Copier le résultat',again:'Refaire le test',copied:'Copié.',
+ bookT:"Ce test est le chapitre 0 de mon livre",bookP:"« Tu n'es pas paresseux, tu es cramé » : un guide drôle et sans bullshit sur le burn-out et ses saboteurs intérieurs, écrit après être passé par là. Il n'est pas encore sorti.",bookB:'Me suivre pour la sortie',
+ shareTxt:(s,b)=>`Mon saboteur en chef : ${s}. Batterie : ${b} %. Et toi, qui tient ta télécommande ?`,cardBy:'Le test des saboteurs · The Unfinished 30',cardQ:'Mon saboteur en chef'},
+en:{dl:'Download HTML',kick:'DAY 18 · THE SABOTEUR TEST',h1a:"Who's holding",h1b:'the remote?',lede:"Inside your head, a whole team runs your week. Two minutes to find out who took over, and how much battery you have left.",start:'Start the test (2 min)',small:'18 statements. No account, nothing is sent. This is not a medical diagnosis.',prev:'← Back',quit:'Start over',unfT:"What's still unfinished",u1:"It's a mirror, not a diagnosis. Burnout is diagnosed by a doctor, not by a quiz.",u2:'Five of the nine saboteurs from the book\'s Inner Team. The others come with the book.',u3:'Answers stay in this browser. No tracking over time yet: take it again in a month to compare.',foot:'If you feel at the end of your rope, talk to a doctor, occupational health, or someone you trust. Today.',
+ scale:[['Never',''],['Sometimes',''],['Often',''],['All the time','']],qn:(a,b)=>`Statement ${a} of ${b}`,
+ chief:'Your chief saboteur',team:'Your Inner Team this week',batt:'Your battery',
+ bt:[[70,'Holding up. Keep an eye on the Hamster.'],[45,'Power-saving mode. Slow down before your body decides for you.'],[25,"Low battery. This isn't a busy period anymore, it's a signal."],[0,'1% battery. Time to talk to someone, not to hold on a bit longer.']],
+ warn:"Your answers show exhaustion, emptiness or cynicism quite often. This test doesn't diagnose anything, but it deserves a real conversation: your doctor, occupational health, or someone you trust. This week, not \"when things calm down\".",
+ brakesT:'Three brakes for this week',brakesH:'Tick the one you try. One is enough.',
+ share:'Download my card',copy:'Copy my result',again:'Take it again',copied:'Copied.',
+ bookT:'This test is chapter 0 of my book',bookP:"\"You're not lazy, you're burnt out\" (original title: « Tu n'es pas paresseux, tu es cramé »): a funny, no-nonsense guide to burnout and the saboteurs in your head, written after going through it. It's not out yet.",bookB:'Follow me for the launch',
+ shareTxt:(s,b)=>`My chief saboteur: ${s}. Battery: ${b}%. Who's holding your remote?`,cardBy:'The Saboteur Test · The Unfinished 30',cardQ:'My chief saboteur'}
+};
+const t=k=>T[lang][k];
+
+let A=Array(QS.length).fill(null),qi=0,picked=null;
+try{const o=JSON.parse(localStorage.getItem('u30_d18')||'null');if(o&&Array.isArray(o.A)&&o.A.length===QS.length){A=o.A;picked=o.picked??null}}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d18',JSON.stringify({A,picked}))}catch(e){}};
+
+function drawIntro(){$('#cast').innerHTML=SAB.map(s=>`<span style="--c:${s.c}" title="${esc(s[lang])}" aria-label="${esc(s[lang])}">${s.e}</span>`).join('')}
+function drawQ(){
+  const q=QS[qi];$('#pg').style.width=(qi/QS.length*100)+'%';$('#qn').textContent=t('qn')(qi+1,QS.length);
+  $('#qt').textContent=q.t[lang==='fr'?0:1];
+  $('#ans').innerHTML=t('scale').map((s,v)=>`<button data-v="${v}" aria-pressed="${A[qi]===v}">${esc(s[0])}</button>`).join('');
+  $('#prev').style.visibility=qi?'visible':'hidden';
+  $('#ans button')&&$('#ans button').focus({preventScroll:true});
+}
+function score(){
+  const sc={};SAB.forEach(s=>sc[s.id]=0);let bt=0;
+  QS.forEach((q,i)=>{const v=A[i]||0;if(q.s==='batt')bt+=v;else sc[q.s]+=v});
+  const total=Object.values(sc).reduce((a,b)=>a+b,0);
+  // battery: 100% minus load from saboteurs (max 45) and exhaustion signals (max 9)
+  const battery=Math.max(1,Math.round(100-(total/45)*45-(bt/9)*54));
+  return {sc,bt,battery};
+}
+function drawRes(){
+  const {sc,bt,battery}=score();
+  const order=SAB.slice().sort((a,b)=>sc[b.id]-sc[a.id]);const top=order[0];
+  const level=t('bt').find(([m])=>battery>=m);const bc=battery>=70?'var(--mar)':battery>=45?'var(--ham)':battery>=25?'#FF9F45':'var(--bad)';
+  const b=top.b.map(x=>x[lang==='fr'?0:1]);
+  $('#res').innerHTML=`
+   <div class="box"><div class="hero2"><div class="face" style="--c:${top.c}">${top.e}</div><div><p class="lab">${esc(t('chief'))}</p><h2>${esc(top[lang])}</h2><p class="desc">${esc(lang==='fr'?top.dfr:top.den)}</p></div></div></div>
+   ${bt>=6?`<div class="warn" role="note">${esc(t('warn'))}</div>`:''}
+   <div class="box"><p class="lab">${esc(t('batt'))}</p><div class="batt" style="margin-top:8px"><div class="cell"><i style="width:${battery}%;--c:${bc}"></i></div><b>${battery}%</b><span style="flex:1;min-width:200px">${esc(level[1])}</span></div></div>
+   <div class="box"><p class="lab" style="margin-bottom:12px">${esc(t('team'))}</p><div class="bars">${order.map(s=>`<div class="br"><span>${s.e} ${esc(s[lang])}</span><span class="tr"><i style="width:${sc[s.id]/9*100}%;--c:${s.c}"></i></span><b>${sc[s.id]}/9</b></div>`).join('')}</div></div>
+   <div class="box"><p class="lab">${esc(t('brakesT'))}</p><p class="small" style="margin-top:2px">${esc(t('brakesH'))}</p><div class="brakes">${b.map((x,i)=>`<button class="brake" data-brake="${i}" aria-pressed="${picked===i}"><span class="ck">${picked===i?'✓':''}</span><span>${esc(x)}</span></button>`).join('')}</div></div>
+   <div class="acts"><button class="btn y" id="card">${esc(t('share'))}</button><button class="btn" id="copy">${esc(t('copy'))}</button><button class="btn" id="again">${esc(t('again'))}</button></div>
+   <div class="book"><h3>${esc(t('bookT'))}</h3><p>${esc(t('bookP'))}</p><a class="btn" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">${esc(t('bookB'))}</a></div>`;
+  $('#res').dataset.top=top.id;$('#res').dataset.batt=battery;
+}
+function show(which){$('#intro').hidden=which!=='intro';$('#quiz').hidden=which!=='quiz';$('#res').hidden=which!=='res';if(which==='quiz')drawQ();if(which==='res'){drawRes();window.scrollTo({top:0,behavior:'smooth'})}}
+
+function card(){
+  const s=SAB.find(x=>x.id===$('#res').dataset.top),bat=+$('#res').dataset.batt;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#FFFBF0';x.fillRect(0,0,1080,1350);
+  x.lineWidth=10;x.strokeStyle='#111';
+  const col=getComputedStyle(document.documentElement).getPropertyValue(s.c.slice(4,-1)).trim()||'#FFC94A';
+  x.fillStyle='#111';x.fillRect(90,170,900,900);x.fillStyle=col;x.fillRect(70,150,900,900);x.strokeRect(70,150,900,900);
+  x.font='300px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.fillText(s.e,520,520);
+  x.fillStyle='#111';x.font='800 40px Lexend,system-ui,sans-serif';x.fillText(t('cardQ').toUpperCase(),520,650);
+  x.font='400 74px "Bowlby One","Arial Black",sans-serif';wrap(x,s[lang].toUpperCase(),520,750,820,84);
+  x.font='800 46px Lexend,system-ui,sans-serif';x.fillText(lang==='fr'?'Batterie : '+bat+' %':'Battery: '+bat+'%',520,1000);
+  x.font='600 34px Lexend,system-ui,sans-serif';x.fillStyle='#5F5A50';x.fillText(t('cardBy'),540,1200);x.fillText('the-unfinished-30.vercel.app',540,1250);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mon-saboteur.png';a.click()},'image/png');
+}
+function wrap(x,txt,cx,y,w,lh){const ws=txt.split(' ');let line='';for(const word of ws){const tt=line?line+' '+word:word;if(x.measureText(tt).width>w&&line){x.fillText(line,cx,y);line=word;y+=lh}else line=tt}x.fillText(line,cx,y)}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('u30_d18_lang',lang)}catch(_){}applyLang();return}
+  if(b.dataset.v!=null){A[qi]=+b.dataset.v;save();b.setAttribute('aria-pressed','true');setTimeout(()=>{if(qi<QS.length-1){qi++;drawQ()}else show('res')},180);return}
+  if(b.dataset.brake!=null){picked=picked===+b.dataset.brake?null:+b.dataset.brake;save();drawRes();return}
+  if(b.id==='start'){qi=A.findIndex(v=>v===null);if(qi<0){show('res');return}show('quiz');return}
+  if(b.id==='prev'){if(qi>0){qi--;drawQ()}return}
+  if(b.id==='quit'||b.id==='again'){A=Array(QS.length).fill(null);picked=null;save();qi=0;show('quiz');return}
+  if(b.id==='card'){card();return}
+  if(b.id==='copy'){const s=SAB.find(x=>x.id===$('#res').dataset.top);try{await navigator.clipboard.writeText(t('shareTxt')(s[lang],$('#res').dataset.batt)+' https://the-unfinished-30.vercel.app/day-18-burnout-hamster/')}catch(_){}b.textContent=t('copied');return}
+});
+document.addEventListener('keydown',e=>{if($('#quiz').hidden)return;const n=+e.key;if(n>=1&&n<=4){document.querySelector(`#ans [data-v="${n-1}"]`).click()}if(e.key==='Backspace'||e.key==='ArrowLeft')$('#prev').click()});
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawIntro();if(!$('#quiz').hidden)drawQ();if(!$('#res').hidden)drawRes()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='saboteur-test-day-18.html';a.click()});
+applyLang();
+if(A.every(v=>v!==null))show('res');
+</script>
 </body>
 </html>
