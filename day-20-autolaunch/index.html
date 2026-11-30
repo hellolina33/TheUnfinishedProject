@@ -1,2497 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoLaunch — Day 20 · The Unfinished 30</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bar-bg: #0A0A0A;
-      --paper: #FFFFFF;
-      --surface: #F7F7F5;
-      --card: #FFFFFF;
-      --ink: #0A0A0A;
-      --muted: #4A4F5E;
-      --klein: #0044FF;
-      --klein-dark: #0033CC;
-      --klein-soft: #EEF3FF;
-      --mint: #0F8A43;
-      --border: #0A0A0A;
-      --soft-border: #D4D4D8;
-      --shadow-hard: 4px 4px 0 #0A0A0A;
-      --sans: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoLaunch · Day 20/30 · The Unfinished 30</title>
+<meta name="description" content="Fill one short form about your side project. Get a landing page you can publish today, five launch posts, a two-week plan in your calendar and a launch checklist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3EFE6'/%3E%3Cpath d='M16 4c5 3 7 9 6 15l-6 4-6-4c-1-6 1-12 6-15z' fill='%23FF4F1F' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='2.5' fill='%23fff' stroke='%23141414' stroke-width='1.5'/%3E%3Cpath d='M12 24l4 5 4-5' fill='%23FFC53D' stroke='%23141414' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EFE6;--card:#fff;--ink:#141414;--muted:#69645B;--line:#D9D2C3;--hot:#FF4F1F;--ok:#14A44D;
+--n:"Archivo Narrow",system-ui,sans-serif;--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 18px;max-width:860px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-family:var(--n);font-weight:700;font-size:clamp(48px,8vw,100px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;margin-top:6px}
+h1 span{color:var(--hot)}
+.lede{font-size:20px;margin-top:12px;max-width:46ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.app{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.app{grid-template-columns:1fr}}
+.form{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+@media (max-width:1000px){.form{position:static;max-height:none}}
+.form h2{font-family:var(--n);font-size:22px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.form label{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.form label small{font-weight:400;text-transform:none;letter-spacing:0}
+.form input,.form textarea,.form select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;font-weight:500;color:var(--ink);background:#FDFCF9;text-transform:none;letter-spacing:0}
+.form textarea{min-height:58px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--ink);outline:none;background:#fff}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.form input,.form textarea,.form select{width:100%;min-width:0}
+.lint{font-size:13px;display:grid;gap:4px}
+.lint span{display:block;border-radius:8px;padding:5px 8px;background:#FFF2E0;color:#8A4B00}
+.lint span.ok{background:#E3F6EA;color:#0E6B33}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{height:32px;font-size:13px;padding:0 10px;border-width:1.5px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :focus-visible {
-      outline: 2.5px solid var(--klein);
-      outline-offset: 2px;
-    }
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.tab b{font:500 12px var(--m);background:var(--bg);border-radius:99px;padding:1px 7px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab[aria-selected=true] b{background:#333;color:#fff}
+.pane{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;min-height:400px}
+.ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{font-family:var(--n);font-size:24px;text-transform:uppercase;margin-right:auto}
+.themes{display:flex;gap:6px}
+.th{height:32px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px}
+.th[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.frame{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.frame .chrome{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#EFEBE2;border-bottom:1px solid var(--line);font:12px var(--m);color:var(--muted)}
+.frame .chrome i{width:10px;height:10px;border-radius:50%;background:#D5CDBB}
+.frame iframe{width:100%;height:640px;border:0;display:block;background:#fff}
+.posts{display:grid;gap:12px}
+.post{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.post .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.post .h b{font-family:var(--n);font-size:18px;text-transform:uppercase}
+.post .h span{font:12px var(--m);color:var(--muted)}
+.post .h .cnt{margin-left:auto}
+.post .h .cnt.over{color:var(--hot)}
+.post textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.5px;line-height:1.55;background:#FDFCF9;resize:vertical}
+.post .tip{font-size:13px;color:var(--muted)}
+.plan{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:70px 110px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.day.launch{border-color:var(--hot);background:#FFF1EB}
+.day .d{font:500 13px var(--m)}
+.day .w{font-size:13px;color:var(--muted)}
+.day .x{font-weight:600}
+.day .ch{font:12px var(--m);color:var(--muted)}
+@media (max-width:620px){.day{grid-template-columns:56px minmax(0,1fr)}.day .w,.day .ch{display:none}}
+.check{display:grid;gap:14px}
+.check h4{font-family:var(--n);font-size:18px;text-transform:uppercase}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--ok);margin-top:2px;flex:none}
+.ck.done{background:#F1FAF4;color:var(--muted);text-decoration:line-through}
+.meter{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
 
-    body {
-      font-family: var(--sans);
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(to right, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
-      color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Challenge Top Bar */
-    .challenge-bar {
-      background: var(--bar-bg);
-      color: #F4F4F5;
-      padding: 10px 18px;
-      font-size: 13px;
-      border-bottom: 2px solid var(--klein);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .challenge-bar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .challenge-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .challenge-brand a { color: #FFFFFF; text-decoration: none; font-weight: 700; }
-    .challenge-brand a:hover { color: #7AA2FF; }
-    .challenge-brand .sep { opacity: 0.45; }
-    .challenge-brand .author { color: #C7D2FE; font-weight: 500; }
-    .challenge-actions { display: flex; align-items: center; gap: 8px; }
-    .bar-btn {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      border-radius: 2px;
-      padding: 6px 12px;
-      min-height: 36px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .bar-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .lang-pill span.active { color: #7AA2FF; }
-
-    /* Layout */
-    .shell {
-      max-width: 1200px;
-      margin: 28px auto 64px;
-      padding: 0 18px;
-    }
-
-    .top-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding-bottom: 22px;
-      margin-bottom: 20px;
-      border-bottom: 3px solid var(--border);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--klein);
-      color: #FFFFFF;
-      padding: 4px 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-family: var(--sans);
-      font-size: clamp(38px, 5.8vw, 64px);
-      font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-    }
-    .lead {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 580px;
-      margin-top: 10px;
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* Buttons (Swiss Brutalist) */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 2px;
-      padding: 10px 15px;
-      min-height: 44px;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.1s, background 0.12s, color 0.12s;
-      background: #FFFFFF;
-      color: var(--ink);
-    }
-    .btn:hover:not(:disabled) { background: var(--surface); }
-    .btn:active:not(:disabled) { transform: translate(1px, 1px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--klein);
-      color: #FFFFFF;
-      border-color: var(--border);
-      box-shadow: 3px 3px 0 var(--border);
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--klein-dark); }
-    .btn-primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
-    .btn-dark {
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 3px 3px 0 var(--klein);
-    }
-    .btn-dark:hover:not(:disabled) { background: #1E1E24; }
-    .btn-danger-arm {
-      background: #FEE2E2;
-      color: #991B1B;
-      border-color: #991B1B;
-    }
-    .btn-sm {
-      padding: 7px 11px;
-      min-height: 38px;
-      font-size: 12px;
-      border-width: 1.5px;
-    }
-
-    /* Main Workspace Grid */
-    .workspace {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    /* Left Brief Panel */
-    .brief-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 2px;
-      padding: 20px;
-      box-shadow: var(--shadow-hard);
-      position: sticky;
-      top: 66px;
-    }
-    .section-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--klein);
-      margin-bottom: 10px;
-    }
-    .preset-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .preset-btn {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 8px 6px;
-      min-height: 40px;
-      border-radius: 2px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.12s;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .preset-btn:hover { background: var(--klein-soft); }
-    .preset-btn.active {
-      background: var(--klein);
-      color: #FFFFFF;
-      border-color: var(--border);
-    }
-    .field-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-    .field-head label { margin-bottom: 0; }
-    .char-meter {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .char-meter.good { color: var(--mint); font-weight: 700; }
-    .char-meter.long { color: #B45309; font-weight: 700; }
-
-    .field {
-      margin-bottom: 13px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-    .field input,
-    .field textarea,
-    .field select {
-      width: 100%;
-      font-family: var(--sans);
-      font-size: 13.5px;
-      padding: 9px 11px;
-      border: 1.5px solid #D6D2C4;
-      border-radius: 10px;
-      background: #FFFEFA;
-      color: var(--ink);
-      transition: border-color 0.15s;
-    }
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-    .field textarea {
-      resize: vertical;
-      min-height: 66px;
-    }
-    .brief-foot {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-    .brief-foot .btn { flex: 1; }
-    .ai-status {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-      background: #F6F5EE;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    /* Right Output Panel */
-    .output-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 2px;
-      box-shadow: var(--shadow-hard);
-      overflow: hidden;
-    }
-    .tab-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-bottom: 2px solid var(--border);
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 14px;
-      min-height: 44px;
-      border-radius: 2px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.12s;
-    }
-    .tab-btn:hover { color: var(--ink); background: #FFFFFF; }
-    .tab-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--border);
-    }
-    .tab-pane {
-      padding: 22px;
-      display: none;
-    }
-    .tab-pane.active { display: block; }
-
-    /* Landing Page Blueprint Preview */
-    .pane-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pane-toolbar h2 {
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-    .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .lp-browser {
-      border: 2px solid var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-      background: #FFFFFF;
-    }
-    .lp-chrome {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-bottom: 2px solid var(--border);
-      padding: 9px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .chrome-dot { width: 10px; height: 10px; border-radius: 0; border: 1.5px solid #FFFFFF; }
-    .chrome-url {
-      margin-left: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 2px 10px;
-    }
-    .lp-body {
-      padding: 28px 24px;
-    }
-    .lp-hero {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 28px;
-    }
-    .lp-pill {
-      display: inline-block;
-      background: var(--klein-soft);
-      color: var(--klein);
-      border: 1.5px solid var(--klein);
-      padding: 3px 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .lp-hero h3 {
-      font-family: var(--sans);
-      font-size: clamp(26px, 3.6vw, 38px);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-    .lp-hero p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-    .lp-cta-row {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
-    .lp-cta-btn {
-      background: var(--klein);
-      color: #FFFFFF;
-      padding: 11px 24px;
-      border: 2px solid var(--border);
-      font-weight: 700;
-      font-size: 14px;
-      display: inline-block;
-    }
-    .lp-trust {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .lp-props {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border: 2px solid var(--border);
-      margin-bottom: 26px;
-    }
-    .lp-prop-card {
-      background: #FFFFFF;
-      border-right: 2px solid var(--border);
-      padding: 16px;
-    }
-    .lp-prop-card:last-child { border-right: none; }
-    .lp-prop-num {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--klein);
-      margin-bottom: 6px;
-    }
-    .lp-prop-card h4 {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-    .lp-prop-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .lp-faq {
-      border-top: 2px solid var(--border);
-      padding-top: 20px;
-      margin-bottom: 22px;
-    }
-    .lp-faq-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--klein);
-      margin-bottom: 12px;
-    }
-    .faq-grid {
-      display: grid;
-      gap: 10px;
-    }
-    .faq-item {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      padding: 12px 14px;
-    }
-    .faq-item strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
-    .faq-item span { font-size: 13px; color: var(--muted); }
-
-    .lp-bottom-cta {
-      background: var(--ink);
-      color: #FFFFFF;
-      border: 2px solid var(--border);
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .lp-bottom-cta strong { font-size: 16px; display: block; }
-    .lp-bottom-cta span { font-size: 13px; color: #D4D4D8; }
-
-    /* 14-Day Launch Calendar */
-    .cal-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-pill {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1.5px solid #D8D4C5;
-      background: #FAF9F3;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .filter-pill.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
-    .progress-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .progress-track {
-      flex: 1;
-      height: 10px;
-      background: #ECE9DF;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #D5D1C3;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--mint);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-    .progress-text {
-      font-size: 12px;
-      font-weight: 800;
-      min-width: 72px;
-      text-align: right;
-    }
-
-    .cal-list {
-      display: grid;
-      gap: 10px;
-    }
-    .cal-item {
-      border: 1.5px solid #E2DFD3;
-      border-radius: 14px;
-      padding: 13px 15px;
-      background: #FFFEFA;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .cal-item.done {
-      background: #F4FBF6;
-      border-color: #B7E4C7;
-    }
-    .cal-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .cal-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      flex: 1;
-    }
-    .cal-check {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--mint);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .cal-day-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .cal-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 1px 0 3px;
-    }
-    .cal-item.done .cal-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .channel-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(0,0,0,0.12);
-      white-space: nowrap;
-    }
-    .ch-linkedin { background: #DBEAFE; color: #1E40AF; }
-    .ch-x { background: #E5E7EB; color: #111827; }
-    .ch-community { background: #FFEDD5; color: #9A3412; }
-    .ch-dm { background: #F3E8FF; color: #6B21A8; }
-
-    .cal-draft {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: #FFFFFF;
-      border: 1px dashed #CFCBB9;
-      border-radius: 10px;
-      font-size: 12.5px;
-      color: #363A49;
-      white-space: pre-wrap;
-    }
-    .cal-draft-foot {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
-    }
-
-    /* Ship-Ready Checklist */
-    .check-group {
-      margin-bottom: 18px;
-    }
-    .check-group h3 {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 9px;
-    }
-    .check-list {
-      display: grid;
-      gap: 8px;
-    }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 11px 13px;
-      border: 1.5px solid #E4E1D5;
-      border-radius: 12px;
-      background: #FFFEFA;
-      cursor: pointer;
-    }
-    .check-row.done {
-      background: #F4FBF6;
-      border-color: #B7E4C7;
-    }
-    .check-row input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--mint);
-      flex-shrink: 0;
-    }
-    .check-row strong { display: block; font-size: 13.5px; }
-    .check-row span { font-size: 12.5px; color: var(--muted); }
-    .check-row.done strong { text-decoration: line-through; color: var(--muted); }
-
-    /* Modal (BYOK AI Polish) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.56);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #FFFFFF;
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      max-width: 460px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 6px 6px 0 var(--border);
-    }
-    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* Unfinished Section */
-    .unfinished {
-      margin-top: 30px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px solid #DCD8C9;
-      border-radius: 18px;
-      padding: 20px 22px;
-    }
-    .unfinished h2 {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
-    }
-    .unfinished ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13.5px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 90;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
-      .brief-card { position: static; }
-      .lp-props { grid-template-columns: 1fr; }
-      .lp-prop-card { border-right: none; border-bottom: 2px solid var(--border); }
-      .lp-prop-card:last-child { border-bottom: none; }
-    }
-    @media (max-width: 520px) {
-      .shell { padding: 0 12px; }
-      .preset-pills { grid-template-columns: 1fr; }
-      .tab-pane { padding: 14px; }
-      .lp-body { padding: 16px 12px; }
-      .header-actions .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    /* U30AI Free Lives Bar & BYOK Modal (Optional Enhancer) */
-    .u30-lives-wrap {
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .u30-lives {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
-      padding: 10px 14px;
-      background: #0A0A0A;
-      color: #FFFFFF;
-      border: 2px solid #0A0A0A;
-      box-shadow: 3px 3px 0 var(--klein);
-    }
-    .u30-lv-lbl {
-      font: 700 11px/1 var(--mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #7AA2FF;
-    }
-    .u30-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 20px; height: 18px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #0044FF; }
-    .u30-heart.lost rect { fill: #3F3F46; }
-    .u30-lv-msg { font-size: 12px; color: #E4E4E7; }
-    .u30-lv-btn {
-      background: var(--klein);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 2px;
-      padding: 6px 10px;
-      min-height: 34px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .u30-lv-btn:hover { background: var(--klein-dark); }
-    .u30-own-pill {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: #7AA2FF;
-      font-weight: 700;
-    }
-    .ai-post-box {
-      margin-top: 16px;
-      padding: 16px;
-      background: #0A0A0A;
-      color: #F4F4F5;
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 var(--klein);
-      font-size: 13.5px;
-      line-height: 1.6;
-      display: none;
-    }
-    .ai-post-box.visible { display: block; }
-    .ai-post-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .ai-post-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #7AA2FF;
-    }
-    .ai-post-body { white-space: pre-wrap; }
-    .u30-steps {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      padding: 10px 14px;
-      margin: 10px 0 14px;
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-    .u30-steps ol { padding-left: 18px; }
-    .u30-key-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .u30-key-links a {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      padding: 3px 8px;
-      text-decoration: none;
-    }
-    .u30-key-links a:hover { background: var(--klein); color: #FFFFFF; border-color: var(--klein); }
-    .backup-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-    .backup-row .btn { flex: 1; min-height: 38px; font-size: 12px; }
-  </style>
+.unf{border:2px dashed #CBC2AF;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="challenge-bar">
-    <div class="challenge-bar-inner">
-      <div class="challenge-brand">
-        <a href="/">The Unfinished 30 · Day 20/30</a>
-        <span class="sep">·</span>
-        <a class="author" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
-      </div>
-      <div class="challenge-actions">
-        <button id="langToggle" class="bar-btn lang-pill" type="button" aria-label="Toggle language">
-          <span id="langEn" class="active">EN</span> / <span id="langFr">FR</span>
-        </button>
-        <button id="downloadHtmlBtn" class="bar-btn" type="button" data-i18n="downloadHtml">Download HTML</button>
-      </div>
-    </div>
-  </header>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 20/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
 
-  <main class="shell">
-    <section class="top-header">
-      <div>
-        <div class="badge" data-i18n="badge">One-Click SaaS & Side-Project Launchpad</div>
-        <h1 data-i18n="title">AutoLaunch</h1>
-        <p class="lead" data-i18n="lead">Turn a rough project idea into a ready-to-paste landing page blueprint, a 14-day multi-channel launch calendar, and a ship-ready checklist in seconds.</p>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 20 · AUTOLAUNCH</p>
+    <h1>Auto<span>Launch</span></h1>
+    <p class="lede" data-i18n="lede">One short form. A landing page you can publish today, the posts, the plan.</p>
+    <p class="story" data-i18n="story">I've built around 100 side projects and launched almost none. Building was never the blocker. The blank page after building was: what do I write, where, when. This challenge is me launching one a day, and this is the kit I use, turned into a tool.</p>
+  </section>
+
+  <div class="app">
+    <form class="form" id="form" autocomplete="off" onsubmit="return false">
+      <h2><span data-i18n="formT">Your project</span><button type="button" class="btn sm" id="ex" data-i18n="ex">Example</button></h2>
+      <div class="g2"><label><span data-i18n="fName">Name</span><input name="name" maxlength="40"></label><label><span data-i18n="fDate">Launch day</span><input name="date" type="date"></label></div>
+      <label><span data-i18n="fLine">What it does, in one line</span><input name="line" maxlength="110"></label>
+      <label><span data-i18n="fWho">Who it's for</span><input name="who" maxlength="80"></label>
+      <label><span data-i18n="fBefore">Their life before</span> <small data-i18n="fBeforeH">(the annoying, concrete moment)</small><textarea name="before" maxlength="240"></textarea></label>
+      <label><span data-i18n="fAfter">Their life after</span><textarea name="after" maxlength="240"></textarea></label>
+      <label><span data-i18n="fFeat">Three things it does</span> <small data-i18n="fFeatH">(one per line)</small><textarea name="feats" maxlength="300" style="min-height:76px"></textarea></label>
+      <div class="g2"><label><span data-i18n="fPrice">Price</span><input name="price" maxlength="40"></label><label><span data-i18n="fCta">Button text</span><input name="cta" maxlength="30"></label></div>
+      <label><span data-i18n="fLink">Link (signup, app, store)</span><input name="link" type="url" maxlength="300"></label>
+      <label><span data-i18n="fWhy">Why you built it</span> <small data-i18n="fWhyH">(true story, two lines)</small><textarea name="why" maxlength="300"></textarea></label>
+      <label><span data-i18n="fUnf">What's still unfinished</span><input name="unf" maxlength="140"></label>
+      <div class="g2"><label><span data-i18n="fMaker">Your name</span><input name="maker" maxlength="40"></label><label><span data-i18n="fCh">Main channel</span><select name="ch"><option>LinkedIn</option><option>X</option><option>Instagram</option><option>Newsletter</option></select></label></div>
+      <div class="lint" id="lint" aria-live="polite"></div>
+    </form>
+
+    <section>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="page" aria-selected="true"><span data-i18n="tPage">Landing page</span></button>
+        <button class="tab" role="tab" data-tab="posts" aria-selected="false"><span data-i18n="tPosts">Posts</span><b>5</b></button>
+        <button class="tab" role="tab" data-tab="plan" aria-selected="false"><span data-i18n="tPlan">2-week plan</span><b>15</b></button>
+        <button class="tab" role="tab" data-tab="check" aria-selected="false"><span data-i18n="tCheck">Checklist</span><b id="ckN">0%</b></button>
       </div>
-      <div class="header-actions">
-        <button id="runAiBtnTop" class="btn btn-dark" type="button" data-i18n="byokBtn">✨ AI Polish Copy & Post</button>
-        <button id="aiModalBtn" class="btn" type="button" data-i18n="connectAiBtn">Connect your AI</button>
-        <button id="exportMdBtn" class="btn btn-primary" type="button" data-i18n="exportMd">Export Launch Kit (.md)</button>
+      <div class="pane" id="p-page">
+        <div class="ph"><h3 data-i18n="pageT">Your page</h3><div class="themes" id="themes"></div><button class="btn hot" id="dlPage" data-i18n="dlPage">Download index.html</button></div>
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><span id="url">yourproject.vercel.app</span></div><iframe id="frame" title="Landing page preview" sandbox="allow-same-origin"></iframe></div>
+        <p class="story" style="font-size:13px" data-i18n="pageH">One file, no dependencies. Drag it onto vercel.com/new, Netlify Drop or GitHub Pages and it's live in two minutes.</p>
       </div>
+      <div class="pane" id="p-posts" hidden><div class="ph"><h3 data-i18n="postsT">Five posts, in order</h3></div><div class="posts" id="posts"></div></div>
+      <div class="pane" id="p-plan" hidden><div class="ph"><h3 data-i18n="planT">Two weeks around launch day</h3><button class="btn ink" id="ics" data-i18n="ics">Add to my calendar (.ics)</button></div><div class="plan" id="plan"></div></div>
+      <div class="pane" id="p-check" hidden><div class="ph"><h3 data-i18n="checkT">Before you press publish</h3></div><div class="meter"><i id="meter"></i></div><div class="check" id="check" style="margin-top:14px"></div></div>
     </section>
-
-    <div class="u30-lives-wrap">
-      <div id="u30LivesBar" class="u30-lives"></div>
-    </div>
-
-    <section class="workspace">
-      <!-- Left Brief Form -->
-      <aside class="brief-card">
-        <div class="section-kicker" data-i18n="presetsKicker">01 / Realistic Presets</div>
-        <div class="preset-pills" id="presetPills">
-          <button class="preset-btn active" type="button" data-preset="0">PulseClip</button>
-          <button class="preset-btn" type="button" data-preset="1">InvoiceNudge</button>
-          <button class="preset-btn" type="button" data-preset="2">ShelfNote</button>
-        </div>
-
-        <div class="section-kicker" data-i18n="briefKicker">02 / Project Brief</div>
-        <div class="field">
-          <label for="projectName" data-i18n="lblName">Project Name</label>
-          <input id="projectName" type="text" maxlength="80" placeholder="e.g. PulseClip" />
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <label for="projectPitch" data-i18n="lblPitch">1-Line Pitch</label>
-            <span id="pitchMeter" class="char-meter">0 chars</span>
-          </div>
-          <textarea id="projectPitch" maxlength="260" placeholder="What it does and the concrete outcome..."></textarea>
-        </div>
-        <div class="field">
-          <label for="projectAudience" data-i18n="lblAudience">Target Audience</label>
-          <input id="projectAudience" type="text" maxlength="100" placeholder="e.g. Solo B2B founders & podcasters" />
-        </div>
-        <div class="field">
-          <label for="projectPricing" data-i18n="lblPricing">Pricing Model</label>
-          <input id="projectPricing" type="text" maxlength="80" placeholder="e.g. $19/mo or $29 one-time" />
-        </div>
-        <div class="field">
-          <label for="projectTone" data-i18n="lblTone">Voice & Angle</label>
-          <select id="projectTone">
-            <option value="direct" data-i18n="toneDirect">Direct & Punchy</option>
-            <option value="craft" data-i18n="toneCraft">Calm & Craft-Focused</option>
-            <option value="indie" data-i18n="toneIndie">Build-in-Public Indie</option>
-          </select>
-        </div>
-
-        <div class="brief-foot">
-          <button id="regenerateBtn" class="btn btn-dark" type="button" data-i18n="refreshKit">Refresh Kit</button>
-          <button id="resetBtn" class="btn" type="button" data-i18n="resetBtn">Reset</button>
-        </div>
-        <div class="backup-row">
-          <button id="exportJsonBtn" class="btn btn-sm" type="button" data-i18n="backupJson">Backup JSON</button>
-          <label class="btn btn-sm" style="cursor:pointer;">
-            <span data-i18n="restoreJson">Restore JSON</span>
-            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
-          </label>
-        </div>
-        <div id="aiStatus" class="ai-status" data-i18n="offlineNote">80% offline-first with structured launch frameworks. AI polish is optional. Auto-saved locally.</div>
-      </aside>
-
-      <!-- Right Tabs Output -->
-      <section class="output-card">
-        <div class="tab-bar">
-          <div class="tabs" role="tablist">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="pane-landing" data-tab="landing" data-i18n="tabLanding">01. Blueprint [1]</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-calendar" data-tab="calendar" data-i18n="tabCalendar">02. 14-Day Plan [2]</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-checklist" data-tab="checklist" data-i18n="tabChecklist">03. Checklist [3]</button>
-          </div>
-          <span id="overallBadge" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--klein);">0% shipped</span>
-        </div>
-
-        <!-- Tab 1: Landing Page Blueprint -->
-        <div id="pane-landing" class="tab-pane active">
-          <div class="pane-toolbar">
-            <h2 data-i18n="lpHeading">Live Landing Page Preview</h2>
-            <div class="toolbar-btns">
-              <button id="copyLpHtmlBtn" class="btn btn-sm btn-primary" type="button" data-i18n="copyHtml">Copy HTML</button>
-              <button id="copyLpMdBtn" class="btn btn-sm" type="button" data-i18n="copyCopy">Copy Copywriting</button>
-            </div>
-          </div>
-
-          <div class="lp-browser">
-            <div class="lp-chrome">
-              <span class="chrome-dot" style="background:#FF8F6B;"></span>
-              <span class="chrome-dot" style="background:#FFE36E;"></span>
-              <span class="chrome-dot" style="background:#3FD0A0;"></span>
-              <span id="lpUrl" class="chrome-url">https://pulseclip.app</span>
-            </div>
-            <div id="lpPreviewBody" class="lp-body"></div>
-          </div>
-          <div id="aiPostBox" class="ai-post-box" aria-live="polite"></div>
-        </div>
-
-        <!-- Tab 2: 14-Day Launch Calendar -->
-        <div id="pane-calendar" class="tab-pane">
-          <div class="cal-controls">
-            <h2 data-i18n="calHeading">14-Day Launch Calendar</h2>
-            <div class="filter-pills" id="channelFilters">
-              <button class="filter-pill active" type="button" data-ch="all" data-i18n="chAll">All (14)</button>
-              <button class="filter-pill" type="button" data-ch="linkedin">LinkedIn</button>
-              <button class="filter-pill" type="button" data-ch="x">X</button>
-              <button class="filter-pill" type="button" data-ch="community">Reddit / IH</button>
-              <button class="filter-pill" type="button" data-ch="dm">DM Outreach</button>
-            </div>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-track"><div id="calProgressFill" class="progress-fill"></div></div>
-            <div id="calProgressText" class="progress-text">0 / 14</div>
-          </div>
-          <div id="calList" class="cal-list"></div>
-        </div>
-
-        <!-- Tab 3: Ship-Ready Checklist -->
-        <div id="pane-checklist" class="tab-pane">
-          <div class="pane-toolbar">
-            <h2 data-i18n="checkHeading">Ship-Ready Checklist</h2>
-            <span id="checkScore" style="font-size:13px;font-weight:800;color:var(--mint);">0 / 12</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-track"><div id="checkProgressFill" class="progress-fill"></div></div>
-            <div id="checkProgressText" class="progress-text">0%</div>
-          </div>
-          <div id="checkContainer"></div>
-        </div>
-      </section>
-    </section>
-
-    <section class="unfinished">
-      <h2 data-i18n="unfinishedTitle">What's unfinished</h2>
-      <ul>
-        <li data-i18n="u1">Offline generation relies on structured copywriting templates rather than real competitor research or live keyword data — always tweak the drafts so they sound like your own voice.</li>
-        <li data-i18n="u2">Direct browser calls to OpenAI / Anthropic / Gemini in BYOK mode depend on provider CORS policies (Gemini and OpenAI work reliably from browser; Anthropic requires their direct-browser header).</li>
-        <li data-i18n="u3">No direct social scheduling, OG image canvas exporter, or Stripe checkout generator yet.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Connect your AI (BYOK) Modal -->
-  <div id="aiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-    <div class="modal">
-      <h3 id="aiModalTitle" data-i18n="modalTitle">Connect your AI</h3>
-      <div class="u30-steps">
-        <ol>
-          <li data-i18n="byokStep1">Pick a provider below and grab a free/personal API key:</li>
-          <li data-i18n="byokStep2">Paste your key below and click Save Key (stored only in your browser's localStorage).</li>
-          <li data-i18n="byokStep3">Enjoy unlimited AI copy & launch post polishing directly from your browser.</li>
-        </ol>
-        <div class="u30-key-links">
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini Key ↗</a>
-          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Key ↗</a>
-          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Key ↗</a>
-          <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI) Key ↗</a>
-        </div>
-      </div>
-      <div class="field">
-        <label for="aiProvider" data-i18n="lblProvider">Provider</label>
-        <select id="aiProvider">
-          <option value="gemini">Gemini (gemini-2.5-flash)</option>
-          <option value="anthropic">Anthropic (claude-sonnet-4-20250514)</option>
-          <option value="openai">OpenAI (gpt-4o-mini)</option>
-          <option value="grok">Grok (grok-3-mini)</option>
-          <option value="custom">Custom (OpenAI-compatible)</option>
-        </select>
-      </div>
-      <div id="u30CustomFields" style="display:none;">
-        <div class="field">
-          <label for="u30CustomUrl" data-i18n="byokCustomUrl">Custom Endpoint URL</label>
-          <input id="u30CustomUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
-        </div>
-        <div class="field">
-          <label for="u30CustomModel" data-i18n="byokCustomModel">Model ID</label>
-          <input id="u30CustomModel" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="aiKeyInput" data-i18n="lblApiKey">API Key (stored locally only)</label>
-        <input id="aiKeyInput" type="password" placeholder="Paste your API key..." />
-      </div>
-      <div class="modal-actions">
-        <button id="clearKeyBtn" class="btn btn-sm" type="button" data-i18n="clearKey">Clear Key</button>
-        <button id="closeModalBtn" class="btn btn-sm" type="button" data-i18n="closeBtn">Close</button>
-        <button id="saveKeyBtn" class="btn btn-sm btn-dark" type="button" data-i18n="saveKey">Save Key</button>
-        <button id="runAiBtn" class="btn btn-sm btn-primary" type="button" data-i18n="runPolish">Polish Copy & Post</button>
-      </div>
-    </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = 'unfinished30_day20_autolaunch_v1';
-      const AI_KEY_STORAGE = 'unfinished30_day20_byok_v1';
-
-      const PRESETS = {
-        en: [
-          {
-            name: 'PulseClip',
-            pitch: 'Turn 1-hour podcasts into 5 captioned LinkedIn clips in 90 seconds.',
-            audience: 'Solo B2B founders & podcasters',
-            pricing: '$19/mo (7-day free trial)',
-            tone: 'direct'
-          },
-          {
-            name: 'InvoiceNudge',
-            pitch: 'Polite, automated payment reminders that get late freelance invoices paid faster without awkward emails.',
-            audience: 'Independent designers & freelance developers',
-            pricing: '$29 one-time license',
-            tone: 'craft'
-          },
-          {
-            name: 'ShelfNote',
-            pitch: 'A private, local-first reading studio that turns book highlights into a 5-minute Sunday review.',
-            audience: 'Lifelong learners, writers & researchers',
-            pricing: 'Freemium · $7/mo Pro',
-            tone: 'indie'
-          }
-        ],
-        fr: [
-          {
-            name: 'PulseClip',
-            pitch: 'Transformez un podcast d’1 heure en 5 extraits LinkedIn sous-titrés en 90 secondes.',
-            audience: 'Fondateurs B2B solo & podcasteurs',
-            pricing: '19 €/mois (essai gratuit 7 jours)',
-            tone: 'direct'
-          },
-          {
-            name: 'InvoiceNudge',
-            pitch: 'Des relances polies et automatiques pour faire payer vos factures en retard sans e-mails gênants.',
-            audience: 'Designers & développeurs freelances',
-            pricing: '29 € paiement unique',
-            tone: 'craft'
-          },
-          {
-            name: 'ShelfNote',
-            pitch: 'Un studio de lecture local-first qui transforme vos notes de livres en revue du dimanche en 5 min.',
-            audience: 'Curieux, auteurs & chercheurs',
-            pricing: 'Freemium · 7 €/mois Pro',
-            tone: 'indie'
-          }
-        ]
-      };
-
-      const I18N = {
-        en: {
-          downloadHtml: 'Download HTML',
-          badge: 'SWISS LAUNCH SHEET · OFFLINE-FIRST + OPTIONAL AI',
-          title: 'AutoLaunch',
-          lead: 'Turn a rough project idea into a paste-ready landing page blueprint, a 14-day launch plan, and a ship checklist — 80% instant offline, with optional AI polish.',
-          byokBtn: 'AI Polish Copy & Post',
-          connectAiBtn: 'Connect AI Key',
-          exportMd: 'Export Kit (.md)',
-          presetsKicker: '01 / Realistic Presets',
-          briefKicker: '02 / Project Brief',
-          lblName: 'Project Name',
-          lblPitch: '1-Line Pitch',
-          lblAudience: 'Target Audience',
-          lblPricing: 'Pricing Model',
-          lblTone: 'Voice & Angle',
-          toneDirect: 'Direct & Punchy',
-          toneCraft: 'Calm & Craft-Focused',
-          toneIndie: 'Build-in-Public Indie',
-          refreshKit: 'Refresh Kit',
-          resetBtn: 'Reset',
-          resetConfirm: 'Confirm Reset?',
-          backupJson: 'Backup JSON',
-          restoreJson: 'Restore JSON',
-          offlineNote: '80% offline-first with structured launch frameworks. AI polish is optional. Auto-saved locally.',
-          aiActiveNote: 'AI-polished landing blueprint active. Edit the brief or click Refresh Kit to regenerate locally.',
-          tabLanding: '01. Blueprint [1]',
-          tabCalendar: '02. 14-Day Plan [2]',
-          tabChecklist: '03. Checklist [3]',
-          lpHeading: 'Live Landing Page Blueprint',
-          copyHtml: 'Copy HTML',
-          copyCopy: 'Copy Copywriting',
-          copyPost: 'Copy Post',
-          calHeading: '14-Day Launch Calendar',
-          chAll: 'All (14)',
-          checkHeading: 'Ship-Ready Checklist',
-          copyDraft: 'Copy Draft',
-          unfinishedTitle: "What's still unfinished",
-          u1: 'Offline generation uses structured copywriting frameworks rather than live competitor research — always edit the drafts so they sound like your own voice.',
-          u2: 'Direct browser BYOK calls depend on provider CORS policies (Anthropic requires their direct-browser header; custom endpoints must use HTTPS).',
-          u3: 'No direct social scheduling, OG image canvas exporter, or Stripe checkout link creator yet.',
-          modalTitle: 'Connect your AI (Optional)',
-          byokStep1: 'Pick a provider below and grab a free/personal API key:',
-          byokStep2: "Paste your key below and click Save Key (stored only in your browser's localStorage).",
-          byokStep3: 'Enjoy unlimited AI copy & Day-1 launch post polishing directly from your browser.',
-          byokCustomUrl: 'Custom Endpoint URL (https://)',
-          byokCustomModel: 'Model ID',
-          lblProvider: 'Provider',
-          lblApiKey: 'API Key (stored locally only)',
-          clearKey: 'Clear Key',
-          closeBtn: 'Close',
-          saveKey: 'Save Key',
-          runPolish: 'Polish Copy & Post',
-          polishing: 'Polishing...',
-          livesLbl: 'Free AI lives',
-          livesLeft: '{n}/{m} left',
-          livesOver: 'Free lives used (or offline). Core kit works 100% locally — plug in your own key for AI polish.',
-          livesOwn: '∞ Your own key active',
-          livesBtn: 'Use my own key',
-          aiPostTitle: 'AI-Polished Day-1 Launch Post',
-          toastHtmlCopied: 'Landing Page HTML copied.',
-          toastMdCopied: 'Copywriting copied.',
-          toastDraftCopied: 'Post draft copied.',
-          toastPostCopied: 'Day-1 launch post copied.',
-          toastExported: 'Launch Kit Markdown downloaded.',
-          toastJsonBacked: 'JSON backup downloaded.',
-          toastJsonRestored: 'Launch Kit restored from JSON.',
-          toastJsonErr: 'Invalid or oversized JSON backup (max 512 KB).',
-          toastResetArm: 'Click Reset again within 4s to confirm.',
-          toastReset: 'Progress & brief reset.',
-          toastAiOk: 'Copy & Day-1 Launch Post polished.',
-          toastAiErr: 'AI call failed. Check key/CORS or keep working offline.',
-          toastBadUrl: 'Custom endpoint must start with https://',
-          toastNoKey: 'Free lives over or offline. Connect your own AI key or keep using the offline kit.',
-          toastKeySaved: 'API key saved locally.',
-          toastKeyCleared: 'API key removed from localStorage.',
-          toastHtmlDown: 'Standalone HTML downloaded.',
-          shippedSuffix: 'shipped'
-        },
-        fr: {
-          downloadHtml: 'Télécharger HTML',
-          badge: 'FICHE DE LANCEMENT SUISSE · HORS-LIGNE + IA OPTIONNELLE',
-          title: 'AutoLaunch',
-          lead: 'Transformez une idée en blueprint de landing page prêt à coller, plan de lancement 14 jours et checklist ship — 80% instantané hors-ligne, avec polish IA en option.',
-          byokBtn: 'Polish IA Copy & Post',
-          connectAiBtn: 'Clé IA',
-          exportMd: 'Exporter Kit (.md)',
-          presetsKicker: '01 / Exemples réalistes',
-          briefKicker: '02 / Brief du projet',
-          lblName: 'Nom du projet',
-          lblPitch: 'Pitch en 1 phrase',
-          lblAudience: 'Audience cible',
-          lblPricing: 'Modèle de prix',
-          lblTone: 'Ton & Angle',
-          toneDirect: 'Direct & Percutant',
-          toneCraft: 'Calme & Artisanal',
-          toneIndie: 'Build-in-Public Indie',
-          refreshKit: 'Actualiser',
-          resetBtn: 'Réinitialiser',
-          resetConfirm: 'Confirmer ?',
-          backupJson: 'Sauvegarde JSON',
-          restoreJson: 'Restaurer JSON',
-          offlineNote: '80% hors-ligne via des frameworks structurés. Polish IA optionnel. Sauvegarde locale auto.',
-          aiActiveNote: 'Blueprint affiné par IA actif. Modifiez le brief ou cliquez sur Actualiser pour revenir au mode local.',
-          tabLanding: '01. Blueprint [1]',
-          tabCalendar: '02. Plan 14j [2]',
-          tabChecklist: '03. Checklist [3]',
-          lpHeading: 'Aperçu Blueprint Landing Page',
-          copyHtml: 'Copier HTML',
-          copyCopy: 'Copier le texte',
-          copyPost: 'Copier le post',
-          calHeading: 'Calendrier de lancement (14 jours)',
-          chAll: 'Tous (14)',
-          checkHeading: 'Checklist pré-lancement',
-          copyDraft: 'Copier brouillon',
-          unfinishedTitle: 'Ce qui reste inachevé',
-          u1: 'La génération hors-ligne repose sur des frameworks éditoriaux structurés et non sur une veille concurrentielle en direct — adaptez toujours les brouillons à votre voix.',
-          u2: 'Les appels navigateur BYOK dépendent des règles CORS des fournisseurs (Anthropic requiert son en-tête navigateur ; les endpoints personnalisés exigent HTTPS).',
-          u3: 'Pas encore de planification sociale automatique, de générateur d’image OG ni de lien Stripe intégré.',
-          modalTitle: 'Connecter votre IA (Optionnel)',
-          byokStep1: 'Choisissez un fournisseur ci-dessous et récupérez une clé API :',
-          byokStep2: 'Collez votre clé ci-dessous et cliquez sur Enregistrer (stockée uniquement dans localStorage).',
-          byokStep3: 'Profitez d’appels IA illimités directement depuis votre navigateur.',
-          byokCustomUrl: 'URL endpoint personnalisé (https://)',
-          byokCustomModel: 'ID du modèle',
-          lblProvider: 'Fournisseur',
-          lblApiKey: 'Clé API (stockée localement uniquement)',
-          clearKey: 'Effacer clé',
-          closeBtn: 'Fermer',
-          saveKey: 'Enregistrer la clé',
-          runPolish: 'Améliorer Copy & Post',
-          polishing: 'Amélioration...',
-          livesLbl: 'Vies IA gratuites',
-          livesLeft: '{n}/{m} restantes',
-          livesOver: 'Vies épuisées (ou hors-ligne). Le kit local reste 100% utilisable — ajoutez votre clé pour le polish IA.',
-          livesOwn: '∞ Votre propre clé active',
-          livesBtn: 'Utiliser ma clé',
-          aiPostTitle: 'Post Jour 1 affiné par IA',
-          toastHtmlCopied: 'HTML de la landing page copié.',
-          toastMdCopied: 'Copywriting copié.',
-          toastDraftCopied: 'Brouillon copié.',
-          toastPostCopied: 'Post Jour 1 copié.',
-          toastExported: 'Kit de lancement (.md) téléchargé.',
-          toastJsonBacked: 'Sauvegarde JSON téléchargée.',
-          toastJsonRestored: 'Kit restauré depuis le fichier JSON.',
-          toastJsonErr: 'Fichier JSON invalide ou trop lourd (max 512 Ko).',
-          toastResetArm: 'Cliquez encore sur Réinitialiser (4s) pour confirmer.',
-          toastReset: 'Progression et brief réinitialisés.',
-          toastAiOk: 'Copywriting et Post Jour 1 affinés.',
-          toastAiErr: 'Appel IA échoué. Vérifiez la clé/CORS ou continuez hors-ligne.',
-          toastBadUrl: 'L’endpoint personnalisé doit commencer par https://',
-          toastNoKey: 'Vies épuisées ou hors-ligne. Connectez votre clé IA ou continuez hors-ligne.',
-          toastKeySaved: 'Clé API enregistrée localement.',
-          toastKeyCleared: 'Clé API supprimée de localStorage.',
-          toastHtmlDown: 'HTML autonome téléchargé.',
-          shippedSuffix: 'prêt'
-        }
-      };
-
-      let lang = 'en';
-      let activeTab = 'landing';
-      let activeChannel = 'all';
-      let resetArmed = false;
-      let resetArmTimer = null;
-      let state = {
-        lang: 'en',
-        activeTab: 'landing',
-        presetIdx: 0,
-        brief: { ...PRESETS.en[0] },
-        doneDays: {},
-        doneChecks: {},
-        aiOverride: null,
-        aiDay1Post: ''
-      };
-
-      const els = {
-        langToggle: document.getElementById('langToggle'),
-        langEn: document.getElementById('langEn'),
-        langFr: document.getElementById('langFr'),
-        downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
-        aiModalBtn: document.getElementById('aiModalBtn'),
-        exportMdBtn: document.getElementById('exportMdBtn'),
-        exportJsonBtn: document.getElementById('exportJsonBtn'),
-        importJsonInput: document.getElementById('importJsonInput'),
-        presetPills: document.getElementById('presetPills'),
-        projectName: document.getElementById('projectName'),
-        projectPitch: document.getElementById('projectPitch'),
-        pitchMeter: document.getElementById('pitchMeter'),
-        projectAudience: document.getElementById('projectAudience'),
-        projectPricing: document.getElementById('projectPricing'),
-        projectTone: document.getElementById('projectTone'),
-        regenerateBtn: document.getElementById('regenerateBtn'),
-        resetBtn: document.getElementById('resetBtn'),
-        aiStatus: document.getElementById('aiStatus'),
-        overallBadge: document.getElementById('overallBadge'),
-        lpUrl: document.getElementById('lpUrl'),
-        lpPreviewBody: document.getElementById('lpPreviewBody'),
-        aiPostBox: document.getElementById('aiPostBox'),
-        copyLpHtmlBtn: document.getElementById('copyLpHtmlBtn'),
-        copyLpMdBtn: document.getElementById('copyLpMdBtn'),
-        channelFilters: document.getElementById('channelFilters'),
-        calProgressFill: document.getElementById('calProgressFill'),
-        calProgressText: document.getElementById('calProgressText'),
-        calList: document.getElementById('calList'),
-        checkScore: document.getElementById('checkScore'),
-        checkProgressFill: document.getElementById('checkProgressFill'),
-        checkProgressText: document.getElementById('checkProgressText'),
-        checkContainer: document.getElementById('checkContainer'),
-        aiModal: document.getElementById('aiModal'),
-        aiProvider: document.getElementById('aiProvider'),
-        aiKeyInput: document.getElementById('aiKeyInput'),
-        clearKeyBtn: document.getElementById('clearKeyBtn'),
-        closeModalBtn: document.getElementById('closeModalBtn'),
-        runAiBtn: document.getElementById('runAiBtn'),
-        toast: document.getElementById('toast')
-      };
-
-      function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
-
-      function esc(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2400);
-      }
-
-      function saveState() {
-        state.lang = lang;
-        state.activeTab = activeTab;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object' && parsed.brief && typeof parsed.brief === 'object') {
-              state = { ...state, ...parsed };
-              if (state.lang === 'fr' || state.lang === 'en') lang = state.lang;
-              if (['landing', 'calendar', 'checklist'].includes(state.activeTab)) activeTab = state.activeTab;
-            }
-          }
-        } catch (_) {}
-      }
-
-      function slugify(s) {
-        return (s || 'myproject').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'myproject';
-      }
-
-      // Structured Offline Blueprint Generator
-      function buildBlueprint() {
-        if (state.aiOverride) return state.aiOverride;
-        const b = state.brief;
-        const name = (b.name || 'YourProject').trim();
-        const pitch = (b.pitch || 'Solve one painful workflow in minutes.').trim();
-        const aud = (b.audience || 'makers and freelancers').trim();
-        const price = (b.pricing || 'Free to start').trim();
-
-        if (lang === 'fr') {
-          const angleLead = b.tone === 'craft'
-            ? `Pensé avec soin pour ${aud}.`
-            : b.tone === 'indie'
-              ? `Construit en public pour ${aud}, sans usine à gaz.`
-              : `Conçu pour ${aud} qui veulent des résultats aujourd’hui.`;
-          return {
-            badge: `Pour ${aud}`,
-            headline: b.tone === 'direct'
-              ? `${name} : passez de l'effort manuel au résultat en quelques minutes.`
-              : b.tone === 'craft'
-                ? `Un outil calme et précis pour ${aud.toLowerCase()}.`
-                : `Enfin un outil simple pour ${aud.toLowerCase()} — sans abonnement lourd.`,
-            subhead: `${pitch} ${angleLead}`,
-            cta: `Essayer ${name} maintenant`,
-            trust: `${price} · Prise en main en moins de 2 min · Zéro friction`,
-            props: [
-              {
-                title: 'Résultat immédiat',
-                desc: `Arrêtez de bricoler des fichiers éparpillés. ${name} vous donne un workflow clair dès la première minute.`
-              },
-              {
-                title: `Taillé pour ${aud}`,
-                desc: `Aucune fonctionnalité superflue : uniquement ce qui fait avancer votre quotidien plus vite.`
-              },
-              {
-                title: 'Tarif transparent',
-                desc: `${price}. Commencez petit, validez la valeur réelle, et gardez le contrôle total.`
-              }
-            ],
-            faqs: [
-              {
-                q: `En quoi ${name} est-il différent des gros outils existants ?`,
-                a: `${name} se concentre sur un seul résultat précis (${pitch}) au lieu de vous noyer sous 40 menus inutiles.`
-              },
-              {
-                q: 'Combien de temps faut-il pour démarrer ?',
-                a: 'Moins de 2 minutes. Pas de formation ni d’appel commercial requis.'
-              },
-              {
-                q: 'Comment fonctionne la tarification ?',
-                a: `Simple et lisible : ${price}. Vous savez exactement ce que vous payez.`
-              }
-            ],
-            bottomTitle: `Prêt à tester ${name} ?`,
-            bottomSub: `Rejoignez les premiers ${aud.toLowerCase()} qui simplifient leur semaine.`
-          };
-        }
-
-        const angleLead = b.tone === 'craft'
-          ? `Thoughtfully built for ${aud}.`
-          : b.tone === 'indie'
-            ? `Built in public for ${aud} — zero enterprise bloat.`
-            : `Built for ${aud} who want results today.`;
-
-        return {
-          badge: `Built for ${aud}`,
-          headline: b.tone === 'direct'
-            ? `${name}: skip the busywork and ship the outcome faster.`
-            : b.tone === 'craft'
-              ? `A calm, focused tool crafted for ${aud.toLowerCase()}.`
-              : `The lightweight workflow ${aud.toLowerCase()} actually enjoy using.`,
-          subhead: `${pitch} ${angleLead}`,
-          cta: `Start using ${name}`,
-          trust: `${price} · Set up in under 2 minutes · Cancel or leave anytime`,
-          props: [
-            {
-              title: 'Outcome in minutes, not hours',
-              desc: `Stop stitching together spreadsheets and messy tabs. ${name} gets you from raw input to finished result fast.`
-            },
-            {
-              title: `Focused on ${aud}`,
-              desc: `Zero enterprise clutter. Every screen exists to remove friction from the exact job you do every week.`
-            },
-            {
-              title: 'Clear, honest pricing',
-              desc: `${price}. Try it on a real task today before committing a dollar more.`
-            }
-          ],
-          faqs: [
-            {
-              q: `Why use ${name} instead of a bloated all-in-one suite?`,
-              a: `Because ${name} does one thing exceptionally well: ${pitch} No 45-minute onboarding calls.`
-            },
-            {
-              q: 'How fast can I see value?',
-              a: 'In under 2 minutes. Drop in your first real workflow and see the output immediately.'
-            },
-            {
-              q: 'What does it cost?',
-              a: `Straightforward pricing: ${price}. No hidden seats or surprise renewals.`
-            }
-          ],
-          bottomTitle: `Ready to try ${name}?`,
-          bottomSub: `Built for ${aud.toLowerCase()} who value speed and clarity.`
-        };
-      }
-
-      // Structured 14-Day Launch Calendar
-      function buildCalendar() {
-        const b = state.brief;
-        const name = (b.name || 'YourProject').trim();
-        const pitch = (b.pitch || '').trim();
-        const aud = (b.audience || 'makers').trim();
-        const price = (b.pricing || 'Free').trim();
-
-        if (lang === 'fr') {
-          return [
-            { day: 1, ch: 'linkedin', title: 'Post "Problème vécu" (sans lien)', draft: `En parlant avec des ${aud.toLowerCase()}, j’entends toujours la même frustration.\n\nC’est pour ça que je construis ${name} : ${pitch}\n\nSi vous vivez ce souci chaque semaine, commentez "INTERESSÉ" et je vous envoie l’accès bêta.` },
-            { day: 2, ch: 'x', title: 'Thread Teaser + GIF de 15 sec', draft: `J’en avais assez de perdre du temps sur ce workflow.\n\nVoici un aperçu de 15 secondes de ${name} :\n→ ${pitch}\n→ Pensé pour ${aud}\n→ ${price}\n\nSortie cette semaine.` },
-            { day: 3, ch: 'dm', title: '10 DMs personnalisés à votre cible', draft: `Salut [Prénom], j’ai vu ton travail en tant que ${aud.toLowerCase()}. Je viens de créer un mini-outil (${name}) pour : ${pitch} Je peux t’envoyer un accès gratuit pour avoir ton avis honnête ?` },
-            { day: 4, ch: 'community', title: 'Demande de feedback sur IndieHackers / Reddit', draft: `Titre : J’ai construit ${name} pour aider les ${aud.toLowerCase()} — vos retours sur la landing ?\n\nPitch : ${pitch}\nPrix envisagé : ${price}.\nQu’est-ce qui manque pour que vous le testiez aujourd’hui ?` },
-            { day: 5, ch: 'linkedin', title: 'Post "Avant / Après" visuel', draft: `Avant : 45 minutes de copier-coller et d’outils dispersés.\nAprès avec ${name} : ${pitch}\n\nLa simplicité bat toujours la complexité. Lien en commentaire.` },
-            { day: 6, ch: 'x', title: 'Partage de votre premier retour utilisateur', draft: `Premier retour sur ${name} aujourd’hui : "[citation courte d’un testeur]".\n\nCorrigé 2 bugs en 20 minutes. Le build-in-public fonctionne quand on écoute vraiment.` },
-            { day: 7, ch: 'dm', title: 'Relance douce des 5 premiers testeurs', draft: `Salut [Prénom] ! Merci encore d’avoir testé ${name}. Qu’est-ce qui t’a bloqué ou surpris ? Même une critique brute m’aide énormément.` },
-            { day: 8, ch: 'linkedin', title: 'Jour J : Annonce de lancement officielle', draft: `C’est en ligne 🚀 ${name} est officiellement ouvert !\n\n${pitch}\n\nConçu pour ${aud} · ${price}.\nTestez-le en 2 minutes et dites-moi ce que je dois améliorer ensuite.` },
-            { day: 9, ch: 'community', title: 'Lancement Show HN / r/SideProject / MicroLaunch', draft: `Show & Tell : ${name} — ${pitch}\n\nJ’ai gardé le produit volontairement minimaliste pour ${aud}. Tarif : ${price}. Vos retours techniques et produit sont bienvenus !` },
-            { day: 10, ch: 'x', title: 'Mini démo vidéo de 30 sec', draft: `Pas de blabla marketing. Juste 30 secondes pour voir ${name} en action :\n\n${pitch}\n\nEssayez-le ici → [lien]` },
-            { day: 11, ch: 'dm', title: 'DM aux personnes qui ont liké/commenté', draft: `Merci pour ton soutien sur mon post ${name} ! Comme tu fais partie de ${aud.toLowerCase()}, voici le lien direct si tu veux tester : [lien]` },
-            { day: 12, ch: 'linkedin', title: 'Post "Les 3 leçons de ma semaine de lancement"', draft: `Une semaine après le lancement de ${name} :\n1. Ce que je pensais important ne l’était pas.\n2. Les ${aud.toLowerCase()} veulent surtout gagner du temps.\n3. Parler à 10 personnes vaut mieux que 100h de code caché.` },
-            { day: 13, ch: 'x', title: 'Chiffres transparents & roadmap publique', draft: `Bilan à J+5 pour ${name} :\n• [X] visiteurs\n• [Y] testeurs actifs\n• Prochaine étape : [fonctionnalité #1 demandée]\n\nMerci à tous ceux qui testent !` },
-            { day: 14, ch: 'community', title: 'Post-mortem honnête & appel aux cas d’usage', draft: `Ce qui a marché (et ce qui a floppé) pendant les 14 premiers jours de ${name}. Si vous êtes ${aud.toLowerCase()}, quel est votre plus gros blocage actuel ?` }
-          ];
-        }
-
-        return [
-          { day: 1, ch: 'linkedin', title: 'Problem-first story post (no link)', draft: `Talking to ${aud.toLowerCase()}, I kept hearing the exact same headache.\n\nSo I'm building ${name}: ${pitch}\n\nIf you deal with this every week, drop "BETA" below and I'll send early access.` },
-          { day: 2, ch: 'x', title: '15-second teaser GIF + 3 bullets', draft: `Got tired of duct-taping this workflow together.\n\nHere's a 15-sec peek at ${name}:\n→ ${pitch}\n→ Built for ${aud}\n→ ${price}\n\nShipping this week.` },
-          { day: 3, ch: 'dm', title: '10 warm personal DMs to ideal users', draft: `Hey [Name], saw your work as one of the ${aud.toLowerCase()} in my feed. I built a tiny tool (${name}) that helps you: ${pitch} Mind if I send a free link for blunt feedback?` },
-          { day: 4, ch: 'community', title: 'Roast-my-landing post on Reddit / IndieHackers', draft: `Title: Built ${name} for ${aud} — roast my landing page & pricing?\n\nPitch: ${pitch}\nPricing: ${price}.\nWhat's unclear or missing before you'd try it?` },
-          { day: 5, ch: 'linkedin', title: 'Visual Before vs After breakdown', draft: `Before: 45 minutes of messy tabs and manual work.\nAfter with ${name}: ${pitch}\n\nFocused tools beat bloated suites every time. Link in comments.` },
-          { day: 6, ch: 'x', title: 'Share your first real user quote', draft: `First user reaction to ${name} today: "[short quote from beta user]".\n\nFixed 2 rough edges in 20 minutes. Shipping small and listening fast.` },
-          { day: 7, ch: 'dm', title: 'Follow up with your first 5 testers', draft: `Hey [Name]! Thanks again for trying ${name}. What felt clunky or confusing? Brutally honest feedback is gold right now.` },
-          { day: 8, ch: 'linkedin', title: 'Launch Day announcement post', draft: `It's live 🚀 Today I'm launching ${name}!\n\n${pitch}\n\nMade for ${aud} · ${price}.\nTry it in 2 minutes and tell me what I should build next.` },
-          { day: 9, ch: 'community', title: 'Show HN / r/SideProject / Launch directory', draft: `Show & Tell: ${name} — ${pitch}\n\nKept the scope intentionally small for ${aud}. Pricing: ${price}. Would love honest feedback from fellow builders!` },
-          { day: 10, ch: 'x', title: '30-second no-fluff Loom / screen demo', draft: `Zero marketing fluff. Just 30 seconds of ${name} doing the actual job:\n\n${pitch}\n\nTry it here → [link]` },
-          { day: 11, ch: 'dm', title: 'DM everyone who liked or commented', draft: `Thanks for the support on the ${name} post! Since you're in the ${aud.toLowerCase()} space, here's the direct link if you want to give it a spin: [link]` },
-          { day: 12, ch: 'linkedin', title: '3 honest lessons from launch week', draft: `One week after launching ${name}:\n1. Features I obsessed over didn't matter.\n2. ${aud} just want speed and clarity.\n3. 10 real conversations beat 100 hours of silent coding.` },
-          { day: 13, ch: 'x', title: 'Transparent numbers + next sprint', draft: `Day 5 numbers for ${name}:\n• [X] visitors\n• [Y] active testers\n• Shipping next: [top requested tweak]\n\nOnward.` },
-          { day: 14, ch: 'community', title: '14-day retro & use-case thread', draft: `What worked (and what flopped) during the first 14 days of launching ${name}. If you're among ${aud.toLowerCase()}, what's your #1 bottleneck right now?` }
-        ];
-      }
-
-      function buildChecklist() {
-        if (lang === 'fr') {
-          return [
-            {
-              group: 'Image OG & Partage Social',
-              items: [
-                { id: 'og1', title: 'Créer une image Open Graph 1200×630', desc: 'Un visuel clair avec titre lisible pour LinkedIn, X et Slack.' },
-                { id: 'og2', title: 'Vérifier les balises title, meta description et favicon', desc: 'Testez l’aperçu sur opengraph.xyz avant de poster.' },
-                { id: 'og3', title: 'Enregistrer un GIF ou vidéo démo de 20 secondes', desc: 'Montrez le résultat produit dès les 3 premières secondes.' }
-              ]
-            },
-            {
-              group: 'Analytics & Fiabilité',
-              items: [
-                { id: 'an1', title: 'Installer un analytics léger (Plausible / Umami / Vercel)', desc: 'Suivez les visites et clics sur le CTA sans bannière lourde.' },
-                { id: 'an2', title: 'Tester le parcours complet sur mobile (360px)', desc: 'Plus de 60% des clics LinkedIn arrivent depuis un téléphone.' },
-                { id: 'an3', title: 'Vérifier les erreurs console et états vides', desc: 'Assurez-vous que le premier écran est compréhensible en 5 secondes.' }
-              ]
-            },
-            {
-              group: 'Prix & Paiement',
-              items: [
-                { id: 'pr1', title: 'Rendre le tarif visible dès la landing page', desc: 'Pas de mystère : affichez clairement votre modèle de prix.' },
-                { id: 'pr2', title: 'Tester un vrai paiement ou lien Stripe/LemonSqueezy', desc: 'Vérifiez l’e-mail de confirmation et l’accès post-achat.' },
-                { id: 'pr3', title: 'Ajouter une garantie ou un essai sans friction', desc: 'Réduisez le risque perçu pour vos premiers acheteurs.' }
-              ]
-            },
-            {
-              group: 'Premiers 5 Utilisateurs',
-              items: [
-                { id: 'u1', title: 'Lister 15 personnes précises à contacter en DM', desc: 'Des gens qui ont exprimé ce problème récemment.' },
-                { id: 'u2', title: 'Ajouter un moyen direct de donner son avis', desc: 'Un lien e-mail, Tally ou widget discret en bas de page.' },
-                { id: 'u3', title: 'Bloquer 30 min/jour pendant 14 jours pour distribuer', desc: 'La distribution compte autant que le code.' }
-              ]
-            }
-          ];
-        }
-        return [
-          {
-            group: 'OG Image & Social Cards',
-            items: [
-              { id: 'og1', title: 'Design a crisp 1200×630 Open Graph image', desc: 'High-contrast headline + product visual so links pop on LinkedIn & X.' },
-              { id: 'og2', title: 'Verify title, meta description & favicon', desc: 'Preview your URL in an OG debugger before posting anywhere.' },
-              { id: 'og3', title: 'Record a 20-second product demo GIF / MP4', desc: 'Show the "aha" moment within the first 3 seconds.' }
-            ]
-          },
-          {
-            group: 'Analytics & Polish',
-            items: [
-              { id: 'an1', title: 'Add lightweight privacy-friendly analytics', desc: 'Track pageviews and primary CTA clicks (Plausible, Umami, or Vercel).' },
-              { id: 'an2', title: 'Test the full flow on a 360px mobile screen', desc: 'Over 60% of LinkedIn and X launch clicks happen on mobile.' },
-              { id: 'an3', title: 'Check console errors & 5-second clarity', desc: 'A cold visitor should understand what it does without scrolling.' }
-            ]
-          },
-          {
-            group: 'Pricing & Checkout',
-            items: [
-              { id: 'pr1', title: 'Show clear pricing on the landing page', desc: 'Avoid vague "Contact us" walls for self-serve indie products.' },
-              { id: 'pr2', title: 'Run a real end-to-end test payment', desc: 'Verify Stripe / LemonSqueezy checkout, receipt email, and access.' },
-              { id: 'pr3', title: 'Add a low-friction trial or refund promise', desc: 'Lower perceived risk for early adopters.' }
-            ]
-          },
-          {
-            group: 'First 5 Users',
-            items: [
-              { id: 'u1', title: 'Build a list of 15 real people to DM', desc: 'People who recently posted about the exact problem you solve.' },
-              { id: 'u2', title: 'Add a 1-click feedback channel', desc: 'Mailto link, Tally form, or reply-to email right inside the app.' },
-              { id: 'u3', title: 'Block 30 mins/day for 14 days of distribution', desc: 'Shipping is day 1; consistent sharing brings the first users.' }
-            ]
-          }
-        ];
-      }
-
-      function renderLanding() {
-        const bp = buildBlueprint();
-        els.lpUrl.textContent = `https://${slugify(state.brief.name)}.app`;
-        els.lpPreviewBody.innerHTML = `
-          <div class="lp-hero">
-            <span class="lp-pill">${esc(bp.badge)}</span>
-            <h3>${esc(bp.headline)}</h3>
-            <p>${esc(bp.subhead)}</p>
-            <div class="lp-cta-row">
-              <span class="lp-cta-btn">${esc(bp.cta)} →</span>
-              <span class="lp-trust">${esc(bp.trust)}</span>
-            </div>
-          </div>
-          <div class="lp-props">
-            ${bp.props.map((p, idx) => `
-              <div class="lp-prop-card">
-                <div class="lp-prop-num">0${idx + 1}</div>
-                <h4>${esc(p.title)}</h4>
-                <p>${esc(p.desc)}</p>
-              </div>
-            `).join('')}
-          </div>
-          <div class="lp-faq">
-            <div class="lp-faq-title">FAQ</div>
-            <div class="faq-grid">
-              ${bp.faqs.map((f) => `
-                <div class="faq-item">
-                  <strong>${esc(f.q)}</strong>
-                  <span>${esc(f.a)}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          <div class="lp-bottom-cta">
-            <div>
-              <strong>${esc(bp.bottomTitle)}</strong>
-              <span>${esc(bp.bottomSub)}</span>
-            </div>
-            <span class="lp-cta-btn">${esc(bp.cta)}</span>
-          </div>
-        `;
-      }
-
-      function generateLandingHtmlSnippet() {
-        const bp = buildBlueprint();
-        return `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(state.brief.name)} — ${esc(bp.badge)}</title>
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#14151C;background:#FCFBF5;line-height:1.6}
-    .wrap{max-width:860px;margin:0 auto;padding:64px 20px}
-    .pill{display:inline-block;background:#FFE36E;border:1.5px solid #14151C;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
-    h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:16px 0 12px}
-    .sub{color:#5A5F72;font-size:18px;max-width:620px;margin:0 auto 24px}
-    .cta{display:inline-block;background:#14151C;color:#fff;text-decoration:none;padding:13px 26px;border-radius:12px;font-weight:700}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:48px 0}
-    .card{background:#fff;border:1.5px solid #E4E1D5;border-radius:14px;padding:20px}
-    .faq{margin:36px 0;display:grid;gap:12px}
-    .banner{background:#FFE36E;border:2px solid #14151C;border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <section style="text-align:center">
-      <span class="pill">${esc(bp.badge)}</span>
-      <h1>${esc(bp.headline)}</h1>
-      <p class="sub">${esc(bp.subhead)}</p>
-      <a class="cta" href="#start">${esc(bp.cta)} →</a>
-      <p style="font-size:13px;color:#5A5F72;margin-top:10px">${esc(bp.trust)}</p>
-    </section>
-    <section class="grid">
-      ${bp.props.map((p) => `<div class="card"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div>`).join('\n      ')}
-    </section>
-    <section class="faq">
-      <h2>FAQ</h2>
-      ${bp.faqs.map((f) => `<div class="card"><strong>${esc(f.q)}</strong><p style="margin:6px 0 0;color:#5A5F72">${esc(f.a)}</p></div>`).join('\n      ')}
-    </section>
-    <section id="start" class="banner">
-      <div><strong style="font-size:20px">${esc(bp.bottomTitle)}</strong><div>${esc(bp.bottomSub)}</div></div>
-      <a class="cta" href="#">${esc(bp.cta)}</a>
-    </section>
-  </main>
-</body>
-</html>`;
-      }
-
-      function renderCalendar() {
-        const items = buildCalendar();
-        const doneCount = items.filter((it) => state.doneDays[it.day]).length;
-        els.calProgressFill.style.width = `${Math.round((doneCount / items.length) * 100)}%`;
-        els.calProgressText.textContent = `${doneCount} / ${items.length}`;
-
-        const channelLabels = {
-          linkedin: { text: 'LinkedIn', cls: 'ch-linkedin' },
-          x: { text: 'X', cls: 'ch-x' },
-          community: { text: 'Reddit / IH', cls: 'ch-community' },
-          dm: { text: 'DM Outreach', cls: 'ch-dm' }
-        };
-
-        const filtered = activeChannel === 'all' ? items : items.filter((it) => it.ch === activeChannel);
-        els.calList.innerHTML = filtered.map((it) => {
-          const isDone = !!state.doneDays[it.day];
-          const chMeta = channelLabels[it.ch];
-          return `
-            <div class="cal-item ${isDone ? 'done' : ''}">
-              <div class="cal-row">
-                <div class="cal-left">
-                  <input class="cal-check" type="checkbox" data-day="${it.day}" ${isDone ? 'checked' : ''} aria-label="Day ${it.day}" />
-                  <div>
-                    <div class="cal-day-tag">Day ${it.day}</div>
-                    <div class="cal-title">${esc(it.title)}</div>
-                  </div>
-                </div>
-                <span class="channel-badge ${chMeta.cls}">${chMeta.text}</span>
-              </div>
-              <div class="cal-draft">${esc(it.draft)}</div>
-              <div class="cal-draft-foot">
-                <button class="btn btn-sm copy-draft-btn" type="button" data-day="${it.day}">${esc(t('copyDraft'))}</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-        updateOverallBadge();
-      }
-
-      function renderChecklist() {
-        const groups = buildChecklist();
-        let total = 0;
-        let done = 0;
-        groups.forEach((g) => g.items.forEach((it) => {
-          total++;
-          if (state.doneChecks[it.id]) done++;
-        }));
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        els.checkScore.textContent = `${done} / ${total}`;
-        els.checkProgressFill.style.width = `${pct}%`;
-        els.checkProgressText.textContent = `${pct}%`;
-
-        els.checkContainer.innerHTML = groups.map((g) => `
-          <div class="check-group">
-            <h3>${esc(g.group)}</h3>
-            <div class="check-list">
-              ${g.items.map((it) => {
-                const isDone = !!state.doneChecks[it.id];
-                return `
-                  <label class="check-row ${isDone ? 'done' : ''}">
-                    <input type="checkbox" data-check="${it.id}" ${isDone ? 'checked' : ''} />
-                    <div>
-                      <strong>${esc(it.title)}</strong>
-                      <span>${esc(it.desc)}</span>
-                    </div>
-                  </label>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `).join('');
-        updateOverallBadge();
-      }
-
-      function updateOverallBadge() {
-        const calDone = Object.values(state.doneDays).filter(Boolean).length;
-        const chkDone = Object.values(state.doneChecks).filter(Boolean).length;
-        const pct = Math.round(((calDone + chkDone) / 26) * 100);
-        els.overallBadge.textContent = `${pct}% ${t('shippedSuffix')}`;
-      }
-
-      function syncBriefInputs() {
-        els.projectName.value = state.brief.name || '';
-        els.projectPitch.value = state.brief.pitch || '';
-        els.projectAudience.value = state.brief.audience || '';
-        els.projectPricing.value = state.brief.pricing || '';
-        els.projectTone.value = state.brief.tone || 'direct';
-        els.presetPills.querySelectorAll('.preset-btn').forEach((btn) => {
-          btn.classList.toggle('active', Number(btn.dataset.preset) === state.presetIdx);
-        });
-        els.aiStatus.textContent = state.aiOverride ? t('aiActiveNote') : t('offlineNote');
-      }
-
-      function renderAll() {
-        syncBriefInputs();
-        renderLanding();
-        renderCalendar();
-        renderChecklist();
-      }
-
-      function applyI18n() {
-        document.documentElement.lang = lang;
-        els.langEn.classList.toggle('active', lang === 'en');
-        els.langFr.classList.toggle('active', lang === 'fr');
-        document.querySelectorAll('[data-i18n]').forEach((node) => {
-          const k = node.getAttribute('data-i18n');
-          if (I18N[lang][k]) node.textContent = I18N[lang][k];
-        });
-        renderAll();
-      }
-
-      // Copy & Export Helpers
-      async function copyText(str, msg) {
-        try {
-          await navigator.clipboard.writeText(str);
-          showToast(msg);
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = str;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          showToast(msg);
-        }
-      }
-
-      function buildFullMarkdown() {
-        const bp = buildBlueprint();
-        const cal = buildCalendar();
-        const groups = buildChecklist();
-        const lines = [];
-        lines.push(`# ${state.brief.name} — Launch Kit`);
-        lines.push('');
-        lines.push(`- **1-Line Pitch:** ${state.brief.pitch}`);
-        lines.push(`- **Target Audience:** ${state.brief.audience}`);
-        lines.push(`- **Pricing:** ${state.brief.pricing}`);
-        lines.push('');
-        lines.push('## 1. Landing Page Blueprint');
-        lines.push(`- **Badge:** ${bp.badge}`);
-        lines.push(`- **Headline:** ${bp.headline}`);
-        lines.push(`- **Subhead:** ${bp.subhead}`);
-        lines.push(`- **Primary CTA:** ${bp.cta} (${bp.trust})`);
-        lines.push('');
-        lines.push('### Value Props');
-        bp.props.forEach((p, i) => lines.push(`${i + 1}. **${p.title}** — ${p.desc}`));
-        lines.push('');
-        lines.push('### Objection FAQ');
-        bp.faqs.forEach((f) => {
-          lines.push(`- **Q: ${f.q}**`);
-          lines.push(`  A: ${f.a}`);
-        });
-        lines.push('');
-        lines.push('## 2. 14-Day Launch Calendar');
-        cal.forEach((it) => {
-          const mark = state.doneDays[it.day] ? 'x' : ' ';
-          lines.push(`- [${mark}] **Day ${it.day} (${it.ch.toUpperCase()})** — ${it.title}`);
-          lines.push('  > ' + it.draft.replace(/\n/g, '\n  > '));
-        });
-        lines.push('');
-        lines.push('## 3. Ship-Ready Checklist');
-        groups.forEach((g) => {
-          lines.push(`### ${g.group}`);
-          g.items.forEach((it) => {
-            const mark = state.doneChecks[it.id] ? 'x' : ' ';
-            lines.push(`- [${mark}] **${it.title}** — ${it.desc}`);
-          });
-        });
-        return lines.join('\n');
-      }
-
-      // =========================================================================
-      // U30AI — Free Lives + BYOK System (app: "day-20-autolaunch")
-      // =========================================================================
-      const U30AI = (() => {
-        const APP_SLUG = 'day-20-autolaunch';
-        const STORE_KEY = 'u30_byok_config_v1';
-        const PROVIDERS = {
-          gemini: { model: 'gemini-2.5-flash' },
-          anthropic: { model: 'claude-sonnet-4-20250514' },
-          openai: { model: 'gpt-4o-mini', url: 'https://api.openai.com/v1/chat/completions' },
-          grok: { model: 'grok-3-mini', url: 'https://api.x.ai/v1/chat/completions' },
-          custom: { model: '', url: '' }
-        };
-
-        let left = 5;
-        let total = 5;
-        let serverOffline = false;
-
-        const barEl = document.getElementById('u30LivesBar');
-        const customFieldsEl = document.getElementById('u30CustomFields');
-        const customUrlEl = document.getElementById('u30CustomUrl');
-        const customModelEl = document.getElementById('u30CustomModel');
-
-        function loadConfig() {
-          try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; }
-        }
-        function saveConfig(cfg) {
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
-        }
-        function hasOwnKey() {
-          const cfg = loadConfig();
-          return Boolean(cfg.key && cfg.key.trim());
-        }
-
-        function heartSvg(full) {
-          return `<svg class="u30-heart ${full ? 'full' : 'lost'}" viewBox="0 0 9 8" aria-hidden="true">` +
-            '<rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>' +
-            '<rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>' +
-            '<rect x="0" y="2" width="9" height="2"/>' +
-            '<rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/>' +
-            '<rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/>' +
-            '</svg>';
-        }
-
-        function renderLives() {
-          if (!barEl) return;
-          if (hasOwnKey()) {
-            barEl.innerHTML = `<span class="u30-own-pill">${t('livesOwn')}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          } else if (serverOffline || left <= 0) {
-            let hearts = '';
-            for (let i = 0; i < total; i++) hearts += heartSvg(false);
-            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
-              `<div class="u30-hearts">${hearts}</div>` +
-              `<span class="u30-lv-msg">${t('livesOver')}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          } else {
-            let hearts = '';
-            for (let i = 0; i < total; i++) hearts += heartSvg(i < left);
-            barEl.innerHTML = `<span class="u30-lv-lbl">${t('livesLbl')}</span>` +
-              `<div class="u30-hearts">${hearts}</div>` +
-              `<span class="u30-lv-msg">${t('livesLeft').replace('{n}', left).replace('{m}', total)}</span>` +
-              `<button class="u30-lv-btn" type="button" id="u30OpenByok">${t('livesBtn')}</button>`;
-          }
-          const btn = document.getElementById('u30OpenByok');
-          if (btn) btn.addEventListener('click', openModal);
-        }
-
-        function openModal() {
-          const cfg = loadConfig();
-          els.aiProvider.value = cfg.provider || 'gemini';
-          els.aiKeyInput.value = cfg.key || '';
-          customUrlEl.value = cfg.customUrl || '';
-          customModelEl.value = cfg.customModel || '';
-          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
-          els.aiModal.classList.add('open');
-        }
-
-        els.aiProvider.addEventListener('change', () => {
-          customFieldsEl.style.display = els.aiProvider.value === 'custom' ? 'block' : 'none';
-        });
-
-        async function fetchLives() {
-          try {
-            const res = await fetch(`/api/ai?app=${encodeURIComponent(APP_SLUG)}`);
-            if (!res.ok) { serverOffline = true; left = 0; renderLives(); return; }
-            const j = await res.json();
-            left = typeof j.left === 'number' ? j.left : 0;
-            total = typeof j.total === 'number' ? j.total : 5;
-            serverOffline = false;
-          } catch (e) {
-            serverOffline = true;
-            left = 0;
-          }
-          renderLives();
-        }
-
-        async function ask(prompt, systemPrompt) {
-          const cfg = loadConfig();
-          if (cfg.key && cfg.key.trim()) {
-            const prov = cfg.provider || 'gemini';
-            const key = cfg.key.trim();
-            if (prov === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemPrompt }] },
-                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                  generationConfig: { maxOutputTokens: 1100, temperature: 0.7 }
-                })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok || !j) throw new Error('Gemini error (' + r.status + ')');
-              return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((x) => x.text || '').join('');
-            }
-            if (prov === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({
-                  model: PROVIDERS.anthropic.model,
-                  max_tokens: 1100,
-                  system: systemPrompt,
-                  messages: [{ role: 'user', content: prompt }]
-                })
-              });
-              const j = await r.json().catch(() => null);
-              if (!r.ok || !j) throw new Error('Anthropic error (' + r.status + ')');
-              return (j.content || []).map((c) => c.text || '').join('');
-            }
-            const url = prov === 'custom' ? (cfg.customUrl || '').trim() : PROVIDERS[prov].url;
-            const model = prov === 'custom' ? (cfg.customModel || '').trim() : PROVIDERS[prov].model;
-            if (!url || !model) throw new Error('Custom endpoint URL and model ID required.');
-            if (prov === 'custom' && !/^https:\/\//i.test(url)) throw new Error('Custom endpoint must use https://');
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-              body: JSON.stringify({
-                model,
-                messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
-                max_tokens: 1100,
-                temperature: 0.7
-              })
-            });
-            const j = await r.json().catch(() => null);
-            if (!r.ok || !j) throw new Error('Provider error (' + r.status + ')');
-            return (((j.choices || [])[0] || {}).message || {}).content || '';
-          }
-
-          if (serverOffline || left <= 0) {
-            return null;
-          }
-
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: APP_SLUG, prompt })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (typeof j.left === 'number') left = j.left;
-          if (typeof j.total === 'number') total = j.total;
-          if (r.status === 503 || r.status === 429) {
-            if (r.status === 503) serverOffline = true;
-            renderLives();
-            return null;
-          }
-          renderLives();
-          if (!r.ok) throw new Error(j.error || 'AI error');
-          return j.text || '';
-        }
-
-        fetchLives();
-        return { ask, renderLives, openModal, saveConfig, loadConfig, hasOwnKey };
-      })();
-
-      function renderAiPostBox() {
-        if (!els.aiPostBox) return;
-        if (!state.aiDay1Post) {
-          els.aiPostBox.classList.remove('visible');
-          els.aiPostBox.innerHTML = '';
-          return;
-        }
-        els.aiPostBox.classList.add('visible');
-        els.aiPostBox.innerHTML =
-          `<div class="ai-post-head">` +
-            `<div class="ai-post-kicker">${esc(t('aiPostTitle'))}</div>` +
-            `<button id="copyAiPostBtn" class="btn btn-sm btn-primary" type="button">${esc(t('copyPost'))}</button>` +
-          `</div>` +
-          `<div class="ai-post-body">${esc(state.aiDay1Post)}</div>`;
-        const copyBtn = document.getElementById('copyAiPostBtn');
-        if (copyBtn) {
-          copyBtn.addEventListener('click', () => copyText(state.aiDay1Post, t('toastPostCopied')));
-        }
-      }
-
-      function updatePitchMeter() {
-        if (!els.pitchMeter) return;
-        const len = (els.projectPitch.value || '').trim().length;
-        els.pitchMeter.classList.remove('good', 'long');
-        if (len >= 60 && len <= 140) {
-          els.pitchMeter.classList.add('good');
-          els.pitchMeter.textContent = `${len} chars · crisp`;
-        } else if (len > 140) {
-          els.pitchMeter.classList.add('long');
-          els.pitchMeter.textContent = `${len} chars · trim`;
-        } else {
-          els.pitchMeter.textContent = `${len} chars`;
-        }
-      }
-
-      function switchTab(tabName) {
-        if (!['landing', 'calendar', 'checklist'].includes(tabName)) return;
-        activeTab = tabName;
-        document.querySelectorAll('.tab-btn').forEach((b) => {
-          const isAct = b.dataset.tab === activeTab;
-          b.classList.toggle('active', isAct);
-          b.setAttribute('aria-selected', String(isAct));
-        });
-        document.querySelectorAll('.tab-pane').forEach((p) => {
-          p.classList.toggle('active', p.id === `pane-${activeTab}`);
-        });
-        saveState();
-      }
-
-      // AI Copy & Launch Post Polisher
-      async function runAiPolish() {
-        const topBtn = document.getElementById('runAiBtnTop');
-        els.runAiBtn.disabled = true;
-        if (topBtn) topBtn.disabled = true;
-        els.runAiBtn.textContent = t('polishing');
-        if (topBtn) topBtn.textContent = t('polishing');
-
-        const sys = 'You are a pragmatic indie-SaaS launch strategist. Rewrite and sharpen the user\'s landing page hero headline, subheadline, 3 value props, and Day-1 launch post in the requested language (en or fr). Zero hype, concrete benefits.';
-        const prompt = `Language: ${lang === 'fr' ? 'fr' : 'en'}.
-Project Name: ${state.brief.name}
-Pitch: ${state.brief.pitch}
-Audience: ${state.brief.audience}
-Pricing: ${state.brief.pricing}
-Tone: ${state.brief.tone}
-
-Return ONLY valid JSON (no markdown fences) with keys:
-headline, subhead, cta, trust, props (array of 3 {title, desc}), day1Post (punchy Day-1 launch post ready for LinkedIn/X).`;
-
-        try {
-          const rawText = await U30AI.ask(prompt, sys);
-          if (rawText === null) {
-            showToast(t('toastNoKey'));
-            U30AI.openModal();
-            return;
-          }
-          const cleaned = rawText.replace(/```json|```/g, '').trim();
-          let parsed = null;
-          try {
-            parsed = JSON.parse(cleaned);
-          } catch (_) {
-            const m = cleaned.match(/\{[\s\S]*\}/);
-            if (m) parsed = JSON.parse(m[0]);
-          }
-          if (parsed && parsed.headline && Array.isArray(parsed.props)) {
-            state.aiOverride = {
-              ...buildBlueprint(),
-              headline: String(parsed.headline),
-              subhead: String(parsed.subhead || buildBlueprint().subhead),
-              cta: String(parsed.cta || buildBlueprint().cta),
-              trust: String(parsed.trust || buildBlueprint().trust),
-              props: parsed.props.slice(0, 3).map((p) => ({
-                title: String((p && p.title) || ''),
-                desc: String((p && p.desc) || '')
-              }))
-            };
-            state.aiDay1Post = parsed.day1Post ? String(parsed.day1Post) : '';
-            saveState();
-            renderAll();
-            renderAiPostBox();
-          } else {
-            state.aiDay1Post = String(rawText || '');
-            saveState();
-            renderAiPostBox();
-          }
-          els.aiModal.classList.remove('open');
-          showToast(t('toastAiOk'));
-        } catch (err) {
-          console.error(err);
-          showToast(t('toastAiErr'));
-        } finally {
-          els.runAiBtn.disabled = false;
-          if (topBtn) topBtn.disabled = false;
-          els.runAiBtn.textContent = t('runPolish');
-          if (topBtn) topBtn.textContent = t('byokBtn');
-        }
-      }
-
-      // Event Listeners
-      function onBriefChange() {
-        state.brief = {
-          name: els.projectName.value,
-          pitch: els.projectPitch.value,
-          audience: els.projectAudience.value,
-          pricing: els.projectPricing.value,
-          tone: els.projectTone.value
-        };
-        state.presetIdx = -1;
-        state.aiOverride = null;
-        saveState();
-        renderAll();
-        updatePitchMeter();
-      }
-
-      [els.projectName, els.projectPitch, els.projectAudience, els.projectPricing, els.projectTone].forEach((input) => {
-        input.addEventListener('input', onBriefChange);
-      });
-
-      els.presetPills.addEventListener('click', (e) => {
-        const btn = e.target.closest('.preset-btn');
-        if (!btn) return;
-        const idx = Number(btn.dataset.preset);
-        state.presetIdx = idx;
-        state.brief = { ...PRESETS[lang][idx] };
-        state.aiOverride = null;
-        state.aiDay1Post = '';
-        saveState();
-        renderAll();
-        renderAiPostBox();
-        updatePitchMeter();
-      });
-
-      els.regenerateBtn.addEventListener('click', () => {
-        state.aiOverride = null;
-        saveState();
-        renderAll();
-      });
-
-      // Two-step Reset Confirmation Guard
-      els.resetBtn.addEventListener('click', () => {
-        if (!resetArmed) {
-          resetArmed = true;
-          els.resetBtn.classList.add('btn-danger-arm');
-          els.resetBtn.textContent = t('resetConfirm');
-          showToast(t('toastResetArm'));
-          clearTimeout(resetArmTimer);
-          resetArmTimer = setTimeout(() => {
-            resetArmed = false;
-            els.resetBtn.classList.remove('btn-danger-arm');
-            els.resetBtn.textContent = t('resetBtn');
-          }, 4000);
-          return;
-        }
-        resetArmed = false;
-        clearTimeout(resetArmTimer);
-        els.resetBtn.classList.remove('btn-danger-arm');
-        els.resetBtn.textContent = t('resetBtn');
-        state = {
-          lang,
-          activeTab,
-          presetIdx: 0,
-          brief: { ...PRESETS[lang][0] },
-          doneDays: {},
-          doneChecks: {},
-          aiOverride: null,
-          aiDay1Post: ''
-        };
-        saveState();
-        renderAll();
-        renderAiPostBox();
-        updatePitchMeter();
-        showToast(t('toastReset'));
-      });
-
-      // JSON Backup & Safe Restore
-      els.exportJsonBtn.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${slugify(state.brief.name)}-autolaunch-backup.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(t('toastJsonBacked'));
-      });
-
-      els.importJsonInput.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        e.target.value = '';
-        if (!file) return;
-        if (file.size > 512 * 1024) {
-          showToast(t('toastJsonErr'));
-          return;
-        }
-        try {
-          const parsed = JSON.parse(await file.text());
-          if (!parsed || typeof parsed !== 'object' || !parsed.brief || typeof parsed.brief.name !== 'string') {
-            throw new Error('Invalid schema');
-          }
-          state = {
-            lang: parsed.lang === 'fr' ? 'fr' : 'en',
-            activeTab: ['landing', 'calendar', 'checklist'].includes(parsed.activeTab) ? parsed.activeTab : 'landing',
-            presetIdx: typeof parsed.presetIdx === 'number' ? parsed.presetIdx : -1,
-            brief: {
-              name: String(parsed.brief.name || '').slice(0, 80),
-              pitch: String(parsed.brief.pitch || '').slice(0, 260),
-              audience: String(parsed.brief.audience || '').slice(0, 100),
-              pricing: String(parsed.brief.pricing || '').slice(0, 80),
-              tone: ['direct', 'craft', 'indie'].includes(parsed.brief.tone) ? parsed.brief.tone : 'direct'
-            },
-            doneDays: parsed.doneDays && typeof parsed.doneDays === 'object' ? parsed.doneDays : {},
-            doneChecks: parsed.doneChecks && typeof parsed.doneChecks === 'object' ? parsed.doneChecks : {},
-            aiOverride: null,
-            aiDay1Post: typeof parsed.aiDay1Post === 'string' ? parsed.aiDay1Post.slice(0, 3000) : ''
-          };
-          lang = state.lang;
-          saveState();
-          applyI18n();
-          switchTab(state.activeTab);
-          renderAiPostBox();
-          updatePitchMeter();
-          showToast(t('toastJsonRestored'));
-        } catch (_) {
-          showToast(t('toastJsonErr'));
-        }
-      });
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      els.channelFilters.addEventListener('click', (e) => {
-        const pill = e.target.closest('.filter-pill');
-        if (!pill) return;
-        activeChannel = pill.dataset.ch;
-        els.channelFilters.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
-        renderCalendar();
-      });
-
-      els.calList.addEventListener('change', (e) => {
-        if (e.target.matches('.cal-check')) {
-          const day = Number(e.target.dataset.day);
-          state.doneDays[day] = e.target.checked;
-          saveState();
-          renderCalendar();
-        }
-      });
-
-      els.calList.addEventListener('click', (e) => {
-        const btn = e.target.closest('.copy-draft-btn');
-        if (!btn) return;
-        const day = Number(btn.dataset.day);
-        const item = buildCalendar().find((x) => x.day === day);
-        if (item) copyText(item.draft, t('toastDraftCopied'));
-      });
-
-      els.checkContainer.addEventListener('change', (e) => {
-        if (e.target.matches('input[data-check]')) {
-          state.doneChecks[e.target.dataset.check] = e.target.checked;
-          saveState();
-          renderChecklist();
-        }
-      });
-
-      els.copyLpHtmlBtn.addEventListener('click', () => copyText(generateLandingHtmlSnippet(), t('toastHtmlCopied')));
-      els.copyLpMdBtn.addEventListener('click', () => {
-        const bp = buildBlueprint();
-        const md = `# ${bp.headline}\n\n${bp.subhead}\n\nCTA: ${bp.cta} (${bp.trust})\n\n` +
-          bp.props.map((p, i) => `${i + 1}. **${p.title}** — ${p.desc}`).join('\n') + '\n\n' +
-          bp.faqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n');
-        copyText(md, t('toastMdCopied'));
-      });
-
-      els.exportMdBtn.addEventListener('click', () => {
-        const md = buildFullMarkdown();
-        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${slugify(state.brief.name)}-launch-kit.md`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(t('toastExported'));
-      });
-
-      // Modal events
-      els.aiModalBtn.addEventListener('click', () => U30AI.openModal());
-      els.closeModalBtn.addEventListener('click', () => els.aiModal.classList.remove('open'));
-      els.aiModal.addEventListener('click', (e) => {
-        if (e.target === els.aiModal) els.aiModal.classList.remove('open');
-      });
-      document.getElementById('saveKeyBtn').addEventListener('click', () => {
-        const prov = els.aiProvider.value;
-        const customUrl = document.getElementById('u30CustomUrl').value.trim();
-        if (prov === 'custom' && customUrl && !/^https:\/\//i.test(customUrl)) {
-          showToast(t('toastBadUrl'));
-          return;
-        }
-        U30AI.saveConfig({
-          provider: prov,
-          key: els.aiKeyInput.value.trim(),
-          customUrl,
-          customModel: document.getElementById('u30CustomModel').value.trim()
-        });
-        U30AI.renderLives();
-        els.aiModal.classList.remove('open');
-        showToast(t('toastKeySaved'));
-      });
-      els.clearKeyBtn.addEventListener('click', () => {
-        els.aiKeyInput.value = '';
-        U30AI.saveConfig({ provider: els.aiProvider.value, key: '' });
-        U30AI.renderLives();
-        showToast(t('toastKeyCleared'));
-      });
-      els.runAiBtn.addEventListener('click', runAiPolish);
-      const runAiBtnTop = document.getElementById('runAiBtnTop');
-      if (runAiBtnTop) runAiBtnTop.addEventListener('click', runAiPolish);
-
-      // Keyboard shortcuts: 1/2/3 tabs, Escape closes modal
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && els.aiModal.classList.contains('open')) {
-          els.aiModal.classList.remove('open');
-          return;
-        }
-        const tag = document.activeElement && document.activeElement.tagName;
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-        if (e.key === '1') switchTab('landing');
-        else if (e.key === '2') switchTab('calendar');
-        else if (e.key === '3') switchTab('checklist');
-      });
-
-      // Top bar: EN/FR & Download HTML
-      els.langToggle.addEventListener('click', () => {
-        lang = lang === 'en' ? 'fr' : 'en';
-        if (state.presetIdx >= 0 && PRESETS[lang][state.presetIdx]) {
-          state.brief = { ...PRESETS[lang][state.presetIdx] };
-          state.aiOverride = null;
-        }
-        saveState();
-        applyI18n();
-        U30AI.renderLives();
-        renderAiPostBox();
-        updatePitchMeter();
-      });
-
-      els.downloadHtmlBtn.addEventListener('click', () => {
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'day-20-autolaunch.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(t('toastHtmlDown'));
-      });
-
-      loadState();
-      applyI18n();
-      switchTab(activeTab);
-      renderAiPostBox();
-      updatePitchMeter();
-    })();
-  </script>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It writes from your answers with templates, not AI. Vague answers give vague copy: the hints on the left tell you where.</li>
+      <li data-i18n="u2">It doesn't publish or schedule posts. You copy them, and you post them yourself.</li>
+      <li data-i18n="u3">The landing page has no email capture built in. Point the button at a Tally, Google Form or Gumroad link.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Saved in this browser. Nothing is sent.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const FIELDS=['name','date','line','who','before','after','feats','price','cta','link','why','unf','maker','ch'];
+let D={theme:'paper',tab:'page',done:{}};FIELDS.forEach(f=>D[f]='');
+try{Object.assign(D,JSON.parse(localStorage.getItem('u30_d20')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d20',JSON.stringify(D))}catch(e){}};
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 20 · AUTOLAUNCH',lede:'One short form. A landing page you can publish today, the posts, the plan.',story:"I've built around 100 side projects and launched almost none. Building was never the blocker. The blank page after building was: what do I write, where, when. This challenge is me launching one a day, and this is the kit I use, turned into a tool.",formT:'Your project',ex:'Example',fName:'Name',fDate:'Launch day',fLine:'What it does, in one line',fWho:"Who it's for",fBefore:'Their life before',fBeforeH:'(the annoying, concrete moment)',fAfter:'Their life after',fFeat:'Three things it does',fFeatH:'(one per line)',fPrice:'Price',fCta:'Button text',fLink:'Link (signup, app, store)',fWhy:'Why you built it',fWhyH:'(true story, two lines)',fUnf:"What's still unfinished",fMaker:'Your name',fCh:'Main channel',tPage:'Landing page',tPosts:'Posts',tPlan:'2-week plan',tCheck:'Checklist',pageT:'Your page',dlPage:'Download index.html',pageH:"One file, no dependencies. Drag it onto vercel.com/new, Netlify Drop or GitHub Pages and it's live in two minutes.",postsT:'Five posts, in order',planT:'Two weeks around launch day',ics:'Add to my calendar (.ics)',checkT:'Before you press publish',unfT:"What's still unfinished",u1:"It writes from your answers with templates, not AI. Vague answers give vague copy: the hints on the left tell you where.",u2:"It doesn't publish or schedule posts. You copy them, and you post them yourself.",u3:'The landing page has no email capture built in. Point the button at a Tally, Google Form or Gumroad link.',foot:'Saved in this browser. Nothing is sent.',
+ themes:{paper:'Paper',bold:'Bold',calm:'Calm'},copy:'Copy',copied:'Copied.',chars:n=>`${n} characters`,
+ lint:{name:'Give it a name people can say out loud.',line:'Your one line is long. Under 70 characters reads in one glance.',lineEmpty:'Write the one line first. Everything else is built from it.',who:'"Everyone" is no one. Name a group: "new managers", "parents of toddlers".',before:'Describe a moment, not a category: "Sunday night, 40 unread emails" beats "productivity issues".',feats:'Three features, one per line.',buzz:w=>`"${w}" sounds like every other launch. Say what it actually does.`,link:'Add the link, or the button goes nowhere.',ok:'Clear and specific. Ready to ship.'},
+ buzz:['revolutionary','game-changer','game changer','seamless','leverage','unlock','supercharge','cutting-edge','next-level','synergy','empower','disrupt','all-in-one','effortless'],
+ posts:[['Teaser','3 days before'],['Launch','Launch day, morning'],['Demo','Launch day + 1'],['The story','Launch day + 3'],['One week later','Launch day + 7']],
+ tip:['Ask for a comment, not a like. Comments tell the algorithm people care.','Link in the first comment. Reply to every comment in the first hour.','Post the 45-second screen recording natively, not a link.','The most-read post is usually the honest one. Keep it.','Fill in the [brackets] with real numbers, even small ones.'],
+ plan:[[-7,'Landing page live, button tested on your phone','Page'],[-6,'Write the five posts (this tab)','Write'],[-5,'Record a 45-second screen demo','Video'],[-4,'List 20 people who have the problem','People'],[-3,'Teaser post','Post'],[-2,'Message 10 of the 20, one by one','DM'],[-1,'Test the whole signup flow, then rest','Test'],[0,'Launch post at your best hour. Stay 2 hours to reply','Launch'],[1,'Demo video post','Post'],[2,'Thank everyone who reacted, privately','DM'],[3,'The story post','Post'],[4,'Fix the top 3 pieces of feedback','Build'],[5,'Share in 2 communities where your people are','Share'],[6,'Write down numbers: visits, signups, replies','Data'],[7,'One-week results post','Post']],
+ dlabel:n=>n===0?'LAUNCH':n<0?`D${n}`:`D+${n}`,
+ check:[['Page',['The one line says what it does, not what it is','The button works on a phone','Price or "free" is visible without scrolling','Your face or name is on the page','A way to reach you is on the page']],['Content',['45-second demo recorded','Five posts written','First comment with the link ready','One screenshot that makes sense without text']],['People',['20 people listed','10 messaged personally','2 communities chosen']],['After',['Numbers to track written down','Time blocked to reply on launch day']]],
+ fb:{name:'Your project',line:'One line about what it does.',who:'people like you',before:'The annoying moment before.',after:'The moment after.',cta:'Try it free',price:'Free',maker:'Your name',unf:'Some edges are still rough.'},
+ pt:{
+  teaser:d=>`${d.before}\n\nI'm fixing that this week.\n\n${d.name} goes live on ${d.dateLong}. ${d.line}\n\nWant to try it first? Comment "in" and I'll send you the link before everyone else.`,
+  launch:d=>`${d.before}\n\nToday I'm launching ${d.name}.\n\n${d.line}\n\nIt's for ${d.who}.\n\nWhat it does:\n${d.featList.map(f=>'→ '+f).join('\n')}\n\nStill unfinished: ${d.unf}\n\n${d.price}. Link in the first comment.\n\nWhat would you use it for first?`,
+  demo:d=>`${d.name} in 45 seconds.\n\n[video]\n\n${d.after}\n\nThat's the whole idea. Link in the first comment if you want to try it.`,
+  story:d=>`Why I built ${d.name}.\n\n${d.why}\n\nI could have kept it for myself. I'd rather put it out unfinished and learn from you.\n\nWhat's the small problem you keep meaning to fix for yourself?`,
+  week:d=>`One week since I launched ${d.name}.\n\n[X] people tried it.\n[X] came back a second time.\nThe most common feedback: [ ].\n\nWhat surprised me: [ ].\nWhat I'm changing this week: [ ].\n\nThank you to everyone who commented, shared or sent a message. Building in public is less scary with you around.`}},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 20 · AUTOLAUNCH',lede:"Un court formulaire. Une page à publier aujourd'hui, les posts, le plan.",story:"J'ai construit une centaine de projets perso et j'en ai lancé presque aucun. Construire n'a jamais été le problème. La page blanche après, si : quoi écrire, où, quand. Ce défi, c'est moi qui en lance un par jour, et voici le kit que j'utilise, transformé en outil.",formT:'Votre projet',ex:'Exemple',fName:'Nom',fDate:'Jour du lancement',fLine:'Ce que ça fait, en une ligne',fWho:"Pour qui",fBefore:'Leur vie avant',fBeforeH:'(le moment pénible, concret)',fAfter:'Leur vie après',fFeat:'Trois choses que ça fait',fFeatH:'(une par ligne)',fPrice:'Prix',fCta:'Texte du bouton',fLink:'Lien (inscription, appli, boutique)',fWhy:"Pourquoi vous l'avez fait",fWhyH:'(histoire vraie, deux lignes)',fUnf:"Ce qui n'est pas fini",fMaker:'Votre nom',fCh:'Canal principal',tPage:"Page d'accueil",tPosts:'Posts',tPlan:'Plan 2 semaines',tCheck:'Checklist',pageT:'Votre page',dlPage:'Télécharger index.html',pageH:"Un seul fichier, sans dépendance. Glissez-le sur vercel.com/new, Netlify Drop ou GitHub Pages et elle est en ligne en deux minutes.",postsT:'Cinq posts, dans l\'ordre',planT:'Deux semaines autour du lancement',ics:'Ajouter à mon agenda (.ics)',checkT:'Avant d\'appuyer sur publier',unfT:"Ce qui n'est pas fini",u1:"Il écrit à partir de vos réponses avec des modèles, pas avec de l'IA. Des réponses floues donnent un texte flou : les conseils à gauche vous disent où.",u2:"Il ne publie pas et ne programme pas les posts. Vous les copiez et les publiez vous-même.",u3:"La page n'a pas de formulaire e-mail intégré. Faites pointer le bouton vers un Tally, un Google Form ou un Gumroad.",foot:'Enregistré dans ce navigateur. Rien n\'est envoyé.',
+ themes:{paper:'Papier',bold:'Franc',calm:'Calme'},copy:'Copier',copied:'Copié.',chars:n=>`${n} caractères`,
+ lint:{name:'Donnez-lui un nom qu\'on peut dire à voix haute.',line:'Votre ligne est longue. Sous 70 caractères, elle se lit d\'un coup d\'œil.',lineEmpty:'Écrivez la ligne d\'abord. Tout le reste en découle.',who:'« Tout le monde », c\'est personne. Nommez un groupe : « nouveaux managers », « parents de tout-petits ».',before:'Décrivez un moment, pas une catégorie : « dimanche soir, 40 mails non lus » plutôt que « problèmes de productivité ».',feats:'Trois fonctionnalités, une par ligne.',buzz:w=>`« ${w} » sonne comme tous les lancements. Dites ce que ça fait vraiment.`,link:'Ajoutez le lien, sinon le bouton ne mène nulle part.',ok:'Clair et précis. Prêt à lancer.'},
+ buzz:['révolutionnaire','révolutionne','game changer','sans effort','tout-en-un','booster','disruptif','fluide','innovant','synergie','levier','next level'],
+ posts:[['Teaser','3 jours avant'],['Lancement','Jour J, le matin'],['Démo','Jour J + 1'],["L'histoire",'Jour J + 3'],['Une semaine après','Jour J + 7']],
+ tip:["Demandez un commentaire, pas un like. Les commentaires montrent à l'algorithme que ça intéresse.",'Lien en premier commentaire. Répondez à chaque commentaire dans la première heure.','Publiez la vidéo de 45 secondes directement, pas un lien.',"Le post le plus lu est souvent le plus honnête. Gardez-le.",'Remplissez les [crochets] avec de vrais chiffres, même petits.'],
+ plan:[[-7,'Page en ligne, bouton testé sur téléphone','Page'],[-6,'Écrire les cinq posts (cet onglet)','Écrire'],[-5,'Enregistrer une démo écran de 45 secondes','Vidéo'],[-4,'Lister 20 personnes qui ont le problème','Gens'],[-3,'Post teaser','Post'],[-2,'Écrire à 10 des 20, un par un','DM'],[-1,"Tester tout le parcours d'inscription, puis se reposer",'Test'],[0,'Post de lancement à votre meilleure heure. Rester 2 heures pour répondre','Lancement'],[1,'Post vidéo démo','Post'],[2,'Remercier en privé ceux qui ont réagi','DM'],[3,"Post de l'histoire",'Post'],[4,'Corriger les 3 premiers retours','Build'],[5,'Partager dans 2 communautés où sont vos gens','Partage'],[6,'Noter les chiffres : visites, inscriptions, réponses','Data'],[7,'Post bilan à une semaine','Post']],
+ dlabel:n=>n===0?'JOUR J':n<0?`J${n}`:`J+${n}`,
+ check:[['Page',["La ligne dit ce que ça fait, pas ce que c'est",'Le bouton marche sur téléphone','Le prix ou « gratuit » est visible sans défiler','Votre visage ou votre nom est sur la page','On peut vous contacter depuis la page']],['Contenu',['Démo de 45 secondes enregistrée','Cinq posts écrits','Premier commentaire avec le lien prêt','Une capture compréhensible sans texte']],['Gens',['20 personnes listées','10 contactées personnellement','2 communautés choisies']],['Après',['Chiffres à suivre notés','Temps bloqué pour répondre le jour J']]],
+ fb:{name:'Votre projet',line:'Une ligne sur ce que ça fait.',who:'des gens comme vous',before:'Le moment pénible avant.',after:'Le moment après.',cta:'Essayer gratuitement',price:'Gratuit',maker:'Votre nom',unf:'Il reste des angles à polir.'},
+ pt:{
+  teaser:d=>`${d.before}\n\nJe règle ça cette semaine.\n\n${d.name} sort le ${d.dateLong}. ${d.line}\n\nVous voulez l'essayer en premier ? Commentez « in » et je vous envoie le lien avant tout le monde.`,
+  launch:d=>`${d.before}\n\nAujourd'hui je lance ${d.name}.\n\n${d.line}\n\nC'est pour ${d.who}.\n\nCe que ça fait :\n${d.featList.map(f=>'→ '+f).join('\n')}\n\nPas encore fini : ${d.unf}\n\n${d.price}. Lien en premier commentaire.\n\nVous l'utiliseriez pour quoi en premier ?`,
+  demo:d=>`${d.name} en 45 secondes.\n\n[vidéo]\n\n${d.after}\n\nC'est toute l'idée. Lien en premier commentaire si vous voulez essayer.`,
+  story:d=>`Pourquoi j'ai fait ${d.name}.\n\n${d.why}\n\nJ'aurais pu le garder pour moi. Je préfère le sortir pas fini et apprendre de vous.\n\nC'est quoi le petit problème que vous voulez régler pour vous-même depuis longtemps ?`,
+  week:d=>`Une semaine depuis le lancement de ${d.name}.\n\n[X] personnes l'ont essayé.\n[X] sont revenues une deuxième fois.\nLe retour le plus fréquent : [ ].\n\nCe qui m'a surpris : [ ].\nCe que je change cette semaine : [ ].\n\nMerci à tous ceux qui ont commenté, partagé ou écrit. Construire en public fait moins peur avec vous.`}}
+};
+const t=k=>T[lang][k];
+
+/* ---------- data ---------- */
+function data(){const fb=t('fb');const g=k=>(D[k]||'').trim()||fb[k]||'';
+  const feats=(D.feats||'').split('\n').map(s=>s.replace(/^[-•→*\s]+/,'').trim()).filter(Boolean).slice(0,3);
+  const date=D.date?new Date(D.date+'T09:00'):null;
+  return {name:g('name'),line:g('line'),who:g('who'),before:g('before'),after:g('after'),featList:feats.length?feats:[fb.line],price:g('price'),cta:g('cta'),link:(D.link||'').trim()||'#',why:(D.why||'').trim()||g('before'),unf:g('unf'),maker:g('maker'),ch:D.ch||'LinkedIn',
+    dateLong:date?date.toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{weekday:'long',day:'numeric',month:'long'}):(lang==='fr'?'bientôt':'soon')}}
+
+/* ---------- lint ---------- */
+function lint(){const L=t('lint'),out=[];
+  if(!D.name.trim())out.push(L.name);
+  if(!D.line.trim())out.push(L.lineEmpty);else if(D.line.length>70)out.push(L.line);
+  if(/every(one|body)|tout le monde|n'importe qui/i.test(D.who))out.push(L.who);
+  if(D.before&&D.before.split(/\s+/).length<6)out.push(L.before);
+  if((D.feats||'').split('\n').filter(s=>s.trim()).length<3)out.push(L.feats);
+  const all=FIELDS.map(f=>D[f]).join(' ').toLowerCase();t('buzz').forEach(w=>{if(all.includes(w))out.push(L.buzz(w))});
+  if(!D.link.trim())out.push(L.link);
+  $('#lint').innerHTML=out.length?out.slice(0,4).map(x=>`<span>${esc(x)}</span>`).join(''):`<span class="ok">✓ ${esc(L.ok)}</span>`;
+}
+
+/* ---------- landing page ---------- */
+const THEMES={
+ paper:{bg:'#FBF8F1',ink:'#1D1A16',mut:'#6B6458',acc:'#C2410C',card:'#FFFFFF',line:'#E7E0D2',font:"Georgia,'Times New Roman',serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'6px'},
+ bold:{bg:'#111111',ink:'#FFFFFF',mut:'#A3A3A3',acc:'#FACC15',card:'#1C1C1C',line:'#2E2E2E',font:"'Arial Black','Helvetica Neue',Arial,sans-serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'0px'},
+ calm:{bg:'#F2F6FB',ink:'#0F2540',mut:'#5B6B80',acc:'#2563EB',card:'#FFFFFF',line:'#DCE5F0',font:"-apple-system,'Segoe UI',Roboto,sans-serif",body:"-apple-system,'Segoe UI',Roboto,sans-serif",rad:'16px'}};
+function page(){const d=data(),th=THEMES[D.theme],fr=lang==='fr';
+ const L=fr?{for:'Pour',before:'Avant',after:'Après',what:'Ce que ça fait',faq:'Questions',q1:'Combien ça coûte ?',q2:'Qui est derrière ?',a2:`${esc(d.maker)}. Je l'ai fait parce que j'avais le problème moi-même.`,q3:"C'est fini ?",made:'Fait par'}:{for:'For',before:'Before',after:'After',what:'What it does',faq:'Questions',q1:'How much is it?',q2:"Who's behind it?",a2:`${esc(d.maker)}. I built it because I had the problem myself.`,q3:'Is it finished?',made:'Made by'};
+ return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)}: ${esc(d.line)}</title><meta name="description" content="${esc(d.line)}"><meta property="og:title" content="${esc(d.name)}"><meta property="og:description" content="${esc(d.line)}">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:${th.bg};color:${th.ink};font:17px/1.6 ${th.body}}a{color:inherit}.w{max-width:960px;margin:0 auto;padding:0 22px}
+header{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center}header b{font-family:${th.font};font-size:20px}
+.btn{display:inline-block;background:${th.acc};color:${D.theme==='bold'?'#111':'#fff'};text-decoration:none;font-weight:700;padding:14px 24px;border-radius:${th.rad};font-size:17px}
+.hero{padding-top:60px;padding-bottom:50px}.hero p.k{color:${th.mut};font-size:15px;margin-bottom:12px}.hero h1{font-family:${th.font};font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:16ch}.hero p.s{font-size:20px;color:${th.mut};margin:18px 0 28px;max-width:46ch}.hero small{display:block;color:${th.mut};margin-top:12px;font-size:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:30px;padding-bottom:30px}.ba div{background:${th.card};border:1px solid ${th.line};border-radius:${th.rad};padding:22px}.ba h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:${th.mut};margin-bottom:8px}.ba .a{border-color:${th.acc}}
+.f{padding-top:40px;padding-bottom:40px}.f h2,.q h2{font-family:${th.font};font-size:30px;margin-bottom:18px}.f ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.f li{background:${th.card};border:1px solid ${th.line};border-radius:${th.rad};padding:22px;font-size:17px}.f li b{display:block;font-family:${th.font};font-size:34px;color:${th.acc};margin-bottom:6px}
+.q{padding-top:30px;padding-bottom:30px}.q details{border-top:1px solid ${th.line};padding:16px 0}.q summary{cursor:pointer;font-weight:700}.q details p{color:${th.mut};margin-top:8px}
+.end{text-align:center;padding-top:60px;padding-bottom:60px}.end h2{font-family:${th.font};font-size:32px;margin-bottom:20px}footer{border-top:1px solid ${th.line};padding-top:24px;padding-bottom:24px;color:${th.mut};font-size:14px}
+@media(max-width:700px){.ba,.f ol{grid-template-columns:1fr}}</style></head><body>
+<header class="w"><b>${esc(d.name)}</b><a class="btn" style="padding:10px 16px;font-size:15px" href="${esc(d.link)}">${esc(d.cta)}</a></header>
+<section class="w hero"><p class="k">${L.for} ${esc(d.who)}</p><h1>${esc(d.line)}</h1><p class="s">${esc(d.after)}</p><a class="btn" href="${esc(d.link)}">${esc(d.cta)} →</a><small>${esc(d.price)}</small></section>
+<section class="w ba"><div><h3>${L.before}</h3><p>${esc(d.before)}</p></div><div class="a"><h3>${L.after}</h3><p>${esc(d.after)}</p></div></section>
+<section class="w f"><h2>${L.what}</h2><ol>${d.featList.map((f,i)=>`<li><b>${i+1}</b>${esc(f)}</li>`).join('')}</ol></section>
+<section class="w q"><h2>${L.faq}</h2><details><summary>${L.q1}</summary><p>${esc(d.price)}.</p></details><details><summary>${L.q2}</summary><p>${L.a2}</p></details><details><summary>${L.q3}</summary><p>${esc(d.unf)}</p></details></section>
+<section class="w end"><h2>${esc(d.line)}</h2><a class="btn" href="${esc(d.link)}">${esc(d.cta)} →</a></section>
+<footer class="w">${L.made} ${esc(d.maker)} · ${new Date().getFullYear()}</footer></body></html>`;}
+function drawPage(){const html=page();$('#frame').srcdoc=html;$('#url').textContent=(data().name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'yourproject')+'.vercel.app';
+  $('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button class="th" data-theme="${k}" aria-pressed="${D.theme===k}">${esc(t('themes')[k])}</button>`).join('')}
+
+/* ---------- posts ---------- */
+const PKEYS=['teaser','launch','demo','story','week'];
+function drawPosts(){const d=data();const lim=d.ch==='X'?280:3000;
+  $('#posts').innerHTML=PKEYS.map((k,i)=>{const txt=t('pt')[k](d);return `<div class="post"><div class="h"><b>${esc(t('posts')[i][0])}</b><span>${esc(t('posts')[i][1])}</span><span class="cnt${txt.length>lim?' over':''}" data-cnt="${i}">${esc(t('chars')(txt.length))}</span><button class="btn sm" data-copyp="${i}">${esc(t('copy'))}</button></div><textarea data-post="${i}" aria-label="${esc(t('posts')[i][0])}">${esc(txt)}</textarea><p class="tip">💡 ${esc(t('tip')[i])}</p></div>`}).join('')}
+
+/* ---------- plan ---------- */
+function planDays(){const base=D.date?new Date(D.date+'T09:00'):new Date(Date.now()+7*864e5);return t('plan').map(([n,txt,ch])=>{const dt=new Date(base);dt.setDate(dt.getDate()+n);return {n,txt,ch,dt}})}
+function drawPlan(){$('#plan').innerHTML=planDays().map(p=>`<div class="day${p.n===0?' launch':''}"><span class="d">${esc(t('dlabel')(p.n))}</span><span class="w">${esc(p.dt.toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{weekday:'short',day:'numeric',month:'short'}))}</span><span class="x">${esc(p.txt)}</span><span class="ch">${esc(p.ch)}</span></div>`).join('')}
+function ics(){const d=data();const fmt=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=planDays().map((p,i)=>{const e=new Date(p.dt);e.setDate(e.getDate()+1);return ['BEGIN:VEVENT',`UID:${now}-${i}@autolaunch`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${fmt(p.dt)}`,`DTEND;VALUE=DATE:${fmt(e)}`,`SUMMARY:${(d.name+' · '+t('dlabel')(p.n)+': '+p.txt).replace(/[,;]/g,m=>'\\'+m)}`,'END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//AutoLaunch//EN',...ev,'END:VCALENDAR'].join('\r\n')}
+
+/* ---------- checklist ---------- */
+function drawCheck(){let tot=0,dn=0;$('#check').innerHTML=t('check').map(([h,items],gi)=>`<div><h4>${esc(h)}</h4>${items.map((x,ii)=>{const k=gi+'.'+ii;tot++;const on=!!D.done[k];if(on)dn++;return `<label class="ck${on?' done':''}"><input type="checkbox" data-ck="${k}"${on?' checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+  const p=Math.round(dn/tot*100);$('#meter').style.width=p+'%';$('#ckN').textContent=p+'%'}
+
+/* ---------- wiring ---------- */
+function drawAll(){lint();drawPage();drawPosts();drawPlan();drawCheck();save()}
+const form=$('#form');
+function fillForm(){FIELDS.forEach(f=>{const el=form.elements[f];if(el)el.value=D[f]||''})}
+let tm;form.addEventListener('input',e=>{const n=e.target.name;if(!n)return;D[n]=e.target.value;clearTimeout(tm);tm=setTimeout(drawAll,250)});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.tab){D.tab=d.tab;showTab();save();return}
+  if(d.theme){D.theme=d.theme;drawPage();save();return}
+  if(d.copyp!=null){const ta=document.querySelector(`[data-post="${d.copyp}"]`);try{await navigator.clipboard.writeText(ta.value)}catch(_){}toast(t('copied'));return}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.post!=null){const n=e.target.value.length;const el=document.querySelector(`[data-cnt="${e.target.dataset.post}"]`);el.textContent=t('chars')(n);el.classList.toggle('over',n>(D.ch==='X'?280:3000))}});
+document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k){D.done[k]=e.target.checked;drawCheck();save()}});
+function showTab(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===D.tab));['page','posts','plan','check'].forEach(k=>$('#p-'+k).hidden=k!==D.tab)}
+function dlFile(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600)}
+$('#dlPage').addEventListener('click',()=>dlFile('index.html',page(),'text/html'));
+$('#ics').addEventListener('click',()=>dlFile('launch-plan.ics',ics(),'text/calendar'));
+$('#ex').addEventListener('click',()=>{const fr=lang==='fr';const nd=new Date(Date.now()+10*864e5).toISOString().slice(0,10);
+  Object.assign(D,fr?{name:'Tighten',date:nd,line:'Vos vocaux deux fois plus courts, avec la même voix.',who:'les managers qui envoient des vocaux à leur équipe',before:"Vous écoutez un vocal de 6 minutes dont 2 minutes de « euh, donc ».",after:'Le même message en 3 minutes, sans les blancs, sans voix de dessin animé.',feats:'Coupe les pauses trop longues\nAccélère sans changer la voix\nÉgalise le volume',price:'Gratuit',cta:'Essayer',link:'https://the-unfinished-30.vercel.app/day-19-audio-speed/',why:"J'enregistre des vocaux pour mon équipe tous les jours. Ils étaient deux fois trop longs.",unf:'Export en WAV seulement pour l\'instant.',maker:'Salah Khenissi',ch:'LinkedIn'}:
+   {name:'Tighten',date:nd,line:'Your voice notes, half as long, same voice.',who:'managers who send voice notes to their team',before:"You listen to a 6-minute voice note and 2 minutes of it are \"uhm, so\".",after:'The same message in 3 minutes, without the dead air or a cartoon voice.',feats:'Cuts the long pauses\nSpeeds up without changing the voice\nEvens out the volume',price:'Free',cta:'Try it',link:'https://the-unfinished-30.vercel.app/day-19-audio-speed/',why:'I record voice notes for my team every day. They were twice as long as they needed to be.',unf:'WAV export only for now.',maker:'Salah Khenissi',ch:'LinkedIn'});fillForm();drawAll()});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawAll()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlFile('autolaunch-day-20.html',html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html')});
+fillForm();showTab();applyLang();
+</script>
 </body>
 </html>
