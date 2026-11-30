@@ -1,2958 +1,475 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workshop Facilitator — Day 13 · The Unfinished 30</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F4EFE6;
-      --surface: #FFFDF8;
-      --surface-alt: #EAE2D3;
-      --ink: #1C1917;
-      --ink-muted: #57534E;
-      --border: #1C1917;
-      --border-soft: #D6CCBA;
-      --border-strong: #1C1917;
-      --accent: #1C1917;
-      --accent-soft: #FEF9C3;
-      --accent-dark: #14532D;
-      --butter: #FDE047;
-      --coral: #FB7185;
-      --sage: #86EFAC;
-      --mint: #86EFAC;
-      --topbar: #1C1917;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop Facilitator · Day 13/30 · The Unfinished 30</title>
+<meta name="description" content="Build a minute-by-minute workshop, then run it from two screens: the room sees the timer and the instruction, you see your script. When you run late, it tells you what to cut.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Crect x='5' y='6' width='10' height='10' fill='%23FFE14D'/%3E%3Crect x='17' y='6' width='10' height='10' fill='%23FF8FB1'/%3E%3Crect x='5' y='18' width='10' height='10' fill='%237FD6FF'/%3E%3Crect x='17' y='18' width='10' height='10' fill='%23A6F08F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--ink:#111;--muted:#666258;--line:#DEDBD2;
+--en:#FFE14D;--dv:#FF8FB1;--cv:#7FD6FF;--dc:#A6F08F;--br:#E2DED3;--pr:#C9B6FF;
+--late:#E5484D;--ok:#1F9D55;
+--f:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero{padding:32px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-weight:700;font-size:clamp(40px,6.6vw,74px);line-height:.95;letter-spacing:-.035em;margin-top:6px}
+h1 .st{display:inline-block;background:var(--en);padding:0 .12em;transform:rotate(-2deg)}
+.lede{font-size:19px;margin-top:12px;max-width:46ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{height:36px;font-size:14px;padding:0 12px;border-width:1.5px}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 
-      --type-energizer-bg: #FDE047;
-      --type-energizer-fg: #1C1917;
-      --type-energizer-dot: #EAB308;
+.tpls{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.tpl{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;text-align:left;font-size:13px;color:var(--muted)}
+.tpl b{display:block;color:var(--ink);font-size:15px}
+.tpl:hover{border-color:var(--ink)}
+.tpl[aria-pressed=true]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 
-      --type-solo-bg: #E0F2FE;
-      --type-solo-fg: #0C4A6E;
-      --type-solo-dot: #0284C7;
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:960px){.plan{grid-template-columns:1fr}}
+.meta{display:grid;grid-template-columns:minmax(0,1.6fr) 110px 110px;gap:10px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px}
+@media (max-width:560px){.meta{grid-template-columns:1fr 1fr}.meta .ttl{grid-column:1/-1}}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fld input,.fld select{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);background:#fff}
+.strip{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:14px 0 4px;border:1.5px solid var(--ink)}
+.strip i{display:block;height:100%;border-right:1.5px solid var(--ink)}
+.strip i:last-child{border-right:0}
+.tot{display:flex;justify-content:space-between;font:12px var(--m);color:var(--muted)}
+.tot b{color:var(--ink)}
+.blocks{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.blk{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 12px 10px 0;position:relative;overflow:hidden}
+.blk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
+.blk .when{padding-left:18px;font:700 14px var(--m)}
+.blk .when small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.blk .body{min-width:0;display:grid;gap:6px}
+.blk .row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.blk input.t{font-weight:700;font-size:17px;border:0;border-bottom:1.5px dashed transparent;background:none;padding:2px 0;min-width:0;flex:1}
+.blk input.t:hover,.blk input.t:focus{border-bottom-color:var(--line);outline:none}
+.blk select{height:30px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:#fff;padding:0 6px}
+.blk textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;resize:vertical;min-height:40px;background:#FCFBF8}
+.blk label.l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.blk .side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.dur{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.dur button{width:32px;height:34px;border:0;background:#fff;font-weight:700;font-size:16px}
+.dur input{width:40px;height:34px;border:0;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);text-align:center;font:700 15px var(--m);-moz-appearance:textfield}
+.dur input::-webkit-inner-spin-button{display:none}
+.ico{display:flex;gap:4px}
+.ico button{width:30px;height:30px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:13px}
+.ico button:hover{border-color:var(--ink)}
+.more{font-size:13px;color:var(--muted);border:0;background:none;text-decoration:underline;justify-self:start}
+@media (max-width:560px){.blk{grid-template-columns:1fr;padding:10px 12px 10px 18px}.blk .when{padding-left:0}.blk .side{flex-direction:row;justify-content:space-between}}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
-      --type-breakout-bg: #86EFAC;
-      --type-breakout-fg: #14532D;
-      --type-breakout-dot: #16A34A;
+.panel{background:var(--ink);color:#fff;border-radius:18px;padding:18px;position:sticky;top:16px;display:grid;gap:12px}
+.panel h2{font-size:22px;letter-spacing:-.02em}
+.panel p{color:#BDB8AC;font-size:14px}
+.panel .btn{border-color:#fff}
+.panel .btn.go{background:var(--en);color:var(--ink);border-color:var(--en);height:54px;font-size:18px}
+.panel .btn.ghost{background:transparent;color:#fff;border-color:#4A473F}
+.checks{list-style:none;display:grid;gap:6px;font-size:14px;color:#E8E4DA}
+.checks li{display:flex;gap:8px}
+.checks li::before{content:"•";color:var(--en)}
+.checks .warn{color:#FFB4A9}
 
-      --type-plenary-bg: #FED7AA;
-      --type-plenary-fg: #7C2D12;
-      --type-plenary-dot: #EA580C;
+/* live */
+.live{position:fixed;inset:0;background:#111;color:#fff;z-index:80;display:grid;grid-template-rows:auto 1fr auto;font-family:var(--f)}
+.live header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #2A2925;font:13px var(--m);color:#AFAAA0;flex-wrap:wrap}
+.live header b{color:#fff}
+.live header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.late{font-weight:700;border-radius:99px;padding:3px 10px;font-family:var(--f)}
+.late.ok{background:#173D26;color:#8DF0B3}.late.bad{background:#4A1A1D;color:#FFB0B2}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0}
+.now{padding:clamp(18px,4vw,48px);display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;border-right:1px solid #2A2925}
+.now .tag{align-self:flex-start;font:700 12px var(--m);color:var(--ink);background:var(--c);padding:3px 10px;border-radius:99px;text-transform:uppercase}
+.now h2{font-size:clamp(30px,4.8vw,60px);line-height:1;letter-spacing:-.03em}
+.clock{font:700 clamp(64px,12.5vw,200px)/1 var(--m);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock.over{color:#FF6B6E}
+.prog{height:10px;background:#2A2925;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--c);transition:width .5s linear}
+.roomtxt{font-size:clamp(18px,2.2vw,28px);color:#EDE9DF;white-space:pre-wrap;max-width:44ch}
+.fac{padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;background:#181714}
+.fac h3{font:700 12px var(--m);color:#AFAAA0;text-transform:uppercase}
+.fac .script{white-space:pre-wrap;font-size:16px;color:#F1EDE4;background:#22201C;border-radius:12px;padding:12px}
+.fac .mat{font-size:14px;color:#CFCABF}
+.next{display:grid;gap:6px}
+.next div{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#CFCABF;border-bottom:1px solid #2A2925;padding:6px 0}
+.next div b{font:700 13px var(--m);color:#fff}
+.lctl{display:flex;gap:8px;padding:12px 18px;border-top:1px solid #2A2925;flex-wrap:wrap;align-items:center}
+.lctl .btn{border-color:#4A473F;background:#22201C;color:#fff}
+.lctl .btn.go{background:var(--en);color:#111;border-color:var(--en)}
+.lctl .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.fix{background:#4A1A1D;color:#FFDADB;border-radius:12px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fix .btn{height:34px;border-color:#FFB0B2;background:transparent;color:#fff}
+body.room .fac,body.room .lctl,body.room .live header .sp{display:none}
+body.room .lgrid{grid-template-columns:1fr}
+body.room .now{border-right:0;align-items:center;text-align:center;justify-content:center}
+body.room .now .tag{align-self:center}
+body.room .roomtxt{max-width:60ch}
+body.room .clock{font-size:clamp(90px,22vw,340px)}
+@media (max-width:820px){.clock{font-size:clamp(64px,22vw,200px)}}
+@media (max-width:820px){.lgrid{grid-template-columns:1fr}.now{border-right:0}}
 
-      --type-break-bg: #FECDD3;
-      --type-break-fg: #881337;
-      --type-break-dot: #FB7185;
-
-      --radius: 10px;
-      --shadow-sm: 3px 3px 0 #1C1917;
-      --shadow-md: 4px 4px 0 #1C1917;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(rgba(28, 25, 23, 0.09) 1px, transparent 1px);
-      background-size: 18px 18px;
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Challenge Top Bar */
-    .challenge-bar {
-      background: var(--topbar);
-      color: #F8FAFC;
-      font-size: 13px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .challenge-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .challenge-bar a {
-      color: #F8FAFC;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .challenge-bar a:hover { text-decoration: underline; }
-    .challenge-bar .muted-link {
-      color: #94A3B8;
-      font-weight: 400;
-    }
-    .challenge-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bar-btn {
-      background: rgba(255,255,255,0.1);
-      color: #F8FAFC;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-    .bar-btn:hover { background: rgba(255,255,255,0.18); }
-    .bar-btn:active { transform: translateY(1px); }
-
-    /* Main Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-
-    /* Hero Header */
-    .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      background: var(--butter);
-      border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
-      padding: 4px 11px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(30px, 4.4vw, 44px);
-      font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .hero-sub {
-      color: var(--ink-muted);
-      font-size: 15px;
-      margin-top: 8px;
-      max-width: 580px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      border: 2px solid var(--ink);
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
-    }
-    .btn:hover { background: var(--surface-alt); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn-primary {
-      background: var(--butter);
-      color: var(--ink);
-      border-color: var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-    .btn-primary:hover { background: #FACC15; }
-    .btn-dark {
-      background: var(--ink);
-      color: #FFFDF8;
-      border-color: var(--ink);
-    }
-    .btn-dark:hover { background: #292524; }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 7px; }
-    .btn-icon {
-      padding: 6px;
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      border: 1.5px solid var(--ink);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s ease;
-    }
-    .btn-icon:hover { background: var(--butter); color: var(--ink); }
-    .btn-icon.danger:hover { background: var(--coral); color: var(--ink); }
-
-    /* Template Strip */
-    .template-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-    }
-    .template-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-right: 4px;
-    }
-    .tpl-chip {
-      padding: 7px 12px;
-      border-radius: 7px;
-      border: 1.5px solid var(--ink);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.12s ease;
-    }
-    .tpl-chip:hover { background: var(--sage); }
-    .tpl-chip.active {
-      background: var(--ink);
-      color: var(--butter);
-      border-color: var(--ink);
-    }
-
-    /* Workshop Meta Bar */
-    .meta-card {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.2fr;
-      gap: 14px;
-      align-items: end;
-    }
-    @media (max-width: 820px) {
-      .meta-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 500px) {
-      .meta-grid { grid-template-columns: 1fr; }
-    }
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--ink);
-      background: var(--bg);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
-    .runtime-box {
-      background: var(--accent-soft);
-      border: 1px solid #B7EBD9;
-      border-radius: 10px;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .runtime-main {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
-    .runtime-clock {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    /* Proportional Timeline Bar */
-    .timeline-viz {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .timeline-track {
-      display: flex;
-      height: 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface-alt);
-      gap: 2px;
-    }
-    .timeline-seg {
-      height: 100%;
-      transition: width 0.25s ease;
-      cursor: pointer;
-      position: relative;
-    }
-    .timeline-legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-    }
-
-    /* Blocks Section */
-    .blocks-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .blocks-header h2 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 22px;
-    }
-    .blocks-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .block-card {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .block-card:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: var(--shadow-md);
-    }
-    .block-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .block-top-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 220px;
-    }
-    .block-time-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: var(--surface-alt);
-      padding: 5px 9px;
-      border-radius: 7px;
-      white-space: nowrap;
-    }
-    .block-title-input {
-      flex: 1;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      border: 1px solid transparent;
-      background: transparent;
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-family: inherit;
-      min-width: 140px;
-    }
-    .block-title-input:hover { background: var(--bg); border-color: var(--border); }
-    .block-title-input:focus { outline: none; background: #FFFFFF; border-color: var(--accent); }
-
-    .block-top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .type-select {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-    .type-energizer { background: var(--type-energizer-bg); color: var(--type-energizer-fg); }
-    .type-solo { background: var(--type-solo-bg); color: var(--type-solo-fg); }
-    .type-breakout { background: var(--type-breakout-bg); color: var(--type-breakout-fg); }
-    .type-plenary { background: var(--type-plenary-bg); color: var(--type-plenary-fg); }
-    .type-break { background: var(--type-break-bg); color: var(--type-break-fg); }
-
-    .dur-stepper {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    .dur-stepper button {
-      border: none;
-      background: transparent;
-      padding: 5px 8px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .dur-stepper button:hover { background: var(--surface-alt); color: var(--ink); }
-    .dur-stepper input {
-      width: 44px;
-      text-align: center;
-      border: none;
-      background: transparent;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .dur-stepper input:focus { outline: none; }
-    .dur-unit {
-      font-size: 11px;
-      color: var(--ink-muted);
-      padding-right: 6px;
-    }
-
-    .block-body {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 700px) {
-      .block-body { grid-template-columns: 1fr; }
-    }
-    .block-textarea {
-      width: 100%;
-      min-height: 64px;
-      resize: vertical;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.45;
-    }
-    .block-textarea:focus { outline: none; border-color: var(--accent); background: #FFFFFF; }
-    .sub-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    /* Export & Utility Bar */
-    .utility-bar {
-      margin-top: 22px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .utility-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Live Run Mode Overlay */
-    .live-overlay {
-      position: fixed;
-      inset: 0;
-      background: #0B1220;
-      color: #F8FAFC;
-      z-index: 1000;
-      display: none;
-      flex-direction: column;
-      padding: 20px 24px;
-      overflow-y: auto;
-    }
-    .live-overlay.open { display: flex; }
-
-    .live-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .live-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #94A3B8;
-    }
-    .live-title strong { color: #F8FAFC; }
-    .live-header-btns {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .live-btn {
-      background: rgba(255,255,255,0.08);
-      color: #F8FAFC;
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-    .live-btn:hover { background: rgba(255,255,255,0.16); }
-    .live-btn.primary {
-      background: var(--mint);
-      color: #0B1220;
-      border-color: var(--mint);
-    }
-    .live-btn.primary:hover { background: #5AE0B4; }
-
-    .live-main {
-      flex: 1;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 24px 0;
-      gap: 22px;
-    }
-    .live-block-meta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .live-step-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #94A3B8;
-    }
-    .live-block-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(28px, 4.5vw, 48px);
-      line-height: 1.12;
-      color: #FFFFFF;
-    }
-    .live-timer-wrap {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .live-clock {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(64px, 14vw, 136px);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      font-variant-numeric: tabular-nums;
-    }
-    .live-clock.warning { color: #FBBF24; }
-    .live-clock.overtime { color: #F87171; }
-
-    .live-progress-track {
-      width: 100%;
-      height: 12px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .live-progress-fill {
-      height: 100%;
-      background: var(--mint);
-      border-radius: 999px;
-      transition: width 0.3s linear, background 0.3s ease;
-    }
-    .live-progress-fill.warning { background: #FBBF24; }
-    .live-progress-fill.overtime { background: #F87171; }
-
-    .live-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .live-panels {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 720px) {
-      .live-panels { grid-template-columns: 1fr; }
-    }
-    .live-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-    .live-card h4 {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94A3B8;
-      margin-bottom: 8px;
-    }
-    .live-card p {
-      font-size: 15px;
-      color: #E2E8F0;
-      white-space: pre-wrap;
-    }
-    .live-next-pill {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: rgba(63, 208, 160, 0.08);
-      border: 1px solid rgba(63, 208, 160, 0.25);
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    /* Honest Unfinished Section */
-    .unfinished-box {
-      margin-top: 36px;
-      padding: 20px 22px;
-      background: var(--surface-alt);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-    }
-    .unfinished-box h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-    .unfinished-box ul {
-      padding-left: 18px;
-      color: var(--ink-muted);
-      font-size: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    /* Toast with optional Undo action */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 2000;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      max-width: calc(100vw - 32px);
-    }
-    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .toast-undo {
-      background: var(--mint);
-      color: #0B1220;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .toast-undo:hover { background: #5AE0B4; }
-
-    /* Focus-visible & Reduced Motion */
-    :focus-visible {
-      outline: 2.5px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .live-overlay :focus-visible {
-      outline-color: var(--mint);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* Studio View Tabs */
-    .studio-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-    .studio-tab {
-      background: transparent;
-      border: none;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 15px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.15s ease;
-    }
-    .studio-tab:hover { color: var(--ink); background: var(--surface-alt); }
-    .studio-tab.active { background: var(--topbar); color: #F8FAFC; }
-
-    /* Miro Board Canvas */
-    .miro-canvas-wrap {
-      background: #F4F5F7;
-      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 20px 20px;
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .miro-frame-nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .miro-frame-btn {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .miro-frame-btn.active {
-      background: #FFD02F;
-      border-color: #D9A404;
-      color: #121A26;
-      box-shadow: 0 2px 8px rgba(217, 164, 4, 0.25);
-    }
-    .miro-frame {
-      background: var(--surface);
-      border: 2px solid #1E293B;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 6px 6px 0 rgba(18, 26, 38, 0.08);
-    }
-    .miro-frame-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 2px dashed var(--border);
-    }
-    .miro-frame-title {
-      font-family: 'Fraunces', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .miro-badge {
-      background: #FEF3C7;
-      color: #92400E;
-      border: 1px solid #F59E0B;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .miro-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .miro-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 820px) {
-      .miro-grid-3, .miro-grid-2 { grid-template-columns: 1fr; }
-    }
-    .miro-info-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .miro-info-card h4 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--accent-dark);
-    }
-    .miro-info-card p, .miro-info-card li {
-      font-size: 13px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-    .miro-info-card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
-    .miro-sticky-col {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .miro-col-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-    .miro-col-sub { font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
-    .sticky-note {
-      padding: 12px 13px;
-      border-radius: 4px 12px 12px 12px;
-      font-size: 13px;
-      line-height: 1.45;
-      box-shadow: 0 3px 8px rgba(18, 26, 38, 0.08);
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      border-left: 4px solid rgba(0,0,0,0.18);
-    }
-    .sticky-green { background: #DCFCE7; color: #14532D; border-left-color: #16A34A; }
-    .sticky-red { background: #FEE2E2; color: #7F1D1D; border-left-color: #DC2626; }
-    .sticky-blue { background: #DBEAFE; color: #1E3A8A; border-left-color: #2563EB; }
-    .sticky-del {
-      background: transparent;
-      border: none;
-      color: inherit;
-      opacity: 0.5;
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1;
-      padding: 2px;
-    }
-    .sticky-del:hover { opacity: 1; }
-    .sticky-add-row {
-      display: flex;
-      gap: 6px;
-      margin-top: auto;
-    }
-    .sticky-add-row input {
-      flex: 1;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-family: inherit;
-      background: #fff;
-    }
-    .miro-textarea {
-      width: 100%;
-      min-height: 92px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.5;
-      background: #fff;
-      resize: vertical;
-    }
-
-    /* Strategic Advice View */
-    .advice-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .advice-hero {
-      background: #1C1917;
-      color: #FAF6EE;
-      border: 2px solid #1C1917;
-      box-shadow: 4px 4px 0 #78716C;
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .advice-hero h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 24px;
-      margin-bottom: 10px;
-      color: var(--butter);
-    }
-    .advice-hero p { font-size: 14px; color: #E7E5E4; line-height: 1.6; margin-bottom: 8px; }
-    .advice-card {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .advice-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
-    .advice-quote {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--ink);
-      padding: 10px 12px;
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      color: var(--ink);
-      margin: 8px 0;
-    }
-    .advice-why { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
-
-    /* U30AI Card & Free Lives & BYOK Modal */
-    .u30-ai-card {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .u30-ai-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .u30-ai-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .u30-lives-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #0E1638;
-      color: #F8FAFC;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .u30-hearts { display: inline-flex; align-items: center; gap: 3px; }
-    .u30-heart { width: 13px; height: 12px; display: inline-block; }
-    .u30-ai-form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
-    @media (max-width: 640px) { .u30-ai-form { grid-template-columns: 1fr; } }
-    .u30-ai-input {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .u30-ai-input:focus { outline: none; border-color: var(--accent); background: #fff; }
-    .u30-ai-output {
-      margin-top: 12px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(15, 159, 114, 0.28);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      color: var(--ink);
-    }
-    .u30-gameover {
-      margin-top: 10px;
-      background: #FEF2F2;
-      border: 1px solid #FECACA;
-      color: #991B1B;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .u30-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .u30-modal-backdrop.open { display: flex; }
-    .u30-modal {
-      background: #FFFFFF;
-      color: #121A26;
-      border-radius: 18px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-    .u30-modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .u30-modal-head h3 { font-family: 'Fraunces', serif; font-size: 20px; }
-    .u30-prov-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .u30-prov-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .u30-prov-btn.active { background: #0E1638; color: #fff; border-color: #0E1638; }
-    .u30-steps {
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-      line-height: 1.55;
-    }
-    .u30-steps a { color: var(--accent-dark); font-weight: 600; }
-    .u30-field { margin-bottom: 10px; }
-    .u30-field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--ink-muted); }
-    .u30-field input {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-family: inherit;
-    }
-    .u30-ai-details > summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .u30-ai-details > summary::-webkit-details-marker { display: none; }
-    .u30-ai-details[open] .u30-ai-chevron { transform: rotate(180deg); }
-    .u30-ai-chevron {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--ink-muted);
-      transition: transform 0.15s ease;
-    }
-    .u30-ai-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .block-count-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--surface-alt);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-left: 8px;
-    }
-    .live-shortcuts-hint {
-      font-size: 11.5px;
-      color: #94A3B8;
-      text-align: center;
-      margin-top: 4px;
-    }
-    .live-shortcuts-hint kbd {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #E2E8F0;
-    }
-    @media (max-width: 480px) {
-      .container { padding: 18px 12px 48px; }
-      .btn, .studio-tab, .tpl-chip, .live-btn { min-height: 44px; }
-      .btn-icon { width: 38px; height: 38px; }
-      .bar-btn { min-height: 36px; padding: 6px 10px; }
-      .block-card { padding: 14px 12px; }
-      .block-top-left { min-width: 0; width: 100%; }
-      .live-overlay { padding: 14px 12px; }
-    }
-    @media print {
-      .challenge-bar, .hero-actions, .template-bar, .utility-bar, .block-top-right .btn-icon, #addBlockBtn, .unfinished-box, .live-overlay, .studio-tabs, .u30-ai-card, .u30-modal-backdrop, .toast {
-        display: none !important;
-      }
-      body { background: #FFFFFF; }
-      .container { max-width: 100%; padding: 0; }
-      .block-card, .meta-card { box-shadow: none; break-inside: avoid; border-color: #CBD5E1; }
-      .block-textarea, .field input { border: none; background: transparent; padding: 2px 0; }
-    }
-  </style>
+.unf{border:2px dashed #CFCABD;border-radius:18px;padding:18px;margin:26px 0 30px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:90;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media print{.bar,.hero .story,.tpls,.panel,.addrow,.ico,.dur button,.more,.unf,footer,.toast,textarea.fac-only{display:none!important}body{background:#fff}.plan{grid-template-columns:1fr}.blk{break-inside:avoid;border-width:1px}.blk textarea{border:0;resize:none;padding:0;background:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <!-- Challenge Top Bar -->
-  <header class="challenge-bar">
-    <div class="challenge-bar-left">
-      <a href="/">The Unfinished 30 · Day 13/30</a>
-      <span style="opacity:0.4">|</span>
-      <a class="muted-link" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 13/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 13 · WORKSHOP FACILITATOR</p>
+      <h1><span data-i18n="h1a">Run the workshop,</span> <span class="st" data-i18n="h1b">not the clock.</span></h1>
+      <p class="lede" data-i18n="lede">Plan it minute by minute. Run it on two screens. When you fall behind, it tells you what to cut.</p>
+      <p class="story" data-i18n="story">I run trainings and AI sessions for teams. The plan is never the problem. The problem is minute 40, when the discussion is good, the timer is on my phone, and I have no idea if we'll still end on time. This is the tool I wanted at minute 40.</p>
     </div>
-    <div class="challenge-bar-right">
-      <button class="bar-btn" id="langToggle" type="button">FR</button>
-      <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">Download HTML</button>
-    </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="hero-eyebrow" data-i18n="eyebrow">Tactile Facilitation Wall · Works Offline</div>
-        <h1 data-i18n="title">Workshop Facilitator</h1>
-        <p class="hero-sub" data-i18n="subtitle">No slides, no fluff — build a timed run-of-show, pin sticky-note prompts, and hold the room with a calm live timer.</p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="launchLiveBtn" type="button">
-          <span>▶</span> <span data-i18n="launchLive">Launch Live Room Timer</span>
-        </button>
-      </div>
-    </section>
+  <div class="tpls" id="tpls" aria-label="Start from"></div>
 
-    <!-- Studio View Tabs -->
-    <nav class="studio-tabs" role="tablist" aria-label="Workspace views">
-      <button class="studio-tab active" data-view="plan" type="button" role="tab" aria-selected="true">📋 <span data-i18n="tabPlan">Run of Show &amp; Timer</span></button>
-      <button class="studio-tab" data-view="miro" type="button" role="tab" aria-selected="false">🟨 <span data-i18n="tabMiro">Sticky Board Canvas</span></button>
-      <button class="studio-tab" data-view="advice" type="button" role="tab" aria-selected="false">🧭 <span data-i18n="tabAdvice">Facilitator Field Notes</span></button>
-    </nav>
-
-    <div id="viewPlan">
-    <!-- Templates -->
-    <section class="template-bar" aria-label="Workshop templates">
-      <span class="template-label" data-i18n="templatesLabel">Templates</span>
-      <button class="tpl-chip" data-tpl="teamCharter" type="button" data-i18n="tplTeamCharter">90-min LEC Team Charter</button>
-      <button class="tpl-chip" data-tpl="aiSprint" type="button" data-i18n="tplAiSprint">60-min AI Use-Case Sprint</button>
-      <button class="tpl-chip" data-tpl="teamRetro" type="button" data-i18n="tplTeamRetro">90-min Team Retro</button>
-      <button class="tpl-chip" data-tpl="problemFraming" type="button" data-i18n="tplProblemFraming">45-min Problem Framing</button>
-    </section>
-
-    <!-- Optional AI Enhancer (Collapsed by default so 80% offline flow is instant) -->
-    <section class="u30-ai-card" aria-label="Optional AI Facilitation Assistant">
-      <details class="u30-ai-details" id="u30AiDetails">
-        <summary>
-          <div class="u30-ai-title">
-            <span>✦</span>
-            <span data-i18n="aiTitle">Optional AI · Custom Prompt &amp; Icebreaker</span>
-            <span class="u30-ai-chevron" aria-hidden="true">▼</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div class="u30-lives-bar" id="u30LivesBar"></div>
-            <button class="btn btn-sm" id="u30OpenKeyBtn" type="button" data-i18n="aiConnectBtn">Connect your AI</button>
-          </div>
-        </summary>
-        <div class="u30-ai-body">
-          <div class="u30-ai-form">
-            <input class="u30-ai-input" id="u30AiTopic" type="text" data-i18n-ph="aiTopicPh" placeholder="Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, hybrid)..." />
-            <button class="btn btn-primary btn-sm" id="u30AiRunBtn" type="button">✦ <span data-i18n="aiGenBtn">Draft Prompt &amp; Icebreaker</span></button>
-          </div>
-          <div class="u30-gameover" id="u30GameOver" hidden>
-            <span id="u30GameOverText" data-i18n="aiGameOver">Free AI lives used (or offline). Plug in your own key anytime — the planner, board, and timer work 100% offline.</span>
-            <button class="btn btn-sm btn-dark" id="u30UseKeyBtn" type="button" data-i18n="aiUseOwnKey">Use my own key</button>
-          </div>
-          <div class="u30-ai-output" id="u30AiOutput" hidden></div>
-          <div id="u30AiOutputActions" style="margin-top:8px;display:none;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-dark" id="u30InsertBlockBtn" type="button">+ <span data-i18n="aiInsertBlock">Insert into Run of Show</span></button>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- Workshop Meta -->
-    <section class="meta-card">
-      <div class="meta-grid">
-        <div class="field">
-          <label for="workshopTitle" data-i18n="workshopTitleLabel">Workshop Title</label>
-          <input id="workshopTitle" type="text" placeholder="e.g. Q2 AI Use-Case Sprint" />
-        </div>
-        <div class="field">
-          <label for="startTime" data-i18n="startTimeLabel">Start Time</label>
-          <input id="startTime" type="time" value="09:00" />
-        </div>
-        <div class="field">
-          <label for="participants" data-i18n="participantsLabel">Participants</label>
-          <input id="participants" type="number" min="2" max="200" value="12" />
-        </div>
-        <div class="field">
-          <label data-i18n="runtimeLabel">Total Runtime &amp; End</label>
-          <div class="runtime-box">
-            <span class="runtime-main" id="totalRuntime">60 min</span>
-            <span class="runtime-clock" id="endTimeWindow">09:00 → 10:00</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-viz">
-        <div class="timeline-track" id="timelineTrack" title="Click any segment to jump to block"></div>
-        <div class="timeline-legend" id="timelineLegend"></div>
-      </div>
-    </section>
-
-    <!-- Blocks -->
+  <div class="plan">
     <section>
-      <div class="blocks-header">
-        <div style="display:flex;align-items:center;flex-wrap:wrap;">
-          <h2 data-i18n="runOfShowHeading">Run of Show</h2>
-          <span class="block-count-badge" id="blockCountBadge">6 blocks</span>
+      <div class="meta">
+        <label class="fld ttl"><span data-i18n="title">Workshop</span><input id="title" maxlength="80"></label>
+        <label class="fld"><span data-i18n="start">Starts</span><input id="start" type="time" step="300"></label>
+        <label class="fld"><span data-i18n="people">People</span><input id="people" type="number" min="1" max="500"></label>
+        <div style="grid-column:1/-1">
+          <div class="strip" id="strip" aria-hidden="true"></div>
+          <div class="tot"><span id="totL"></span><span id="totR"></span></div>
         </div>
-        <button class="btn btn-dark btn-sm" id="addBlockBtn" type="button">+ <span data-i18n="addBlock">Add Block</span></button>
       </div>
-      <div class="blocks-list" id="blocksList"></div>
+      <div class="blocks" id="blocks"></div>
+      <div class="addrow" id="addrow"></div>
     </section>
 
-    <!-- Export / Utilities -->
-    <section class="utility-bar">
-      <div class="utility-group">
-        <button class="btn btn-sm" id="exportMdBtn" type="button" data-i18n="exportMd">Export Markdown (.md)</button>
-        <button class="btn btn-sm" id="copyMdBtn" type="button" data-i18n="copyMd">Copy Markdown</button>
-        <button class="btn btn-sm" id="printSheetBtn" type="button" data-i18n="printSheet">Print Facilitator Sheet</button>
+    <aside class="panel">
+      <h2 data-i18n="runT">Ready to run?</h2>
+      <p data-i18n="runH">Open the room screen on the projector. Keep this window for yourself: script, next blocks, and how late you are.</p>
+      <button class="btn go" id="go" data-i18n="go">▶ Start the workshop</button>
+      <button class="btn ghost" id="roomBtn" data-i18n="roomBtn">Open the room screen</button>
+      <ul class="checks" id="checks"></ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" id="print" data-i18n="print">Print the agenda</button>
+        <button class="btn ghost sm" id="copy" data-i18n="copy">Copy for the invite</button>
       </div>
-      <div class="utility-group">
-        <button class="btn btn-sm" id="exportJsonBtn" type="button" data-i18n="exportJson">Export JSON</button>
-        <button class="btn btn-sm" id="importJsonBtn" type="button" data-i18n="importJson">Import JSON</button>
-        <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none" />
-        <button class="btn btn-sm" id="resetBtn" type="button" data-i18n="resetDemo">Reset Template</button>
-      </div>
-    </section>
-    </div>
-
-    <!-- Miro Board Canvas View -->
-    <section id="viewMiro" class="miro-canvas-wrap" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <div class="miro-frame-nav" id="miroFrameNav" style="margin-bottom:0;">
-          <button class="miro-frame-btn active" data-frame="1" type="button" data-i18n="miroF1">1. Welcome &amp; Ground Rules</button>
-          <button class="miro-frame-btn" data-frame="2" type="button" data-i18n="miroF2">2. Keep / Stop / Start</button>
-          <button class="miro-frame-btn" data-frame="3" type="button" data-i18n="miroF3">3. Rules of Engagement</button>
-          <button class="miro-frame-btn" data-frame="4" type="button" data-i18n="miroF4">4. Charter &amp; Next Steps</button>
-        </div>
-        <button class="btn btn-sm" id="exportMiroMdBtn" type="button" data-i18n="exportMiroMd">Export Board (.md)</button>
-      </div>
-      <div class="miro-frame" id="miroFrameBody"></div>
-    </section>
-
-    <!-- Strategic Advice View -->
-    <section id="viewAdvice" class="advice-wrap" hidden></section>
-
-    <!-- Honest Unfinished Section -->
-    <section class="unfinished-box">
-      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
-      <ul>
-        <li data-i18n="unfinished1">No multi-device sync yet — the room timer and sticky board live in this browser tab (share your screen for remote folks).</li>
-        <li data-i18n="unfinished2">Sticky notes stay local to your browser; you can export the board to Markdown, but there is no live Miro/FigJam API push yet.</li>
-        <li data-i18n="unfinished3">Optional AI prompts need either a free life or your own API key; every template, board, and timer works 100% offline.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Live Run Mode Overlay -->
-  <div class="live-overlay" id="liveOverlay" role="dialog" aria-modal="true" aria-label="Live Room Timer">
-    <div class="live-header">
-      <div class="live-title">
-        <strong id="liveWorkshopName">Workshop</strong> · <span id="liveClockNow">09:00</span>
-      </div>
-      <div class="live-header-btns">
-        <button class="live-btn" id="liveSoundToggle" type="button">🔔 <span data-i18n="chimeOn">Chime: ON</span></button>
-        <button class="live-btn" id="liveTestChime" type="button" data-i18n="testChime">Test Chime</button>
-        <button class="live-btn" id="liveFullscreenBtn" type="button" data-i18n="fullscreen">Fullscreen</button>
-        <button class="live-btn" id="liveCloseBtn" type="button">✕ <span data-i18n="exitLive">Exit</span></button>
-      </div>
-    </div>
-
-    <div class="live-main">
-      <div>
-        <div class="live-block-meta">
-          <span class="type-select" id="liveBlockType">Energizer</span>
-          <span class="live-step-badge" id="liveStepBadge">Block 1 of 6</span>
-        </div>
-        <h2 class="live-block-title" id="liveBlockTitle">Icebreaker</h2>
-      </div>
-
-      <div class="live-timer-wrap">
-        <div class="live-clock" id="liveTimerDisplay">08:00</div>
-        <div class="live-controls">
-          <button class="live-btn primary" id="livePlayPauseBtn" type="button">▶ <span data-i18n="start">Start</span></button>
-          <button class="live-btn" id="livePlus2Btn" type="button">+2 min</button>
-          <button class="live-btn" id="liveResetBlockBtn" type="button" data-i18n="resetBlock">Reset</button>
-          <button class="live-btn" id="livePrevBtn" type="button">← <span data-i18n="prev">Prev</span></button>
-          <button class="live-btn" id="liveNextBtn" type="button"><span data-i18n="next">Next</span> →</button>
-        </div>
-      </div>
-
-      <div class="live-progress-track">
-        <div class="live-progress-fill" id="liveProgressFill" style="width: 100%"></div>
-      </div>
-
-      <div class="live-panels">
-        <div class="live-card">
-          <h4 data-i18n="facilitatorPrompt">Facilitator Prompt / Script</h4>
-          <p id="livePromptText"></p>
-        </div>
-        <div class="live-card">
-          <h4 data-i18n="boardLayout">Board Layout &amp; Materials</h4>
-          <p id="liveBoardText"></p>
-        </div>
-      </div>
-
-      <div class="live-next-pill" id="liveNextPreview">
-        <div>
-          <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#86EFAC;font-weight:700;" data-i18n="upNext">Up Next</span>
-          <div id="liveNextTitle" style="font-weight:600;color:#F8FAFC;margin-top:2px;">—</div>
-        </div>
-        <div id="liveNextDur" style="font-family:'JetBrains Mono',monospace;color:#94A3B8;font-size:13px;">—</div>
-      </div>
-
-      <div class="live-shortcuts-hint" aria-hidden="true">
-        <kbd>Space</kbd> Start/Pause · <kbd>←</kbd>/<kbd>→</kbd> Prev/Next · <kbd>R</kbd> Reset · <kbd>M</kbd> Mute · <kbd>F</kbd> Fullscreen · <kbd>Esc</kbd> Exit
-      </div>
-    </div>
+    </aside>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">The room screen syncs with this window on the same computer only (two browser windows, one on the projector).</li>
+      <li data-i18n="u2">No polls or participant input. Use your usual tool for that and keep the timer here.</li>
+      <li data-i18n="u3">"Fix my timing" trims the remaining blocks in proportion. It doesn't know which discussion matters most. You do.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Saved in this browser. No account, nothing sent.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
 
-  <!-- Connect Your AI (BYOK) Modal -->
-  <div class="u30-modal-backdrop" id="u30AiModal" role="dialog" aria-modal="true" aria-labelledby="u30ModalTitle">
-    <div class="u30-modal">
-      <div class="u30-modal-head">
-        <h3 id="u30ModalTitle" data-i18n="modalTitle">Connect your AI</h3>
-        <button class="btn btn-sm" id="u30ModalClose" type="button">✕</button>
-      </div>
-      <div class="u30-prov-pills" id="u30ProvPills"></div>
-      <div class="u30-steps" id="u30Steps"></div>
-      <div class="u30-field">
-        <label for="u30Endpoint" data-i18n="lblEndpoint">Endpoint URL</label>
-        <input id="u30Endpoint" type="text" spellcheck="false" autocomplete="off" />
-      </div>
-      <div class="u30-field">
-        <label for="u30Model" data-i18n="lblModel">Model</label>
-        <input id="u30Model" type="text" spellcheck="false" autocomplete="off" />
-      </div>
-      <div class="u30-field">
-        <label for="u30ApiKey" data-i18n="lblKey">API Key (stored locally in your browser)</label>
-        <input id="u30ApiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your API key..." />
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn btn-sm" id="u30ClearKeyBtn" type="button" data-i18n="clearKey">Clear Key</button>
-        <button class="btn btn-primary btn-sm" id="u30SaveKeyBtn" type="button" data-i18n="saveKey">Save &amp; Use Unlimited</button>
-      </div>
+<div class="live" id="live" hidden role="dialog" aria-modal="true" aria-label="Live workshop">
+  <header><span><b id="lTitle"></b></span><span id="lStep"></span><span class="late" id="lLate"></span>
+    <div class="sp"><span id="lClock"></span></div></header>
+  <div class="lgrid">
+    <section class="now" id="now">
+      <span class="tag" id="lTag"></span>
+      <h2 id="lName"></h2>
+      <div class="clock" id="lTimer" aria-live="off">00:00</div>
+      <div class="prog"><i id="lProg"></i></div>
+      <p class="roomtxt" id="lRoom"></p>
+    </section>
+    <aside class="fac">
+      <div class="fix" id="fix" hidden><span id="fixTxt"></span><button class="btn sm" id="fixBtn" data-i18n="fixBtn">Fix my timing</button></div>
+      <h3 data-i18n="scriptT">Your script</h3>
+      <div class="script" id="lScript"></div>
+      <div class="mat" id="lMat"></div>
+      <h3 data-i18n="nextT">Next</h3>
+      <div class="next" id="lNext"></div>
+    </aside>
+  </div>
+  <div class="lctl">
+    <button class="btn" id="prev" data-i18n="prev">← Back</button>
+    <button class="btn go" id="pause" data-i18n="pause">Pause</button>
+    <button class="btn" id="plus" data-i18n="plus">+1 min</button>
+    <button class="btn" id="minus" data-i18n="minus">−1 min</button>
+    <div class="sp">
+      <button class="btn go" id="next" data-i18n="nextB">Next block →</button>
+      <button class="btn" id="room2" data-i18n="roomBtn">Open the room screen</button>
+      <button class="btn" id="exit" data-i18n="exit">End</button>
     </div>
   </div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = 'u30_day13_workshop_v1';
-
-      const safeStorage = {
-        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-        set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-      };
-      const VALID_TYPES = ['energizer', 'solo', 'breakout', 'plenary', 'break'];
-
-      const I18N = {
-        en: {
-          downloadHtml: 'Download HTML',
-          eyebrow: 'Tactile Facilitation Wall · Works Offline',
-          title: 'Workshop Facilitator',
-          subtitle: 'No slides, no fluff — build a timed run-of-show, pin sticky-note prompts, and hold the room with a calm live timer.',
-          launchLive: 'Launch Live Room Timer',
-          templatesLabel: 'Templates',
-          tplAiSprint: '60-min AI Use-Case Sprint',
-          tplTeamRetro: '90-min Team Retro',
-          tplProblemFraming: '45-min Problem Framing',
-          workshopTitleLabel: 'Workshop Title',
-          startTimeLabel: 'Start Time',
-          participantsLabel: 'Participants',
-          runtimeLabel: 'Total Runtime & End',
-          runOfShowHeading: 'Run of Show',
-          addBlock: 'Add Block',
-          exportMd: 'Export Markdown (.md)',
-          copyMd: 'Copy Markdown',
-          printSheet: 'Print Facilitator Sheet',
-          exportJson: 'Export JSON',
-          importJson: 'Import JSON',
-          exportMiroMd: 'Export Board (.md)',
-          resetDemo: 'Reset Template',
-          unfinishedTitle: "What's still unfinished",
-          unfinished1: 'No multi-device sync yet — the room timer and sticky board live in this browser tab (share your screen for remote folks).',
-          unfinished2: 'Sticky notes stay local to your browser; you can export the board to Markdown, but there is no live Miro/FigJam API push yet.',
-          unfinished3: 'Optional AI prompts need either a free life or your own API key; every template, board, and timer works 100% offline.',
-          chimeOn: 'Chime: ON',
-          chimeOff: 'Chime: OFF',
-          testChime: 'Test Chime',
-          fullscreen: 'Fullscreen',
-          exitLive: 'Exit',
-          start: 'Start',
-          pause: 'Pause',
-          resume: 'Resume',
-          resetBlock: 'Reset',
-          prev: 'Prev',
-          next: 'Next',
-          facilitatorPrompt: 'Facilitator Prompt / Script',
-          boardLayout: 'Board Layout & Materials',
-          upNext: 'Up Next',
-          lastBlock: 'Final block of the workshop',
-          type_energizer: 'Energizer',
-          type_solo: 'Solo',
-          type_breakout: 'Breakout',
-          type_plenary: 'Plenary',
-          type_break: 'Break',
-          promptPlaceholder: 'What will you say to kick off this block? Any key questions?',
-          boardPlaceholder: 'Sticky note colors, columns, timer rules, or breakout rooms...',
-          newBlockTitle: 'New Activity Block',
-          blockOf: 'Block {i} of {n}',
-          copiedToast: 'Markdown copied to clipboard',
-          exportedToast: 'Exported cleanly',
-          savedToast: 'Saved',
-          importedToast: 'Workshop imported',
-          invalidJsonToast: 'Invalid or oversized JSON file (max 512 KB)',
-          deletedToast: 'Block removed',
-          undoLabel: 'Undo',
-          duplicatedToast: 'Block duplicated',
-          resetConfirm: 'Reset this workshop to the default template? Unsaved changes will be replaced.',
-          invalidUrlToast: 'Endpoint URL must start with https://',
-          minUnit: 'min',
-          blocksCount: '{n} blocks',
-          tabPlan: 'Run of Show & Timer',
-          tabMiro: 'Sticky Board Canvas',
-          tabAdvice: 'Facilitator Field Notes',
-          tplTeamCharter: '90-min LEC Team Charter',
-          miroF1: '1. Welcome & Ground Rules',
-          miroF2: '2. Keep / Stop / Start',
-          miroF3: '3. Rules of Engagement',
-          miroF4: '4. Charter & Next Steps',
-          aiTitle: 'Optional AI · Custom Prompt & Icebreaker',
-          aiConnectBtn: 'Connect your AI',
-          aiTopicPh: 'Topic, team tension, or goal (e.g. Q3 alignment with 10 engineers, hybrid)...',
-          aiGenBtn: 'Draft Prompt & Icebreaker',
-          aiGameOver: 'Free AI lives used (or offline). Plug in your own key anytime — the planner, board, and timer work 100% offline.',
-          aiUseOwnKey: 'Use my own key',
-          aiInsertBlock: 'Insert into Run of Show',
-          modalTitle: 'Connect your AI',
-          lblEndpoint: 'Endpoint URL',
-          lblModel: 'Model',
-          lblKey: 'API Key (stored locally in your browser)',
-          clearKey: 'Clear Key',
-          saveKey: 'Save & Use Unlimited',
-          aiUnlimited: '∞ Your own key',
-          aiLivesLeft: 'Free lives',
-          aiOfflineBadge: 'Offline · Planner works locally'
-        },
-        fr: {
-          downloadHtml: 'Télécharger HTML',
-          eyebrow: 'Mur de Facilitation · 100% Hors-ligne',
-          title: 'Facilitateur d’Atelier',
-          subtitle: 'Zéro slide inutile — préparez un déroulé minuté, posez vos post-its et tenez la salle avec un minuteur clair.',
-          launchLive: 'Lancer le Minuteur Live',
-          templatesLabel: 'Modèles',
-          tplAiSprint: 'Sprint Cas d’Usage IA (60 min)',
-          tplTeamRetro: 'Rétro d’Équipe (90 min)',
-          tplProblemFraming: 'Cadrage Problème (45 min)',
-          workshopTitleLabel: 'Titre de l’atelier',
-          startTimeLabel: 'Heure de début',
-          participantsLabel: 'Participants',
-          runtimeLabel: 'Durée totale & Fin',
-          runOfShowHeading: 'Déroulé (Run of Show)',
-          addBlock: 'Ajouter un bloc',
-          exportMd: 'Exporter Markdown (.md)',
-          copyMd: 'Copier Markdown',
-          printSheet: 'Imprimer la fiche',
-          exportJson: 'Exporter JSON',
-          importJson: 'Importer JSON',
-          exportMiroMd: 'Exporter Tableau (.md)',
-          resetDemo: 'Réinitialiser le modèle',
-          unfinishedTitle: 'Ce qui reste inachevé',
-          unfinished1: 'Pas encore de synchro multi-appareils — le minuteur et les post-its vivent dans cet onglet (partagez votre écran en visio).',
-          unfinished2: 'Les post-its restent locaux ; vous pouvez exporter le tableau en Markdown, mais pas encore le pousser vers Miro/FigJam.',
-          unfinished3: 'Les suggestions IA optionnelles demandent une vie gratuite ou votre clé API ; les modèles, le tableau et le minuteur fonctionnent 100% hors-ligne.',
-          chimeOn: 'Clochette : ON',
-          chimeOff: 'Clochette : OFF',
-          testChime: 'Tester le son',
-          fullscreen: 'Plein écran',
-          exitLive: 'Quitter',
-          start: 'Démarrer',
-          pause: 'Pause',
-          resume: 'Reprendre',
-          resetBlock: 'Réinitialiser',
-          prev: 'Préc.',
-          next: 'Suiv.',
-          facilitatorPrompt: 'Consigne & Script Animateur',
-          boardLayout: 'Disposition du tableau & Matériel',
-          upNext: 'À suivre',
-          lastBlock: 'Dernier bloc de l’atelier',
-          type_energizer: 'Energizer',
-          type_solo: 'Solo',
-          type_breakout: 'Sous-groupes',
-          type_plenary: 'Plénière',
-          type_break: 'Pause',
-          promptPlaceholder: 'Que dire pour lancer ce bloc ? Quelles questions clés poser ?',
-          boardPlaceholder: 'Couleurs de post-its, colonnes, règles ou salles...',
-          newBlockTitle: 'Nouveau bloc d’activité',
-          blockOf: 'Bloc {i} sur {n}',
-          copiedToast: 'Markdown copié dans le presse-papiers',
-          exportedToast: 'Export réussi',
-          savedToast: 'Enregistré',
-          importedToast: 'Atelier importé',
-          invalidJsonToast: 'Fichier JSON invalide ou trop lourd (max 512 Ko)',
-          deletedToast: 'Bloc supprimé',
-          undoLabel: 'Annuler',
-          duplicatedToast: 'Bloc dupliqué',
-          resetConfirm: 'Réinitialiser cet atelier au modèle par défaut ? Vos modifications non exportées seront remplacées.',
-          invalidUrlToast: 'L’URL de l’endpoint doit commencer par https://',
-          minUnit: 'min',
-          blocksCount: '{n} blocs',
-          tabPlan: 'Déroulé & Minuteur',
-          tabMiro: 'Tableau Post-its',
-          tabAdvice: 'Notes de Terrain',
-          tplTeamCharter: 'Charte d’Équipe LEC (90 min)',
-          miroF1: '1. Accueil & Règles',
-          miroF2: '2. Keep / Stop / Start',
-          miroF3: '3. Règles d’Engagement',
-          miroF4: '4. Charte & Prochaines Étapes',
-          aiTitle: 'IA Optionnelle · Script & Icebreaker sur-mesure',
-          aiConnectBtn: 'Connecter votre IA',
-          aiTopicPh: 'Sujet, tension d’équipe ou objectif (ex. alignement T3 avec 10 devs, hybride)...',
-          aiGenBtn: 'Rédiger Script & Icebreaker',
-          aiGameOver: 'Vies IA épuisées (ou hors-ligne). Branchez votre clé à tout moment — le déroulé, le tableau et le minuteur marchent 100% hors-ligne.',
-          aiUseOwnKey: 'Utiliser ma propre clé',
-          aiInsertBlock: 'Insérer dans le déroulé',
-          modalTitle: 'Connecter votre IA',
-          lblEndpoint: 'URL de l’endpoint',
-          lblModel: 'Modèle',
-          lblKey: 'Clé API (stockée localement dans votre navigateur)',
-          clearKey: 'Effacer la clé',
-          saveKey: 'Enregistrer (sans limite)',
-          aiUnlimited: '∞ Votre clé',
-          aiLivesLeft: 'Vies gratuites',
-          aiOfflineBadge: 'Hors-ligne · Outil local actif'
-        }
-      };
-
-      const TYPE_COLORS = {
-        energizer: '#EAB308',
-        solo: '#0284C7',
-        breakout: '#16A34A',
-        plenary: '#EA580C',
-        break: '#FB7185'
-      };
-
-      const TEMPLATES = {
-        aiSprint: {
-          en: {
-            title: '60-min AI Use-Case Sprint',
-            participants: 12,
-            blocks: [
-              { id: 'b1', title: 'Icebreaker: 2-Word AI Weather', duration: 6, type: 'energizer', prompt: 'Ask everyone to drop 2 words describing how they feel about AI at work right now (e.g. "curious, overwhelmed"). Read 4 aloud without judging.', board: 'Single warm-up zone with yellow stickies. Keep energy light.' },
-              { id: 'b2', title: 'Context & Guardrails', duration: 6, type: 'plenary', prompt: 'Share the goal: leave with 2 concrete, low-risk pilots we can test this month. Remind the room: no confidential data in public tools.', board: '1 slide with Goal + 3 Guardrails pinned at top of board.' },
-              { id: 'b3', title: 'Diverge: Silent Friction Harvest', duration: 10, type: 'solo', prompt: '"Write down 3 repetitive tasks that drain your week. One task per sticky note — start with a verb." Strictly silent for 10 min.', board: 'Personal lanes (1 column per person). Blue stickies.' },
-              { id: 'b4', title: 'Cluster & Pattern Spotting', duration: 12, type: 'breakout', prompt: 'In groups of 3-4, group similar friction points and name each cluster. Flag which ones involve summarizing, drafting, or searching.', board: '3 breakout frames with an Affinity Map area.' },
-              { id: 'b5', title: 'Dot-Vote: Impact vs. Effort', duration: 10, type: 'plenary', prompt: 'Each person gets 3 green dots. Vote on the ideas that save the most time with the lowest compliance risk. No campaigning during voting.', board: '2x2 Matrix (High Impact / Low Effort top-right). 3 dots per person.' },
-              { id: 'b6', title: 'Action Plan & Pilot Owners', duration: 16, type: 'plenary', prompt: 'For the top 2 ideas, assign: 1 Owner, 1 Tool to test, 1 Success Metric, and a 2-week check-in date. Read commitments aloud to close.', board: 'Action table: Idea | Owner | Tool | Metric | Check-in Date.' }
-            ]
-          },
-          fr: {
-            title: 'Sprint Cas d’Usage IA (60 min)',
-            participants: 12,
-            blocks: [
-              { id: 'b1', title: 'Brise-glace : Météo IA en 2 mots', duration: 6, type: 'energizer', prompt: 'Demandez à chacun 2 mots décrivant son ressenti actuel face à l’IA au travail (ex. « curieux, débordé »). Lisez-en 4 à voix haute sans juger.', board: 'Zone d’accueil avec post-its jaunes. Rythme léger.' },
-              { id: 'b2', title: 'Cadre & Garde-fous', duration: 6, type: 'plenary', prompt: 'Partagez l’objectif : repartir avec 2 pilotes concrets et sans risque à tester ce mois-ci. Rappel : aucune donnée confidentielle dans un outil public.', board: '1 slide Objectif + 3 Garde-fous épinglés en haut.' },
-              { id: 'b3', title: 'Divergence : Collecte silencieuse', duration: 10, type: 'solo', prompt: '« Notez 3 tâches répétitives qui vous prennent trop de temps. Un post-it par tâche, en commençant par un verbe. » Silence complet.', board: '1 colonne par participant. Post-its bleus.' },
-              { id: 'b4', title: 'Regroupement par thèmes', duration: 12, type: 'breakout', prompt: 'En sous-groupes de 3-4, regroupez les irritants similaires et nommez chaque thème. Repérez les tâches de synthèse, rédaction ou recherche.', board: '3 zones de sous-groupes avec espace de clustering.' },
-              { id: 'b5', title: 'Vote par gommettes (Impact / Effort)', duration: 10, type: 'plenary', prompt: 'Chacun dispose de 3 gommettes vertes. Votez pour les idées à fort gain de temps et faible risque. Pas de lobbying pendant le vote.', board: 'Matrice 2x2 Impact / Effort. 3 gommettes par personne.' },
-              { id: 'b6', title: 'Plan d’action & Pilotes', duration: 16, type: 'plenary', prompt: 'Pour le Top 2, définissez : 1 Pilote, 1 Outil à tester, 1 Indicateur de succès et 1 date de bilan à J+14. Relisez à voix haute pour clôturer.', board: 'Tableau : Idée | Pilote | Outil | Indicateur | Date.' }
-            ]
-          }
-        },
-        teamRetro: {
-          en: {
-            title: '90-min Team Retro (Sailboat)',
-            participants: 8,
-            blocks: [
-              { id: 'r1', title: 'Check-in: One-Word Energy', duration: 8, type: 'energizer', prompt: 'Round-robin: share one word for your energy level today and one small win from the last sprint.', board: 'Energy thermometer (1-5) on left side of board.' },
-              { id: 'r2', title: 'Silent Sailboat Reflection', duration: 15, type: 'solo', prompt: 'Write silently across 3 zones: Wind (what pushed us forward), Anchors (what slowed us down), Rocks (risks ahead).', board: 'Sailboat canvas with 3 color-coded zones.' },
-              { id: 'r3', title: 'Share & Cluster Themes', duration: 20, type: 'plenary', prompt: 'Each person reads their top 2 stickies. Facilitator clusters recurring themes live and checks wording with the group.', board: 'Group stickies into 4-5 named theme boxes.' },
-              { id: 'r4', title: 'Coffee & Stretch Break', duration: 10, type: 'break', prompt: 'Step away from screens! Put a timer on screen and play calm music until we return.', board: 'Big timer visible on screen.' },
-              { id: 'r5', title: 'Deep Dive on Top 2 Anchors', duration: 22, type: 'breakout', prompt: 'Split into 2 rooms. Ask "5 Whys" on your assigned anchor and draft 2 concrete experiments for next sprint.', board: '2 breakout boxes: Root Cause + Experiment Idea.' },
-              { id: 'r6', title: 'Commitments & ROTI Close', duration: 15, type: 'plenary', prompt: 'Pick max 2 team experiments with owners. Close with a quick 1-5 Return on Time Invested (ROTI) hand vote.', board: 'Action owners box + ROTI 1-5 scale.' }
-            ]
-          },
-          fr: {
-            title: 'Rétro d’Équipe · Speedboat (90 min)',
-            participants: 8,
-            blocks: [
-              { id: 'r1', title: 'Check-in : Météo en 1 mot', duration: 8, type: 'energizer', prompt: 'Tour de table rapide : 1 mot sur votre niveau d’énergie et 1 petite victoire du dernier sprint.', board: 'Thermomètre d’énergie (1 à 5) à gauche du tableau.' },
-              { id: 'r2', title: 'Réflexion silencieuse Speedboat', duration: 15, type: 'solo', prompt: 'Écrivez en silence dans 3 zones : Vent (accélérateurs), Ancres (freins), Récifs (risques à venir).', board: 'Canvas Bateau avec 3 zones de couleurs.' },
-              { id: 'r3', title: 'Partage & Regroupement', duration: 20, type: 'plenary', prompt: 'Chacun lit ses 2 post-its clés. L’animateur regroupe les thèmes récurrents en direct.', board: 'Regrouper en 4-5 grands thèmes nommés.' },
-              { id: 'r4', title: 'Pause café & étirements', duration: 10, type: 'break', prompt: 'Loin des écrans pendant 10 minutes ! Minuteur affiché en grand.', board: 'Minuteur plein écran.' },
-              { id: 'r5', title: 'Analyse des 2 freins majeurs', duration: 22, type: 'breakout', prompt: '2 sous-groupes : appliquez les « 5 Pourquoi » sur votre frein et proposez 2 expérimentations concrètes.', board: '2 cadres : Cause racine + Idée d’expérience.' },
-              { id: 'r6', title: 'Engagements & ROTI final', duration: 15, type: 'plenary', prompt: 'Retenez 2 actions max avec responsables. Clôturez avec un vote ROTI de 1 à 5.', board: 'Tableau d’actions + échelle ROTI 1-5.' }
-            ]
-          }
-        },
-        problemFraming: {
-          en: {
-            title: '45-min Problem Framing',
-            participants: 6,
-            blocks: [
-              { id: 'p1', title: 'Context in 180 Seconds', duration: 5, type: 'plenary', prompt: 'Project sponsor explains the symptom we are seeing and why it matters now — no solutions allowed yet!', board: 'Top banner: Symptom & Why Now.' },
-              { id: 'p2', title: 'Silent "How Might We" Storm', duration: 10, type: 'solo', prompt: 'Turn symptoms into open questions starting with "How might we…". Aim for quantity over perfection.', board: 'Green stickies, one HMW per card.' },
-              { id: 'p3', title: 'Pair-Share & Sharpen', duration: 10, type: 'breakout', prompt: 'In pairs, pick your sharpest 2 HMW questions and clarify who the user is and what success looks like.', board: 'Pair columns on board.' },
-              { id: 'p4', title: 'Converge on Core Problem', duration: 12, type: 'plenary', prompt: 'Dot-vote to select the single primary HMW. Fill in the mad-lib: "We believe [user] struggles with [problem] because [root cause]."', board: 'Highlighted Problem Statement box in center.' },
-              { id: 'p5', title: 'Decision & Next Step', duration: 8, type: 'plenary', prompt: 'Agree on what evidence we need before jumping to solutions, who owns the next step, and when we reconvene.', board: 'Next Steps checklist.' }
-            ]
-          },
-          fr: {
-            title: 'Cadrage Problème (45 min)',
-            participants: 6,
-            blocks: [
-              { id: 'p1', title: 'Contexte en 3 minutes', duration: 5, type: 'plenary', prompt: 'Le sponsor expose le symptôme observé et pourquoi c’est prioritaire — interdit de proposer des solutions !', board: 'Bandeau supérieur : Symptôme & Enjeu.' },
-              { id: 'p2', title: 'Tempête silencieuse « Comment pourrions-nous »', duration: 10, type: 'solo', prompt: 'Transformez les constats en questions ouvertes « Comment pourrions-nous… ». Visez la quantité.', board: 'Post-its verts, une question par carte.' },
-              { id: 'p3', title: 'Binômes : Affiner les questions', duration: 10, type: 'breakout', prompt: 'En binôme, retenez vos 2 meilleures questions et précisez l’utilisateur cible et le résultat attendu.', board: 'Colonnes par binôme.' },
-              { id: 'p4', title: 'Converger sur l’énoncé clé', duration: 12, type: 'plenary', prompt: 'Votez pour la question prioritaire et complétez : « [Utilisateur] rencontre [problème] car [cause]. »', board: 'Encadré central Énoncé du Problème.' },
-              { id: 'p5', title: 'Décision & Prochaine étape', duration: 8, type: 'plenary', prompt: 'Validez les preuves à vérifier avant de chercher des solutions, le responsable et la date suivante.', board: 'Checklist Prochaines étapes.' }
-            ]
-          }
-        }
-      };
-
-      TEMPLATES.teamCharter = {
-        en: {
-          title: 'LEC Team Charter Workshop (90 min)',
-          participants: 8,
-          blocks: [
-            { id: 'tc1', title: 'Welcome & Ground Rules', duration: 5, type: 'plenary', prompt: 'Script: "Welcome team. Today is not about planning our next project—it is about defining how we work together. This is a safe space." Actively include remote participants first.', board: 'Frame 1: Goal (90 mins), Agenda, and How We Work Today.' },
-            { id: 'tc2', title: 'Keep / Stop / Start (Silent Work)', duration: 10, type: 'solo', prompt: 'Script: "Take 10 minutes to silently add 2–3 stickies per column. There are no bad ideas. I will participate too." Tip: Add one vulnerable Stop sticky yourself.', board: 'Frame 2: Green (Keep), Red (Stop), Blue (Start).' },
-            { id: 'tc3', title: 'Keep / Stop / Start (Group Discussion)', duration: 20, type: 'plenary', prompt: 'Start with Keep for momentum, then Stop, then Start. Cluster similar stickies and name the theme (e.g. Meeting Efficiency).', board: 'Frame 2: Cluster stickies and circle themes.' },
-            { id: 'tc4', title: 'Transition to Rules of Engagement', duration: 10, type: 'plenary', prompt: 'Script: "This isn’t about my rules for you—it’s about our rules for us. Let’s turn these themes into 3–5 concrete commitments."', board: 'Frame 3: Clarity & Ownership, Communication & Feedback, Team Cadence.' },
-            { id: 'tc5', title: 'Rules of Engagement (Brainstorm & Refine)', duration: 35, type: 'breakout', prompt: 'Turn vague ideas ("better communication") into actionable principles ("Use SBI model for feedback"). Prioritize quieter voices.', board: 'Frame 3: 3 commitment pillars.' },
-            { id: 'tc6', title: 'Finalize & Commit', duration: 5, type: 'plenary', prompt: 'Dot-vote top 3–5 principles, move them to Charter V1.0, and read each principle aloud to solidify commitment.', board: 'Frame 4: Our Team Charter V1.0.' },
-            { id: 'tc7', title: 'Closing & Next Steps', duration: 5, type: 'plenary', prompt: 'Script: "Thank you for your honesty today. I will formalize Charter V1.0 and schedule our 4-week check-in."', board: 'Frame 4: Next Steps checklist.' }
-          ]
-        },
-        fr: {
-          title: 'Atelier Charte d’Équipe LEC (90 min)',
-          participants: 8,
-          blocks: [
-            { id: 'tc1', title: 'Accueil & Règles du jeu', duration: 5, type: 'plenary', prompt: 'Script : « Bienvenue. Aujourd’hui, on ne planifie pas le prochain projet : on définit comment on travaille ensemble. » Incluez activement les personnes à distance.', board: 'Cadre 1 : Objectif, Agenda et Règles d’écoute.' },
-            { id: 'tc2', title: 'Keep / Stop / Start (Travail silencieux)', duration: 10, type: 'solo', prompt: 'Script : « Prenez 10 minutes en silence pour poser 2–3 post-its par colonne. Je participe aussi. » Astuce : posez un Stop vulnérable sur votre propre posture.', board: 'Cadre 2 : Vert (Keep), Rouge (Stop), Bleu (Start).' },
-            { id: 'tc3', title: 'Keep / Stop / Start (Discussion)', duration: 20, type: 'plenary', prompt: 'Commencez par Keep, puis Stop, puis Start. Regroupez les post-its par thèmes (ex. Efficacité des réunions).', board: 'Cadre 2 : Regroupement par clusters.' },
-            { id: 'tc4', title: 'Transition vers les Règles d’Engagement', duration: 10, type: 'plenary', prompt: 'Script : « Ce ne sont pas mes règles pour vous, mais nos règles pour nous. Transformons ces thèmes en 3–5 engagements concrets. »', board: 'Cadre 3 : Clarté, Communication, Cadence.' },
-            { id: 'tc5', title: 'Règles d’Engagement (Co-construction)', duration: 35, type: 'breakout', prompt: 'Transformez les idées floues en principes actionnables. Donnez la priorité aux voix plus discrètes.', board: 'Cadre 3 : 3 piliers d’engagement.' },
-            { id: 'tc6', title: 'Finaliser & S’engager', duration: 5, type: 'plenary', prompt: 'Votez pour les 3–5 principes clés, copiez-les dans la Charte V1.0 et lisez-les à voix haute.', board: 'Cadre 4 : Charte d’Équipe V1.0.' },
-            { id: 'tc7', title: 'Clôture & Prochaines étapes', duration: 5, type: 'plenary', prompt: 'Script : « Merci pour votre franchise. Je formalise la Charte V1.0 et je planifie le point à 4 semaines. »', board: 'Cadre 4 : Checklist Prochaines étapes.' }
-          ]
-        }
-      };
-
-      // State
-      let state = {
-        lang: 'en',
-        activeTemplate: 'aiSprint',
-        title: '',
-        startTime: '09:00',
-        participants: 12,
-        blocks: []
-      };
-
-      // Live timer state
-      let live = {
-        open: false,
-        blockIdx: 0,
-        remainingSec: 0,
-        totalSec: 0,
-        running: false,
-        intervalId: null,
-        soundOn: true,
-        warned1Min: false,
-        warnedZero: false
-      };
-
-      // Audio helper (Web Audio API gentle harmonic chime)
-      let audioCtx = null;
-      function playChime(type) {
-        if (!live.soundOn && type !== 'test') return;
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          const now = audioCtx.currentTime;
-          const notes = type === 'end' ? [523.25, 659.25, 783.99] : [587.33, 880];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.14 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 1.1);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + idx * 0.14);
-            osc.stop(now + idx * 0.14 + 1.15);
-          });
-        } catch (e) {
-          // Ignore audio errors on restricted environments
-        }
-      }
-
-      function t(key) {
-        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
-      }
-
-      let lastDeleted = null;
-
-      function showToast(msg, undoCb) {
-        const el = document.getElementById('toast');
-        el.innerHTML = '';
-        const span = document.createElement('span');
-        span.textContent = msg;
-        el.appendChild(span);
-        if (typeof undoCb === 'function') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'toast-undo';
-          btn.textContent = t('undoLabel');
-          btn.addEventListener('click', () => {
-            el.classList.remove('show');
-            undoCb();
-          });
-          el.appendChild(btn);
-        }
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), undoCb ? 5000 : 2400);
-      }
-
-      function sanitizeBlock(b, idx) {
-        return {
-          id: String((b && b.id) || ('b_' + Date.now() + '_' + idx)).slice(0, 64),
-          title: String((b && b.title) || t('newBlockTitle')).slice(0, 140),
-          duration: Math.max(1, Math.min(180, parseInt(b && b.duration, 10) || 10)),
-          type: VALID_TYPES.includes(b && b.type) ? b.type : 'plenary',
-          prompt: String((b && b.prompt) || '').slice(0, 2000),
-          board: String((b && b.board) || '').slice(0, 1000)
-        };
-      }
-
-      function saveState() {
-        safeStorage.set(STORAGE_KEY, JSON.stringify(state));
-      }
-
-      function loadTemplate(tplKey, silent) {
-        const tpl = TEMPLATES[tplKey][state.lang] || TEMPLATES[tplKey].en;
-        state.activeTemplate = tplKey;
-        state.title = tpl.title;
-        state.participants = tpl.participants;
-        state.blocks = tpl.blocks.map((b, i) => sanitizeBlock(b, i));
-        saveState();
-        renderAll();
-        if (!silent) showToast(t('savedToast'));
-      }
-
-      function initState() {
-        try {
-          const raw = safeStorage.get(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.blocks) && parsed.blocks.length > 0) {
-              state = {
-                ...state,
-                lang: parsed.lang === 'fr' ? 'fr' : 'en',
-                activeTemplate: typeof parsed.activeTemplate === 'string' ? parsed.activeTemplate : 'aiSprint',
-                title: String(parsed.title || '').slice(0, 140),
-                startTime: /^\d{2}:\d{2}$/.test(parsed.startTime || '') ? parsed.startTime : '09:00',
-                participants: Math.max(1, Math.min(200, parseInt(parsed.participants, 10) || 12)),
-                blocks: parsed.blocks.slice(0, 50).map((b, i) => sanitizeBlock(b, i))
-              };
-              return;
-            }
-          }
-        } catch (e) {}
-        loadTemplate('aiSprint', true);
-      }
-
-      function parseStartMinutes(timeStr) {
-        const parts = (timeStr || '09:00').split(':').map(Number);
-        const h = isNaN(parts[0]) ? 9 : parts[0];
-        const m = isNaN(parts[1]) ? 0 : parts[1];
-        return h * 60 + m;
-      }
-
-      function formatClock(totalMin) {
-        const wrapped = ((totalMin % 1440) + 1440) % 1440;
-        const h = Math.floor(wrapped / 60);
-        const m = wrapped % 60;
-        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-      }
-
-      function formatTimer(sec) {
-        const neg = sec < 0;
-        const abs = Math.abs(sec);
-        const m = Math.floor(abs / 60);
-        const s = abs % 60;
-        return (neg ? '-' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function applyI18n() {
-        document.documentElement.lang = state.lang;
-        document.getElementById('langToggle').textContent = state.lang === 'en' ? 'FR' : 'EN';
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          if (key) el.textContent = t(key);
-        });
-      }
-
-      function renderMetaAndTimeline() {
-        document.getElementById('workshopTitle').value = state.title;
-        document.getElementById('startTime').value = state.startTime;
-        document.getElementById('participants').value = state.participants;
-
-        document.querySelectorAll('.tpl-chip').forEach(chip => {
-          chip.classList.toggle('active', chip.dataset.tpl === state.activeTemplate);
-        });
-
-        const totalMin = state.blocks.reduce((sum, b) => sum + Math.max(1, Number(b.duration) || 1), 0);
-        const startMin = parseStartMinutes(state.startTime);
-        const endMin = startMin + totalMin;
-
-        const hrs = Math.floor(totalMin / 60);
-        const rem = totalMin % 60;
-        const durLabel = hrs > 0
-          ? (rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`)
-          : `${totalMin} ${t('minUnit')}`;
-
-        document.getElementById('totalRuntime').textContent = durLabel;
-        document.getElementById('endTimeWindow').textContent = `${formatClock(startMin)} → ${formatClock(endMin)}`;
-
-        // Timeline track
-        const track = document.getElementById('timelineTrack');
-        track.innerHTML = '';
-        const typeTotals = {};
-        state.blocks.forEach((b, idx) => {
-          const dur = Math.max(1, Number(b.duration) || 1);
-          typeTotals[b.type] = (typeTotals[b.type] || 0) + dur;
-          const seg = document.createElement('div');
-          seg.className = 'timeline-seg';
-          seg.style.width = ((dur / Math.max(1, totalMin)) * 100) + '%';
-          seg.style.background = TYPE_COLORS[b.type] || '#64748B';
-          seg.title = `${b.title} (${dur} ${t('minUnit')})`;
-          seg.addEventListener('click', () => {
-            const card = document.querySelector(`[data-block-idx="${idx}"]`);
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
-          track.appendChild(seg);
-        });
-
-        const legend = document.getElementById('timelineLegend');
-        legend.innerHTML = Object.keys(TYPE_COLORS)
-          .filter(type => typeTotals[type])
-          .map(type => `
-            <span class="legend-item">
-              <span class="legend-dot" style="background:${TYPE_COLORS[type]}"></span>
-              <span>${t('type_' + type)} (${typeTotals[type]} ${t('minUnit')})</span>
-            </span>
-          `).join('');
-      }
-
-      function renderBlocks() {
-        const list = document.getElementById('blocksList');
-        list.innerHTML = '';
-        const countBadge = document.getElementById('blockCountBadge');
-        if (countBadge) countBadge.textContent = t('blocksCount').replace('{n}', state.blocks.length);
-        let cursorMin = parseStartMinutes(state.startTime);
-
-        state.blocks.forEach((block, idx) => {
-          const safeType = VALID_TYPES.includes(block.type) ? block.type : 'plenary';
-          const dur = Math.max(1, Number(block.duration) || 1);
-          const startStr = formatClock(cursorMin);
-          const endStr = formatClock(cursorMin + dur);
-          cursorMin += dur;
-
-          const card = document.createElement('article');
-          card.className = 'block-card';
-          card.setAttribute('data-block-idx', idx);
-
-          card.innerHTML = `
-            <div class="block-top">
-              <div class="block-top-left">
-                <span class="block-time-pill">${startStr} – ${endStr}</span>
-                <input class="block-title-input" type="text" value="${escapeHtml(block.title)}" aria-label="Block title" />
-              </div>
-              <div class="block-top-right">
-                <select class="type-select type-${safeType}" aria-label="Block type">
-                  <option value="energizer" ${safeType === 'energizer' ? 'selected' : ''}>${t('type_energizer')}</option>
-                  <option value="solo" ${safeType === 'solo' ? 'selected' : ''}>${t('type_solo')}</option>
-                  <option value="breakout" ${safeType === 'breakout' ? 'selected' : ''}>${t('type_breakout')}</option>
-                  <option value="plenary" ${safeType === 'plenary' ? 'selected' : ''}>${t('type_plenary')}</option>
-                  <option value="break" ${safeType === 'break' ? 'selected' : ''}>${t('type_break')}</option>
-                </select>
-                <div class="dur-stepper">
-                  <button type="button" class="dur-dec" aria-label="Decrease duration" title="-1 min (Shift: -5)">−</button>
-                  <input type="number" min="1" max="180" value="${dur}" class="dur-input" aria-label="Duration in minutes" />
-                  <span class="dur-unit">${t('minUnit')}</span>
-                  <button type="button" class="dur-inc" aria-label="Increase duration" title="+1 min (Shift: +5)">+</button>
-                </div>
-                <button type="button" class="btn-icon move-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↑</button>
-                <button type="button" class="btn-icon move-down" title="Move down" ${idx === state.blocks.length - 1 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↓</button>
-                <button type="button" class="btn-icon dup-block" title="Duplicate block">⧉</button>
-                <button type="button" class="btn-icon play-from" title="Run from here">▶</button>
-                <button type="button" class="btn-icon danger delete-block" title="Delete">✕</button>
-              </div>
-            </div>
-            <div class="block-body">
-              <div>
-                <span class="sub-label">${t('facilitatorPrompt')}</span>
-                <textarea class="block-textarea prompt-input" placeholder="${escapeHtml(t('promptPlaceholder'))}">${escapeHtml(block.prompt)}</textarea>
-              </div>
-              <div>
-                <span class="sub-label">${t('boardLayout')}</span>
-                <textarea class="block-textarea board-input" placeholder="${escapeHtml(t('boardPlaceholder'))}">${escapeHtml(block.board)}</textarea>
-              </div>
-            </div>
-          `;
-
-          // Wire events
-          card.querySelector('.block-title-input').addEventListener('input', e => {
-            state.blocks[idx].title = e.target.value;
-            saveState();
-            renderMetaAndTimeline();
-          });
-
-          card.querySelector('.type-select').addEventListener('change', e => {
-            const nextType = VALID_TYPES.includes(e.target.value) ? e.target.value : 'plenary';
-            state.blocks[idx].type = nextType;
-            e.target.className = 'type-select type-' + nextType;
-            saveState();
-            renderMetaAndTimeline();
-          });
-
-          const updateDur = (val) => {
-            const clamped = Math.max(1, Math.min(180, parseInt(val, 10) || 1));
-            state.blocks[idx].duration = clamped;
-            saveState();
-            renderAll();
-          };
-          card.querySelector('.dur-dec').addEventListener('click', e => updateDur(dur - (e.shiftKey ? 5 : 1)));
-          card.querySelector('.dur-inc').addEventListener('click', e => updateDur(dur + (e.shiftKey ? 5 : 1)));
-          card.querySelector('.dur-input').addEventListener('change', e => updateDur(e.target.value));
-
-          card.querySelector('.prompt-input').addEventListener('input', e => {
-            state.blocks[idx].prompt = e.target.value;
-            saveState();
-          });
-          card.querySelector('.board-input').addEventListener('input', e => {
-            state.blocks[idx].board = e.target.value;
-            saveState();
-          });
-
-          card.querySelector('.move-up').addEventListener('click', () => {
-            if (idx === 0) return;
-            const tmp = state.blocks[idx - 1];
-            state.blocks[idx - 1] = state.blocks[idx];
-            state.blocks[idx] = tmp;
-            saveState();
-            renderAll();
-          });
-          card.querySelector('.move-down').addEventListener('click', () => {
-            if (idx === state.blocks.length - 1) return;
-            const tmp = state.blocks[idx + 1];
-            state.blocks[idx + 1] = state.blocks[idx];
-            state.blocks[idx] = tmp;
-            saveState();
-            renderAll();
-          });
-          card.querySelector('.dup-block').addEventListener('click', () => {
-            if (state.blocks.length >= 50) return;
-            const clone = { ...state.blocks[idx], id: 'b_' + Date.now() };
-            state.blocks.splice(idx + 1, 0, clone);
-            saveState();
-            renderAll();
-            showToast(t('duplicatedToast'));
-          });
-          card.querySelector('.play-from').addEventListener('click', () => openLiveMode(idx));
-          card.querySelector('.delete-block').addEventListener('click', () => {
-            if (state.blocks.length <= 1) return;
-            const removed = state.blocks.splice(idx, 1)[0];
-            lastDeleted = { block: removed, idx };
-            saveState();
-            renderAll();
-            showToast(t('deletedToast'), () => {
-              if (!lastDeleted) return;
-              state.blocks.splice(Math.min(lastDeleted.idx, state.blocks.length), 0, lastDeleted.block);
-              lastDeleted = null;
-              saveState();
-              renderAll();
-            });
-          });
-
-          list.appendChild(card);
-        });
-      }
-
-      function renderAll() {
-        applyI18n();
-        renderMetaAndTimeline();
-        renderBlocks();
-        if (live.open) renderLiveView();
-      }
-
-      // Live Run Mode
-      function openLiveMode(startIdx) {
-        if (!state.blocks.length) return;
-        live.open = true;
-        live.blockIdx = Math.min(startIdx || 0, state.blocks.length - 1);
-        loadLiveBlock(live.blockIdx, false);
-        document.getElementById('liveOverlay').classList.add('open');
-        document.body.style.overflow = 'hidden';
-        updateLiveClockNow();
-      }
-
-      function closeLiveMode() {
-        stopLiveInterval();
-        live.open = false;
-        document.getElementById('liveOverlay').classList.remove('open');
-        document.body.style.overflow = '';
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        }
-      }
-
-      function loadLiveBlock(idx, autoStart) {
-        stopLiveInterval();
-        live.blockIdx = Math.max(0, Math.min(idx, state.blocks.length - 1));
-        const b = state.blocks[live.blockIdx];
-        live.totalSec = Math.max(1, Number(b.duration) || 1) * 60;
-        live.remainingSec = live.totalSec;
-        live.warned1Min = false;
-        live.warnedZero = false;
-        renderLiveView();
-        if (autoStart) toggleLiveRun(true);
-      }
-
-      function stopLiveInterval() {
-        live.running = false;
-        if (live.intervalId) {
-          clearInterval(live.intervalId);
-          live.intervalId = null;
-        }
-      }
-
-      function toggleLiveRun(forceStart) {
-        const shouldRun = typeof forceStart === 'boolean' ? forceStart : !live.running;
-        if (shouldRun) {
-          live.running = true;
-          live.endAtMs = Date.now() + live.remainingSec * 1000;
-          clearInterval(live.intervalId);
-          live.intervalId = setInterval(() => {
-            live.remainingSec = Math.round((live.endAtMs - Date.now()) / 1000);
-            if (live.remainingSec <= 60 && live.remainingSec > 0 && !live.warned1Min) {
-              live.warned1Min = true;
-              playChime('warn');
-            }
-            if (live.remainingSec <= 0 && !live.warnedZero) {
-              live.warnedZero = true;
-              playChime('end');
-            }
-            renderLiveTimerOnly();
-          }, 250);
-        } else {
-          stopLiveInterval();
-        }
-        renderLiveView();
-      }
-
-      function renderLiveTimerOnly() {
-        const clockEl = document.getElementById('liveTimerDisplay');
-        clockEl.textContent = formatTimer(live.remainingSec);
-        clockEl.classList.remove('warning', 'overtime');
-
-        const fillEl = document.getElementById('liveProgressFill');
-        fillEl.classList.remove('warning', 'overtime');
-
-        const pct = Math.max(0, Math.min(100, (live.remainingSec / Math.max(1, live.totalSec)) * 100));
-        fillEl.style.width = pct + '%';
-
-        if (live.remainingSec <= 0) {
-          clockEl.classList.add('overtime');
-          fillEl.classList.add('overtime');
-          fillEl.style.width = '100%';
-        } else if (live.remainingSec <= 60) {
-          clockEl.classList.add('warning');
-          fillEl.classList.add('warning');
-        }
-      }
-
-      function renderLiveView() {
-        const b = state.blocks[live.blockIdx];
-        if (!b) return;
-        document.getElementById('liveWorkshopName').textContent = state.title || t('title');
-
-        const typeEl = document.getElementById('liveBlockType');
-        typeEl.textContent = t('type_' + b.type);
-        typeEl.className = 'type-select type-' + b.type;
-
-        document.getElementById('liveStepBadge').textContent = t('blockOf')
-          .replace('{i}', live.blockIdx + 1)
-          .replace('{n}', state.blocks.length);
-
-        document.getElementById('liveBlockTitle').textContent = b.title;
-        document.getElementById('livePromptText').textContent = b.prompt || '—';
-        document.getElementById('liveBoardText').textContent = b.board || '—';
-
-        const playBtn = document.getElementById('livePlayPauseBtn');
-        const btnLabel = live.running
-          ? t('pause')
-          : (live.remainingSec < live.totalSec ? t('resume') : t('start'));
-        playBtn.innerHTML = (live.running ? '⏸ ' : '▶ ') + btnLabel;
-
-        const soundBtn = document.getElementById('liveSoundToggle');
-        soundBtn.innerHTML = (live.soundOn ? '🔔 ' : '🔕 ') + (live.soundOn ? t('chimeOn') : t('chimeOff'));
-
-        const nextB = state.blocks[live.blockIdx + 1];
-        if (nextB) {
-          document.getElementById('liveNextTitle').textContent = nextB.title;
-          document.getElementById('liveNextDur').textContent = `${nextB.duration} ${t('minUnit')} · ${t('type_' + nextB.type)}`;
-        } else {
-          document.getElementById('liveNextTitle').textContent = t('lastBlock');
-          document.getElementById('liveNextDur').textContent = '';
-        }
-
-        renderLiveTimerOnly();
-      }
-
-      function updateLiveClockNow() {
-        const now = new Date();
-        const str = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        const el = document.getElementById('liveClockNow');
-        if (el) el.textContent = str;
-      }
-      setInterval(updateLiveClockNow, 15000);
-
-      // Markdown Export
-      function buildMarkdown() {
-        const totalMin = state.blocks.reduce((s, b) => s + Math.max(1, Number(b.duration) || 1), 0);
-        let cursor = parseStartMinutes(state.startTime);
-        const endStr = formatClock(cursor + totalMin);
-        let md = `# ${state.title || 'Workshop'}\n\n`;
-        md += `- **Schedule:** ${formatClock(cursor)} – ${endStr} (${totalMin} min)\n`;
-        md += `- **Participants:** ${state.participants}\n\n`;
-        md += `## Run of Show\n\n`;
-        state.blocks.forEach((b, i) => {
-          const dur = Math.max(1, Number(b.duration) || 1);
-          const s = formatClock(cursor);
-          const e = formatClock(cursor + dur);
-          cursor += dur;
-          md += `### ${i + 1}. ${b.title} (${s}–${e} · ${dur} min · ${t('type_' + b.type)})\n`;
-          if (b.prompt) md += `- **Facilitator Prompt:** ${b.prompt}\n`;
-          if (b.board) md += `- **Board & Materials:** ${b.board}\n`;
-          md += `\n`;
-        });
-        return md;
-      }
-
-      function downloadFile(filename, content, mime) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      }
-
-      // Event Listeners
-      document.getElementById('langToggle').addEventListener('click', () => {
-        const prevLang = state.lang;
-        state.lang = state.lang === 'en' ? 'fr' : 'en';
-        // If current title matches the untouched template title, swap template copy to new language cleanly
-        if (state.activeTemplate && TEMPLATES[state.activeTemplate]) {
-          const prevTpl = TEMPLATES[state.activeTemplate][prevLang];
-          if (prevTpl && state.title === prevTpl.title) {
-            loadTemplate(state.activeTemplate, true);
-            return;
-          }
-        }
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
-        const keyInput = document.getElementById('u30ApiKey');
-        const prevVal = keyInput ? keyInput.value : '';
-        if (keyInput) keyInput.value = '';
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        if (keyInput) keyInput.value = prevVal;
-        downloadFile('workshop-facilitator-day13.html', html, 'text/html;charset=utf-8');
-      });
-
-      document.querySelectorAll('.tpl-chip').forEach(btn => {
-        btn.addEventListener('click', () => loadTemplate(btn.dataset.tpl, false));
-      });
-
-      document.getElementById('workshopTitle').addEventListener('input', e => {
-        state.title = e.target.value;
-        saveState();
-      });
-      document.getElementById('startTime').addEventListener('change', e => {
-        state.startTime = e.target.value || '09:00';
-        saveState();
-        renderAll();
-      });
-      document.getElementById('participants').addEventListener('change', e => {
-        state.participants = Math.max(1, Math.min(200, parseInt(e.target.value, 10) || 1));
-        saveState();
-      });
-
-      document.getElementById('addBlockBtn').addEventListener('click', () => {
-        if (state.blocks.length >= 50) return;
-        state.blocks.push(sanitizeBlock({
-          id: 'b_' + Date.now(),
-          title: t('newBlockTitle'),
-          duration: 10,
-          type: 'plenary',
-          prompt: '',
-          board: ''
-        }, state.blocks.length));
-        saveState();
-        renderAll();
-        const cards = document.querySelectorAll('#blocksList .block-card');
-        const last = cards[cards.length - 1];
-        if (last) {
-          last.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          const inp = last.querySelector('.block-title-input');
-          if (inp) { inp.focus(); inp.select(); }
-        }
-      });
-
-      document.getElementById('launchLiveBtn').addEventListener('click', () => openLiveMode(0));
-      document.getElementById('liveCloseBtn').addEventListener('click', closeLiveMode);
-      document.getElementById('livePlayPauseBtn').addEventListener('click', () => toggleLiveRun());
-      document.getElementById('livePlus2Btn').addEventListener('click', () => {
-        live.remainingSec += 120;
-        if (live.running && live.endAtMs) live.endAtMs += 120000;
-        live.totalSec = Math.max(live.totalSec, live.remainingSec);
-        live.warned1Min = live.remainingSec <= 60;
-        live.warnedZero = live.remainingSec <= 0;
-        renderLiveTimerOnly();
-      });
-      document.getElementById('liveResetBlockBtn').addEventListener('click', () => loadLiveBlock(live.blockIdx, false));
-      document.getElementById('livePrevBtn').addEventListener('click', () => {
-        if (live.blockIdx > 0) loadLiveBlock(live.blockIdx - 1, false);
-      });
-      document.getElementById('liveNextBtn').addEventListener('click', () => {
-        if (live.blockIdx < state.blocks.length - 1) loadLiveBlock(live.blockIdx + 1, false);
-      });
-      document.getElementById('liveSoundToggle').addEventListener('click', () => {
-        live.soundOn = !live.soundOn;
-        renderLiveView();
-      });
-      document.getElementById('liveTestChime').addEventListener('click', () => playChime('test'));
-      document.getElementById('liveFullscreenBtn').addEventListener('click', () => {
-        const el = document.getElementById('liveOverlay');
-        if (!document.fullscreenElement) {
-          el.requestFullscreen && el.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen && document.exitFullscreen().catch(() => {});
-        }
-      });
-
-      document.addEventListener('keydown', e => {
-        const modal = document.getElementById('u30AiModal');
-        if (e.code === 'Escape' && modal && modal.classList.contains('open')) {
-          modal.classList.remove('open');
-          return;
-        }
-        if (!live.open) return;
-        if (e.code === 'Space') { e.preventDefault(); toggleLiveRun(); }
-        else if (e.code === 'ArrowRight') { if (live.blockIdx < state.blocks.length - 1) loadLiveBlock(live.blockIdx + 1, false); }
-        else if (e.code === 'ArrowLeft') { if (live.blockIdx > 0) loadLiveBlock(live.blockIdx - 1, false); }
-        else if (e.code === 'KeyR') { loadLiveBlock(live.blockIdx, false); }
-        else if (e.code === 'KeyM') { live.soundOn = !live.soundOn; renderLiveView(); }
-        else if (e.code === 'KeyF') { document.getElementById('liveFullscreenBtn').click(); }
-        else if (e.code === 'Escape') { closeLiveMode(); }
-      });
-
-      document.getElementById('exportMdBtn').addEventListener('click', () => {
-        const slug = (state.title || 'workshop').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
-        downloadFile(`${slug || 'workshop'}-run-of-show.md`, buildMarkdown(), 'text/markdown;charset=utf-8');
-        showToast(t('exportedToast'));
-      });
-
-      document.getElementById('copyMdBtn').addEventListener('click', () => {
-        const md = buildMarkdown();
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(md).then(() => showToast(t('copiedToast'))).catch(() => showToast(t('copiedToast')));
-        } else {
-          showToast(t('copiedToast'));
-        }
-      });
-
-      document.getElementById('printSheetBtn').addEventListener('click', () => window.print());
-
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        downloadFile('workshop-plan.json', JSON.stringify(state, null, 2), 'application/json');
-        showToast(t('exportedToast'));
-      });
-
-      document.getElementById('importJsonBtn').addEventListener('click', () => {
-        document.getElementById('importJsonInput').click();
-      });
-
-      document.getElementById('importJsonInput').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 512 * 1024) {
-          showToast(t('invalidJsonToast'));
-          e.target.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.blocks) || !parsed.blocks.length) throw new Error();
-            state = {
-              ...state,
-              lang: parsed.lang === 'fr' ? 'fr' : state.lang,
-              activeTemplate: typeof parsed.activeTemplate === 'string' ? parsed.activeTemplate : state.activeTemplate,
-              title: String(parsed.title || '').slice(0, 140),
-              startTime: /^\d{2}:\d{2}$/.test(parsed.startTime || '') ? parsed.startTime : state.startTime,
-              participants: Math.max(1, Math.min(200, parseInt(parsed.participants, 10) || state.participants)),
-              blocks: parsed.blocks.slice(0, 50).map((b, i) => sanitizeBlock(b, i))
-            };
-            saveState();
-            renderAll();
-            showToast(t('importedToast'));
-          } catch (err) {
-            showToast(t('invalidJsonToast'));
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('resetBtn').addEventListener('click', () => {
-        if (!window.confirm(t('resetConfirm'))) return;
-        loadTemplate(state.activeTemplate || 'aiSprint', false);
-      });
-
-      /* ================= MIRO BOARD & STRATEGIC ADVICE ================= */
-      const MIRO_KEY = 'u30_day13_miro_v1';
-      let miroState = {
-        frame: 1,
-        stickies: {
-          keep: [
-            'I appreciate the team’s willingness to jump in and help each other on urgent tasks.',
-            'Open sharing of project updates in our team chat is working well.'
-          ],
-          stop: [
-            'Stop assuming my direct feedback is always understood as intended — I need to be mindful of tone.',
-            'Stop starting new initiatives without a clear one-page charter.'
-          ],
-          start: [
-            'Start defining a clearer, simpler process for prioritizing incoming requests.',
-            'Start dedicating 10 mins in meetings to explicitly surface and remove roadblocks.'
-          ]
-        },
-        pillars: {
-          clarity: 'Every initiative starts with a 1-page charter and one named DRI (Directly Responsible Individual).',
-          comm: 'Use the SBI (Situation-Behavior-Impact) model for feedback; assume good intent.',
-          cadence: 'No-agenda meetings get declined; 10-min weekly roadblock check-in.'
-        },
-        charter: ''
-      };
-      try {
-        const savedMiro = JSON.parse(localStorage.getItem(MIRO_KEY) || 'null');
-        if (savedMiro && savedMiro.stickies) miroState = { ...miroState, ...savedMiro };
-      } catch (e) {}
-      function saveMiro() { try { localStorage.setItem(MIRO_KEY, JSON.stringify(miroState)); } catch (e) {} }
-
-      function renderMiroFrame() {
-        const body = document.getElementById('miroFrameBody');
-        if (!body) return;
-        const fr = miroState.lang || state.lang;
-        document.querySelectorAll('#miroFrameNav .miro-frame-btn').forEach(b => {
-          b.classList.toggle('active', Number(b.dataset.frame) === miroState.frame);
-        });
-        if (miroState.frame === 1) {
-          body.innerHTML = `
-            <div class="miro-frame-head">
-              <div class="miro-frame-title">${fr === 'fr' ? '1. Accueil & Règles du jeu' : '1. Welcome & Ground Rules'}</div>
-              <span class="miro-badge">LEC Team Charter · 90 min</span>
-            </div>
-            <div class="miro-grid-3">
-              <div class="miro-info-card">
-                <h4>${fr === 'fr' ? 'Notre Objectif (90 min)' : 'Our Goal (90 mins)'}</h4>
-                <p>${fr === 'fr' ? 'Aujourd’hui, il ne s’agit pas de planifier le prochain projet, mais de définir comment nous voulons travailler ensemble avec clarté, confiance et soutien mutuel.' : 'Today is not about planning our next project. It’s about defining how we want to work together as a team to ensure clarity, trust, and mutual support.'}</p>
-              </div>
-              <div class="miro-info-card">
-                <h4>${fr === 'fr' ? 'L’Agenda' : 'The Agenda'}</h4>
-                <ul>
-                  <li>1. Welcome &amp; Ground Rules (5 min)</li>
-                  <li>2. H2 Reflection: Keep / Stop / Start (30 min)</li>
-                  <li>3. Rules of Engagement (45 min)</li>
-                  <li>4. Commitment &amp; Next Steps (10 min)</li>
-                </ul>
-              </div>
-              <div class="miro-info-card">
-                <h4>${fr === 'fr' ? 'Comment nous travaillons aujourd’hui' : 'How We’ll Work Today'}</h4>
-                <ul>
-                  <li>${fr === 'fr' ? 'Participation égale (salle & distance)' : 'Everyone participates equally (room & remote)'}</li>
-                  <li>${fr === 'fr' ? 'Écouter pour comprendre, pas pour répondre' : 'Listen to understand, not to reply'}</li>
-                  <li>${fr === 'fr' ? 'Présumer l’intention positive' : 'Assume good intent'}</li>
-                  <li>${fr === 'fr' ? 'Être honnête, être bienveillant' : 'Be honest, be kind'}</li>
-                </ul>
-              </div>
-            </div>`;
-        } else if (miroState.frame === 2) {
-          const cols = [
-            { key: 'keep', title: 'KEEP', cls: 'sticky-green', sub: fr === 'fr' ? 'Ce qui fonctionne bien et qu’on protège' : 'What is working well? What should we protect?' },
-            { key: 'stop', title: 'STOP', cls: 'sticky-red', sub: fr === 'fr' ? 'Ce qui crée de la friction ou du flou' : 'What is causing friction or wasted effort?' },
-            { key: 'start', title: 'START', cls: 'sticky-blue', sub: fr === 'fr' ? 'Nouvelles idées ou habitudes à démarrer' : 'What new behaviors or processes should we begin?' }
-          ];
-          body.innerHTML = `
-            <div class="miro-frame-head">
-              <div class="miro-frame-title">${fr === 'fr' ? '2. Rétrospective : Keep / Stop / Start' : '2. H2 Reflection: Keep / Stop / Start'}</div>
-              <span class="miro-badge">${fr === 'fr' ? '10 min travail silencieux' : '10 min silent work'}</span>
-            </div>
-            <div class="miro-grid-3">
-              ${cols.map(c => `
-                <div class="miro-sticky-col">
-                  <div class="miro-col-head"><span>${c.title}</span><span>${miroState.stickies[c.key].length}</span></div>
-                  <div class="miro-col-sub">${c.sub}</div>
-                  ${miroState.stickies[c.key].map((txt, idx) => `
-                    <div class="sticky-note ${c.cls}">
-                      <span>${escapeHtml(txt)}</span>
-                      <button class="sticky-del" data-col="${c.key}" data-idx="${idx}" type="button" aria-label="Delete note">✕</button>
-                    </div>`).join('')}
-                  <div class="sticky-add-row">
-                    <input type="text" id="addSticky_${c.key}" placeholder="${fr === 'fr' ? 'Ajouter un post-it...' : 'Add sticky note...'}" />
-                    <button class="btn btn-sm btn-dark" data-addcol="${c.key}" type="button">+</button>
-                  </div>
-                </div>`).join('')}
-            </div>`;
-          body.querySelectorAll('[data-col]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              miroState.stickies[btn.dataset.col].splice(Number(btn.dataset.idx), 1);
-              saveMiro();
-              renderMiroFrame();
-            });
-          });
-          body.querySelectorAll('[data-addcol]').forEach(btn => {
-            const addNote = () => {
-              const col = btn.dataset.addcol;
-              const inp = document.getElementById('addSticky_' + col);
-              const val = inp && inp.value.trim().slice(0, 300);
-              if (!val) return;
-              miroState.stickies[col].push(val);
-              saveMiro();
-              renderMiroFrame();
-            };
-            btn.addEventListener('click', addNote);
-            const inp = document.getElementById('addSticky_' + btn.dataset.addcol);
-            if (inp) {
-              inp.addEventListener('keydown', e => {
-                if (e.key === 'Enter') { e.preventDefault(); addNote(); }
-              });
-            }
-          });
-        } else if (miroState.frame === 3) {
-          body.innerHTML = `
-            <div class="miro-frame-head">
-              <div class="miro-frame-title">${fr === 'fr' ? '3. Nos Règles d’Engagement' : '3. Our Rules of Engagement'}</div>
-              <button class="btn btn-sm btn-primary" id="copyToCharterBtn" type="button">${fr === 'fr' ? 'Copier vers Charte V1.0 →' : 'Copy to Charter V1.0 →'}</button>
-            </div>
-            <div class="miro-grid-3">
-              <div class="miro-info-card">
-                <h4>1. ${fr === 'fr' ? 'Clarté & Responsabilité' : 'Clarity & Ownership'}</h4>
-                <p style="margin-bottom:8px;">${fr === 'fr' ? 'Comment garantir que chacun sait qui fait quoi ?' : 'How do we ensure everyone knows who is doing what?'}</p>
-                <textarea class="miro-textarea" data-pillar="clarity">${escapeHtml(miroState.pillars.clarity)}</textarea>
-              </div>
-              <div class="miro-info-card">
-                <h4>2. ${fr === 'fr' ? 'Communication & Feedback' : 'Communication & Feedback'}</h4>
-                <p style="margin-bottom:8px;">${fr === 'fr' ? 'Comment et quand donner du feedback constructif ?' : 'How and when should we give feedback?'}</p>
-                <textarea class="miro-textarea" data-pillar="comm">${escapeHtml(miroState.pillars.comm)}</textarea>
-              </div>
-              <div class="miro-info-card">
-                <h4>3. ${fr === 'fr' ? 'Cadence & Entraide' : 'Team Cadence & Support'}</h4>
-                <p style="margin-bottom:8px;">${fr === 'fr' ? 'À quoi servent nos réunions et comment lever les blocages ?' : 'What is the purpose of our meetings & how do we raise roadblocks?'}</p>
-                <textarea class="miro-textarea" data-pillar="cadence">${escapeHtml(miroState.pillars.cadence)}</textarea>
-              </div>
-            </div>`;
-          body.querySelectorAll('[data-pillar]').forEach(ta => {
-            ta.addEventListener('input', () => {
-              miroState.pillars[ta.dataset.pillar] = ta.value;
-              saveMiro();
-            });
-          });
-          document.getElementById('copyToCharterBtn').addEventListener('click', () => {
-            miroState.charter = `1. Clarity & Ownership: ${miroState.pillars.clarity}\n2. Communication & Feedback: ${miroState.pillars.comm}\n3. Team Cadence & Support: ${miroState.pillars.cadence}`;
-            miroState.frame = 4;
-            saveMiro();
-            renderMiroFrame();
-          });
-        } else {
-          body.innerHTML = `
-            <div class="miro-frame-head">
-              <div class="miro-frame-title">${fr === 'fr' ? '4. Engagement & Prochaines Étapes' : '4. Commitment & Next Steps'}</div>
-              <span class="miro-badge">Charter V1.0</span>
-            </div>
-            <div class="miro-grid-2">
-              <div class="miro-info-card">
-                <h4>${fr === 'fr' ? 'Notre Charte d’Équipe V1.0' : 'Our Team Charter V1.0'}</h4>
-                <textarea class="miro-textarea" id="charterText" style="min-height:140px;" placeholder="${fr === 'fr' ? 'Collez ici les principes validés du Cadre 3...' : 'Paste agreed-upon principles from Frame 3...'}">${escapeHtml(miroState.charter)}</textarea>
-              </div>
-              <div class="miro-info-card">
-                <h4>${fr === 'fr' ? 'Prochaines Étapes' : 'Our Next Steps'}</h4>
-                <ul>
-                  <li><strong>1. Formalize:</strong> ${fr === 'fr' ? 'Transformer ces principes en document officiel Team Charter V1.0.' : 'Turn this into our official "LEC Team Charter V1.0" document.'}</li>
-                  <li><strong>2. Accountability:</strong> ${fr === 'fr' ? 'Utiliser cette charte comme référence de fonctionnement.' : 'Use this charter as the standard for how we work together.'}</li>
-                  <li><strong>3. Check-in:</strong> ${fr === 'fr' ? 'Point d’étape de 30 min dans 4 semaines.' : '30-min charter check-in in 4 weeks to see how we are doing.'}</li>
-                </ul>
-              </div>
-            </div>`;
-          document.getElementById('charterText').addEventListener('input', e => {
-            miroState.charter = e.target.value;
-            saveMiro();
-          });
-        }
-      }
-
-      function renderStrategicAdvice() {
-        const el = document.getElementById('viewAdvice');
-        if (!el) return;
-        const fr = state.lang === 'fr';
-        el.innerHTML = `
-          <div class="advice-hero">
-            <h2>${fr ? 'LA VÉRITÉ DIFFICILE : Participation Stratégique' : 'THE HARD TRUTH: Strategic Participation'}</h2>
-            <p>${fr ? 'Si vous facilitez sans participer, vous créez une dynamique où vous êtes l’observateur et eux les sujets. Cela renforce la hiérarchie. Mais si vous parlez trop, vous étouffez le feedback honnête.' : 'If you facilitate without participating, you create a dynamic where you are the observer and they are the subjects. It reinforces hierarchy. Yet if you participate too much, you dominate and shut down honest feedback.'}</p>
-            <p>${fr ? 'Votre participation est un exercice d’équilibriste : vous devez contribuer non pour défendre votre position, mais pour modéliser la vulnérabilité que vous attendez d’eux.' : 'Your participation is a high-wire act: contribute not to defend your position, but to model the vulnerability and self-awareness you expect from them.'}</p>
-          </div>
-          <div class="miro-grid-3">
-            <div class="advice-card">
-              <h3>1. ${fr ? 'Colonne « Keep » (1–2 post-its)' : 'The "Keep" Column (1–2 Stickies)'}</h3>
-              <div class="advice-quote">"Keep: I appreciate the team’s willingness to jump in and help each other on urgent tasks."</div>
-              <p class="advice-why">${fr ? 'Positif, centré sur l’équipe, et montre que vous remarquez leurs bonnes habitudes.' : 'Positive, team-focused, and shows you pay attention to their good habits.'}</p>
-            </div>
-            <div class="advice-card">
-              <h3>2. ${fr ? 'Colonne « Stop » (Vulnérabilité Stratégique)' : 'The "Stop" Column (Strategic Vulnerability)'}</h3>
-              <div class="advice-quote">"Stop: Assuming my direct feedback is always interpreted as intended. I need to be more mindful of my tone."</div>
-              <p class="advice-why">${fr ? 'C’est le déclic : en posant vos propres axes d’amélioration en premier, vous absorbez le risque et donnez la permission d’être honnête.' : 'Game-changer: by putting your own flawed behaviors on the board first, you absorb the risk and make it safe for others to be honest.'}</p>
-            </div>
-            <div class="advice-card">
-              <h3>3. ${fr ? 'Colonne « Start » (1–2 post-its)' : 'The "Start" Column (1–2 Stickies)'}</h3>
-              <div class="advice-quote">"Start: Having a dedicated 10 mins in our meetings to explicitly surface and remove roadblocks."</div>
-              <p class="advice-why">${fr ? 'Montre que vous cherchez des solutions au service de toute l’équipe.' : 'Shows you are focused on solutions that benefit the entire team.'}</p>
-            </div>
-          </div>
-          <div class="advice-card">
-            <h3>${fr ? 'VOTRE DÉFI : Diriger, pas seulement manager' : 'YOUR CHALLENGE: Lead, don’t just manage'}</h3>
-            <p class="advice-why">${fr ? 'Un manager facilite et extrait du feedback. Un leader entre dans l’arène et montre ses propres imperfections pour rendre la parole sûre.' : 'A manager facilitates and extracts feedback. A leader steps into the arena and shows their own imperfections to make it safe for others to do the same.'}</p>
-          </div>`;
-      }
-
-      document.querySelectorAll('.studio-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          const v = tab.dataset.view;
-          document.querySelectorAll('.studio-tab').forEach(t => {
-            const active = t.dataset.view === v;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          document.getElementById('viewPlan').hidden = v !== 'plan';
-          document.getElementById('viewMiro').hidden = v !== 'miro';
-          document.getElementById('viewAdvice').hidden = v !== 'advice';
-          if (v === 'miro') renderMiroFrame();
-          if (v === 'advice') renderStrategicAdvice();
-        });
-      });
-      document.querySelectorAll('#miroFrameNav .miro-frame-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          miroState.frame = Number(btn.dataset.frame);
-          saveMiro();
-          renderMiroFrame();
-        });
-      });
-
-      document.getElementById('exportMiroMdBtn').addEventListener('click', () => {
-        let md = `# ${state.title || 'Workshop'} — Sticky Board\n\n`;
-        md += `## Keep\n${miroState.stickies.keep.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
-        md += `## Stop\n${miroState.stickies.stop.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
-        md += `## Start\n${miroState.stickies.start.map(s => '- ' + s).join('\n') || '- (none)'}\n\n`;
-        md += `## Rules of Engagement\n- **Clarity & Ownership:** ${miroState.pillars.clarity}\n- **Communication & Feedback:** ${miroState.pillars.comm}\n- **Team Cadence & Support:** ${miroState.pillars.cadence}\n\n`;
-        if (miroState.charter) md += `## Team Charter V1.0\n${miroState.charter}\n`;
-        downloadFile('workshop-board.md', md, 'text/markdown;charset=utf-8');
-        showToast(t('exportedToast'));
-      });
-
-      /* ================= U30AI FREE LIVES & BYOK ================= */
-      const U30AI = {
-        app: 'day-13-workshop-facilitator',
-        cfgKey: 'u30ai_byok_v1',
-        free: { left: 5, total: 5, offline: false },
-        prov: 'gemini',
-        providers: {
-          gemini: { name: 'Gemini', fmt: 'gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', model: 'gemini-2.5-flash', link: 'https://aistudio.google.com/apikey' },
-          anthropic: { name: 'Anthropic', fmt: 'anthropic', url: 'https://api.anthropic.com/v1/messages', model: 'claude-sonnet-4-20250514', link: 'https://console.anthropic.com/settings/keys' },
-          openai: { name: 'OpenAI', fmt: 'openai', url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini', link: 'https://platform.openai.com/api-keys' },
-          grok: { name: 'Grok', fmt: 'openai', url: 'https://api.x.ai/v1/chat/completions', model: 'grok-3-mini', link: 'https://console.x.ai/' },
-          custom: { name: 'Custom', fmt: 'openai', url: '', model: '', link: '' }
-        },
-        loadCfg() {
-          try {
-            const c = JSON.parse(localStorage.getItem(this.cfgKey) || 'null');
-            if (c && this.providers[c.prov]) return c;
-          } catch (e) {}
-          return { prov: 'gemini', endpoint: this.providers.gemini.url, model: this.providers.gemini.model, key: '' };
-        },
-        saveCfg(c) { try { localStorage.setItem(this.cfgKey, JSON.stringify(c)); } catch (e) {} },
-        heartSvg(filled) {
-          return `<svg class="u30-heart" viewBox="0 0 13 12" aria-hidden="true"><path fill="${filled ? '#FF4D6D' : '#334155'}" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v2h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H2V8H1V6H0V2h1V1h1V0z"/></svg>`;
-        },
-        renderLives() {
-          const bar = document.getElementById('u30LivesBar');
-          const go = document.getElementById('u30GameOver');
-          if (!bar) return;
-          const cfg = this.loadCfg();
-          if (cfg.key) {
-            bar.innerHTML = `<span>${escapeHtml(t('aiUnlimited'))}</span>`;
-            if (go) go.hidden = true;
-            return;
-          }
-          if (this.free.offline) {
-            bar.innerHTML = `<span>${escapeHtml(t('aiOfflineBadge'))}</span>`;
-            if (go) go.hidden = false;
-            return;
-          }
-          const hearts = Array.from({ length: this.free.total }, (_, i) => this.heartSvg(i < this.free.left)).join('');
-          bar.innerHTML = `<span class="u30-hearts">${hearts}</span><span>${this.free.left}/${this.free.total} ${escapeHtml(t('aiLivesLeft'))}</span>`;
-          if (go) go.hidden = !(this.free.left === 0);
-        },
-        async fetchLives() {
-          try {
-            const r = await fetch('/api/ai?app=' + encodeURIComponent(this.app), { cache: 'no-store' });
-            if (r.status === 503 || !r.ok) { this.free.offline = true; this.free.left = 0; this.renderLives(); return; }
-            const j = await r.json();
-            if (typeof j.left === 'number') { this.free.left = j.left; this.free.total = j.total || 5; this.free.offline = false; }
-          } catch (e) { this.free.offline = true; this.free.left = 0; }
-          this.renderLives();
-        },
-        async run(prompt) {
-          const cfg = this.loadCfg();
-          if (!cfg.key) {
-            const r = await fetch('/api/ai', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ app: this.app, prompt })
-            });
-            const j = await r.json().catch(() => null);
-            if (j && typeof j.left === 'number') { this.free.left = j.left; this.renderLives(); }
-            if (r.status === 503 || r.status === 429) { this.free.left = 0; this.renderLives(); throw new Error(t('aiGameOver')); }
-            if (!r.ok || !j || typeof j.text !== 'string') throw new Error('AI request failed');
-            return j.text;
-          }
-          const p = this.providers[cfg.prov] || this.providers.custom;
-          let url = (cfg.endpoint || p.url).replace('{model}', encodeURIComponent(cfg.model || p.model));
-          if (!/^https:\/\//i.test(url)) throw new Error(t('invalidUrlToast'));
-          const headers = { 'content-type': 'application/json' };
-          let body;
-          if (p.fmt === 'gemini') {
-            headers['x-goog-api-key'] = cfg.key;
-            body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7 } };
-          } else if (p.fmt === 'anthropic') {
-            headers['x-api-key'] = cfg.key;
-            headers['anthropic-version'] = '2023-06-01';
-            headers['anthropic-dangerous-direct-browser-access'] = 'true';
-            body = { model: cfg.model || p.model, max_tokens: 1000, messages: [{ role: 'user', content: prompt }] };
-          } else {
-            headers['authorization'] = 'Bearer ' + cfg.key;
-            body = { model: cfg.model || p.model, messages: [{ role: 'user', content: prompt }] };
-          }
-          const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
-          const data = await res.json().catch(() => null);
-          if (!res.ok || !data) throw new Error((data && data.error && data.error.message) || 'Provider error');
-          if (p.fmt === 'gemini') return (((data.candidates || [])[0] || {}).content || { parts: [] }).parts.map(x => x.text || '').join('');
-          if (p.fmt === 'anthropic') return (data.content || []).map(c => c.text || '').join('');
-          return (((data.choices || [])[0] || {}).message || {}).content || '';
-        }
-      };
-
-      function openU30Modal(e) {
-        if (e && e.stopPropagation) e.stopPropagation();
-        if (e && e.preventDefault) e.preventDefault();
-        const modal = document.getElementById('u30AiModal');
-        const cfg = U30AI.loadCfg();
-        U30AI.prov = cfg.prov;
-        renderU30ModalFields(cfg);
-        modal.classList.add('open');
-      }
-      function renderU30ModalFields(cfg) {
-        const pills = document.getElementById('u30ProvPills');
-        pills.innerHTML = Object.keys(U30AI.providers).map(k =>
-          `<button type="button" class="u30-prov-btn ${U30AI.prov === k ? 'active' : ''}" data-prov="${k}">${U30AI.providers[k].name}</button>`
-        ).join('');
-        pills.querySelectorAll('button').forEach(b => {
-          b.addEventListener('click', () => {
-            U30AI.prov = b.dataset.prov;
-            const p = U30AI.providers[U30AI.prov];
-            renderU30ModalFields({ prov: U30AI.prov, endpoint: p.url, model: p.model, key: document.getElementById('u30ApiKey').value });
-          });
-        });
-        const p = U30AI.providers[U30AI.prov];
-        document.getElementById('u30Endpoint').value = cfg.endpoint || p.url;
-        document.getElementById('u30Model').value = cfg.model || p.model;
-        document.getElementById('u30ApiKey').value = cfg.key || '';
-        const linkHtml = p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.link}</a>` : 'your provider dashboard';
-        document.getElementById('u30Steps').innerHTML = state.lang === 'fr'
-          ? `1. Ouvrez ${linkHtml} et créez une clé API.<br>2. Copiez-la et collez-la ci-dessous.<br>3. Enregistrez : elle reste uniquement dans votre <code>localStorage</code>.`
-          : `1. Open ${linkHtml} and create an API key.<br>2. Copy and paste it below.<br>3. Save — your key stays strictly in your browser <code>localStorage</code>.`;
-      }
-      document.getElementById('u30OpenKeyBtn').addEventListener('click', openU30Modal);
-      document.getElementById('u30UseKeyBtn').addEventListener('click', openU30Modal);
-      document.getElementById('u30ModalClose').addEventListener('click', () => document.getElementById('u30AiModal').classList.remove('open'));
-      document.getElementById('u30AiModal').addEventListener('click', e => {
-        if (e.target.id === 'u30AiModal') e.target.classList.remove('open');
-      });
-      document.getElementById('u30SaveKeyBtn').addEventListener('click', () => {
-        const endpoint = document.getElementById('u30Endpoint').value.trim();
-        const key = document.getElementById('u30ApiKey').value.trim();
-        if (key && endpoint && !/^https:\/\//i.test(endpoint)) {
-          showToast(t('invalidUrlToast'));
-          return;
-        }
-        U30AI.saveCfg({
-          prov: U30AI.prov,
-          endpoint,
-          model: document.getElementById('u30Model').value.trim(),
-          key
-        });
-        document.getElementById('u30AiModal').classList.remove('open');
-        U30AI.renderLives();
-        showToast(t('savedToast'));
-      });
-      document.getElementById('u30ClearKeyBtn').addEventListener('click', () => {
-        U30AI.saveCfg({ prov: 'gemini', endpoint: U30AI.providers.gemini.url, model: U30AI.providers.gemini.model, key: '' });
-        document.getElementById('u30ApiKey').value = '';
-        U30AI.renderLives();
-      });
-
-      document.getElementById('u30AiTopic').addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('u30AiRunBtn').click(); }
-      });
-
-      let lastAiText = '';
-      document.getElementById('u30AiRunBtn').addEventListener('click', async () => {
-        const topic = document.getElementById('u30AiTopic').value.trim() || state.title || 'Team Alignment Workshop';
-        const out = document.getElementById('u30AiOutput');
-        const acts = document.getElementById('u30AiOutputActions');
-        const btn = document.getElementById('u30AiRunBtn');
-        btn.disabled = true;
-        out.hidden = false;
-        out.textContent = state.lang === 'fr' ? 'Génération en cours...' : 'Generating facilitation script & icebreaker...';
-        try {
-          const prompt = `Language: ${state.lang}. Workshop topic: "${topic}". Participants: ${state.participants}. Generate a sharp minute-by-minute facilitation prompt, 1 original icebreaker question, and 1 debrief script.`;
-          lastAiText = await U30AI.run(prompt);
-          out.textContent = lastAiText;
-          acts.style.display = 'flex';
-        } catch (err) {
-          out.textContent = err.message || 'Error';
-          acts.style.display = 'none';
-        } finally {
-          btn.disabled = false;
-        }
-      });
-      document.getElementById('u30InsertBlockBtn').addEventListener('click', () => {
-        if (!lastAiText) return;
-        state.blocks.unshift({
-          id: 'ai_' + Date.now(),
-          title: state.lang === 'fr' ? 'Icebreaker & Script IA' : 'AI Icebreaker & Script',
-          duration: 10,
-          type: 'energizer',
-          prompt: lastAiText.slice(0, 600),
-          board: 'Generated with AI Assistant'
-        });
-        saveState();
-        renderAll();
-        showToast(t('savedToast'));
-      });
-
-      const _origRenderAll = renderAll;
-      renderAll = function () {
-        _origRenderAll();
-        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-          el.placeholder = t(el.getAttribute('data-i18n-ph'));
-        });
-        U30AI.renderLives();
-        if (!document.getElementById('viewMiro').hidden) renderMiroFrame();
-        if (!document.getElementById('viewAdvice').hidden) renderStrategicAdvice();
-      };
-
-      initState();
-      renderAll();
-      U30AI.fetchLives();
-    })();
-  </script>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES=['en','dv','cv','dc','br','pr'];
+const COLOR={en:'var(--en)',dv:'var(--dv)',cv:'var(--cv)',dc:'var(--dc)',br:'var(--br)',pr:'var(--pr)'};
+const HEX={en:'#FFE14D',dv:'#FF8FB1',cv:'#7FD6FF',dc:'#A6F08F',br:'#E2DED3',pr:'#C9B6FF'};
+const IS_ROOM=location.hash==='#room';
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+try{const l=localStorage.getItem('u30_d13_lang');if(l)lang=l}catch(e){}
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 13 · WORKSHOP FACILITATOR',h1a:'Run the workshop,',h1b:'not the clock.',lede:'Plan it minute by minute. Run it on two screens. When you fall behind, it tells you what to cut.',story:"I run trainings and AI sessions for teams. The plan is never the problem. The problem is minute 40, when the discussion is good, the timer is on my phone, and I have no idea if we'll still end on time. This is the tool I wanted at minute 40.",title:'Workshop',start:'Starts',people:'People',runT:'Ready to run?',runH:'Open the room screen on the projector. Keep this window for yourself: script, next blocks, and how late you are.',go:'▶ Start the workshop',roomBtn:'Open the room screen',print:'Print the agenda',copy:'Copy for the invite',unfT:"What's still unfinished",u1:'The room screen syncs with this window on the same computer only (two browser windows, one on the projector).',u2:'No polls or participant input. Use your usual tool for that and keep the timer here.',u3:'"Fix my timing" trims the remaining blocks in proportion. It doesn\'t know which discussion matters most. You do.',foot:'Saved in this browser. No account, nothing sent.',fixBtn:'Fix my timing',scriptT:'Your script',nextT:'Next',prev:'← Back',pause:'Pause',resume:'Resume',plus:'+1 min',minus:'−1 min',nextB:'Next block →',exit:'End',
+ types:{en:'Energizer',dv:'Diverge',cv:'Converge',dc:'Decide',br:'Break',pr:'Present'},
+ room:'What the room sees',script:'What you say',mat:'Materials',more:'Script & materials',less:'Hide details',add:t=>'+ '+t,
+ tot:(n,m)=>`${n} blocks · ${m} min`,ends:t=>`ends ${t}`,step:(a,b)=>`Block ${a} of ${b}`,
+ onTime:'On time',late:m=>`${m} min late`,early:m=>`${m} min ahead`,
+ fixTxt:(m,e)=>`At this pace you finish ${m} min late (${e}).`,fixed:'Remaining blocks trimmed. You end on time.',cantFix:"Even trimmed to the minimum, you can't recover all of it.",
+ chk:{long:n=>`No break in ${n} min. Add one after 75 min.`,noEn:'No energizer or check-in to open.',noDc:'No decision or action block: what happens after?',ok:'Rhythm looks good: opening, work, close.',big:n=>`${n} people: plan pairs or groups of 4 to 6 for discussions.`},
+ copied:'Copied.',done:'Workshop finished. Nice one.',defTitle:'Untitled workshop',newBlock:'New block',del:'Delete',up:'Move up',down:'Move down',dupB:'Duplicate',
+ inviteHead:(t,s,e)=>`${t} · ${s}–${e}`},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 13 · ANIMATION D\'ATELIER',h1a:"Animez l'atelier,",h1b:'pas le chrono.',lede:"Préparez-le à la minute. Animez-le sur deux écrans. Quand vous prenez du retard, il vous dit quoi couper.",story:"J'anime des formations et des sessions IA pour des équipes. Le plan n'est jamais le problème. Le problème, c'est la minute 40 : la discussion est bonne, le chrono est sur mon téléphone, et je ne sais plus si on finira à l'heure. C'est l'outil que je voulais à la minute 40.",title:'Atelier',start:'Début',people:'Participants',runT:'Prêt à animer ?',runH:"Ouvrez l'écran salle sur le projecteur. Gardez cette fenêtre pour vous : script, blocs suivants, et votre retard.",go:"▶ Lancer l'atelier",roomBtn:"Ouvrir l'écran salle",print:"Imprimer l'agenda",copy:"Copier pour l'invitation",unfT:"Ce qui n'est pas fini",u1:"L'écran salle se synchronise avec cette fenêtre sur le même ordinateur seulement (deux fenêtres, une sur le projecteur).",u2:'Pas de sondage ni de saisie participants. Gardez votre outil habituel pour ça, et le chrono ici.',u3:"« Rattraper mon retard » raccourcit les blocs restants en proportion. Il ne sait pas quelle discussion compte le plus. Vous, si.",foot:'Enregistré dans ce navigateur. Pas de compte, rien envoyé.',fixBtn:'Rattraper mon retard',scriptT:'Votre script',nextT:'Ensuite',prev:'← Retour',pause:'Pause',resume:'Reprendre',plus:'+1 min',minus:'−1 min',nextB:'Bloc suivant →',exit:'Terminer',
+ types:{en:'Énergiseur',dv:'Diverger',cv:'Converger',dc:'Décider',br:'Pause',pr:'Présenter'},
+ room:'Ce que voit la salle',script:'Ce que vous dites',mat:'Matériel',more:'Script et matériel',less:'Masquer',add:t=>'+ '+t,
+ tot:(n,m)=>`${n} blocs · ${m} min`,ends:t=>`fin ${t}`,step:(a,b)=>`Bloc ${a} sur ${b}`,
+ onTime:"À l'heure",late:m=>`${m} min de retard`,early:m=>`${m} min d'avance`,
+ fixTxt:(m,e)=>`À ce rythme vous finissez avec ${m} min de retard (${e}).`,fixed:"Blocs restants raccourcis. Vous finissez à l'heure.",cantFix:"Même au minimum, vous ne rattraperez pas tout.",
+ chk:{long:n=>`Pas de pause pendant ${n} min. Ajoutez-en une après 75 min.`,noEn:"Pas d'énergiseur ni de météo pour ouvrir.",noDc:"Pas de bloc décision ou action : que se passe-t-il après ?",ok:'Le rythme est bon : ouverture, travail, clôture.',big:n=>`${n} personnes : prévoyez des binômes ou groupes de 4 à 6 pour discuter.`},
+ copied:'Copié.',done:'Atelier terminé. Bravo.',defTitle:'Atelier sans titre',newBlock:'Nouveau bloc',del:'Supprimer',up:'Monter',down:'Descendre',dupB:'Dupliquer',
+ inviteHead:(t,s,e)=>`${t} · ${s}–${e}`}
+};
+const t=k=>T[lang][k];
+
+/* ---------- templates ---------- */
+const TPL={
+ ai:{en:['AI ideas sprint','45 min, find one task to hand to AI'],fr:['Sprint idées IA','45 min, trouver une tâche à confier à l\'IA'],mins:45,b:{
+  en:[['en',5,'Check-in','One word: how do you feel about AI at work right now?','Go round fast. No comments. Note the mix of excitement and worry.'],
+      ['pr',8,'Three real examples','Watch: 3 tasks colleagues already hand to AI.','Show the live demos. Stop at 8 min even if questions flow: park them.'],
+      ['dv',8,'Tasks I hate','Silently, one task per sticky: what eats your week and bores you?','Silent writing. 8 min. Aim for 5+ stickies each.'],
+      ['cv',8,'Could AI do it?','In pairs: sort your stickies into "AI could", "AI could help", "Human only".','Walk around. Push pairs to be concrete: input, output, who checks.'],
+      ['dc',6,'Dot vote','3 dots each. Vote for the task you would test first.','Count out loud. Top 3 move on.'],
+      ['dc',8,'Commit to one test','Who tests what, by when? One owner per task.','Write owner + date on each. No owner, no test.'],
+      ['en',2,'Check-out','One sentence: what will you try this week?','Fast round. End on time.']],
+  fr:[['en',5,'Météo','Un mot : où en êtes-vous avec l\'IA au travail ?','Tour rapide. Pas de commentaire. Notez le mélange envie / inquiétude.'],
+      ['pr',8,'Trois vrais exemples','Regardez : 3 tâches que des collègues confient déjà à l\'IA.','Démos en direct. Arrêtez à 8 min même si les questions fusent : parkez-les.'],
+      ['dv',8,'Les tâches que je déteste','En silence, une tâche par post-it : qu\'est-ce qui mange votre semaine ?','Écriture silencieuse. 8 min. Visez 5 post-its chacun.'],
+      ['cv',8,"L'IA pourrait-elle le faire ?",'En binôme : triez vos post-its en « l\'IA peut », « l\'IA aide », « humain seulement ».','Circulez. Poussez au concret : entrée, sortie, qui vérifie.'],
+      ['dc',6,'Vote à points','3 points chacun. Votez pour la tâche à tester en premier.','Comptez à voix haute. Le top 3 continue.'],
+      ['dc',8,'Un test, un responsable','Qui teste quoi, pour quand ? Un responsable par tâche.','Nom + date sur chaque post-it. Pas de nom, pas de test.'],
+      ['en',2,'Clôture','Une phrase : que testez-vous cette semaine ?','Tour rapide. Finissez à l\'heure.']]}},
+ retro:{en:['Team retro','60 min, what to keep, stop, try'],fr:['Rétro d\'équipe','60 min, garder, arrêter, essayer'],mins:60,b:{
+  en:[['en',5,'Check-in','Rate the last sprint from 1 to 5 with your fingers.','Count. If many 1s and 2s, say it out loud.'],
+      ['pr',5,'Set the scene','Goal today: 3 actions we actually do.','Remind the prime directive: everyone did their best with what they knew.'],
+      ['dv',10,'Keep / Stop / Try','Silently, one idea per sticky, in the three columns.','Silent first. Talking comes later.'],
+      ['cv',12,'Cluster and name','Group similar stickies. Give each group a title.','Let them move stickies. You only read titles out loud.'],
+      ['dc',5,'Dot vote','3 dots each on the groups that matter most.',''],
+      ['dc',15,'Actions','For the top 3: one action, one owner, one date.','If an action has no owner, it is a wish. Say that.'],
+      ['en',3,'Check-out','One word to close.',''],['br',5,'Buffer','','Spare minutes. If unused, end early.']],
+  fr:[['en',5,'Météo','Notez le dernier sprint de 1 à 5 avec vos doigts.','Comptez. Si beaucoup de 1 et 2, dites-le.'],
+      ['pr',5,'Poser le cadre',"Objectif : 3 actions qu'on fait vraiment.",'Rappelez la règle : chacun a fait de son mieux avec ce qu\'il savait.'],
+      ['dv',10,'Garder / Arrêter / Essayer','En silence, une idée par post-it, dans les trois colonnes.','Silence d\'abord. On parle après.'],
+      ['cv',12,'Regrouper et nommer','Groupez les post-its proches. Donnez un titre à chaque groupe.','Laissez-les bouger les post-its. Vous ne lisez que les titres.'],
+      ['dc',5,'Vote à points','3 points chacun sur les groupes qui comptent le plus.',''],
+      ['dc',15,'Actions','Pour le top 3 : une action, un responsable, une date.',"Une action sans responsable est un souhait. Dites-le."],
+      ['en',3,'Clôture','Un mot pour finir.',''],['br',5,'Marge','','Minutes de réserve. Si inutilisées, finissez plus tôt.']]}},
+ kickoff:{en:['Project kickoff','90 min, align a new team'],fr:['Lancement de projet','90 min, aligner une nouvelle équipe'],mins:90,b:{
+  en:[['en',10,'Who is in the room','Name, role, and one thing you hope this project changes.','Model it first, in 30 seconds.'],
+      ['pr',10,'Why this project','The problem, the goal, how we will know it worked.','Sponsor speaks here if present.'],
+      ['dv',12,'Hopes and fears','Two columns. Silently, as many stickies as you want.',''],
+      ['cv',10,'Read the wall','What do we see? Which fears need an answer today?',''],
+      ['br',10,'Break','Back in 10 minutes.','Set the timer visibly.'],
+      ['dv',13,'Who does what','For each workstream: owner, helpers, first deliverable.',''],
+      ['dc',15,'First 2 weeks','What must be true in 14 days? Owners and dates.','Push for small and concrete.'],
+      ['en',5,'Check-out','One word: how do you leave?',''],['br',5,'Buffer','','']],
+  fr:[['en',10,'Qui est là','Nom, rôle, et une chose que ce projet devrait changer.','Montrez l\'exemple en 30 secondes.'],
+      ['pr',10,'Pourquoi ce projet','Le problème, l\'objectif, comment on saura que ça marche.','Le sponsor parle ici s\'il est là.'],
+      ['dv',12,'Espoirs et craintes','Deux colonnes. En silence, autant de post-its que vous voulez.',''],
+      ['cv',10,'Lire le mur','Que voit-on ? Quelles craintes méritent une réponse aujourd\'hui ?',''],
+      ['br',10,'Pause','Retour dans 10 minutes.','Affichez le chrono.'],
+      ['dv',13,'Qui fait quoi','Pour chaque chantier : responsable, renforts, premier livrable.',''],
+      ['dc',15,'Les 2 premières semaines','Que doit-il être vrai dans 14 jours ? Responsables et dates.','Poussez vers le petit et concret.'],
+      ['en',5,'Clôture','Un mot : comment repartez-vous ?',''],['br',5,'Marge','','']]}},
+ blank:{en:['Blank','Start from nothing'],fr:['Vierge','Partir de zéro'],mins:0,b:{en:[['en',5,'Check-in','','']],fr:[['en',5,'Météo','','']]}}
+};
+
+/* ---------- state ---------- */
+let S={title:'',start:'09:00',people:12,tpl:'ai',blocks:[]};
+let live={on:false,i:0,started:0,elapsed:0,paused:false,blockStart:0,startedAt:0,extra:{}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function fromTpl(k){const tp=TPL[k];S.tpl=k;S.title=tp[lang][0];S.blocks=tp.b[lang].map(r=>({id:uid(),type:r[0],min:r[1],name:r[2],room:r[3],script:r[4],mat:'',open:false}))}
+function save(){try{localStorage.setItem('u30_d13_v2',JSON.stringify(S))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('u30_d13_v2')||'null');if(o&&Array.isArray(o.blocks)&&o.blocks.length){S=o;return}}catch(e){}fromTpl('ai')}
+const toMin=s=>{const [h,m]=String(s||'09:00').split(':').map(Number);return (h||0)*60+(m||0)};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const total=()=>S.blocks.reduce((a,b)=>a+b.min,0);
+
+/* ---------- plan render ---------- */
+function renderTpls(){$('#tpls').innerHTML=Object.entries(TPL).map(([k,v])=>`<button class="tpl" data-tpl="${k}" aria-pressed="${S.tpl===k}"><b>${esc(v[lang][0])}</b>${esc(v[lang][1])}</button>`).join('')}
+function renderPlan(){
+  $('#title').value=S.title;$('#start').value=S.start;$('#people').value=S.people;
+  let m=toMin(S.start);const tot=total()||1;
+  $('#strip').innerHTML=S.blocks.map(b=>`<i style="width:${b.min/tot*100}%;background:${COLOR[b.type]}" title="${esc(b.name)} ${b.min}'"></i>`).join('');
+  $('#totL').innerHTML=`<b>${t('tot')(S.blocks.length,total())}</b>`;$('#totR').innerHTML=`${hm(toMin(S.start))} → <b>${hm(toMin(S.start)+total())}</b>`;
+  $('#blocks').innerHTML=S.blocks.map((b,i)=>{const s=m;m+=b.min;return `<article class="blk" style="--c:${COLOR[b.type]}" data-i="${i}">
+    <div class="when">${hm(s)}<small>${b.min} min</small></div>
+    <div class="body">
+      <div class="row1"><input class="t" data-k="name" value="${esc(b.name)}" aria-label="Name" maxlength="60"><select data-k="type" aria-label="Type">${TYPES.map(x=>`<option value="${x}"${x===b.type?' selected':''}>${t('types')[x]}</option>`).join('')}</select></div>
+      <label class="l">${t('room')}</label><textarea data-k="room" rows="2" maxlength="400">${esc(b.room)}</textarea>
+      ${b.open?`<label class="l">${t('script')}</label><textarea class="fac-only" data-k="script" rows="2" maxlength="800">${esc(b.script)}</textarea><label class="l">${t('mat')}</label><textarea class="fac-only" data-k="mat" rows="1" maxlength="200">${esc(b.mat)}</textarea>`:''}
+      <button class="more" data-more="${i}">${b.open?t('less'):t('more')}${!b.open&&(b.script||b.mat)?' ●':''}</button>
+    </div>
+    <div class="side">
+      <div class="dur"><button data-d="-1" data-i="${i}" aria-label="−1 min">−</button><input type="number" min="1" max="240" data-k="min" value="${b.min}" aria-label="Minutes"><button data-d="1" data-i="${i}" aria-label="+1 min">+</button></div>
+      <div class="ico"><button data-mv="-1" data-i="${i}" aria-label="${t('up')}">↑</button><button data-mv="1" data-i="${i}" aria-label="${t('down')}">↓</button><button data-dup="${i}" aria-label="${t('dupB')}">⧉</button><button data-del="${i}" aria-label="${t('del')}">×</button></div>
+    </div></article>`}).join('');
+  $('#addrow').innerHTML=TYPES.map(x=>`<button class="btn sm" data-add="${x}" style="box-shadow:inset 6px 0 0 ${HEX[x]}">${t('add')(t('types')[x])}</button>`).join('');
+  renderChecks();save();
+}
+function renderChecks(){
+  const out=[];let run=0,maxRun=0;S.blocks.forEach(b=>{if(b.type==='br')run=0;else{run+=b.min;maxRun=Math.max(maxRun,run)}});
+  if(maxRun>90)out.push(['warn',t('chk').long(maxRun)]);
+  if(S.blocks[0]&&S.blocks[0].type!=='en')out.push(['warn',t('chk').noEn]);
+  if(!S.blocks.some(b=>b.type==='dc'))out.push(['warn',t('chk').noDc]);
+  if(+S.people>16)out.push(['',t('chk').big(S.people)]);
+  if(!out.filter(x=>x[0]).length)out.unshift(['',t('chk').ok]);
+  $('#checks').innerHTML=out.map(([c,x])=>`<li class="${c}">${esc(x)}</li>`).join('');
+}
+$('#blocks').addEventListener('input',e=>{const el=e.target.closest('[data-k]'),bk=e.target.closest('.blk');if(!el||!bk)return;const b=S.blocks[+bk.dataset.i],k=el.dataset.k;
+  if(k==='min'){const v=Math.max(1,Math.min(240,parseInt(el.value)||1));b.min=v;clearTimeout(window._rt);window._rt=setTimeout(renderPlan,500);return}
+  b[k]=el.value;if(k==='type'){renderPlan()}else save()});
+$('#blocks').addEventListener('change',e=>{if(e.target.dataset.k==='min')renderPlan()});
+['title','start','people'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=id==='people'?Math.max(1,parseInt(e.target.value)||1):e.target.value;if(id==='title')save();else renderPlan()}));
+
+/* ---------- live ---------- */
+const now=()=>Date.now();
+const bc=('BroadcastChannel' in window)?new BroadcastChannel('u30-d13'):null;
+let lastTick=0;
+function blockElapsed(){return live.paused?live.pausedAt-live.blockStart:now()-live.blockStart}
+function blockLen(i){return (S.blocks[i].min+(live.extra[i]||0))*60000}
+function projectedEnd(){ // ms since workshop start
+  const spent=live.blockStart-live.startedAt;const cur=Math.max(blockLen(live.i),blockElapsed());
+  let rest=0;for(let k=live.i+1;k<S.blocks.length;k++)rest+=blockLen(k);
+  return spent+cur+rest+(live.paused?0:0);
+}
+function startLive(i=0){live={on:true,i,paused:false,startedAt:now(),blockStart:now(),extra:{},pausedAt:0};$('#live').hidden=false;document.body.style.overflow='hidden';beepReady();renderLive();loopLive();broadcast()}
+function renderLive(){
+  const b=S.blocks[live.i];if(!b)return;
+  const el=blockElapsed(),len=blockLen(live.i),left=len-el;
+  $('#now').style.setProperty('--c',COLOR[b.type]);
+  $('#lTag').textContent=t('types')[b.type];$('#lName').textContent=b.name;$('#lRoom').textContent=b.room||'';
+  const s=Math.ceil(Math.abs(left)/1000);$('#lTimer').textContent=(left<0?'+':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('#lTimer').classList.toggle('over',left<0);
+  $('#lProg').style.width=Math.min(100,el/len*100)+'%';
+  $('#lTitle').textContent=S.title||t('defTitle');$('#lStep').textContent=t('step')(live.i+1,S.blocks.length);
+  $('#lClock').textContent=new Date().toLocaleTimeString(lang==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  const planned=total()*60000, proj=projectedEnd(), diff=Math.round((proj-planned)/60000);
+  const L=$('#lLate');if(diff>0){L.className='late bad';L.textContent=t('late')(diff)}else if(diff<0){L.className='late ok';L.textContent=t('early')(-diff)}else{L.className='late ok';L.textContent=t('onTime')}
+  const endClock=new Date(live.startedAt+proj).toLocaleTimeString(lang==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  $('#fix').hidden=!(diff>=2&&live.i<S.blocks.length-1);$('#fixTxt').textContent=t('fixTxt')(diff,endClock);
+  $('#lScript').textContent=b.script||'—';$('#lScript').hidden=!b.script;$('#lMat').textContent=b.mat?('📦 '+b.mat):'';
+  let acc=0;$('#lNext').innerHTML=S.blocks.slice(live.i+1,live.i+5).map((n,k)=>{const r=`<div><span>${esc(n.name)}</span><b>${n.min+(live.extra[live.i+1+k]||0)}'</b></div>`;return r}).join('')||'<div><span>🏁</span></div>';
+  $('#pause').textContent=live.paused?t('resume'):t('pause');$('#prev').disabled=live.i===0;
+  $('#next').textContent=live.i===S.blocks.length-1?'🏁 '+t('exit'):t('nextB');
+}
+function plannedStartMs(){const d=new Date(live.startedAt);const m=toMin(S.start);d.setHours(Math.floor(m/60),m%60,0,0);return d.getTime()}
+function loopLive(){if(!live.on)return;const el=blockElapsed(),len=blockLen(live.i);
+  const sec=Math.floor((len-el)/1000);if(sec!==lastTick){lastTick=sec;renderLive();broadcast();if(sec===60)beep(660,.15);if(sec===0)beep(880,.4,2)}
+  requestAnimationFrame(loopLive)}
+function go(i){if(i<0)return;if(i>=S.blocks.length){stopLive(true);return}live.i=i;live.blockStart=now();if(live.paused){live.pausedAt=now()}renderLive();broadcast()}
+function stopLive(done){live.on=false;$('#live').hidden=true;document.body.style.overflow='';broadcast(true);if(done)toast(t('done'))}
+function fixTiming(){
+  const planned=total()*60000, over=projectedEnd()-planned;if(over<=0)return;
+  const rest=[];for(let k=live.i+1;k<S.blocks.length;k++)rest.push(k);
+  const flex=k=>{const b=S.blocks[k];const min=b.type==='br'?Math.min(5,b.min):Math.max(2,Math.ceil(b.min*.5));return Math.max(0,(b.min+(live.extra[k]||0))-min)};
+  // buffers first
+  let need=Math.ceil(over/60000);
+  rest.filter(k=>S.blocks[k].type==='br'&&/buffer|marge/i.test(S.blocks[k].name)).forEach(k=>{const take=Math.min(need,S.blocks[k].min+(live.extra[k]||0));live.extra[k]=(live.extra[k]||0)-take;need-=take});
+  const pool=rest.reduce((a,k)=>a+flex(k),0);
+  if(need>0&&pool>0){const ratio=Math.min(1,need/pool);let taken=0;rest.forEach(k=>{const tk=Math.round(flex(k)*ratio);live.extra[k]=(live.extra[k]||0)-tk;taken+=tk});need-=taken;
+    for(const k of rest){if(need<=0)break;if(flex(k)>0){live.extra[k]--;need--}}}
+  renderLive();broadcast();toast(need>0?t('cantFix'):t('fixed'));
+}
+function broadcast(end){if(!bc)return;try{bc.postMessage(end?{end:true}:{S,live:{...live,now:now()},lang})}catch(e){}}
+$('#go').addEventListener('click',()=>startLive(0));
+$('#next').addEventListener('click',()=>{beep(520,.08);go(live.i+1)});
+$('#prev').addEventListener('click',()=>go(live.i-1));
+$('#pause').addEventListener('click',()=>{if(live.paused){live.blockStart+=now()-live.pausedAt;live.paused=false}else{live.paused=true;live.pausedAt=now()}renderLive();broadcast()});
+$('#plus').addEventListener('click',()=>{live.extra[live.i]=(live.extra[live.i]||0)+1;renderLive();broadcast()});
+$('#minus').addEventListener('click',()=>{live.extra[live.i]=(live.extra[live.i]||0)-1;if(blockLen(live.i)<60000)live.extra[live.i]++;renderLive();broadcast()});
+$('#exit').addEventListener('click',()=>stopLive(false));
+$('#fixBtn').addEventListener('click',fixTiming);
+function openRoom(){const w=window.open(location.pathname+'#room','u30room','width=1280,height=720');if(!w)toast('Pop-up blocked');setTimeout(broadcast,600)}
+$('#roomBtn').addEventListener('click',openRoom);$('#room2').addEventListener('click',openRoom);
+document.addEventListener('keydown',e=>{if(!live.on||IS_ROOM)return;if(e.target.matches('input,textarea,select'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(live.i-1)}
+  if(e.key===' '){e.preventDefault();$('#pause').click()}if(e.key==='+')$('#plus').click();if(e.key==='-')$('#minus').click();if(e.key==='Escape')stopLive(false)});
+
+/* room window: mirror state */
+if(IS_ROOM){document.body.classList.add('room');document.title='Room · '+document.title;
+  $('#live').hidden=false;$('#lName').textContent='…';
+  let mirror=null,skew=0;
+  bc&&bc.addEventListener('message',e=>{const d=e.data;if(d.end){$('#lName').textContent='🏁';$('#lTimer').textContent='';$('#lRoom').textContent='';mirror=null;return}
+    S=d.S;lang=d.lang;skew=d.live.now-Date.now();mirror=d.live;live={...mirror,on:true};renderRoom()});
+  function renderRoom(){if(!mirror)return;const realNow=Date.now;Date.now=()=>realNow()+skew;try{renderLive()}finally{Date.now=realNow}}
+  setInterval(renderRoom,250);
+  document.addEventListener('dblclick',()=>{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})});
+}
+
+/* ---------- audio ---------- */
+let actx=null;function beepReady(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+function beep(f,d,n=1){if(!actx||IS_ROOM)return;for(let k=0;k<n;k++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';const t0=actx.currentTime+k*(d+.12);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.25,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+.05)}}
+
+/* ---------- plan events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('u30_d13_lang',lang)}catch(_){}applyLang();return}
+  if(b.dataset.tpl){if(S.blocks.length>1&&b.dataset.tpl!==S.tpl&&!confirm(lang==='fr'?'Remplacer votre plan par ce modèle ?':'Replace your plan with this template?'))return;fromTpl(b.dataset.tpl);renderTpls();renderPlan();return}
+  const i=+b.dataset.i;
+  if(b.dataset.d){S.blocks[i].min=Math.max(1,Math.min(240,S.blocks[i].min+ +b.dataset.d));renderPlan();return}
+  if(b.dataset.mv){const j=i+ +b.dataset.mv;if(j<0||j>=S.blocks.length)return;[S.blocks[i],S.blocks[j]]=[S.blocks[j],S.blocks[i]];renderPlan();return}
+  if(b.dataset.dup!=null){const k=+b.dataset.dup;S.blocks.splice(k+1,0,{...S.blocks[k],id:uid()});renderPlan();return}
+  if(b.dataset.del!=null){if(S.blocks.length<=1)return;S.blocks.splice(+b.dataset.del,1);renderPlan();return}
+  if(b.dataset.more!=null){const k=+b.dataset.more;S.blocks[k].open=!S.blocks[k].open;renderPlan();return}
+  if(b.dataset.add){S.blocks.push({id:uid(),type:b.dataset.add,min:b.dataset.add==='br'?10:10,name:t('types')[b.dataset.add],room:'',script:'',mat:'',open:true});renderPlan();const ins=document.querySelectorAll('.blk input.t');ins[ins.length-1].select();return}
+});
+$('#print').addEventListener('click',()=>window.print());
+$('#copy').addEventListener('click',async()=>{let m=toMin(S.start);const txt=[t('inviteHead')(S.title||t('defTitle'),hm(m),hm(m+total())),'',...S.blocks.map(b=>{const s=m;m+=b.min;return `${hm(s)}  ${b.name}${b.room?` · ${b.room}`:''}`})].join('\n');try{await navigator.clipboard.writeText(txt)}catch(e){}toast(t('copied'))});
+
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));renderTpls();renderPlan();if(live.on)renderLive()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='workshop-facilitator-day-13.html';a.click()});
+load();if(!IS_ROOM){applyLang()}else{document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v})}
+</script>
 </body>
 </html>
