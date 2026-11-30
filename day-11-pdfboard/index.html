@@ -1,1370 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDFBoard · Day 11/30 · The Unfinished 30</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-  <style>
-    :root {
-      --bg: #F2EFE9;
-      --grid-line: rgba(11, 30, 54, 0.065);
-      --surface: #FAF8F4;
-      --surface-soft: #EAE5DC;
-      --navy: #0B1E36;
-      --ink: #0B1E36;
-      --ink-muted: #425268;
-      --border: #0B1E36;
-      --border-soft: rgba(11, 30, 54, 0.24);
-      --wire: #D94E1F;
-      --wire-dark: #B33B12;
-      --wire-soft: #FCEAE3;
-      --emerald: #0F766E;
-      --emerald-soft: #CCFBF1;
-      --amber: #B45309;
-      --amber-soft: #FEF3C7;
-      --danger: #B91C1C;
-      --radius: 3px;
-      --shadow: 3px 3px 0 rgba(11, 30, 54, 0.16);
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDFBoard · Day 11/30 · The Unfinished 30</title>
+<meta name="description" content="A light table for PDFs. See every page, drag to reorder, rotate, delete, sign, number and watermark. Your file never leaves your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4F1E8'/%3E%3Crect x='6' y='5' width='13' height='17' rx='1' fill='%23fff' stroke='%23161616' stroke-width='2'/%3E%3Crect x='13' y='10' width='13' height='17' rx='1' fill='%23FF5A1F' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--card:#FFFFFF;--ink:#161616;--muted:#6A6458;--line:#DCD6C7;--hot:#FF5A1F;--hot-soft:#FFE3D6;--sel:#2346FF;--sel-soft:#E3E8FF;
+--f:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: clip;
-    }
-    :focus-visible { outline: 2.5px solid var(--wire); outline-offset: 2px; }
-    [hidden] { display: none !important; }
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:end;padding:34px 0 22px}
+.kick{font:12px var(--m);color:var(--muted);letter-spacing:.04em}
+h1{font-weight:800;font-size:clamp(44px,7.4vw,84px);line-height:.9;letter-spacing:-.04em;margin-top:8px}
+h1 em{font-style:normal;color:var(--hot)}
+.lede{font-size:20px;font-weight:500;margin-top:14px;max-width:30ch;line-height:1.3}
+.story{color:var(--muted);margin-top:12px;max-width:58ch}
+.priv{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:600 13px var(--m);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px}
+.priv i{width:8px;height:8px;border-radius:50%;background:#1FA65B}
+.drop{border:2.5px dashed var(--ink);border-radius:20px;background:var(--card);padding:26px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;transition:background .15s}
+.drop.over{background:var(--hot-soft);border-color:var(--hot)}
+.drop b{font-size:20px}
+.drop p{color:var(--muted);font-size:14px}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.hot{background:var(--hot);border-color:var(--ink);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{height:38px;font-size:14px;padding:0 12px;border-width:1.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
 
-    /* Challenge Top Bar */
-    .u30-bar {
-      background: var(--navy);
-      color: #E2E8F0;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 2px solid var(--wire);
-    }
-    .u30-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .u30-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
-    .u30-bar a:hover { color: #FDBA74; text-decoration: underline; }
-    .u30-sep { opacity: 0.4; }
-    .u30-bar-right { display: flex; align-items: center; gap: 8px; }
-    .u30-pill {
-      display: inline-flex; background: rgba(255,255,255,0.08);
-      border-radius: var(--radius); padding: 2px; border: 1px solid rgba(255,255,255,0.2);
-    }
-    .u30-lang-btn {
-      background: transparent; border: none; color: #CBD5E1;
-      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      padding: 4px 10px; border-radius: 2px; cursor: pointer;
-    }
-    .u30-lang-btn.active { background: var(--wire); color: #FFFFFF; }
-    .u30-dl-btn {
-      background: rgba(217, 78, 31, 0.2); color: #FED7AA;
-      border: 1px solid rgba(217, 78, 31, 0.55); border-radius: var(--radius);
-      padding: 5px 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .u30-dl-btn:hover { background: var(--wire); color: #FFFFFF; border-color: var(--wire); }
+.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line);padding:10px 0;margin-bottom:16px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{font:600 13px var(--m);color:var(--muted);margin-right:auto}
+.count b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;min-height:180px}
+.empty{grid-column:1/-1;border:1.5px solid var(--line);border-radius:16px;padding:40px;text-align:center;color:var(--muted)}
+.pg{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;position:relative;user-select:none;touch-action:manipulation}
+.pg[aria-selected=true]{border-color:var(--sel);background:var(--sel-soft)}
+.pg.drag{opacity:.35}
+.pg.drop-before{box-shadow:-6px 0 0 -2px var(--hot)}
+.pg.drop-after{box-shadow:6px 0 0 -2px var(--hot)}
+.th{aspect-ratio:1;display:grid;place-items:center;background:#F7F5EF;border-radius:8px;overflow:hidden;position:relative}
+.th canvas{max-width:92%;max-height:92%;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);background:#fff;transition:transform .2s}
+.th .mk{position:absolute;inset:0;pointer-events:none}
+.th .sig{position:absolute;border:1.5px dashed var(--hot);border-radius:3px;background:rgba(255,90,31,.12)}
+.meta{display:flex;justify-content:space-between;align-items:center;font:12px var(--m);color:var(--muted);gap:6px}
+.meta .src{display:inline-flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.meta .src i{width:9px;height:9px;border-radius:2px;flex:none}
+.meta b{color:var(--ink);font-size:14px}
+.mini{display:flex;gap:4px;justify-content:space-between}
+.mini button{flex:1;height:32px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:15px}
+.mini button:hover{border-color:var(--ink)}
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 26px 20px 64px; }
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:72px}
+@media (max-width:980px){.side{position:static}}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px}
+.panel h3{font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel p.h{color:var(--muted);font-size:13px;margin-top:2px}
+.sw{position:relative;width:42px;height:24px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#D7D2C4;border-radius:99px;transition:.15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+span{background:var(--ink)}
+.sw input:checked+span::after{left:21px}
+.sw input:focus-visible+span{outline:3px solid var(--sel);outline-offset:2px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts[hidden]{display:none}
+.opts label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.opts input[type=text],.opts select,.opts input[type=number]{height:38px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;font-size:14px;color:var(--ink);font-weight:500}
+.opts input[type=range]{accent-color:var(--ink)}
+.pad{width:100%;height:120px;border:1.5px dashed var(--ink);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.out label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.out input{height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;font:500 14px var(--m)}
+.out .row{justify-content:stretch;margin-top:10px}
+.out .row .btn{flex:1}
+.log{font:12px var(--m);color:var(--muted);margin-top:8px;min-height:1em}
 
-    /* Offline Banner */
-    .offline-banner {
-      display: none; background: #FEF2F2; border: 2px solid var(--danger);
-      color: #991B1B; padding: 12px 16px; border-radius: var(--radius);
-      margin-bottom: 18px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
-    }
-    .offline-banner.show { display: block; }
+.modal{position:fixed;inset:0;background:rgba(22,22,22,.6);display:none;place-items:center;z-index:60;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);border-radius:18px;padding:16px;max-width:min(680px,100%);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mbox h3{font-size:20px}
+.stage{position:relative;align-self:center;cursor:crosshair;line-height:0}
+.stage canvas{max-width:100%;max-height:68vh;border:1px solid var(--line)}
+.stage img{position:absolute;pointer-events:none;outline:1.5px dashed var(--hot)}
 
-    /* Hero */
-    .hero {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
-      padding-bottom: 16px; border-bottom: 2px solid var(--border);
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--navy); color: #FAF8F4;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      padding: 4px 10px; border-radius: var(--radius); margin-bottom: 8px;
-    }
-    .hero h1 {
-      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.85rem);
-      font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-transform: uppercase;
-    }
-    .hero h1 span { color: var(--wire); }
-    .hero p { color: var(--ink-muted); max-width: 620px; font-size: 14.5px; margin-top: 6px; }
-
-    /* Smart Recipe Matcher Bar */
-    .recipe-bar {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
-      margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .recipe-top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap;
-    }
-    .presets-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .presets-label {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);
-    }
-    .recipe-matcher-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .recipe-matcher-row .input { flex: 1 1 260px; }
-    .recipe-note {
-      font-family: var(--font-mono); font-size: 12px; color: var(--navy);
-      background: var(--wire-soft); border-left: 3px solid var(--wire);
-      padding: 7px 10px;
-    }
-
-    /* Buttons */
-    .btn {
-      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em;
-      border-radius: var(--radius); padding: 8px 13px;
-      border: 1.5px solid var(--border); cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; transition: background 0.12s, color 0.12s; white-space: nowrap;
-    }
-    .btn-primary { background: var(--wire); color: #FFFFFF; border-color: var(--wire-dark); }
-    .btn-primary:hover { background: var(--wire-dark); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-dark { background: var(--navy); color: #FFFFFF; }
-    .btn-dark:hover { background: #163357; }
-    .btn-soft { background: var(--surface); color: var(--ink); border-color: var(--border-soft); }
-    .btn-soft:hover { background: var(--wire-soft); border-color: var(--wire); color: var(--wire-dark); }
-    .btn-sm { padding: 5px 10px; font-size: 11px; }
-
-    /* Pipeline Layout */
-    .board-grid {
-      display: grid; grid-template-columns: 310px 1fr 300px;
-      gap: 18px; align-items: start; margin-bottom: 26px;
-    }
-    @media (max-width: 1020px) { .board-grid { grid-template-columns: 1fr; } }
-
-    /* Node Card Base */
-    .node-card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      overflow: hidden; transition: border-color 0.2s, opacity 0.2s; position: relative;
-    }
-    .node-card.bypassed { opacity: 0.55; border-style: dashed; }
-    .node-card.running { border-color: var(--wire); box-shadow: 0 0 0 3px rgba(217, 78, 31, 0.25); }
-    .node-card.done { border-color: var(--emerald); }
-    .node-card.error { border-color: var(--danger); }
-
-    .node-head {
-      padding: 10px 13px; background: var(--navy); color: #FAF8F4;
-      border-bottom: 1.5px solid var(--border); display: flex;
-      align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .node-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .node-dot { width: 8px; height: 8px; background: var(--wire); flex-shrink: 0; }
-    .node-dot.input { background: #60A5FA; }
-    .node-dot.output { background: #34D399; }
-    .node-title {
-      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.05em;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .node-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; }
-
-    .status-pill {
-      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
-      padding: 2px 7px; border-radius: 2px; background: rgba(255,255,255,0.14);
-      color: #FAF8F4; flex-shrink: 0; text-transform: uppercase;
-    }
-    .status-pill.running { background: var(--wire); color: #FFFFFF; }
-    .status-pill.done { background: var(--emerald); color: #FFFFFF; }
-    .status-pill.off { background: #475569; color: #E2E8F0; }
-    .status-pill.error { background: var(--danger); color: #FFFFFF; }
-
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed var(--border-soft); border-radius: var(--radius);
-      padding: 18px 12px; text-align: center; background: var(--bg);
-      cursor: pointer; transition: all 0.15s;
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--wire); background: var(--wire-soft);
-    }
-    .dropzone-icon { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--wire); margin-bottom: 4px; }
-    .dropzone-text { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-    .dropzone-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); margin-top: 3px; }
-
-    .file-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
-    .file-item {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 6px; padding: 7px 9px; border-radius: var(--radius);
-      background: var(--bg); border: 1px solid var(--border-soft); font-size: 12px;
-    }
-    .file-meta { min-width: 0; flex: 1; }
-    .file-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .file-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
-    .file-acts { display: inline-flex; gap: 3px; flex-shrink: 0; }
-    .icon-btn {
-      background: var(--surface); border: 1px solid var(--border-soft); color: var(--ink);
-      border-radius: 2px; width: 24px; height: 24px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700; flex-shrink: 0;
-    }
-    .node-head .icon-btn { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); color: #FAF8F4; }
-    .icon-btn:hover { background: var(--wire); color: #FFFFFF; border-color: var(--wire); }
-    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .icon-btn.danger:hover { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-
-    /* Middle Pipeline Column */
-    .pipeline-col { display: flex; flex-direction: column; gap: 0; }
-    .wire-connector { height: 26px; display: flex; align-items: center; justify-content: center; position: relative; }
-    .wire-connector::before {
-      content: ''; width: 2.5px; height: 100%;
-      background: repeating-linear-gradient(to bottom, var(--wire) 0 5px, transparent 5px 9px);
-    }
-    .wire-arrow {
-      position: absolute; bottom: -2px; width: 0; height: 0;
-      border-left: 5px solid transparent; border-right: 5px solid transparent;
-      border-top: 6px solid var(--wire);
-    }
-
-    .node-controls { display: flex; align-items: center; gap: 4px; }
-    .toggle-btn {
-      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
-      padding: 3px 7px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.3);
-      background: var(--emerald); color: #FFFFFF; cursor: pointer;
-    }
-    .toggle-btn.off { background: #475569; color: #E2E8F0; }
-
-    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .field-label { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
-    .input, .select {
-      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
-      color: var(--ink); background: #FFFFFF; border: 1.5px solid var(--border-soft);
-      border-radius: var(--radius); padding: 6px 9px; outline: none;
-    }
-    .input:focus, .select:focus { border-color: var(--wire); }
-    .input-sm { width: 156px; }
-
-    .add-node-bar {
-      margin-top: 14px; background: var(--surface); border: 1.5px dashed var(--border);
-      border-radius: var(--radius); padding: 10px 12px;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
-
-    /* Output Preview & Log */
-    .est-box {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 10px; background: var(--bg); border: 1px solid var(--border-soft);
-      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-    }
-    .log-head { display: flex; justify-content: space-between; align-items: center; }
-    .log-box {
-      background: var(--navy); color: #E2E8F0; border-radius: var(--radius);
-      padding: 10px 12px; font-family: var(--font-mono); font-size: 11px;
-      min-height: 110px; max-height: 210px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .log-ok { color: #5EEAD4; }
-    .log-info { color: #FDBA74; }
-    .log-err { color: #FCA5A5; }
-
-    /* Unfinished */
-    .unfinished {
-      background: var(--surface); border: 1.5px dashed var(--border);
-      border-radius: var(--radius); padding: 18px 22px; color: var(--ink);
-    }
-    .unfinished h3 { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-    .unfinished ul { padding-left: 18px; font-size: 13.5px; color: var(--ink-muted); display: flex; flex-direction: column; gap: 4px; }
-    .kbd-hint { margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); display: flex; gap: 10px; flex-wrap: wrap; }
-    kbd { background: var(--surface-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 2px; color: var(--ink); font-weight: 700; }
-
-    .toast {
-      position: fixed; bottom: 22px; right: 22px; background: var(--navy); color: #FFFFFF;
-      border: 2px solid var(--wire); padding: 11px 16px; border-radius: var(--radius);
-      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      box-shadow: 4px 4px 0 rgba(11,30,54,0.28); opacity: 0; transform: translateY(10px);
-      pointer-events: none; transition: all 0.2s; z-index: 200;
-      display: inline-flex; align-items: center; gap: 10px;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .toast-undo {
-      background: var(--wire); color: #FFFFFF; border: 1px solid #FFFFFF;
-      padding: 2px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-
-    @media (max-width: 520px) {
-      .container { padding: 18px 12px 54px; }
-      .input-sm { width: 100%; }
-    }
-    @media (pointer: coarse) {
-      .btn, .select, .input, .u30-lang-btn { min-height: 40px; }
-      .icon-btn { width: 32px; height: 32px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
+.unf{border:2px dashed #C9C2B0;border-radius:18px;padding:18px;margin:26px 0 30px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw;display:flex;gap:12px;align-items:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast button{background:none;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:2px 10px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 11/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
 
-  <!-- Top Challenge Bar -->
-  <header class="u30-bar">
-    <div class="u30-bar-left">
-      <a href="/">The Unfinished 30 · Day 11/30</a>
-      <span class="u30-sep">·</span>
-      <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer">by Salah Khenissi</a>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 11 · PDFBOARD</p>
+      <h1>PDF<em>Board</em></h1>
+      <p class="lede" data-i18n="lede">Fix a PDF without uploading it anywhere.</p>
+      <p class="story" data-i18n="story">Every week I reshuffle, sign or clean up PDFs: vendor quotes, HR forms, training decks. The free websites want the file on their server first. This board shows every page at once, lets you move them around, then builds the new PDF on your own machine.</p>
+      <span class="priv"><i></i><span data-i18n="priv">0 bytes uploaded. Check your network tab.</span></span>
     </div>
-    <div class="u30-bar-right">
-      <div class="u30-pill" role="group" aria-label="Language">
-        <button type="button" class="u30-lang-btn active" data-lang="en" id="btnLangEn" aria-pressed="true">EN</button>
-        <button type="button" class="u30-lang-btn" data-lang="fr" id="btnLangFr" aria-pressed="false">FR</button>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
+      <b data-i18n="dropT">Drop PDFs here</b>
+      <p id="dropHint" data-i18n="dropH">Several files? Their pages land on one board, in order.</p>
+      <div class="row">
+        <button class="btn hot" id="pick" data-i18n="pick">Choose PDFs</button>
+        <button class="btn" id="demo" data-i18n="demo">Try a sample</button>
       </div>
-      <button type="button" class="u30-dl-btn" id="btnDownloadHtml">
-        <span>↓</span>
-        <span data-i18n="downloadHtml">Download HTML</span>
-      </button>
+      <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
     </div>
-  </header>
+  </section>
+</div>
 
-  <main class="container">
-    <div class="offline-banner" id="offlineBanner" data-i18n="offlineMsg">
-      pdf-lib could not load from CDN (you appear to be offline). Reconnect once to run PDF transformations locally in your browser.
+<div class="tools" id="tools">
+  <div class="wrap">
+    <span class="count" id="count"></span>
+    <button class="btn sm" id="selAll" data-i18n="selAll">Select all</button>
+    <button class="btn sm" id="rotL" data-i18n-title="rotL" title="Rotate left" aria-label="Rotate left">↺</button>
+    <button class="btn sm" id="rotR" data-i18n-title="rotR" title="Rotate right" aria-label="Rotate right">↻</button>
+    <button class="btn sm" id="dup" data-i18n="dup">Duplicate</button>
+    <button class="btn sm" id="del" data-i18n="del">Delete</button>
+    <button class="btn sm" id="keep" data-i18n="keep">Keep only these</button>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <section>
+    <div class="board" id="board" role="listbox" aria-multiselectable="true" aria-label="Pages"></div>
+    <p class="log" id="kbd" data-i18n="kbd">Click to select, Shift-click for a range. Drag to reorder. Keys: arrows move focus, Space selects, R rotates, Delete removes, Alt+arrows move the page.</p>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h3><span data-i18n="sigT">Sign</span><label class="sw"><input type="checkbox" id="sigOn"><span></span></label></h3>
+      <p class="h" data-i18n="sigH">Draw once, place it on any page.</p>
+      <div class="opts" id="sigOpts" hidden>
+        <canvas class="pad" id="pad" aria-label="Signature pad"></canvas>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn sm" id="padClear" data-i18n="padClear">Clear</button>
+          <button class="btn sm" id="padUp" data-i18n="padUp">Upload image</button>
+          <input type="file" id="sigFile" accept="image/png,image/jpeg" hidden>
+        </div>
+        <button class="btn ink sm" id="place" data-i18n="place">Place on the selected page</button>
+        <p class="h" id="sigInfo"></p>
+      </div>
     </div>
-
-    <section class="hero">
-      <div>
-        <div class="hero-badge" data-i18n="badge">BLUEPRINT STUDIO · 100% LOCAL PDF PIPELINE</div>
-        <h1>PDF<span>Board</span></h1>
-        <p data-i18n="subtitle">Wire local PDF transformations in a clean linear blueprint — merge, extract, rotate, stamp, and number pages directly in browser memory. Zero uploads, zero servers.</p>
+    <div class="panel">
+      <h3><span data-i18n="numT">Page numbers</span><label class="sw"><input type="checkbox" id="numOn"><span></span></label></h3>
+      <div class="opts" id="numOpts" hidden>
+        <label><span data-i18n="numFmt">Format</span><select id="numFmt"><option value="n">1</option><option value="nt">1 / 12</option><option value="pn">Page 1</option></select></label>
+        <label><span data-i18n="numPos">Position</span><select id="numPos"><option value="bc" data-i18n="bc">Bottom centre</option><option value="br" data-i18n="br">Bottom right</option><option value="tr" data-i18n="tr">Top right</option></select></label>
+        <label><span data-i18n="numSkip">Skip the first page (cover)</span><select id="numSkip"><option value="0" data-i18n="no">No</option><option value="1" data-i18n="yes">Yes</option></select></label>
       </div>
-      <div class="presets-group">
-        <button type="button" class="btn btn-soft btn-sm" id="btnExportPipe" data-i18n="exportPipe">Export Pipeline</button>
-        <button type="button" class="btn btn-soft btn-sm" id="btnImportPipe" data-i18n="importPipe">Import Pipeline</button>
-        <input type="file" id="pipeFileInput" accept="application/json" hidden />
+    </div>
+    <div class="panel">
+      <h3><span data-i18n="wmT">Watermark</span><label class="sw"><input type="checkbox" id="wmOn"><span></span></label></h3>
+      <div class="opts" id="wmOpts" hidden>
+        <label><span data-i18n="wmText">Text</span><input type="text" id="wmText" maxlength="40" value="DRAFT"></label>
+        <label><span data-i18n="wmOp">Strength</span><input type="range" id="wmOp" min="5" max="50" value="14"></label>
       </div>
-    </section>
-
-    <!-- Instant Smart Recipe Matcher (Zero AI, 0ms local matching) -->
-    <section class="recipe-bar">
-      <div class="recipe-top">
-        <div class="presets-group">
-          <span class="presets-label" data-i18n="recipesLabel">Smart Recipes:</span>
-          <button type="button" class="btn btn-soft btn-sm" data-recipe="contract" data-i18n="recContract">Contract Pack</button>
-          <button type="button" class="btn btn-soft btn-sm" data-recipe="draft" data-i18n="recDraft">Draft Watermark</button>
-          <button type="button" class="btn btn-soft btn-sm" data-recipe="extract" data-i18n="recExtract">Extract &amp; Clean</button>
-          <button type="button" class="btn btn-soft btn-sm" data-recipe="scan" data-i18n="recScan">Scan Fix</button>
-        </div>
-        <button type="button" class="btn btn-dark btn-sm" id="btnGenDemoQuick" data-i18n="genDemoBtn">+ Demo PDF</button>
-      </div>
-      <form class="recipe-matcher-row" id="recipeForm">
-        <input type="text" id="recipeInput" class="input" maxlength="160" data-i18n-placeholder="recipePh" placeholder="Describe a task (e.g. combine 3 contracts, stamp CONFIDENTIAL, number pages)" />
-        <button type="submit" class="btn btn-primary btn-sm" data-i18n="recipeBtn">Wire Nodes</button>
-      </form>
-      <div class="recipe-note" id="recipeNote" hidden aria-live="polite"></div>
-    </section>
-
-    <!-- 3-Column Drafting Studio -->
-    <section class="board-grid">
-      <!-- Column 1: Input Node -->
-      <div class="node-card" id="inputNodeCard">
-        <div class="node-head">
-          <div class="node-title-wrap">
-            <span class="node-dot input"></span>
-            <span class="node-title" data-i18n="inputNode">01 · Input Stack</span>
-          </div>
-          <span class="status-pill" id="inputStatus">0 files</span>
-        </div>
-        <div class="node-body">
-          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop PDF files here or click to browse">
-            <div class="dropzone-icon">[ + PDF ]</div>
-            <div class="dropzone-text" data-i18n="dropText">Drop PDF files here or click</div>
-            <div class="dropzone-sub" data-i18n="dropSub">Local memory only · Max 35 MB/file</div>
-            <input type="file" id="fileInput" accept="application/pdf" multiple style="display:none" />
-          </div>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-soft btn-sm" id="btnGenDemo" style="flex:1" data-i18n="genDemoBtn">+ Demo PDF</button>
-            <button type="button" class="btn btn-soft btn-sm" id="btnClearFiles" data-i18n="clearFiles">Clear</button>
-          </div>
-          <div class="file-list" id="fileList"></div>
-        </div>
-      </div>
-
-      <!-- Column 2: Transform Nodes Pipeline -->
-      <div class="pipeline-col">
-        <div id="nodesContainer"></div>
-        <div class="add-node-bar">
-          <span class="presets-label" data-i18n="addNodeLabel">+ Add Node:</span>
-          <button type="button" class="btn btn-soft btn-sm" data-add-node="merge" data-i18n="nodeMerge">Merge</button>
-          <button type="button" class="btn btn-soft btn-sm" data-add-node="split" data-i18n="nodeSplit">Extract</button>
-          <button type="button" class="btn btn-soft btn-sm" data-add-node="rotate" data-i18n="nodeRotate">Rotate</button>
-          <button type="button" class="btn btn-soft btn-sm" data-add-node="watermark" data-i18n="nodeWatermark">Watermark</button>
-          <button type="button" class="btn btn-soft btn-sm" data-add-node="numbers" data-i18n="nodeNumbers">Page Numbers</button>
-        </div>
-      </div>
-
-      <!-- Column 3: Output / Run Node -->
-      <div class="node-card" id="outputNodeCard">
-        <div class="node-head">
-          <div class="node-title-wrap">
-            <span class="node-dot output"></span>
-            <span class="node-title" data-i18n="outputNode">03 · Output &amp; Run</span>
-          </div>
-          <span class="status-pill" id="outputStatus">Idle</span>
-        </div>
-        <div class="node-body">
-          <div class="est-box">
-            <span data-i18n="estPagesLbl">EST. OUTPUT</span>
-            <span id="estPagesVal">0 pages</span>
-          </div>
-          <div class="field-row">
-            <label class="field-label" for="outputFilename" data-i18n="fileNameLabel">Filename</label>
-            <input type="text" id="outputFilename" class="input input-sm" maxlength="80" value="pdfboard-output.pdf" />
-          </div>
-          <button type="button" class="btn btn-primary" id="btnRunPipeline" style="width:100%;padding:11px;">
-            ▶ <span data-i18n="runBtn">Run Pipeline &amp; Download</span>
-          </button>
-          <button type="button" class="btn btn-soft btn-sm" id="btnRedownload" style="display:none;width:100%;">
-            ↓ <span data-i18n="redownloadBtn">Download Last Output Again</span>
-          </button>
-          <div class="log-head">
-            <span class="presets-label" data-i18n="consoleLbl">Execution Log</span>
-            <button type="button" class="btn btn-soft btn-sm" id="btnClearLog" data-i18n="clearLog">Clear</button>
-          </div>
-          <div class="log-box" id="logBox" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest What's Unfinished -->
-    <section class="unfinished">
-      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
-      <ul>
-        <li data-i18n="unf1">Linear pipeline only — branching/parallel wires (exporting two separate PDFs in one run) aren't supported yet.</li>
-        <li data-i18n="unf2">No visual page thumbnail preview inside the canvas; inspect estimated page counts and download the output PDF directly.</li>
-        <li data-i18n="unf3">Relies on pdf-lib loaded from jsDelivr CDN; password-protected/encrypted PDFs cannot be decrypted in-browser by this prototype.</li>
-      </ul>
-      <div class="kbd-hint">
-        <span data-i18n="shortcutsLabel">Shortcuts:</span>
-        <span><kbd>Ctrl/⌘+Enter</kbd> <span data-i18n="scRun">Run pipeline</span></span>
-        <span><kbd>D</kbd> <span data-i18n="scDemo">Generate Demo PDF</span></span>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" class="toast-undo" id="toastUndo" hidden>Undo</button></div>
-
-  <script>
-    (function () {
-      'use strict';
-      const STORAGE_KEY = 'u30_day11_pdfboard_v2';
-      const MAX_FILE_BYTES = 35 * 1024 * 1024;   // 35 MB per PDF
-      const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100 MB total in memory
-      const VALID_NODE_TYPES = new Set(['merge', 'split', 'rotate', 'watermark', 'numbers']);
-
-      const safeStorage = {
-        get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
-        set(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (_) { return false; } }
-      };
-
-      const I18N = {
-        en: {
-          downloadHtml: 'Download HTML',
-          offlineMsg: 'pdf-lib could not load from CDN (you appear to be offline). Reconnect once to run PDF transformations locally in your browser.',
-          badge: 'BLUEPRINT STUDIO · 100% LOCAL PDF PIPELINE',
-          subtitle: 'Wire local PDF transformations in a clean linear blueprint — merge, extract, rotate, stamp, and number pages directly in browser memory. Zero uploads, zero servers.',
-          exportPipe: 'Export Pipeline',
-          importPipe: 'Import Pipeline',
-          recipesLabel: 'Smart Recipes:',
-          recContract: 'Contract Pack',
-          recDraft: 'Draft Watermark',
-          recExtract: 'Extract & Clean',
-          recScan: 'Scan Fix',
-          recipePh: 'Describe a task (e.g. combine 3 contracts, stamp CONFIDENTIAL, number pages)',
-          recipeBtn: 'Wire Nodes',
-          genDemoBtn: '+ Demo PDF',
-          clearFiles: 'Clear',
-          inputNode: '01 · Input Stack',
-          dropText: 'Drop PDF files here or click',
-          dropSub: 'Local memory only · Max 35 MB/file',
-          addNodeLabel: '+ Add Node:',
-          nodeMerge: 'Merge PDFs',
-          nodeSplit: 'Extract Pages',
-          nodeRotate: 'Rotate Pages',
-          nodeWatermark: 'Watermark',
-          nodeNumbers: 'Page Numbers',
-          outputNode: '03 · Output & Run',
-          estPagesLbl: 'EST. OUTPUT',
-          fileNameLabel: 'Filename',
-          runBtn: 'Run Pipeline & Download',
-          redownloadBtn: 'Download Last Output Again',
-          consoleLbl: 'Execution Log',
-          clearLog: 'Clear',
-          unfinishedTitle: "What's still unfinished",
-          unf1: "Linear pipeline only — branching/parallel wires (exporting two separate PDFs in one run) aren't supported yet.",
-          unf2: 'No visual page thumbnail preview inside the canvas; inspect estimated page counts and download the output PDF directly.',
-          unf3: 'Relies on pdf-lib loaded from jsDelivr CDN; password-protected/encrypted PDFs cannot be decrypted in-browser by this prototype.',
-          shortcutsLabel: 'Shortcuts:',
-          scRun: 'Run pipeline',
-          scDemo: 'Generate Demo PDF',
-          lblRange: 'Page Range',
-          lblAngle: 'Angle',
-          lblApplyTo: 'Apply to',
-          lblText: 'Watermark Text',
-          lblOpacity: 'Opacity',
-          lblColor: 'Color',
-          lblPosition: 'Position',
-          lblFormat: 'Format',
-          mergeHint: 'Combines all loaded PDFs in stack order into one document.',
-          optAll: 'All pages',
-          optOdd: 'Odd pages',
-          optEven: 'Even pages',
-          posBottomCenter: 'Bottom Center',
-          posBottomRight: 'Bottom Right',
-          posTopRight: 'Top Right',
-          needFileToast: 'Add a PDF or click "+ Demo PDF" first',
-          demoAddedToast: 'Demo PDF generated and loaded',
-          pipelineDoneToast: 'Pipeline finished — PDF downloaded',
-          nodeRemovedToast: 'Node removed',
-          nodeRestoredToast: 'Node restored',
-          recipeWiredToast: 'Recipe wired onto board',
-          pipeExportedToast: 'Pipeline JSON exported',
-          pipeImportedToast: 'Pipeline JSON imported',
-          pipeInvalidToast: 'Invalid or oversized pipeline JSON (max 100 KB)',
-          confirmClearFiles: 'Remove all loaded PDFs from memory?',
-          readyLog: 'Ready. Drop local PDFs or click "+ Demo PDF", then run the pipeline.'
-        },
-        fr: {
-          downloadHtml: 'Télécharger HTML',
-          offlineMsg: "pdf-lib n'a pas pu se charger depuis le CDN (vous semblez hors-ligne). Reconnectez-vous pour exécuter le pipeline PDF dans le navigateur.",
-          badge: 'STUDIO BLUEPRINT · PIPELINE PDF 100 % LOCAL',
-          subtitle: 'Assemblez vos transformations PDF sur un plan linéaire — fusion, extraction, rotation, filigrane et numérotation en mémoire locale. Zéro envoi serveur.',
-          exportPipe: 'Exporter Pipeline',
-          importPipe: 'Importer Pipeline',
-          recipesLabel: 'Recettes Rapides :',
-          recContract: 'Pack Contrat',
-          recDraft: 'Filigrane Brouillon',
-          recExtract: 'Extraire & Nettoyer',
-          recScan: 'Corriger Scan',
-          recipePh: 'Décrivez une tâche (ex. fusionner 3 contrats, tampon CONFIDENTIEL, numéroter)',
-          recipeBtn: 'Câbler les nœuds',
-          genDemoBtn: '+ PDF Démo',
-          clearFiles: 'Vider',
-          inputNode: '01 · Pile d’Entrée',
-          dropText: 'Glissez des PDF ici ou cliquez',
-          dropSub: 'Mémoire locale · Max 35 Mo/fichier',
-          addNodeLabel: '+ Ajouter :',
-          nodeMerge: 'Fusionner PDF',
-          nodeSplit: 'Extraire Pages',
-          nodeRotate: 'Pivoter Pages',
-          nodeWatermark: 'Filigrane',
-          nodeNumbers: 'Numéros de Page',
-          outputNode: '03 · Sortie & Exécution',
-          estPagesLbl: 'SORTIE EST.',
-          fileNameLabel: 'Fichier',
-          runBtn: 'Exécuter & Télécharger',
-          redownloadBtn: 'Re-télécharger le dernier PDF',
-          consoleLbl: 'Journal d’exécution',
-          clearLog: 'Effacer',
-          unfinishedTitle: 'Ce qui reste inachevé',
-          unf1: "Pipeline linéaire uniquement — les branches parallèles (produire deux PDF distincts en un seul run) ne sont pas encore gérées.",
-          unf2: "Pas encore de miniatures visuelles des pages ; vérifiez le nombre de pages estimé et téléchargez directement le résultat.",
-          unf3: "Dépend de pdf-lib via CDN jsDelivr ; les PDF protégés par mot de passe ne peuvent pas être déchiffrés ici.",
-          shortcutsLabel: 'Raccourcis :',
-          scRun: 'Lancer le pipeline',
-          scDemo: 'Générer un PDF Démo',
-          lblRange: 'Plage de pages',
-          lblAngle: 'Angle',
-          lblApplyTo: 'Appliquer à',
-          lblText: 'Texte du filigrane',
-          lblOpacity: 'Opacité',
-          lblColor: 'Couleur',
-          lblPosition: 'Position',
-          lblFormat: 'Format',
-          mergeHint: "Assemble tous les PDF chargés dans l'ordre de la pile en un seul document.",
-          optAll: 'Toutes les pages',
-          optOdd: 'Pages impaires',
-          optEven: 'Pages paires',
-          posBottomCenter: 'Bas Centre',
-          posBottomRight: 'Bas Droite',
-          posTopRight: 'Haut Droite',
-          needFileToast: 'Ajoutez un PDF ou cliquez sur "+ PDF Démo" d’abord',
-          demoAddedToast: 'PDF de démonstration généré',
-          pipelineDoneToast: 'Pipeline terminé — PDF téléchargé',
-          nodeRemovedToast: 'Nœud retiré',
-          nodeRestoredToast: 'Nœud restauré',
-          recipeWiredToast: 'Recette câblée sur le tableau',
-          pipeExportedToast: 'Pipeline JSON exporté',
-          pipeImportedToast: 'Pipeline JSON importé',
-          pipeInvalidToast: 'Fichier JSON invalide ou trop volumineux (max 100 Ko)',
-          confirmClearFiles: 'Retirer tous les PDF chargés de la mémoire ?',
-          readyLog: 'Prêt. Déposez vos PDF ou cliquez sur "+ PDF Démo", puis lancez le pipeline.'
-        }
-      };
-
-      const RECIPES = {
-        contract: {
-          filename: 'contract-pack-signed.pdf',
-          nodes: () => [
-            { id: 'r1', type: 'merge', enabled: true, status: 'idle', config: {} },
-            { id: 'r2', type: 'watermark', enabled: true, status: 'idle', config: { text: 'CONFIDENTIAL', opacity: 0.2, color: 'navy' } },
-            { id: 'r3', type: 'numbers', enabled: true, status: 'idle', config: { position: 'bottom-right', format: 'page-of' } }
-          ]
-        },
-        draft: {
-          filename: 'draft-review.pdf',
-          nodes: () => [
-            { id: 'r1', type: 'watermark', enabled: true, status: 'idle', config: { text: 'DRAFT · DO NOT DISTRIBUTE', opacity: 0.24, color: 'orange' } },
-            { id: 'r2', type: 'numbers', enabled: true, status: 'idle', config: { position: 'bottom-center', format: 'page-of' } }
-          ]
-        },
-        extract: {
-          filename: 'extracted-pages.pdf',
-          nodes: () => [
-            { id: 'r1', type: 'split', enabled: true, status: 'idle', config: { range: '1-2' } },
-            { id: 'r2', type: 'numbers', enabled: true, status: 'idle', config: { position: 'bottom-center', format: 'simple' } }
-          ]
-        },
-        scan: {
-          filename: 'scan-fixed.pdf',
-          nodes: () => [
-            { id: 'r1', type: 'merge', enabled: true, status: 'idle', config: {} },
-            { id: 'r2', type: 'rotate', enabled: true, status: 'idle', config: { angle: 90, scope: 'all' } },
-            { id: 'r3', type: 'numbers', enabled: true, status: 'idle', config: { position: 'bottom-center', format: 'page-of' } }
-          ]
-        }
-      };
-
-      let lang = 'en';
-      let demoCounter = 0;
-      let loadedFiles = []; // { id, name, bytes: Uint8Array, pageCount, sizeKb }
-      let lastOutputUrl = null;
-      let lastOutputName = 'pdfboard-output.pdf';
-      let nodes = RECIPES.contract.nodes();
-
-      function loadSavedState() {
-        try {
-          const raw = safeStorage.get(STORAGE_KEY);
-          if (!raw) return;
-          const p = JSON.parse(raw);
-          if (p.lang === 'fr' || p.lang === 'en') lang = p.lang;
-          if (Array.isArray(p.nodes) && p.nodes.length) {
-            const clean = sanitizeNodes(p.nodes);
-            if (clean.length) nodes = clean;
-          }
-          if (typeof p.outputName === 'string' && p.outputName.trim()) {
-            document.getElementById('outputFilename').value = sanitizeFilename(p.outputName);
-          }
-        } catch (_) {}
-      }
-
-      function savePipelineState() {
-        safeStorage.set(STORAGE_KEY, JSON.stringify({
-          lang,
-          outputName: document.getElementById('outputFilename').value,
-          nodes: nodes.map((n) => ({ id: n.id, type: n.type, enabled: n.enabled, config: n.config }))
-        }));
-      }
-
-      function sanitizeNodes(arr) {
-        return arr.slice(0, 16).filter((n) => n && VALID_NODE_TYPES.has(n.type)).map((n, i) => {
-          const cfg = (n.config && typeof n.config === 'object') ? n.config : {};
-          if (n.type === 'split') return { id: 'n' + Date.now() + i, type: 'split', enabled: n.enabled !== false, status: 'idle', config: { range: String(cfg.range || '1-2').slice(0, 40) } };
-          if (n.type === 'rotate') return { id: 'n' + Date.now() + i, type: 'rotate', enabled: n.enabled !== false, status: 'idle', config: { angle: [90, 180, 270].includes(Number(cfg.angle)) ? Number(cfg.angle) : 90, scope: ['all', 'odd', 'even'].includes(cfg.scope) ? cfg.scope : 'all' } };
-          if (n.type === 'watermark') return { id: 'n' + Date.now() + i, type: 'watermark', enabled: n.enabled !== false, status: 'idle', config: { text: String(cfg.text || 'CONFIDENTIAL').slice(0, 50), opacity: Math.max(0.08, Math.min(0.6, Number(cfg.opacity) || 0.22)), color: ['orange', 'navy', 'red', 'slate'].includes(cfg.color) ? cfg.color : 'orange' } };
-          if (n.type === 'numbers') return { id: 'n' + Date.now() + i, type: 'numbers', enabled: n.enabled !== false, status: 'idle', config: { position: ['bottom-center', 'bottom-right', 'top-right'].includes(cfg.position) ? cfg.position : 'bottom-center', format: ['page-of', 'simple'].includes(cfg.format) ? cfg.format : 'page-of' } };
-          return { id: 'n' + Date.now() + i, type: 'merge', enabled: n.enabled !== false, status: 'idle', config: {} };
-        });
-      }
-
-      function sanitizeFilename(raw) {
-        const cleaned = String(raw || 'pdfboard-output.pdf').replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').trim().slice(0, 80);
-        const base = cleaned || 'pdfboard-output.pdf';
-        return base.toLowerCase().endsWith('.pdf') ? base : base + '.pdf';
-      }
-
-      function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      let undoFn = null;
-      function showToast(msg, onUndo = null) {
-        const el = document.getElementById('toast');
-        const txt = document.getElementById('toastText');
-        const btn = document.getElementById('toastUndo');
-        txt.textContent = msg;
-        undoFn = typeof onUndo === 'function' ? onUndo : null;
-        if (undoFn) {
-          btn.textContent = lang === 'fr' ? 'Annuler' : 'Undo';
-          btn.hidden = false;
-        } else {
-          btn.hidden = true;
-        }
-        el.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => { el.classList.remove('show'); undoFn = null; }, onUndo ? 5000 : 2600);
-      }
-      document.getElementById('toastUndo').addEventListener('click', () => {
-        if (undoFn) {
-          const fn = undoFn; undoFn = null;
-          document.getElementById('toast').classList.remove('show');
-          fn();
-        }
-      });
-
-      function addLog(msg, cls = 'log-info') {
-        const box = document.getElementById('logBox');
-        const line = document.createElement('div');
-        line.className = cls;
-        line.textContent = `[${new Date().toLocaleTimeString([], { hour12: false })}] ${msg}`;
-        box.appendChild(line);
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function clearLog() { document.getElementById('logBox').replaceChildren(); }
-
-      function checkPdfLib() {
-        const ok = typeof window.PDFLib !== 'undefined';
-        document.getElementById('offlineBanner').classList.toggle('show', !ok);
-        return ok;
-      }
-
-      function parsePageRange(rangeStr, maxPages) {
-        if (maxPages <= 0) return [];
-        const indices = [];
-        const parts = String(rangeStr || '').split(',');
-        for (const raw of parts) {
-          const p = raw.trim().toLowerCase();
-          if (!p) continue;
-          if (p.includes('-')) {
-            const [aRaw, bRaw] = p.split('-');
-            const a = Math.max(1, parseInt(aRaw, 10) || 1);
-            const b = bRaw === 'end' ? maxPages : Math.min(maxPages, parseInt(bRaw, 10) || maxPages);
-            for (let i = a; i <= b; i++) indices.push(i - 1);
-          } else {
-            const n = parseInt(p, 10);
-            if (!isNaN(n) && n >= 1 && n <= maxPages) indices.push(n - 1);
-          }
-        }
-        return indices.length > 0 ? indices : Array.from({ length: maxPages }, (_, i) => i);
-      }
-
-      function updateEstimatedPages() {
-        const outEl = document.getElementById('estPagesVal');
-        if (!loadedFiles.length) {
-          outEl.textContent = lang === 'fr' ? '0 pages' : '0 pages';
-          return;
-        }
-        let pages = loadedFiles[0].pageCount;
-        const totalAll = loadedFiles.reduce((acc, f) => acc + f.pageCount, 0);
-        for (const n of nodes) {
-          if (!n.enabled) continue;
-          if (n.type === 'merge') pages = totalAll;
-          else if (n.type === 'split') pages = parsePageRange(n.config.range, pages).length;
-        }
-        outEl.textContent = `${pages} ${pages === 1 ? 'page' : 'pages'}`;
-      }
-
-      function applyLanguage() {
-        document.documentElement.lang = lang;
-        document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
-        document.getElementById('btnLangFr').classList.toggle('active', lang === 'fr');
-        document.getElementById('btnLangEn').setAttribute('aria-pressed', String(lang === 'en'));
-        document.getElementById('btnLangFr').setAttribute('aria-pressed', String(lang === 'fr'));
-        document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
-        updateEstimatedPages();
-      }
-
-      function renderFiles() {
-        const list = document.getElementById('fileList');
-        const status = document.getElementById('inputStatus');
-        const totalPages = loadedFiles.reduce((acc, f) => acc + f.pageCount, 0);
-        status.textContent = `${loadedFiles.length} file${loadedFiles.length === 1 ? '' : 's'} · ${totalPages}p`;
-        status.className = 'status-pill' + (loadedFiles.length > 0 ? ' done' : '');
-
-        list.replaceChildren();
-        loadedFiles.forEach((f, idx) => {
-          const item = document.createElement('div');
-          item.className = 'file-item';
-          item.innerHTML = `
-            <div class="file-meta">
-              <div class="file-name">${escapeHtml(f.name)}</div>
-              <div class="file-sub">${f.pageCount}p · ${f.sizeKb} KB</div>
-            </div>
-            <div class="file-acts">
-              <button type="button" class="icon-btn" data-fa="up" title="Move up" ${idx === 0 ? 'disabled' : ''}>↑</button>
-              <button type="button" class="icon-btn" data-fa="down" title="Move down" ${idx === loadedFiles.length - 1 ? 'disabled' : ''}>↓</button>
-              <button type="button" class="icon-btn danger" data-fa="del" title="Remove">&times;</button>
-            </div>
-          `;
-          item.querySelector('[data-fa="up"]').addEventListener('click', () => {
-            if (idx > 0) { [loadedFiles[idx - 1], loadedFiles[idx]] = [loadedFiles[idx], loadedFiles[idx - 1]]; renderFiles(); }
-          });
-          item.querySelector('[data-fa="down"]').addEventListener('click', () => {
-            if (idx < loadedFiles.length - 1) { [loadedFiles[idx + 1], loadedFiles[idx]] = [loadedFiles[idx], loadedFiles[idx + 1]]; renderFiles(); }
-          });
-          item.querySelector('[data-fa="del"]').addEventListener('click', () => {
-            loadedFiles.splice(idx, 1);
-            renderFiles();
-          });
-          list.appendChild(item);
-        });
-        updateEstimatedPages();
-      }
-
-      function nodeTitleKey(type) {
-        return { merge: 'nodeMerge', split: 'nodeSplit', rotate: 'nodeRotate', watermark: 'nodeWatermark', numbers: 'nodeNumbers' }[type] || type;
-      }
-
-      function renderNodes() {
-        const container = document.getElementById('nodesContainer');
-        container.replaceChildren();
-
-        nodes.forEach((node, idx) => {
-          if (idx > 0) {
-            const wire = document.createElement('div');
-            wire.className = 'wire-connector';
-            wire.innerHTML = '<div class="wire-arrow"></div>';
-            container.appendChild(wire);
-          }
-
-          const card = document.createElement('div');
-          card.className = 'node-card' +
-            (!node.enabled ? ' bypassed' : '') +
-            (node.status === 'running' ? ' running' : '') +
-            (node.status === 'done' ? ' done' : '') +
-            (node.status === 'error' ? ' error' : '');
-
-          const statusText = !node.enabled ? 'BYPASS'
-            : node.status === 'running' ? 'RUN...'
-            : node.status === 'done' ? (node.statusNote || 'DONE')
-            : node.status === 'error' ? 'ERR' : 'READY';
-          const statusCls = !node.enabled ? 'off' : node.status;
-
-          card.innerHTML = `
-            <div class="node-head">
-              <div class="node-title-wrap">
-                <span class="node-dot"></span>
-                <span class="node-title">02.${idx + 1} · ${escapeHtml(t(nodeTitleKey(node.type)))}</span>
-              </div>
-              <div class="node-controls">
-                <span class="status-pill ${statusCls}">${escapeHtml(statusText)}</span>
-                <button type="button" class="toggle-btn ${node.enabled ? '' : 'off'}" data-act="toggle">${node.enabled ? 'ON' : 'OFF'}</button>
-                <button type="button" class="icon-btn" data-act="up" title="Move up" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                <button type="button" class="icon-btn" data-act="down" title="Move down" ${idx === nodes.length - 1 ? 'disabled' : ''}>↓</button>
-                <button type="button" class="icon-btn danger" data-act="del" title="Remove">&times;</button>
-              </div>
-            </div>
-            <div class="node-body"></div>
-          `;
-
-          card.querySelector('[data-act="toggle"]').addEventListener('click', () => {
-            node.enabled = !node.enabled; node.status = 'idle'; savePipelineState(); renderNodes();
-          });
-          card.querySelector('[data-act="up"]').addEventListener('click', () => {
-            if (idx > 0) { [nodes[idx - 1], nodes[idx]] = [nodes[idx], nodes[idx - 1]]; savePipelineState(); renderNodes(); }
-          });
-          card.querySelector('[data-act="down"]').addEventListener('click', () => {
-            if (idx < nodes.length - 1) { [nodes[idx + 1], nodes[idx]] = [nodes[idx], nodes[idx + 1]]; savePipelineState(); renderNodes(); }
-          });
-          card.querySelector('[data-act="del"]').addEventListener('click', () => {
-            const removed = JSON.parse(JSON.stringify(node));
-            const pos = idx;
-            nodes.splice(idx, 1);
-            savePipelineState(); renderNodes();
-            showToast(t('nodeRemovedToast'), () => {
-              nodes.splice(pos, 0, removed);
-              savePipelineState(); renderNodes();
-              showToast(t('nodeRestoredToast'));
-            });
-          });
-
-          buildNodeConfigUI(node, card.querySelector('.node-body'));
-          container.appendChild(card);
-        });
-        updateEstimatedPages();
-      }
-
-      function buildNodeConfigUI(node, body) {
-        if (node.type === 'merge') {
-          body.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);">${escapeHtml(t('mergeHint'))}</div>`;
-        } else if (node.type === 'split') {
-          body.innerHTML = `
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblRange'))}</span>
-              <input type="text" class="input input-sm" maxlength="40" value="${escapeHtml(node.config.range || '1-2')}" placeholder="e.g. 1-2, 4" />
-            </div>
-          `;
-          body.querySelector('input').addEventListener('input', (e) => {
-            node.config.range = e.target.value; savePipelineState(); updateEstimatedPages();
-          });
-        } else if (node.type === 'rotate') {
-          body.innerHTML = `
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblAngle'))}</span>
-              <select class="select angle-sel">
-                <option value="90" ${node.config.angle === 90 ? 'selected' : ''}>90° CW</option>
-                <option value="180" ${node.config.angle === 180 ? 'selected' : ''}>180°</option>
-                <option value="270" ${node.config.angle === 270 ? 'selected' : ''}>270° (90° CCW)</option>
-              </select>
-            </div>
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblApplyTo'))}</span>
-              <select class="select scope-sel">
-                <option value="all" ${node.config.scope === 'all' ? 'selected' : ''}>${escapeHtml(t('optAll'))}</option>
-                <option value="odd" ${node.config.scope === 'odd' ? 'selected' : ''}>${escapeHtml(t('optOdd'))}</option>
-                <option value="even" ${node.config.scope === 'even' ? 'selected' : ''}>${escapeHtml(t('optEven'))}</option>
-              </select>
-            </div>
-          `;
-          body.querySelector('.angle-sel').addEventListener('change', (e) => { node.config.angle = parseInt(e.target.value, 10); savePipelineState(); });
-          body.querySelector('.scope-sel').addEventListener('change', (e) => { node.config.scope = e.target.value; savePipelineState(); });
-        } else if (node.type === 'watermark') {
-          body.innerHTML = `
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblText'))}</span>
-              <input type="text" class="input input-sm wm-text" maxlength="50" value="${escapeHtml(node.config.text || 'CONFIDENTIAL')}" />
-            </div>
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblOpacity'))} (${Math.round((node.config.opacity || 0.22) * 100)}%)</span>
-              <input type="range" min="0.08" max="0.6" step="0.02" value="${node.config.opacity || 0.22}" class="wm-op" />
-            </div>
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblColor'))}</span>
-              <select class="select wm-col">
-                <option value="orange" ${node.config.color === 'orange' ? 'selected' : ''}>Blueprint Orange</option>
-                <option value="navy" ${node.config.color === 'navy' ? 'selected' : ''}>Drafting Navy</option>
-                <option value="red" ${node.config.color === 'red' ? 'selected' : ''}>Crimson Red</option>
-                <option value="slate" ${node.config.color === 'slate' ? 'selected' : ''}>Slate Gray</option>
-              </select>
-            </div>
-          `;
-          body.querySelector('.wm-text').addEventListener('input', (e) => { node.config.text = e.target.value; savePipelineState(); });
-          body.querySelector('.wm-op').addEventListener('input', (e) => {
-            node.config.opacity = parseFloat(e.target.value);
-            body.querySelectorAll('.field-label')[1].textContent = `${t('lblOpacity')} (${Math.round(node.config.opacity * 100)}%)`;
-            savePipelineState();
-          });
-          body.querySelector('.wm-col').addEventListener('change', (e) => { node.config.color = e.target.value; savePipelineState(); });
-        } else if (node.type === 'numbers') {
-          body.innerHTML = `
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblPosition'))}</span>
-              <select class="select num-pos">
-                <option value="bottom-center" ${node.config.position === 'bottom-center' ? 'selected' : ''}>${escapeHtml(t('posBottomCenter'))}</option>
-                <option value="bottom-right" ${node.config.position === 'bottom-right' ? 'selected' : ''}>${escapeHtml(t('posBottomRight'))}</option>
-                <option value="top-right" ${node.config.position === 'top-right' ? 'selected' : ''}>${escapeHtml(t('posTopRight'))}</option>
-              </select>
-            </div>
-            <div class="field-row">
-              <span class="field-label">${escapeHtml(t('lblFormat'))}</span>
-              <select class="select num-fmt">
-                <option value="page-of" ${node.config.format === 'page-of' ? 'selected' : ''}>Page 1 / N</option>
-                <option value="simple" ${node.config.format === 'simple' ? 'selected' : ''}>1</option>
-              </select>
-            </div>
-          `;
-          body.querySelector('.num-pos').addEventListener('change', (e) => { node.config.position = e.target.value; savePipelineState(); });
-          body.querySelector('.num-fmt').addEventListener('change', (e) => { node.config.format = e.target.value; savePipelineState(); });
-        }
-      }
-
-      async function handleFiles(fileListObj) {
-        if (!checkPdfLib()) return;
-        const { PDFDocument } = window.PDFLib;
-        let currentBytes = loadedFiles.reduce((acc, f) => acc + f.bytes.length, 0);
-
-        for (const file of Array.from(fileListObj)) {
-          if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
-            addLog(`Skipped "${file.name}" — only .pdf files are supported.`, 'log-err');
-            continue;
-          }
-          if (file.size > MAX_FILE_BYTES) {
-            addLog(`Skipped "${file.name}" — exceeds 35 MB single-file limit.`, 'log-err');
-            continue;
-          }
-          if (currentBytes + file.size > MAX_TOTAL_BYTES) {
-            addLog(`Skipped "${file.name}" — exceeds 100 MB in-memory browser cap.`, 'log-err');
-            continue;
-          }
-          try {
-            const bytes = new Uint8Array(await file.arrayBuffer());
-            const doc = await PDFDocument.load(bytes);
-            loadedFiles.push({
-              id: 'f' + Date.now() + Math.random(),
-              name: file.name,
-              bytes,
-              pageCount: doc.getPageCount(),
-              sizeKb: Math.max(1, Math.round(bytes.length / 1024))
-            });
-            currentBytes += bytes.length;
-            addLog(`Loaded ${file.name} (${doc.getPageCount()}p · ${Math.max(1, Math.round(bytes.length / 1024))} KB)`, 'log-ok');
-          } catch (err) {
-            addLog(`Cannot read "${file.name}" (encrypted or malformed PDF): ${err.message}`, 'log-err');
-          }
-        }
-        renderFiles();
-      }
-
-      async function generateDemoPdf() {
-        if (!checkPdfLib()) return;
-        const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
-        demoCounter++;
-        const doc = await PDFDocument.create();
-        const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
-        const fontReg = await doc.embedFont(StandardFonts.Helvetica);
-
-        const topics = [
-          ['Q4 Architecture Spec', 'Local-First Browser Blueprint with pdf-lib'],
-          ['Contract Addendum', 'Zero-Upload Processing Verification'],
-          ['Release Sign-Off', 'Ship Small, Ship Honest, Iterate Fast']
-        ];
-
-        topics.forEach(([title, sub], idx) => {
-          const page = doc.addPage([595, 842]);
-          const { width, height } = page.getSize();
-          page.drawRectangle({ x: 40, y: height - 130, width: width - 80, height: 80, color: rgb(0.95, 0.94, 0.91) });
-          page.drawText(`PDFBOARD DEMO #${demoCounter} — SHEET 0${idx + 1}`, {
-            x: 58, y: height - 76, size: 11, font: fontBold, color: rgb(0.85, 0.31, 0.12)
-          });
-          page.drawText(title, {
-            x: 58, y: height - 106, size: 22, font: fontBold, color: rgb(0.04, 0.12, 0.21)
-          });
-          page.drawText(sub, {
-            x: 58, y: height - 175, size: 13.5, font: fontReg, color: rgb(0.26, 0.32, 0.41)
-          });
-          page.drawText('Synthesized 100% locally inside your browser using pdf-lib.', {
-            x: 58, y: height - 220, size: 11.5, font: fontReg, color: rgb(0.15, 0.18, 0.24)
-          });
-        });
-
-        const bytes = await doc.save();
-        const name = `demo-sheet-${demoCounter}.pdf`;
-        loadedFiles.push({
-          id: 'demo' + Date.now(), name, bytes,
-          pageCount: doc.getPageCount(), sizeKb: Math.max(1, Math.round(bytes.length / 1024))
-        });
-        renderFiles();
-        addLog(`Generated ${name} (3 pages)`, 'log-ok');
-        showToast(t('demoAddedToast'));
-      }
-
-      async function runPipeline() {
-        if (!checkPdfLib()) return;
-        if (!loadedFiles.length) { showToast(t('needFileToast')); return; }
-
-        const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
-        const runBtn = document.getElementById('btnRunPipeline');
-        const outStatus = document.getElementById('outputStatus');
-        runBtn.disabled = true;
-        outStatus.textContent = 'RUNNING';
-        outStatus.className = 'status-pill running';
-        clearLog();
-        addLog('Starting PDFBoard pipeline...', 'log-info');
-
-        nodes.forEach((n) => { n.status = 'idle'; n.statusNote = ''; });
-        renderNodes();
-
-        try {
-          let workingDoc = await PDFDocument.load(loadedFiles[0].bytes);
-          let hasMerged = false;
-
-          for (const node of nodes) {
-            if (!node.enabled) { addLog(`Bypassed [${node.type}]`, 'log-info'); continue; }
-            node.status = 'running';
-            renderNodes();
-            await new Promise((r) => setTimeout(r, 110));
-
-            if (node.type === 'merge') {
-              const merged = await PDFDocument.create();
-              for (const f of loadedFiles) {
-                const src = await PDFDocument.load(f.bytes);
-                const copied = await merged.copyPages(src, src.getPageIndices());
-                copied.forEach((p) => merged.addPage(p));
-              }
-              workingDoc = merged;
-              hasMerged = true;
-              node.statusNote = `${workingDoc.getPageCount()}p`;
-              addLog(`Merged ${loadedFiles.length} file(s) -> ${workingDoc.getPageCount()} pages`, 'log-ok');
-            } else if (node.type === 'split') {
-              const indices = parsePageRange(node.config.range, workingDoc.getPageCount());
-              const extracted = await PDFDocument.create();
-              const copied = await extracted.copyPages(workingDoc, indices);
-              copied.forEach((p) => extracted.addPage(p));
-              workingDoc = extracted;
-              node.statusNote = `${workingDoc.getPageCount()}p`;
-              addLog(`Extracted "${node.config.range}" -> ${workingDoc.getPageCount()} pages`, 'log-ok');
-            } else if (node.type === 'rotate') {
-              const angle = node.config.angle || 90;
-              const scope = node.config.scope || 'all';
-              let count = 0;
-              workingDoc.getPages().forEach((p, idx) => {
-                const pageNum = idx + 1;
-                if (scope === 'odd' && pageNum % 2 === 0) return;
-                if (scope === 'even' && pageNum % 2 === 1) return;
-                p.setRotation(degrees((p.getRotation().angle + angle) % 360));
-                count++;
-              });
-              node.statusNote = `${count}p · ${angle}°`;
-              addLog(`Rotated ${count} page(s) by ${angle}°`, 'log-ok');
-            } else if (node.type === 'watermark') {
-              const text = (node.config.text || 'CONFIDENTIAL').trim().slice(0, 50);
-              const opacity = node.config.opacity || 0.22;
-              const colorMap = {
-                orange: rgb(0.85, 0.31, 0.12),
-                navy: rgb(0.04, 0.12, 0.21),
-                red: rgb(0.73, 0.11, 0.11),
-                slate: rgb(0.3, 0.35, 0.45)
-              };
-              const color = colorMap[node.config.color] || colorMap.orange;
-              const font = await workingDoc.embedFont(StandardFonts.HelveticaBold);
-              const pages = workingDoc.getPages();
-              pages.forEach((p) => {
-                const { width, height } = p.getSize();
-                const fontSize = Math.max(22, Math.min(54, width / Math.max(6, text.length * 0.85)));
-                p.drawText(text, { x: width * 0.16, y: height * 0.38, size: fontSize, font, color, opacity, rotate: degrees(35) });
-              });
-              node.statusNote = `${pages.length}p`;
-              addLog(`Stamped "${text}" on ${pages.length} page(s)`, 'log-ok');
-            } else if (node.type === 'numbers') {
-              const font = await workingDoc.embedFont(StandardFonts.Helvetica);
-              const pages = workingDoc.getPages();
-              const total = pages.length;
-              const pos = node.config.position || 'bottom-center';
-              const fmt = node.config.format || 'page-of';
-              pages.forEach((p, idx) => {
-                const { width, height } = p.getSize();
-                const label = fmt === 'simple' ? `${idx + 1}` : `Page ${idx + 1} / ${total}`;
-                const tw = font.widthOfTextAtSize(label, 10.5);
-                let x = (width - tw) / 2, y = 24;
-                if (pos === 'bottom-right') { x = width - tw - 32; y = 24; }
-                if (pos === 'top-right') { x = width - tw - 32; y = height - 30; }
-                p.drawText(label, { x, y, size: 10.5, font, color: rgb(0.25, 0.32, 0.41) });
-              });
-              node.statusNote = `1..${total}`;
-              addLog(`Numbered ${total} page(s)`, 'log-ok');
-            }
-            node.status = 'done';
-            renderNodes();
-          }
-
-          if (!hasMerged && loadedFiles.length > 1) {
-            addLog('Hint: Multiple PDFs loaded, only the first was processed. Add/enable a Merge node to combine all.', 'log-info');
-          }
-
-          const outBytes = await workingDoc.save();
-          const blob = new Blob([outBytes], { type: 'application/pdf' });
-          if (lastOutputUrl) URL.revokeObjectURL(lastOutputUrl);
-          lastOutputUrl = URL.createObjectURL(blob);
-          lastOutputName = sanitizeFilename(document.getElementById('outputFilename').value);
-          document.getElementById('outputFilename').value = lastOutputName;
-
-          const a = document.createElement('a');
-          a.href = lastOutputUrl; a.download = lastOutputName; a.click();
-
-          const kb = Math.max(1, Math.round(outBytes.length / 1024));
-          outStatus.textContent = `${workingDoc.getPageCount()}p · ${kb} KB`;
-          outStatus.className = 'status-pill done';
-          document.getElementById('btnRedownload').style.display = 'inline-flex';
-          addLog(`Exported ${lastOutputName} (${workingDoc.getPageCount()}p · ${kb} KB)`, 'log-ok');
-          showToast(t('pipelineDoneToast'));
-        } catch (err) {
-          outStatus.textContent = 'ERROR';
-          outStatus.className = 'status-pill error';
-          addLog(`Pipeline error: ${err.message}`, 'log-err');
-        } finally {
-          runBtn.disabled = false;
-        }
-      }
-
-      function wireSmartRecipe(text) {
-        const lower = String(text || '').toLowerCase();
-        const candidates = [
-          { type: 'merge', idx: lower.search(/\b(merge|combine|pack|fusion|assembler|joindre)\b/) },
-          { type: 'split', idx: lower.search(/\b(split|extract|extraire|clean|range|pages)\b/) },
-          { type: 'rotate', idx: lower.search(/\b(rotate|rotation|pivoter|scan|upside|90|180)\b/) },
-          { type: 'watermark', idx: lower.search(/\b(watermark|filigrane|stamp|tampon|confidential|confidentiel|draft|brouillon)\b/) },
-          { type: 'numbers', idx: lower.search(/\b(number|numéro|pagination|page)\b/) }
-        ].filter((c) => c.idx >= 0).sort((a, b) => a.idx - b.idx);
-
-        const order = candidates.length ? candidates.map((c) => c.type) : ['merge', 'watermark', 'numbers'];
-        const wmText = /confidential|confidentiel/i.test(text) ? 'CONFIDENTIAL' : /draft|brouillon/i.test(text) ? 'DRAFT' : 'INTERNAL';
-        const angle = /180/.test(text) ? 180 : /270|left|gauche/.test(text) ? 270 : 90;
-        const rangeMatch = text.match(/\b(\d+\s*-\s*(?:\d+|end))\b/i);
-        const defaults = {
-          merge: {},
-          split: { range: rangeMatch ? rangeMatch[1].replace(/\s+/g, '') : '1-3' },
-          rotate: { angle, scope: 'all' },
-          watermark: { text: wmText, opacity: 0.22, color: wmText === 'CONFIDENTIAL' ? 'navy' : 'orange' },
-          numbers: { position: 'bottom-center', format: 'page-of' }
-        };
-        nodes = order.map((type, i) => ({ id: 'm-' + Date.now() + '-' + i, type, enabled: true, status: 'idle', config: defaults[type] }));
-        savePipelineState();
-        renderNodes();
-        const note = document.getElementById('recipeNote');
-        note.textContent = (lang === 'fr' ? 'Plan câblé : ' : 'Wired blueprint: ') + nodes.map((n) => n.type.toUpperCase()).join(' → ');
-        note.hidden = false;
-        showToast(t('recipeWiredToast'));
-      }
-
-      // Wire events
-      document.getElementById('btnLangEn').addEventListener('click', () => { lang = 'en'; savePipelineState(); applyLanguage(); renderNodes(); });
-      document.getElementById('btnLangFr').addEventListener('click', () => { lang = 'fr'; savePipelineState(); applyLanguage(); renderNodes(); });
-
-      const dropzone = document.getElementById('dropzone');
-      const fileInput = document.getElementById('fileInput');
-      dropzone.addEventListener('click', () => fileInput.click());
-      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
-      fileInput.addEventListener('change', (e) => { if (e.target.files.length) handleFiles(e.target.files); e.target.value = ''; });
-      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-      dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
-
-      document.getElementById('btnGenDemo').addEventListener('click', generateDemoPdf);
-      document.getElementById('btnGenDemoQuick').addEventListener('click', generateDemoPdf);
-      document.getElementById('btnClearFiles').addEventListener('click', () => {
-        if (!loadedFiles.length) return;
-        if (!window.confirm(t('confirmClearFiles'))) return;
-        loadedFiles = [];
-        renderFiles();
-        addLog('Cleared input stack.', 'log-info');
-      });
-      document.getElementById('btnClearLog').addEventListener('click', clearLog);
-
-      document.querySelectorAll('[data-recipe]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const rec = RECIPES[btn.dataset.recipe];
-          if (!rec) return;
-          nodes = rec.nodes();
-          document.getElementById('outputFilename').value = rec.filename;
-          savePipelineState();
-          renderNodes();
-          const note = document.getElementById('recipeNote');
-          note.textContent = (lang === 'fr' ? 'Recette active : ' : 'Active recipe: ') + nodes.map((n) => n.type.toUpperCase()).join(' → ');
-          note.hidden = false;
-          showToast(t('recipeWiredToast'));
-        });
-      });
-
-      document.getElementById('recipeForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = document.getElementById('recipeInput').value.trim();
-        wireSmartRecipe(val || 'Merge, stamp CONFIDENTIAL, and number pages');
-      });
-
-      document.querySelectorAll('[data-add-node]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const type = btn.getAttribute('data-add-node');
-          const defaults = {
-            merge: {}, split: { range: '1-2' }, rotate: { angle: 90, scope: 'all' },
-            watermark: { text: 'DRAFT', opacity: 0.22, color: 'orange' },
-            numbers: { position: 'bottom-center', format: 'page-of' }
-          };
-          nodes.push({ id: 'n' + Date.now(), type, enabled: true, status: 'idle', config: defaults[type] });
-          savePipelineState(); renderNodes();
-        });
-      });
-
-      document.getElementById('outputFilename').addEventListener('input', savePipelineState);
-      document.getElementById('btnRunPipeline').addEventListener('click', runPipeline);
-      document.getElementById('btnRedownload').addEventListener('click', () => {
-        if (!lastOutputUrl) return;
-        const a = document.createElement('a'); a.href = lastOutputUrl; a.download = lastOutputName; a.click();
-      });
-
-      document.getElementById('btnExportPipe').addEventListener('click', () => {
-        const payload = {
-          app: 'PDFBoard · Day 11',
-          exportedAt: new Date().toISOString(),
-          outputName: sanitizeFilename(document.getElementById('outputFilename').value),
-          nodes: nodes.map((n) => ({ type: n.type, enabled: n.enabled, config: n.config }))
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'pdfboard-pipeline.json'; a.click();
-        URL.revokeObjectURL(url);
-        showToast(t('pipeExportedToast'));
-      });
-
-      document.getElementById('btnImportPipe').addEventListener('click', () => document.getElementById('pipeFileInput').click());
-      document.getElementById('pipeFileInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        if (file.size > 100 * 1024 || (!file.name.toLowerCase().endsWith('.json') && file.type && file.type !== 'application/json')) {
-          showToast(t('pipeInvalidToast')); e.target.value = ''; return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            const arr = Array.isArray(parsed) ? parsed : parsed && parsed.nodes;
-            if (!Array.isArray(arr) || !arr.length) throw new Error('Invalid');
-            const clean = sanitizeNodes(arr);
-            if (!clean.length) throw new Error('Empty');
-            nodes = clean;
-            if (parsed.outputName) document.getElementById('outputFilename').value = sanitizeFilename(parsed.outputName);
-            savePipelineState(); renderNodes();
-            showToast(t('pipeImportedToast'));
-          } catch (_) {
-            showToast(t('pipeInvalidToast'));
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('btnDownloadHtml').addEventListener('click', () => {
-        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'day-11-pdfboard.html'; a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          e.preventDefault();
-          runPipeline();
-          return;
-        }
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        if (e.key === 'd' || e.key === 'D') {
-          generateDemoPdf();
-        }
-      });
-
-      loadSavedState();
-      checkPdfLib();
-      applyLanguage();
-      renderFiles();
-      renderNodes();
-      addLog(t('readyLog'), 'log-info');
-    })();
-  </script>
+    </div>
+    <div class="panel out">
+      <h3 data-i18n="outT">Get the new PDF</h3>
+      <label style="margin-top:8px"><span data-i18n="fname">File name</span><input id="fname" value="board.pdf" maxlength="80"></label>
+      <div class="row"><button class="btn hot" id="exp" data-i18n="exp">Download PDF</button></div>
+      <div class="row"><button class="btn sm" id="expSel" data-i18n="expSel">Selected pages only</button><button class="btn sm" id="expEach" data-i18n="expEach">One file per source</button></div>
+      <p class="log" id="log" aria-live="polite"></p>
+    </div>
+  </aside>
+</div>
+
+<div class="wrap">
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Password-protected PDFs don't open. Remove the password first.</li>
+      <li data-i18n="u2">The two PDF engines (pdf-lib and pdf.js) load from a CDN, so the downloaded HTML needs a connection the first time.</li>
+      <li data-i18n="u3">A drawn signature is an image on the page, not a certified e-signature.</li>
+      <li data-i18n="u4">Very large scans (hundreds of pages) get slow on phones.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Your files stay in this tab. Close it and they are gone.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="mbox">
+    <h3 id="mT" data-i18n="mT">Click where the signature goes</h3>
+    <div class="stage" id="stage"><canvas id="big"></canvas><img id="ghost" alt=""></div>
+    <label style="font-size:13px;font-weight:700;color:var(--muted)"><span data-i18n="size">Size</span> <input type="range" id="sigW" min="10" max="60" value="28"></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn sm" id="mRemove" data-i18n="mRemove">Remove from page</button><button class="btn sm" id="mCancel" data-i18n="mCancel">Cancel</button><button class="btn ink sm" id="mOk" data-i18n="mOk">Done</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="undo" hidden data-i18n="undo">Undo</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRC_COLORS=['#FF5A1F','#2346FF','#1FA65B','#B04BFF','#E8A100','#00A3B4'];
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const T={
+en:{dl:'Download HTML',kick:'DAY 11 · PDFBOARD',lede:'Fix a PDF without uploading it anywhere.',story:'Every week I reshuffle, sign or clean up PDFs: vendor quotes, HR forms, training decks. The free websites want the file on their server first. This board shows every page at once, lets you move them around, then builds the new PDF on your own machine.',priv:'0 bytes uploaded. Check your network tab.',dropT:'Drop PDFs here',dropH:'Several files? Their pages land on one board, in order.',pick:'Choose PDFs',demo:'Try a sample',selAll:'Select all',none:'Select none',rotL:'Rotate left',rotR:'Rotate right',dup:'Duplicate',del:'Delete',keep:'Keep only these',kbd:'Click to select, Shift-click for a range. Drag to reorder. Keys: arrows move focus, Space selects, R rotates, Delete removes, Alt+arrows move the page.',sigT:'Sign',sigH:'Draw once, place it on any page.',padClear:'Clear',padUp:'Upload image',place:'Place on the selected page',numT:'Page numbers',numFmt:'Format',numPos:'Position',bc:'Bottom centre',br:'Bottom right',tr:'Top right',numSkip:'Skip the first page (cover)',no:'No',yes:'Yes',wmT:'Watermark',wmText:'Text',wmOp:'Strength',outT:'Get the new PDF',fname:'File name',exp:'Download PDF',expSel:'Selected pages only',expEach:'One file per source',unfT:"What's still unfinished",u1:"Password-protected PDFs don't open. Remove the password first.",u2:'The two PDF engines (pdf-lib and pdf.js) load from a CDN, so the downloaded HTML needs a connection the first time.',u3:'A drawn signature is an image on the page, not a certified e-signature.',u4:'Very large scans (hundreds of pages) get slow on phones.',foot:'Your files stay in this tab. Close it and they are gone.',mT:'Click where the signature goes',size:'Size',mRemove:'Remove from page',mCancel:'Cancel',mOk:'Done',undo:'Undo',
+ empty:'No pages yet. Drop a PDF above or try the sample.',count:(n,s,f)=>`<b>${n}</b> pages · ${s} selected · ${f} file${f>1?'s':''}`,pageW:'Page',
+ deleted:n=>`${n} page${n>1?'s':''} deleted.`,kept:n=>`Kept ${n} page${n>1?'s':''}.`,needSel:'Select a page first.',needOne:'Select exactly one page to sign.',needSig:'Draw or upload a signature first.',
+ notPdf:n=>`${n} is not a PDF.`,locked:n=>`${n} is password-protected.`,tooBig:n=>`${n} is over 80 MB.`,loading:n=>`Reading ${n}…`,building:'Building your PDF…',done:(n,kb)=>`Done: ${n} pages, ${kb} KB.`,libs:'The PDF engines did not load. Check your connection and reload.',
+ sigOn:n=>n?`Signature placed on ${n} page${n>1?'s':''}.`:'Not placed yet.',demoNames:['quote.pdf','contract.pdf'],pageOf:(a,b)=>`Page ${a}`},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 11 · PDFBOARD',lede:"Réparez un PDF sans l'envoyer nulle part.",story:"Chaque semaine je réorganise, signe ou nettoie des PDF : devis fournisseurs, formulaires RH, supports de formation. Les sites gratuits veulent d'abord le fichier sur leur serveur. Ce tableau montre toutes les pages d'un coup, vous les déplacez, puis il fabrique le nouveau PDF sur votre machine.",priv:'0 octet envoyé. Vérifiez l\'onglet réseau.',dropT:'Déposez vos PDF ici',dropH:'Plusieurs fichiers ? Leurs pages arrivent sur le même tableau, dans l\'ordre.',pick:'Choisir des PDF',demo:'Essayer un exemple',selAll:'Tout sélectionner',none:'Rien sélectionner',rotL:'Pivoter à gauche',rotR:'Pivoter à droite',dup:'Dupliquer',del:'Supprimer',keep:'Garder seulement celles-ci',kbd:'Clic pour sélectionner, Maj+clic pour une plage. Glissez pour réordonner. Touches : flèches pour naviguer, Espace sélectionne, R pivote, Suppr supprime, Alt+flèches déplace la page.',sigT:'Signer',sigH:'Dessinez une fois, posez-la sur n\'importe quelle page.',padClear:'Effacer',padUp:'Importer une image',place:'Placer sur la page choisie',numT:'Numéros de page',numFmt:'Format',numPos:'Position',bc:'En bas au centre',br:'En bas à droite',tr:'En haut à droite',numSkip:'Ignorer la première page (couverture)',no:'Non',yes:'Oui',wmT:'Filigrane',wmText:'Texte',wmOp:'Intensité',outT:'Récupérer le nouveau PDF',fname:'Nom du fichier',exp:'Télécharger le PDF',expSel:'Pages sélectionnées',expEach:'Un fichier par source',unfT:"Ce qui n'est pas fini",u1:"Les PDF protégés par mot de passe ne s'ouvrent pas. Retirez le mot de passe d'abord.",u2:'Les deux moteurs PDF (pdf-lib et pdf.js) viennent d\'un CDN : le HTML téléchargé a besoin d\'une connexion la première fois.',u3:"Une signature dessinée est une image posée sur la page, pas une signature électronique certifiée.",u4:'Les très gros scans (des centaines de pages) ralentissent sur téléphone.',foot:'Vos fichiers restent dans cet onglet. Fermez-le, ils disparaissent.',mT:'Cliquez là où va la signature',size:'Taille',mRemove:'Retirer de la page',mCancel:'Annuler',mOk:'Terminé',undo:'Annuler',
+ empty:'Aucune page. Déposez un PDF au-dessus ou essayez l\'exemple.',count:(n,s,f)=>`<b>${n}</b> pages · ${s} sélectionnée${s>1?'s':''} · ${f} fichier${f>1?'s':''}`,pageW:'Page',
+ deleted:n=>`${n} page${n>1?'s':''} supprimée${n>1?'s':''}.`,kept:n=>`${n} page${n>1?'s':''} gardée${n>1?'s':''}.`,needSel:"Sélectionnez d'abord une page.",needOne:'Sélectionnez une seule page à signer.',needSig:"Dessinez ou importez d'abord une signature.",
+ notPdf:n=>`${n} n'est pas un PDF.`,locked:n=>`${n} est protégé par mot de passe.`,tooBig:n=>`${n} dépasse 80 Mo.`,loading:n=>`Lecture de ${n}…`,building:'Fabrication du PDF…',done:(n,kb)=>`Terminé : ${n} pages, ${kb} Ko.`,libs:'Les moteurs PDF ne se sont pas chargés. Vérifiez la connexion et rechargez.',
+ sigOn:n=>n?`Signature posée sur ${n} page${n>1?'s':''}.`:'Pas encore posée.',demoNames:['devis.pdf','contrat.pdf'],pageOf:(a,b)=>`Page ${a}`}
+};
+const t=k=>T[lang][k];
+
+/* ---------- state ---------- */
+const sources=[]; // {id,name,bytes,color,pdfjs,pages:[{w,h,rot}]}
+let pages=[];     // {uid,src,idx,rot,sel,sig:{x,y,w}|null}
+let focusIdx=0, anchor=null, uid=1, sigData=null, lastUndo=null;
+
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+const libsOk=()=>window.PDFLib&&window.pdfjsLib;
+
+/* ---------- loading ---------- */
+async function addFiles(files){
+  if(!libsOk()){toast(t('libs'));return}
+  for(const f of files){
+    if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast(t('notPdf')(f.name));continue}
+    if(f.size>80*1024*1024){toast(t('tooBig')(f.name));continue}
+    log(t('loading')(f.name));
+    await addBytes(new Uint8Array(await f.arrayBuffer()),f.name);
+  }
+  log('');
+}
+async function addBytes(bytes,name){
+  let doc;
+  try{doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise}
+  catch(e){toast(e&&e.name==='PasswordException'?t('locked')(name):t('notPdf')(name));return}
+  const s={id:sources.length,name,bytes,color:SRC_COLORS[sources.length%SRC_COLORS.length],pdfjs:doc,pages:[]};
+  sources.push(s);
+  for(let i=1;i<=doc.numPages;i++){
+    const p=await doc.getPage(i);const vp=p.getViewport({scale:1,rotation:0});
+    s.pages.push({w:vp.width,h:vp.height,rot:p.rotate||0});
+    pages.push({uid:uid++,src:s.id,idx:i-1,rot:0,sel:false,sig:null});
+  }
+  if(sources.length===1)$('#fname').value=name.replace(/\.pdf$/i,'')+'-board.pdf';
+  render();
+}
+
+/* ---------- thumbnails ---------- */
+const thumbCache=new Map();
+async function thumb(pg){
+  const key=pg.src+':'+pg.idx;
+  if(thumbCache.has(key))return thumbCache.get(key);
+  const pr=(async()=>{const s=sources[pg.src];const p=await s.pdfjs.getPage(pg.idx+1);const vp0=p.getViewport({scale:1});const sc=260/Math.max(vp0.width,vp0.height);const vp=p.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;return c})();
+  thumbCache.set(key,pr);return pr;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const b=$('#board');
+  if(!pages.length){b.innerHTML=`<div class="empty">${esc(t('empty'))}</div>`;updateCount();return}
+  b.innerHTML=pages.map((p,i)=>{const s=sources[p.src];return `<div class="pg" role="option" aria-selected="${p.sel}" tabindex="${i===focusIdx?0:-1}" draggable="true" data-i="${i}">
+    <div class="th" data-th="${p.uid}"></div>
+    <div class="meta"><b>${i+1}</b><span class="src"><i style="background:${s.color}"></i>p${p.idx+1} · ${esc(s.name)}</span></div>
+    <div class="mini"><button data-act="rl" data-i="${i}" aria-label="${t('rotL')}">↺</button><button data-act="rr" data-i="${i}" aria-label="${t('rotR')}">↻</button><button data-act="ml" data-i="${i}" aria-label="←">←</button><button data-act="mr" data-i="${i}" aria-label="→">→</button><button data-act="x" data-i="${i}" aria-label="${t('del')}">×</button></div></div>`}).join('');
+  pages.forEach(async p=>{const el=b.querySelector(`[data-th="${p.uid}"]`);if(!el)return;const c=await thumb(p);const cl=document.createElement('canvas');cl.width=c.width;cl.height=c.height;cl.getContext('2d').drawImage(c,0,0);cl.style.transform=`rotate(${p.rot}deg)`;el.innerHTML='';el.appendChild(cl);
+    if(p.sig&&sigData){const r=((p.rot%360)+360)%360;const mk=document.createElement('div');mk.className='mk';const sg=document.createElement('div');sg.className='sig';
+      // marker in rotated frame of canvas box: approximate with canvas rect
+      requestAnimationFrame(()=>{const cr=cl.getBoundingClientRect(),er=el.getBoundingClientRect();const w=cr.width*p.sig.w;sg.style.left=(cr.left-er.left+p.sig.x*cr.width-w/2)+'px';sg.style.top=(cr.top-er.top+p.sig.y*cr.height-w*sigAspect()/2)+'px';sg.style.width=w+'px';sg.style.height=w*sigAspect()+'px'});
+      mk.appendChild(sg);el.appendChild(mk);}
+  });
+  updateCount();
+}
+function updateCount(){const s=pages.filter(p=>p.sel).length;$('#count').innerHTML=pages.length?t('count')(pages.length,s,new Set(pages.map(p=>p.src)).size):'';
+  ['#rotL','#rotR','#dup','#del','#keep','#expSel'].forEach(id=>$(id).disabled=!s);['#exp','#expEach','#selAll'].forEach(id=>$(id).disabled=!pages.length);
+  $('#selAll').textContent=pages.length&&s===pages.length?t('none'):t('selAll');
+  const n=pages.filter(p=>p.sig).length;$('#sigInfo').textContent=t('sigOn')(n);}
+const sel=()=>pages.filter(p=>p.sel);
+function focusCard(i){focusIdx=Math.max(0,Math.min(pages.length-1,i));const el=document.querySelector(`.pg[data-i="${focusIdx}"]`);if(el){document.querySelectorAll('.pg').forEach(x=>x.tabIndex=-1);el.tabIndex=0;el.focus()}}
+
+/* ---------- actions ---------- */
+function snapshot(){return pages.map(p=>({...p,sig:p.sig&&{...p.sig}}))}
+function undoable(msg){lastUndo=snapshot();return msg}
+function rotate(list,d){list.forEach(p=>p.rot=(p.rot+d+360)%360);render()}
+function removePages(list){if(!list.length)return;const snap=snapshot();pages=pages.filter(p=>!list.includes(p));lastUndo=snap;render();toast(t('deleted')(list.length),true)}
+function move(i,d){const j=i+d;if(j<0||j>=pages.length)return;[pages[i],pages[j]]=[pages[j],pages[i]];render();focusCard(j)}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&b.dataset.lang){lang=b.dataset.lang;applyLang();return}
+  if(b&&b.dataset.act){const i=+b.dataset.i,p=pages[i];
+    if(b.dataset.act==='rl')rotate([p],-90);if(b.dataset.act==='rr')rotate([p],90);
+    if(b.dataset.act==='ml')move(i,-1);if(b.dataset.act==='mr')move(i,1);if(b.dataset.act==='x')removePages([p]);return}
+  const card=e.target.closest('.pg');
+  if(card&&!b){const i=+card.dataset.i;
+    if(e.shiftKey&&anchor!=null){const [a,z]=[Math.min(anchor,i),Math.max(anchor,i)];pages.forEach((p,k)=>p.sel=k>=a&&k<=z)}
+    else if(e.metaKey||e.ctrlKey){pages[i].sel=!pages[i].sel;anchor=i}
+    else{const was=pages[i].sel&&sel().length===1;pages.forEach(p=>p.sel=false);pages[i].sel=!was;anchor=i}
+    focusIdx=i;document.querySelectorAll('.pg').forEach((el,k)=>{el.setAttribute('aria-selected',pages[k].sel);el.tabIndex=k===i?0:-1});updateCount()}
+});
+$('#board').addEventListener('keydown',e=>{
+  const card=e.target.closest('.pg');if(!card)return;const i=+card.dataset.i;
+  const cols=Math.max(1,Math.round($('#board').clientWidth/(card.offsetWidth+14)));
+  if(e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();move(i,e.key==='ArrowLeft'?-1:1);return}
+  const nav={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};
+  if(nav[e.key]!=null){e.preventDefault();focusCard(i+nav[e.key]);return}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();pages[i].sel=!pages[i].sel;anchor=i;card.setAttribute('aria-selected',pages[i].sel);updateCount();return}
+  if(e.key==='r'||e.key==='R'){const l=sel().length?sel():[pages[i]];rotate(l,e.shiftKey?-90:90);focusCard(i);return}
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removePages(sel().length?sel():[pages[i]]);focusCard(i);return}
+});
+/* drag reorder */
+let dragI=null;
+$('#board').addEventListener('dragstart',e=>{const c=e.target.closest('.pg');if(!c)return;dragI=+c.dataset.i;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragI))}catch(_){}});
+$('#board').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('drag','drop-before','drop-after'))});
+$('#board').addEventListener('dragover',e=>{if(dragI==null)return;const c=e.target.closest('.pg');if(!c)return;e.preventDefault();document.querySelectorAll('.pg').forEach(x=>x.classList.remove('drop-before','drop-after'));const r=c.getBoundingClientRect();c.classList.add(e.clientX<r.left+r.width/2?'drop-before':'drop-after')});
+$('#board').addEventListener('drop',e=>{if(dragI==null)return;const c=e.target.closest('.pg');if(!c)return;e.preventDefault();e.stopPropagation();let to=+c.dataset.i;const r=c.getBoundingClientRect();if(e.clientX>r.left+r.width/2)to++;
+  const moving=pages[dragI].sel?sel():[pages[dragI]];const target=pages[to];const rest=pages.filter(p=>!moving.includes(p));let ins=target?rest.indexOf(target):rest.length;if(ins<0)ins=rest.length;rest.splice(ins,0,...moving);pages=rest;dragI=null;render()});
+
+$('#selAll').addEventListener('click',()=>{const all=sel().length===pages.length;pages.forEach(p=>p.sel=!all);render()});
+$('#rotL').addEventListener('click',()=>rotate(sel(),-90));
+$('#rotR').addEventListener('click',()=>rotate(sel(),90));
+$('#dup').addEventListener('click',()=>{const out=[];pages.forEach(p=>{out.push(p);if(p.sel)out.push({...p,uid:uid++,sel:false,sig:p.sig&&{...p.sig}})});pages=out;render()});
+$('#del').addEventListener('click',()=>removePages(sel()));
+$('#keep').addEventListener('click',()=>{const s=sel();const snap=snapshot();pages=s.map(p=>({...p,sel:false}));lastUndo=snap;render();toast(t('kept')(s.length),true)});
+$('#undo').addEventListener('click',()=>{if(lastUndo){pages=lastUndo;lastUndo=null;render();hideToast()}});
+
+/* ---------- file inputs ---------- */
+$('#pick').addEventListener('click',e=>{e.stopPropagation();$('#file').click()});
+$('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}});
+$('#file').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{if(dragI!=null)return;if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();$('#drop').classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='dragleave'&&e.relatedTarget)return;$('#drop').classList.remove('over')}));
+document.addEventListener('drop',e=>{if(dragI!=null)return;if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();addFiles([...e.dataTransfer.files])}});
+
+/* ---------- demo ---------- */
+$('#demo').addEventListener('click',async e=>{
+  e.stopPropagation();if(!libsOk()){toast(t('libs'));return}
+  const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+  async function make(title,pagesTxt,sideways){const d=await PDFDocument.create();const f=await d.embedFont(StandardFonts.Helvetica),fb=await d.embedFont(StandardFonts.HelveticaBold);
+    pagesTxt.forEach((txt,k)=>{const p=d.addPage([595,842]);p.drawRectangle({x:40,y:760,width:515,height:42,color:rgb(.09,.09,.09)});p.drawText(title,{x:56,y:775,size:18,font:fb,color:rgb(1,1,1)});
+      txt.forEach((line,j)=>p.drawText(line,{x:56,y:700-j*26,size:j===0?22:13,font:j===0?fb:f,color:rgb(.15,.15,.15)}));
+      for(let y=520;y>140;y-=22)p.drawLine({start:{x:56,y},end:{x:539,y},thickness:.5,color:rgb(.82,.8,.75)});
+      if(sideways&&k===pagesTxt.length-1)p.setRotation(degrees(90));});
+    return d.save();}
+  const q=await make('Quote Q-2611',[['Quote','Venue + catering, team offsite','Valid 30 days']]);
+  const c=await make('Services agreement',[['Contract','Page 1 of 3','Parties and scope'],['Terms','Page 2 of 3','Payment and notice'],['Signature','Page 3 of 3','Sign here: ______________________'],['Annex A','Scanned sideways on purpose','Rotate me']],true);
+  await addBytes(q,t('demoNames')[0]);await addBytes(c,t('demoNames')[1]);
+});
+
+/* ---------- signature ---------- */
+const pad=$('#pad'),pctx=pad.getContext('2d');let drawing=false,inked=false;
+function sizePad(){const r=pad.getBoundingClientRect();if(!r.width)return;pad.width=r.width*2;pad.height=r.height*2;pctx.scale(2,2);pctx.lineWidth=2.4;pctx.lineCap='round';pctx.lineJoin='round';pctx.strokeStyle='#0B2BA8';inked=false;sigData=null}
+pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);const r=pad.getBoundingClientRect();pctx.beginPath();pctx.moveTo(e.clientX-r.left,e.clientY-r.top)});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const r=pad.getBoundingClientRect();pctx.lineTo(e.clientX-r.left,e.clientY-r.top);pctx.stroke();inked=true});
+pad.addEventListener('pointerup',()=>{drawing=false;if(inked)captureSig()});
+function captureSig(){ // crop to ink
+  const w=pad.width,h=pad.height,d=pctx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;
+  for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){if(d[(y*w+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<=x0)return;const pd=8;x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(w,x1+pd);y1=Math.min(h,y1+pd);
+  const c=document.createElement('canvas');c.width=x1-x0;c.height=y1-y0;c.getContext('2d').drawImage(pad,x0,y0,c.width,c.height,0,0,c.width,c.height);
+  sigData={url:c.toDataURL('image/png'),w:c.width,h:c.height};render();
+}
+const sigAspect=()=>sigData?sigData.h/sigData.w:.35;
+$('#padClear').addEventListener('click',()=>{pctx.clearRect(0,0,pad.width,pad.height);inked=false;sigData=null;pages.forEach(p=>p.sig=null);render()});
+$('#padUp').addEventListener('click',()=>$('#sigFile').click());
+$('#sigFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,800/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);sigData={url:c.toDataURL('image/png'),w:c.width,h:c.height};pctx.clearRect(0,0,pad.width,pad.height);pctx.drawImage(img,0,0,pad.width/2,pad.height/2);toast('✓');render()};img.src=URL.createObjectURL(f);e.target.value=''});
+let mPage=null,mPos=null;
+$('#place').addEventListener('click',async()=>{
+  if(!sigData){toast(t('needSig'));return}const s=sel();if(s.length!==1){toast(t(s.length?'needOne':'needSel'));return}
+  mPage=s[0];mPos=mPage.sig?{...mPage.sig}:{x:.7,y:.85,w:.28};$('#sigW').value=Math.round(mPos.w*100);
+  const src=sources[mPage.src];const p=await src.pdfjs.getPage(mPage.idx+1);const vp0=p.getViewport({scale:1,rotation:(src.pages[mPage.idx].rot+mPage.rot)%360});const sc=Math.min(1100/vp0.width,1100/vp0.height,2);const vp=p.getViewport({scale:sc,rotation:(src.pages[mPage.idx].rot+mPage.rot)%360});
+  const c=$('#big');c.width=vp.width;c.height=vp.height;await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  $('#ghost').src=sigData.url;$('#modal').classList.add('on');requestAnimationFrame(drawGhost);$('#mOk').focus();
+});
+function drawGhost(){const c=$('#big'),g=$('#ghost');const w=c.clientWidth*mPos.w;g.style.width=w+'px';g.style.height=w*sigAspect()+'px';g.style.left=(mPos.x*c.clientWidth-w/2)+'px';g.style.top=(mPos.y*c.clientHeight-w*sigAspect()/2)+'px'}
+$('#big').addEventListener('click',e=>{const r=e.target.getBoundingClientRect();mPos.x=(e.clientX-r.left)/r.width;mPos.y=(e.clientY-r.top)/r.height;drawGhost()});
+$('#sigW').addEventListener('input',e=>{mPos.w=e.target.value/100;drawGhost()});
+$('#mOk').addEventListener('click',()=>{mPage.sig=mPos;closeModal();render()});
+$('#mCancel').addEventListener('click',closeModal);
+$('#mRemove').addEventListener('click',()=>{mPage.sig=null;closeModal();render()});
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function closeModal(){$('#modal').classList.remove('on')}
+
+/* ---------- toggles ---------- */
+[['sigOn','sigOpts'],['numOn','numOpts'],['wmOn','wmOpts']].forEach(([a,b])=>$('#'+a).addEventListener('change',e=>{$('#'+b).hidden=!e.target.checked;if(a==='sigOn'&&e.target.checked)requestAnimationFrame(sizePad)}));
+
+/* ---------- export ---------- */
+function vis2pdf(r,box,vx,vy){ // visual coords (origin bottom-left of displayed page) -> unrotated page coords
+  const {x,y,width:W,height:H}=box;
+  if(r===90)return [x+W-vy,y+vx];
+  if(r===180)return [x+W-vx,y+H-vy];
+  if(r===270)return [x+vy,y+H-vx];
+  return [x+vx,y+vy];
+}
+async function build(list){
+  const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+  const out=await PDFDocument.create();const font=await out.embedFont(StandardFonts.Helvetica),bold=await out.embedFont(StandardFonts.HelveticaBold);
+  const loaded=new Map();let sigImg=null;
+  if(sigData&&list.some(p=>p.sig))sigImg=await out.embedPng(sigData.url);
+  const numOn=$('#numOn').checked,wmOn=$('#wmOn').checked,skip=+$('#numSkip').value,fmt=$('#numFmt').value,pos=$('#numPos').value;
+  const wmText=($('#wmText').value||'').trim(),wmOp=$('#wmOp').value/100;
+  const totalNumbered=list.length-skip;
+  for(let k=0;k<list.length;k++){
+    const pg=list[k];
+    if(!loaded.has(pg.src))loaded.set(pg.src,await PDFDocument.load(sources[pg.src].bytes,{ignoreEncryption:true}));
+    const [cp]=await out.copyPages(loaded.get(pg.src),[pg.idx]);
+    const r=(((cp.getRotation().angle||0)+pg.rot)%360+360)%360;cp.setRotation(degrees(r));
+    out.addPage(cp);
+    const box=cp.getCropBox();const VW=(r%180)?box.height:box.width,VH=(r%180)?box.width:box.height;
+    const text=(s,vx,vy,size,f,color,extra={})=>{const [x,y]=vis2pdf(r,box,vx,vy);cp.drawText(s,{x,y,size,font:f,color,rotate:degrees(r+(extra.rot||0)),opacity:extra.op??1})};
+    if(wmOn&&wmText){const size=Math.min(VW,VH)/Math.max(4,wmText.length*.62);const w=bold.widthOfTextAtSize(wmText,size);const a=Math.atan2(VH,VW);const deg=a*180/Math.PI;
+      const cx=VW/2-(w/2)*Math.cos(a)+(size*.35)*Math.sin(a),cy=VH/2-(w/2)*Math.sin(a)-(size*.35)*Math.cos(a);
+      text(wmText,cx,cy,size,bold,rgb(.85,.2,.05),{rot:deg,op:wmOp})}
+    if(numOn&&k>=skip){const n=k-skip+1;const s=fmt==='nt'?`${n} / ${totalNumbered}`:fmt==='pn'?(lang==='fr'?'Page ':'Page ')+n:String(n);const size=10;const w=font.widthOfTextAtSize(s,size);
+      const vx=pos==='bc'?VW/2-w/2:VW-36-w, vy=pos==='tr'?VH-30:24;text(s,vx,vy,size,font,rgb(.2,.2,.2))}
+    if(pg.sig&&sigImg){const w=VW*pg.sig.w,h=w*sigAspect();const vx=pg.sig.x*VW-w/2,vy=(1-pg.sig.y)*VH-h/2;const [x,y]=vis2pdf(r,box,vx,vy);cp.drawImage(sigImg,{x,y,width:w,height:h,rotate:degrees(r)})}
+  }
+  out.setProducer('PDFBoard · The Unfinished 30');out.setCreator('PDFBoard');
+  return out.save();
+}
+async function exportList(list,name){
+  if(!list.length)return;if(!libsOk()){toast(t('libs'));return}
+  log(t('building'));
+  try{const bytes=await build(list);saveBytes(bytes,name);log(t('done')(list.length,Math.round(bytes.length/1024)))}
+  catch(e){console.error(e);log('⚠ '+(e.message||e))}
+}
+const cleanName=n=>{n=String(n||'board.pdf').replace(/[\\/:*?"<>|]+/g,'-').trim()||'board.pdf';return /\.pdf$/i.test(n)?n:n+'.pdf'};
+function saveBytes(bytes,name){const b=new Blob([bytes],{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cleanName(name);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+$('#exp').addEventListener('click',()=>exportList(pages,$('#fname').value));
+$('#expSel').addEventListener('click',()=>exportList(sel(),$('#fname').value.replace(/\.pdf$/i,'')+'-selection.pdf'));
+$('#expEach').addEventListener('click',async()=>{const ids=[...new Set(pages.map(p=>p.src))];for(const id of ids){await exportList(pages.filter(p=>p.src===id),sources[id].name.replace(/\.pdf$/i,'')+'-edited.pdf');await new Promise(r=>setTimeout(r,600))}});
+
+/* ---------- misc ---------- */
+function log(m){$('#log').textContent=m}
+let tt;function toast(m,undo){$('#toastT').textContent=m;$('#undo').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,undo?6000:2800)}
+function hideToast(){$('#toast').classList.remove('on')}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=el.ariaLabel=T[lang][el.dataset.i18nTitle]});
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  render();
+}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}
+  const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pdfboard-day-11.html';a.click()});
+window.addEventListener('resize',()=>{if(!$('#sigOpts').hidden&&!inked)sizePad()});
+applyLang();
+</script>
 </body>
 </html>
