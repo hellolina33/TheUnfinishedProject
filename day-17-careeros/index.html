@@ -1,2180 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareerOS — Local-First Job &amp; Freelance Pipeline | The Unfinished 30 · Day 17</title>
-  <meta name="description" content="A local-first job search and freelance pipeline OS with Kanban board, follow-up badges, per-role interview prep checklist, outreach template generator, and optional BYOK AI." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FDF7F2;
-      --surface: #FFFDFB;
-      --surface-soft: #F6ECE3;
-      --ink: #18181B;
-      --ink-muted: #52525B;
-      --border: #DDD2C6;
-      --border-strong: #18181B;
-      --accent: #991B1B;
-      --accent-soft: #FCECE8;
-      --lilac: #E7D8C9;
-      --mint: #166534;
-      --mint-soft: #E6F4EA;
-      --amber: #9A5B08;
-      --amber-soft: #FEF3DC;
-      --red: #B91C1C;
-      --red-soft: #FDECEC;
-      --radius-lg: 4px;
-      --radius-md: 4px;
-      --radius-sm: 3px;
-      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerOS · Day 17/30 · The Unfinished 30</title>
+<meta name="description" content="Job searches die in the follow-up. CareerOS tells you who to nudge today, drafts the message, and checks your CV against the job post. Local, no account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B1B1B'/%3E%3Crect x='6' y='8' width='5' height='16' rx='1.5' fill='%23D9D3C7'/%3E%3Crect x='13.5' y='8' width='5' height='11' rx='1.5' fill='%23D9D3C7'/%3E%3Crect x='21' y='8' width='5' height='6' rx='1.5' fill='%2328C76F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEDE8;--card:#fff;--ink:#1B1B1B;--muted:#6B675F;--line:#DAD6CC;--go:#18A957;--go-soft:#DDF5E7;--warn:#E8890C;--warn-soft:#FFF0D9;--bad:#D93F3F;--bad-soft:#FDE3E3;
+--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:30px 0 18px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:.95;letter-spacing:-.04em;margin-top:6px}
+.lede{font-size:19px;margin-top:10px;max-width:44ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-width:108px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.goal{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--go)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .opp-card:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 2px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .u30-heart.pop { animation: none !important; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    }
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
+.btn.sm{height:32px;font-size:13px;padding:0 10px;border-width:1px}
+.btn.ghost{border-color:var(--line)}
 
-    /* Challenge Top Bar */
-    .challenge-bar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: #18181B;
-      color: #FDF7F2;
-      padding: 10px 18px;
-      border-bottom: 1px solid #2E2E33;
-    }
-    .challenge-bar-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .challenge-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .challenge-left a { color: #FDF7F2; text-decoration: none; font-weight: 600; }
-    .challenge-left a:hover { text-decoration: underline; }
-    .challenge-sep { opacity: 0.4; }
-    .challenge-right { display: flex; align-items: center; gap: 8px; }
-    .bar-btn {
-      appearance: none;
-      border: 1px solid rgba(253, 247, 242, 0.28);
-      background: transparent;
-      color: #FDF7F2;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .bar-btn:hover { background: rgba(253, 247, 242, 0.12); border-color: #FDF7F2; }
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media (max-width:980px){.top{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:16px}
+.panel h2{font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel h2 .n{font:500 12px var(--m);color:#fff;background:var(--ink);border-radius:99px;padding:2px 8px}
+.panel .hint{color:var(--muted);font-size:13.5px;margin-top:2px}
+.todo{display:grid;gap:8px;margin-top:12px}
+.td{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.td.over{border-color:var(--bad);background:var(--bad-soft)}
+.td.due{border-color:var(--warn);background:var(--warn-soft)}
+.td .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.td .h b{font-size:15px}
+.td .h small{color:var(--muted)}
+.td .why{font-size:13px;color:var(--muted)}
+.td details summary{cursor:pointer;font-size:13px;font-weight:600}
+.td textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-top:6px;background:#FCFBF9}
+.td .a{display:flex;gap:6px;flex-wrap:wrap}
+.clear{color:var(--muted);padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.match textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px;resize:vertical}
+.match .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (max-width:560px){.match .two{grid-template-columns:1fr}}
+.match label{font-size:12px;font-weight:600;color:var(--muted);display:grid;gap:4px}
+.score{display:flex;gap:14px;align-items:center;margin-top:12px}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--f);background:conic-gradient(var(--go) calc(var(--p)*1%),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.ring span{position:relative}
+.kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.kw span{font-size:12.5px;border-radius:99px;padding:2px 9px;border:1px solid var(--line)}
+.kw .has{background:var(--go-soft);border-color:#9FDDBA}
+.kw .miss{background:var(--bad-soft);border-color:#F1AFAF}
 
-    /* Shell */
-    .shell {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
-    }
+.boardbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.boardbar input{height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-width:220px;flex:1;max-width:340px;background:#fff}
+.tabs{display:none;gap:6px;overflow-x:auto;margin-bottom:8px}
+.tabs button{flex:none;height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}
+.col{background:#E5E2DA;border-radius:16px;padding:8px;min-height:180px;display:flex;flex-direction:column;gap:8px}
+.col.over{outline:2px dashed var(--ink);outline-offset:-4px}
+.col h3{font-size:13px;font-weight:800;display:flex;justify-content:space-between;padding:2px 4px;text-transform:uppercase;letter-spacing:.04em}
+.col h3 span{font:500 12px var(--m);color:var(--muted)}
+.cd{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;cursor:grab;display:grid;gap:3px;text-align:left}
+.cd:hover{border-color:var(--ink)}
+.cd b{font-size:14px;line-height:1.25}
+.cd .co{font-size:13px;color:var(--muted)}
+.cd .nx{font:500 12px var(--m);display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.over{background:var(--bad)}.dot.due{background:var(--warn)}.dot.ok{background:var(--go)}
+.cd.dragging{opacity:.4}
+.addc{border:1.5px dashed #BDB8AD;background:none;border-radius:12px;height:36px;font-weight:600;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.tabs{display:flex}.board{grid-template-columns:1fr;overflow:visible}.col{display:none}.col.show{display:flex}}
 
-    /* Editorial Masthead Header */
-    .top-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      color: var(--ink-muted);
-      font-size: 14.5px;
-      margin-top: 6px;
-      max-width: 580px;
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);z-index:60;box-shadow:-20px 0 60px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.drawer header{display:flex;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:18px;flex:1}
+.drawer .body{padding:16px;overflow:auto;display:grid;gap:10px}
+.drawer label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.drawer input,.drawer select,.drawer textarea{height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.drawer textarea{height:auto;min-height:80px;padding:8px 10px}
+.drawer .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drawer footer{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:space-between}
+.log{font-size:13px;color:var(--muted);display:grid;gap:3px;border-left:2px solid var(--line);padding-left:10px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:55}
 
-    /* Buttons */
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      min-height: 40px;
-      padding: 9px 15px;
-      border-radius: 3px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: all 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--ink);
-      color: #FDF7F2;
-    }
-    .btn-primary:hover { background: var(--mint); }
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-secondary:hover { border-color: var(--ink); }
-    .btn-soft {
-      background: var(--surface-soft);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-soft:hover { background: var(--ink); color: #FDF7F2; }
-    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12px; }
-    .btn-danger { background: var(--red-soft); border-color: #F5C2C2; color: var(--red); }
-    .btn-danger:hover { background: var(--red); color: #fff; }
-
-    /* Editorial Stats Ledger */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-      background: var(--surface);
-    }
-    @media (max-width: 820px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat-card {
-      padding: 14px 16px;
-      border-right: 1px solid var(--border);
-    }
-    .stat-card:last-child { border-right: none; }
-    @media (max-width: 820px) {
-      .stat-card { border-bottom: 1px solid var(--border); }
-      .stat-card:nth-child(2n) { border-right: none; }
-    }
-    .stat-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-    .stat-value {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex: 1;
-    }
-    .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      min-width: 210px;
-      min-height: 40px;
-      color: var(--ink);
-      outline: none;
-    }
-    @media (max-width: 520px) {
-      .search-input { width: 100%; min-width: 0; }
-    }
-    .search-input:focus { border-color: var(--ink); }
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      min-height: 38px;
-      padding: 6px 12px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FDF7F2;
-    }
-    .pill-overdue.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-
-    /* Editorial Column-Rule Kanban Board */
-    .kanban-board {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(225px, 1fr));
-      gap: 0;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      align-items: start;
-    }
-    .kanban-col {
-      background: transparent;
-      border-right: 1px solid var(--border);
-      padding: 12px;
-      min-height: 310px;
-      scroll-snap-align: start;
-      transition: background 0.16s;
-    }
-    .kanban-col:last-child { border-right: none; }
-    .kanban-col.drag-over {
-      background: var(--surface-soft);
-    }
-    .col-empty {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      padding: 18px 8px;
-      text-align: center;
-      border-top: 1px dashed var(--border);
-    }
-    .col-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 2px 4px;
-    }
-    .col-title {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .col-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-    .col-count {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-      color: var(--ink-muted);
-    }
-    .col-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Opportunity Card */
-    .opp-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--ink);
-      border-radius: 2px;
-      padding: 11px 12px;
-      cursor: pointer;
-      transition: border-color 0.14s, background 0.14s;
-    }
-    .opp-card[data-stage="offer"] { border-left-color: var(--mint); }
-    .opp-card[data-stage="interview"] { border-left-color: var(--amber); }
-    .opp-card[data-stage="closed"] { border-left-color: #9CA3AF; opacity: 0.85; }
-    .opp-card:hover {
-      border-color: var(--ink);
-      background: #FFFDFB;
-    }
-    .opp-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .opp-company {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .opp-type {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-    .opp-role {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.24;
-      margin-bottom: 7px;
-    }
-    .opp-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 9px;
-    }
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 2px;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-    }
-    .badge-comp { background: var(--mint-soft); color: var(--mint); }
-    .badge-due-soon { background: var(--amber-soft); color: var(--amber); }
-    .badge-overdue { background: var(--red-soft); color: var(--red); }
-
-    .opp-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      gap: 6px;
-    }
-    .prep-mini {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .move-btns { display: flex; gap: 4px; }
-    .move-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      width: 32px;
-      height: 30px;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .move-btn:hover:not(:disabled) { background: var(--ink); color: #FDF7F2; border-color: var(--ink); }
-    .move-btn:disabled { opacity: 0.28; cursor: default; }
-
-    /* Outreach Studio Section */
-    .studio-panel {
-      margin-top: 26px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 6px 24px rgba(23, 20, 38, 0.04);
-    }
-    .studio-grid {
-      display: grid;
-      grid-template-columns: minmax(280px, 370px) 1fr;
-      gap: 20px;
-      margin-top: 16px;
-    }
-    @media (max-width: 860px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-    .input, .select, .textarea {
-      width: 100%;
-      background: #FAFAFE;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
-    }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); background: #fff; }
-    .textarea { resize: vertical; min-height: 185px; line-height: 1.6; }
-
-    .tpl-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .tpl-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .tpl-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 22, 56, 0.56);
-      backdrop-filter: blur(5px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(14, 22, 56, 0.28);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .modal-head h3 { font-family: var(--font-display); font-size: 1.25rem; }
-    .close-btn {
-      width: 38px; height: 38px; border-radius: 3px;
-      border: 1px solid var(--border); background: var(--surface-soft);
-      cursor: pointer; font-size: 15px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .form-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 520px) { .form-2col { grid-template-columns: 1fr; } }
-
-    /* Checklist */
-    .checklist-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .progress-track {
-      height: 6px;
-      background: var(--surface-soft);
-      overflow: hidden;
-      margin: 8px 0 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--mint);
-      transition: width 0.25s;
-    }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 8px;
-      border-radius: 3px;
-      font-size: 13.5px;
-    }
-    .check-item:hover { background: var(--surface-soft); }
-    .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--mint); cursor: pointer; }
-    .check-item.done span { text-decoration: line-through; color: var(--ink-muted); }
-
-    /* Unfinished Section */
-    .unfinished {
-      margin-top: 34px;
-      background: var(--surface);
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 22px;
-    }
-    .unfinished h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-    .unfinished p, .unfinished li {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .unfinished ul { padding-left: 18px; margin-top: 8px; display: grid; gap: 5px; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 120;
-      background: var(--ink);
-      color: #FDF7F2;
-      padding: 10px 16px;
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.22s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* U30AI Free Lives Bar */
-    .lives-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      margin: 0 0 18px;
-      padding: 11px 16px;
-      background: #18181B;
-      color: #FDF7F2;
-      border-radius: 3px;
-    }
-    .lives-lbl {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #F4C97A;
-    }
-    .lives-hearts { display: flex; gap: 5px; align-items: center; }
-    .u30-heart { width: 22px; height: 20px; display: block; }
-    .u30-heart rect { shape-rendering: crispEdges; }
-    .u30-heart.full rect { fill: #EF4444; }
-    .u30-heart.lost rect { fill: rgba(255,255,255,0.2); }
-    .u30-heart.pop { animation: u30pop 0.65s ease-out; }
-    @keyframes u30pop { 0%{transform:scale(1)} 30%{transform:scale(1.45) rotate(-6deg)} 65%{transform:scale(0.85) rotate(4deg)} 100%{transform:scale(1)} }
-    .lives-count { font-weight: 800; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
-    .lives-msg { font-size: 13px; color: #D4D4D8; flex: 1; min-width: 180px; }
-    .lives-bar.over { border: 2px solid #EF4444; }
-    .lives-bar.over .lives-msg { color: #FECACA; font-weight: 600; }
-    .lives-own { font-size: 13.5px; font-weight: 700; color: #86EFAC; }
-
-    /* Provider Pills & 3-Step Guide */
-    .prov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .prov-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .prov-pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FDF7F2;
-    }
-    .key-steps {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-    .key-steps ol { padding-left: 16px; display: grid; gap: 4px; margin-top: 4px; }
-    .key-link { color: var(--mint); font-weight: 700; text-decoration: underline; }
-    .ai-prep-box {
-      margin-top: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--mint);
-      border-radius: 3px;
-      padding: 12px 14px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      display: none;
-    }
-    .ai-prep-box.show { display: block; }
-  </style>
+.unf{border:1.5px dashed #C9C3B6;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer.pg{color:var(--muted);font-size:13px;padding-bottom:36px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer.pg a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <!-- Challenge Top Bar -->
-  <header class="challenge-bar">
-    <div class="challenge-bar-inner">
-      <div class="challenge-left">
-        <a href="/" data-i18n="barTitle">The Unfinished 30 · Day 17/30</a>
-        <span class="challenge-sep">·</span>
-        <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener noreferrer" data-i18n="barAuthor">by Salah Khenissi</a>
-      </div>
-      <div class="challenge-right">
-        <button class="bar-btn" id="langToggle" type="button">FR</button>
-        <button class="bar-btn" id="downloadHtmlBtn" type="button" data-i18n="downloadHtml">⬇ Download HTML</button>
-      </div>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 17/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 17 · CAREEROS</p>
+      <h1>CareerOS</h1>
+      <p class="lede" data-i18n="lede">Job searches die in the follow-up. This one tells you who to nudge today.</p>
+      <p class="story" data-i18n="story">Most people apply, wait, and never write again. The ones who get the interview often just sent a short, polite second message. This board does the remembering: every move sets the next follow-up, and the message is already drafted.</p>
     </div>
-  </header>
+    <div class="stats" id="stats"></div>
+  </section>
 
-  <main class="shell">
-    <!-- Top Header -->
-    <section class="top-header">
-      <div>
-        <div class="eyebrow">💼 <span data-i18n="eyebrow">Local-First Job &amp; Freelance CRM · Zero Account</span></div>
-        <h1>CareerOS</h1>
-        <p class="subtitle" data-i18n="subtitle">
-          Track roles and freelance leads on a calm Kanban board, never miss a follow-up, prep interviews per role, and generate crisp outreach in one click.
-        </p>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="openAddBtn">+ <span data-i18n="addRole">Add Opportunity</span></button>
-        <button type="button" class="btn btn-secondary" id="exportJsonBtn">⬇ JSON</button>
-        <button type="button" class="btn btn-secondary" id="importJsonBtn">⬆ JSON</button>
-        <input type="file" id="importFileInput" accept=".json" style="display:none;" />
-        <button type="button" class="btn btn-secondary" id="exportCsvBtn">⬇ CSV</button>
-        <button type="button" class="btn btn-secondary" id="resetDemoBtn" data-i18n="resetDemo">↺ Demo</button>
-      </div>
+  <div class="top">
+    <section class="panel">
+      <h2><span data-i18n="todayT">Today</span><span class="n" id="todayN">0</span></h2>
+      <p class="hint" data-i18n="todayH">Overdue first. Open a card to see the draft, copy it, send it from your own email, then mark it done.</p>
+      <div class="todo" id="todo"></div>
     </section>
-
-    <!-- U30AI Free Lives Bar -->
-    <div class="lives-bar" id="u30LivesBar"></div>
-
-    <!-- Quick Stats Bar -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statActive">Active Pipeline</div>
-        <div class="stat-value" id="statActiveVal">0</div>
-        <div class="stat-sub" id="statActiveSub">—</div>
+    <section class="panel match">
+      <h2 data-i18n="matchT">Does my CV match this job?</h2>
+      <p class="hint" data-i18n="matchH">Paste the job post and your CV. You get the words the post repeats that your CV never says. Nothing is sent anywhere.</p>
+      <div class="two">
+        <label><span data-i18n="post">Job post</span><textarea id="post" data-i18n-ph="postPh" placeholder="Paste the job description…"></textarea></label>
+        <label><span data-i18n="cv">Your CV (kept in this browser)</span><textarea id="cv" data-i18n-ph="cvPh" placeholder="Paste your CV text…"></textarea></label>
       </div>
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statResponse">Response Rate</div>
-        <div class="stat-value" id="statResponseVal">0%</div>
-        <div class="stat-sub" data-i18n="statResponseSub">Interview / Offer vs Applied+</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statInterviews">Interviews</div>
-        <div class="stat-value" id="statInterviewsVal">0</div>
-        <div class="stat-sub" id="statOffersSub">0 offers</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statFollowup">Next Follow-Up</div>
-        <div class="stat-value" id="statFollowupVal" style="font-size:1.25rem;">—</div>
-        <div class="stat-sub" id="statFollowupSub">—</div>
-      </div>
+      <div id="matchOut"></div>
     </section>
-
-    <!-- Filter Toolbar -->
-    <section class="toolbar">
-      <div class="toolbar-left">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search company, role, contact... (press /)" aria-label="Search opportunities" />
-        <div class="filter-pills" id="typeFilters">
-          <button type="button" class="pill active" data-type="all" data-i18n="filterAll">All</button>
-          <button type="button" class="pill" data-type="fulltime" data-i18n="filterFulltime">Full-time</button>
-          <button type="button" class="pill" data-type="freelance" data-i18n="filterFreelance">Freelance</button>
-          <button type="button" class="pill pill-overdue" data-type="overdue" id="overdueFilterPill"><span data-i18n="filterOverdue">Overdue</span> (<span id="overdueCountBadge">0</span>)</button>
-        </div>
-      </div>
-      <span style="font-size:12px; color:var(--ink-muted);" data-i18n="boardHint">Click any card for Interview Prep · N = New · / = Search</span>
-    </section>
-
-    <!-- Kanban Board -->
-    <section class="kanban-board" id="kanbanBoard"></section>
-
-    <!-- Outreach & Follow-Up Template Generator -->
-    <section class="studio-panel">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-display); font-size:1.3rem;" data-i18n="outreachTitle">Outreach &amp; Follow-Up Generator</h2>
-          <p style="font-size:13.5px; color:var(--ink-muted);" data-i18n="outreachSub">Pick a role from your board to draft a clean message in 1 click—or connect your own AI key for a bespoke pitch.</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="runAiQuickBtn">✨ <span data-i18n="aiQuickBtn">AI Outreach + 3 Prep Qs</span></button>
-          <button type="button" class="btn btn-soft" id="openByokBtn">🔑 <span data-i18n="byokAiPitch">Connect AI</span></button>
-        </div>
-      </div>
-
-      <div class="studio-grid">
-        <div>
-          <div class="field">
-            <label for="outreachRoleSelect" data-i18n="selectOppLabel">Opportunity</label>
-            <select id="outreachRoleSelect" class="select"></select>
-          </div>
-          <div class="field">
-            <label data-i18n="templateTypeLabel">Template</label>
-            <div class="tpl-tabs" id="tplTabs">
-              <button type="button" class="tpl-tab active" data-tpl="cold" data-i18n="tplCold">Cold DM</button>
-              <button type="button" class="tpl-tab" data-tpl="thankyou" data-i18n="tplThankYou">Post-Interview</button>
-              <button type="button" class="tpl-tab" data-tpl="nudge" data-i18n="tplNudge">Gentle Nudge</button>
-              <button type="button" class="tpl-tab" data-tpl="negotiate" data-i18n="tplNegotiate">Negotiate</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="senderNameInput" data-i18n="yourNameLabel">Your Name</label>
-            <input id="senderNameInput" class="input" type="text" value="Salah" />
-          </div>
-          <div class="field">
-            <label for="senderAngleInput" data-i18n="yourAngleLabel">Your 1-Line Superpower / Proof Point</label>
-            <input id="senderAngleInput" class="input" type="text" value="shipped 0-to-1 AI & product systems for B2B teams across Europe" />
-          </div>
-        </div>
-
-        <div>
-          <div class="field">
-            <label for="outreachOutput" data-i18n="generatedDraftLabel">Ready-to-Send Draft</label>
-            <textarea id="outreachOutput" class="textarea"></textarea>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="copyDraftBtn">📋 <span data-i18n="copyDraft">Copy Message</span></button>
-              <button type="button" class="btn btn-secondary" id="regenerateDraftBtn">↻ <span data-i18n="resetTemplate">Reset Template</span></button>
-            </div>
-            <span id="aiStatusHint" style="font-size:12px; color:var(--ink-muted);"></span>
-          </div>
-          <div id="aiPrepBox" class="ai-prep-box"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest Unfinished Section -->
-    <section class="unfinished">
-      <h3 data-i18n="unfinishedTitle">What's still unfinished</h3>
-      <p data-i18n="unfinishedIntro">
-        CareerOS is a day-17 single-file prototype. It stores everything cleanly in your browser, with a few real limitations to keep in mind:
-      </p>
-      <ul>
-        <li data-i18n="unfin1">No email/calendar sync or browser push reminders—follow-up badges only alert you when you open the page.</li>
-        <li data-i18n="unfin2">Everything lives in browser localStorage: clearing site data wipes your board unless you hit "⬇ JSON" to back it up.</li>
-        <li data-i18n="unfin3">No automatic LinkedIn/ATS job-posting scraper; adding a new opportunity takes ~15 seconds of manual entry.</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Add / Edit & Prep Checklist Modal -->
-  <div class="modal-backdrop" id="roleModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="roleModalTitle">Add Opportunity</h3>
-        <button type="button" class="close-btn" id="closeRoleModal">✕</button>
-      </div>
-      <form id="roleForm">
-        <input type="hidden" id="editRoleId" />
-        <div class="form-2col">
-          <div class="field">
-            <label for="fCompany" data-i18n="fCompany">Company / Client *</label>
-            <input id="fCompany" class="input" required />
-          </div>
-          <div class="field">
-            <label for="fRole" data-i18n="fRole">Role / Project *</label>
-            <input id="fRole" class="input" required />
-          </div>
-        </div>
-        <div class="form-2col">
-          <div class="field">
-            <label for="fType" data-i18n="fType">Type</label>
-            <select id="fType" class="select">
-              <option value="fulltime">Full-time</option>
-              <option value="freelance">Freelance</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fStage" data-i18n="fStage">Pipeline Stage</label>
-            <select id="fStage" class="select">
-              <option value="wishlist">Wishlist</option>
-              <option value="applied">Applied</option>
-              <option value="interview">Interview</option>
-              <option value="offer">Offer</option>
-              <option value="closed">Closed</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-2col">
-          <div class="field">
-            <label for="fComp" data-i18n="fComp">Salary / Day Rate</label>
-            <input id="fComp" class="input" placeholder="€75k–€85k or €650/day" />
-          </div>
-          <div class="field">
-            <label for="fFollowup" data-i18n="fFollowup">Follow-Up Date</label>
-            <input id="fFollowup" class="input" type="date" />
-          </div>
-        </div>
-        <div class="form-2col">
-          <div class="field">
-            <label for="fContact" data-i18n="fContact">Contact Name</label>
-            <input id="fContact" class="input" placeholder="Camille Laurent" />
-          </div>
-          <div class="field">
-            <label for="fLocation" data-i18n="fLocation">Location / Remote</label>
-            <input id="fLocation" class="input" placeholder="Paris / Remote EU" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="fNotes" data-i18n="fNotes">Notes</label>
-          <textarea id="fNotes" class="textarea" style="min-height:76px;"></textarea>
-        </div>
-
-        <!-- Per-role Interview Prep Checklist (shown when editing) -->
-        <div class="checklist-box" id="checklistSection" style="display:none;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <strong style="font-size:13.5px;" data-i18n="prepTitle">Interview Prep Checklist</strong>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button type="button" class="btn btn-soft btn-sm" id="aiRolePrepBtn">✨ <span data-i18n="aiRolePrepBtn">AI Prep Qs</span></button>
-              <span id="prepProgressText" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">0/4</span>
-            </div>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="prepProgressFill" style="width:0%;"></div></div>
-          <div id="checklistItems"></div>
-          <div style="display:flex; gap:6px; margin-top:8px;">
-            <input id="newCheckItemInput" class="input" placeholder="Add custom prep task..." />
-            <button type="button" class="btn btn-secondary btn-sm" id="addCheckItemBtn">+</button>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-danger btn-sm" id="deleteRoleBtn" style="display:none;" data-i18n="deleteRole">Delete</button>
-          <div style="display:flex; gap:8px; margin-left:auto;">
-            <button type="button" class="btn btn-secondary" id="cancelRoleModal" data-i18n="cancel">Cancel</button>
-            <button type="submit" class="btn btn-primary" data-i18n="saveRole">Save Opportunity</button>
-          </div>
-        </div>
-      </form>
-    </div>
   </div>
 
-  <!-- Connect Your AI (BYOK) Modal -->
-  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true">
-    <div class="modal" style="max-width:500px;">
-      <div class="modal-head">
-        <h3 data-i18n="byokModalTitle">Connect your AI</h3>
-        <button type="button" class="close-btn" id="closeByokModal">✕</button>
-      </div>
-      <p style="font-size:12.5px; color:var(--mint); background:var(--mint-soft); padding:10px 12px; border-radius:10px; margin-bottom:14px;" data-i18n="byokPrivacy">
-        🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.
-      </p>
-      <div class="prov-pills" id="provPills">
-        <button type="button" class="prov-pill active" data-prov="gemini">Gemini</button>
-        <button type="button" class="prov-pill" data-prov="anthropic">Anthropic</button>
-        <button type="button" class="prov-pill" data-prov="openai">OpenAI</button>
-        <button type="button" class="prov-pill" data-prov="grok">Grok</button>
-        <button type="button" class="prov-pill" data-prov="custom">Custom</button>
-      </div>
-      <div class="key-steps" id="keyStepsBox"></div>
-      <div class="field" id="customEndpointGroup" style="display:none;">
-        <label for="aiEndpointInput" data-i18n="endpointLabel">API Endpoint URL</label>
-        <input id="aiEndpointInput" class="input" type="text" placeholder="https://api.example.com/v1/chat/completions" />
-      </div>
-      <div class="field">
-        <label for="aiModelInput" data-i18n="modelLabel">Model</label>
-        <input id="aiModelInput" class="input" type="text" />
-      </div>
-      <div class="field">
-        <label for="aiKeyInput">API Key</label>
-        <input id="aiKeyInput" class="input" type="password" placeholder="AIza... / sk-ant-... / sk-..." />
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" class="btn btn-primary" id="runAiPitchBtn" data-i18n="genAiPitch">Save Key &amp; Generate AI Pitch</button>
-        <button type="button" class="btn btn-secondary" id="saveKeyOnlyBtn" data-i18n="saveKeyOnly">Save Key</button>
-        <button type="button" class="btn btn-secondary" id="clearAiKeyBtn" data-i18n="clearKey">Clear Key</button>
-      </div>
-      <div id="aiErrBox" style="color:var(--red); font-size:12.5px; margin-top:10px;"></div>
-    </div>
+  <div class="boardbar">
+    <button class="btn ink" id="add" data-i18n="add">+ Add an opportunity</button>
+    <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Search company, role, contact…">
+    <button class="btn ghost" id="demo" data-i18n="demo">Load example</button>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'careeros_pipeline_v1';
-      const STORAGE_BYOK = 'careeros_byok_v1';
-      const STORAGE_PROFILE = 'careeros_profile_v1';
-
-      const STAGES = [
-        { id: 'wishlist', color: '#71717A' },
-        { id: 'applied', color: '#1D4ED8' },
-        { id: 'interview', color: '#9A5B08' },
-        { id: 'offer', color: '#166534' },
-        { id: 'closed', color: '#9CA3AF' }
-      ];
-      const VALID_STAGE_IDS = new Set(STAGES.map(s => s.id));
-
-      const I18N = {
-        en: {
-          barTitle: 'The Unfinished 30 · Day 17/30',
-          barAuthor: 'by Salah Khenissi',
-          downloadHtml: '⬇ Download HTML',
-          eyebrow: 'Editorial Job & Freelance Desk · Local-First · Zero Account',
-          subtitle: 'Track roles and freelance leads on a calm editorial board, catch overdue follow-ups, prep interviews per role, and draft clean outreach in one click.',
-          addRole: 'Add Opportunity',
-          resetDemo: '↺ Demo',
-          confirmReset: 'Confirm Reset?',
-          statActive: 'Active Pipeline',
-          statResponse: 'Response Rate',
-          statResponseSub: 'Interview / Offer vs Applied+',
-          statInterviews: 'Interviews',
-          statFollowup: 'Next Follow-Up',
-          filterAll: 'All',
-          filterFulltime: 'Full-time',
-          filterFreelance: 'Freelance',
-          filterOverdue: 'Overdue',
-          searchPlaceholder: 'Search company, role, contact... (press /)',
-          addTaskPlaceholder: 'Add custom prep task...',
-          emptyCol: 'No leads in this column',
-          boardHint: 'Click any card for Interview Prep · N = New · / = Search',
-          outreachTitle: 'Outreach & Follow-Up Desk',
-          outreachSub: 'Pick a role from your board to draft a clean message in 1 click—or use optional AI for a tailored pitch and 3 prep questions.',
-          byokAiPitch: 'Connect AI',
-          aiQuickBtn: 'AI Outreach + 3 Prep Qs',
-          aiRolePrepBtn: 'AI Prep Qs',
-          selectOppLabel: 'Opportunity',
-          templateTypeLabel: 'Template',
-          tplCold: 'Cold DM',
-          tplThankYou: 'Post-Interview',
-          tplNudge: 'Gentle Nudge',
-          tplNegotiate: 'Negotiate',
-          yourNameLabel: 'Your Name',
-          yourAngleLabel: 'Your 1-Line Proof Point',
-          generatedDraftLabel: 'Ready-to-Send Draft',
-          copyDraft: 'Copy Message',
-          resetTemplate: 'Reset Template',
-          endpointLabel: 'API Endpoint URL',
-          modelLabel: 'Model',
-          saveKeyOnly: 'Save Key',
-          unfinishedTitle: "What's still unfinished",
-          unfinishedIntro: 'CareerOS is a Day-17 single-file prototype. Your board, overdue filter, checklists, CSV-safe export, and JSON backups all run locally—here is what is still missing:',
-          unfin1: 'No email/calendar sync or push reminders—follow-up badges only alert you when you open the desk.',
-          unfin2: 'Data lives strictly in browser localStorage: hit "⬇ JSON" regularly if you clear site data or switch machines.',
-          unfin3: 'No LinkedIn/ATS job-posting scraper yet; adding a new lead takes ~15 seconds of manual entry.',
-          fCompany: 'Company / Client *',
-          fRole: 'Role / Project *',
-          fType: 'Type',
-          fStage: 'Pipeline Stage',
-          fComp: 'Salary / Day Rate',
-          fFollowup: 'Follow-Up Date',
-          fContact: 'Contact Name',
-          fLocation: 'Location / Remote',
-          fNotes: 'Notes',
-          prepTitle: 'Interview Prep Checklist',
-          deleteRole: 'Delete',
-          confirmDelete: 'Confirm Delete?',
-          cancel: 'Cancel',
-          saveRole: 'Save Opportunity',
-          byokModalTitle: 'Connect your AI',
-          byokPrivacy: '🔒 Your API key stays strictly in your browser localStorage and calls the provider directly.',
-          genAiPitch: 'Save Key & Generate AI Pitch',
-          clearKey: 'Clear Key',
-          stage_wishlist: 'Wishlist',
-          stage_applied: 'Applied',
-          stage_interview: 'Interview',
-          stage_offer: 'Offer',
-          stage_closed: 'Closed',
-          overdue: 'Overdue',
-          dueToday: 'Today',
-          copiedToast: 'Message copied to clipboard ✓',
-          demoResetToast: 'Demo pipeline restored',
-          savedToast: 'Opportunity saved ✓',
-          storageWarn: 'Could not save to browser storage (private mode or full).'
-        },
-        fr: {
-          barTitle: 'The Unfinished 30 · Jour 17/30',
-          barAuthor: 'par Salah Khenissi',
-          downloadHtml: '⬇ Télécharger HTML',
-          eyebrow: 'Bureau Emploi & Freelance · Local-First · Sans Compte',
-          subtitle: 'Suivez vos candidatures et missions freelance sur un tableau clair, repérez les relances en retard, préparez chaque entretien et rédigez vos messages en un clic.',
-          addRole: 'Ajouter une opportunité',
-          resetDemo: '↺ Démo',
-          confirmReset: 'Confirmer ?',
-          statActive: 'Pipeline Actif',
-          statResponse: 'Taux de Réponse',
-          statResponseSub: 'Entretiens / Offres vs Postulés+',
-          statInterviews: 'Entretiens',
-          statFollowup: 'Prochaine Relance',
-          filterAll: 'Tous',
-          filterFulltime: 'CDI / Salarié',
-          filterFreelance: 'Freelance',
-          filterOverdue: 'En retard',
-          searchPlaceholder: 'Chercher entreprise, poste, contact... (touche /)',
-          addTaskPlaceholder: 'Ajouter une tâche de préparation...',
-          emptyCol: 'Aucune piste dans cette colonne',
-          boardHint: 'Cliquez une carte pour la checklist · N = Nouveau · / = Recherche',
-          outreachTitle: 'Studio Messages & Relances',
-          outreachSub: 'Choisissez une opportunité du tableau pour rédiger un message en 1 clic — ou utilisez l’IA optionnelle pour un pitch sur-mesure.',
-          byokAiPitch: 'Connecter mon IA',
-          aiQuickBtn: 'Message IA + 3 Questions',
-          aiRolePrepBtn: 'Questions IA',
-          selectOppLabel: 'Opportunité',
-          templateTypeLabel: 'Modèle',
-          tplCold: 'DM d’approche',
-          tplThankYou: 'Merci post-entretien',
-          tplNudge: 'Relance douce',
-          tplNegotiate: 'Négociation',
-          endpointLabel: 'URL de l’API',
-          modelLabel: 'Modèle',
-          saveKeyOnly: 'Enregistrer la clé',
-          yourNameLabel: 'Votre prénom',
-          yourAngleLabel: 'Votre preuve concrète en 1 ligne',
-          generatedDraftLabel: 'Message prêt à envoyer',
-          copyDraft: 'Copier le message',
-          resetTemplate: 'Réinitialiser le modèle',
-          unfinishedTitle: 'Ce qui reste inachevé',
-          unfinishedIntro: 'CareerOS est un prototype mono-fichier du Jour 17. Tableau, filtre retard, checklists, export CSV sécurisé et sauvegarde JSON tournent en local — voici les limites :',
-          unfin1: 'Pas de synchro email/calendrier ni de notifications push : les alertes de relance apparaissent uniquement à l’ouverture de la page.',
-          unfin2: 'Tout reste dans le localStorage : utilisez « ⬇ JSON » régulièrement avant de vider vos données ou changer d’appareil.',
-          unfin3: 'Pas d’import automatique LinkedIn : ajouter une piste demande ~15 secondes de saisie manuelle.',
-          fCompany: 'Entreprise / Client *',
-          fRole: 'Poste / Mission *',
-          fType: 'Type',
-          fStage: 'Étape du pipeline',
-          fComp: 'Salaire / TJM',
-          fFollowup: 'Date de relance',
-          fContact: 'Contact',
-          fLocation: 'Lieu / Remote',
-          fNotes: 'Notes',
-          prepTitle: 'Checklist Préparation Entretien',
-          deleteRole: 'Supprimer',
-          confirmDelete: 'Confirmer ?',
-          cancel: 'Annuler',
-          saveRole: 'Enregistrer',
-          byokModalTitle: 'Connecter votre IA',
-          byokPrivacy: '🔒 Votre clé API reste uniquement dans le localStorage de votre navigateur et appelle directement le fournisseur.',
-          genAiPitch: 'Enregistrer & Générer avec l’IA',
-          clearKey: 'Effacer la clé',
-          stage_wishlist: 'À explorer',
-          stage_applied: 'Postulé',
-          stage_interview: 'Entretien',
-          stage_offer: 'Offre',
-          stage_closed: 'Clôturé',
-          overdue: 'En retard',
-          dueToday: 'Aujourd’hui',
-          copiedToast: 'Message copié dans le presse-papiers ✓',
-          demoResetToast: 'Pipeline de démonstration restauré',
-          savedToast: 'Opportunité enregistrée ✓',
-          storageWarn: 'Impossible d’enregistrer dans le stockage local (navigation privée ou plein).'
-        }
-      };
-
-      function offsetDate(days) {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        return d.toISOString().slice(0, 10);
-      }
-
-      function defaultChecklist() {
-        return [
-          { text: 'Research product, recent launches & pricing', done: true },
-          { text: 'Prepare 3 concise STAR impact stories', done: false },
-          { text: 'Draft 4 sharp questions for the hiring manager', done: false },
-          { text: 'Benchmark salary / day-rate & walk-away floor', done: false }
-        ];
-      }
-
-      function getDemoData() {
-        return [
-          {
-            id: 'opp_1',
-            company: 'Alan',
-            role: 'Staff Product Designer (AI Care)',
-            type: 'fulltime',
-            stage: 'interview',
-            comp: '€82k–€92k',
-            followup: offsetDate(0),
-            contact: 'Camille Laurent',
-            location: 'Paris / Remote EU',
-            notes: 'Case study round next Tuesday. Emphasize pragmatic AI UX and speed of prototyping.',
-            checklist: [
-              { text: 'Review Alan member app onboarding flow', done: true },
-              { text: 'Prepare 20-min portfolio walkthrough', done: true },
-              { text: 'Write 3 questions on AI safety & care ops', done: false },
-              { text: 'Confirm equity & remote policy details', done: false }
-            ]
-          },
-          {
-            id: 'opp_2',
-            company: 'Mistral Studio Client',
-            role: 'AI Prototyping Sprint (4 wks)',
-            type: 'freelance',
-            stage: 'offer',
-            comp: '€750/day',
-            followup: offsetDate(2),
-            contact: 'Julien Mercier',
-            location: 'Remote',
-            notes: 'Verbal green light! Waiting on SOW signature and 30% kickoff invoice.',
-            checklist: [
-              { text: 'Verify payment terms (Net 30)', done: true },
-              { text: 'Clarify IP & open-source clause', done: true },
-              { text: 'Send signed SOW & kickoff agenda', done: false }
-            ]
-          },
-          {
-            id: 'opp_3',
-            company: 'Linear',
-            role: 'Design Engineer',
-            type: 'fulltime',
-            stage: 'wishlist',
-            comp: '$180k–$210k',
-            followup: offsetDate(4),
-            contact: 'Karri Saarinen',
-            location: 'Remote',
-            notes: 'Build a tiny interactive craft demo before reaching out directly.',
-            checklist: defaultChecklist()
-          },
-          {
-            id: 'opp_4',
-            company: 'Pennylane',
-            role: 'Lead Product Manager · Automation',
-            type: 'fulltime',
-            stage: 'applied',
-            comp: '€78k–€88k',
-            followup: offsetDate(-1),
-            contact: 'Sophie Moreau',
-            location: 'Paris (Hybrid)',
-            notes: 'Applied via referral from Marc. Send a polite 1-week nudge.',
-            checklist: defaultChecklist()
-          },
-          {
-            id: 'opp_5',
-            company: 'Kinetik Health',
-            role: 'Fractional Design Systems Advisor',
-            type: 'freelance',
-            stage: 'interview',
-            comp: '€680/day',
-            followup: offsetDate(3),
-            contact: 'Nadia Benali',
-            location: 'Remote CET',
-            notes: 'Discovery call went well; next step is 30-min chat with CTO.',
-            checklist: [
-              { text: 'Audit their public web app tokens', done: true },
-              { text: 'Outline 6-week roadmap proposal', done: false },
-              { text: 'Confirm 2 days/week availability', done: true }
-            ]
-          },
-          {
-            id: 'opp_6',
-            company: 'OldCorp Digital',
-            role: 'Senior UX Consultant',
-            type: 'freelance',
-            stage: 'closed',
-            comp: '€520/day',
-            followup: '',
-            contact: 'HR Desk',
-            location: 'On-site 4d/wk',
-            notes: 'Declined — required 4 days on-site and below target rate.',
-            checklist: defaultChecklist()
-          }
-        ];
-      }
-
-      const state = {
-        lang: 'en',
-        items: [],
-        search: '',
-        typeFilter: 'all',
-        selectedTpl: 'cold',
-        editingId: null,
-        tempChecklist: []
-      };
-
-      const $ = (id) => document.getElementById(id);
-
-      const safeStore = {
-        get(key, fallback = null) {
-          try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
-          catch (_) { return fallback; }
-        },
-        set(key, val) {
-          try { localStorage.setItem(key, val); return true; }
-          catch (_) { showToast(I18N[state.lang].storageWarn); return false; }
-        },
-        remove(key) {
-          try { localStorage.removeItem(key); } catch (_) {}
-        }
-      };
-
-      function loadItems() {
-        try {
-          const raw = safeStore.get(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length) return parsed;
-          }
-        } catch (_) {}
-        return getDemoData();
-      }
-
-      function saveItems() {
-        safeStore.set(STORAGE_KEY, JSON.stringify(state.items));
-      }
-
-      function loadProfile() {
-        try {
-          const p = JSON.parse(safeStore.get(STORAGE_PROFILE, '{}') || '{}');
-          if (p.name) $('senderNameInput').value = p.name;
-          if (p.angle) $('senderAngleInput').value = p.angle;
-        } catch (_) {}
-      }
-
-      function saveProfile() {
-        safeStore.set(STORAGE_PROFILE, JSON.stringify({
-          name: $('senderNameInput').value.trim(),
-          angle: $('senderAngleInput').value.trim()
-        }));
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = $('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
-      }
-
-      function escapeHtml(s) {
-        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function daysFromToday(dateStr) {
-        if (!dateStr) return null;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const target = new Date(dateStr + 'T00:00:00');
-        return Math.round((target - today) / 86400000);
-      }
-
-      // ---------- Render Stats ----------
-      function renderStats() {
-        const active = state.items.filter(i => i.stage !== 'closed');
-        const appliedPlus = state.items.filter(i => ['applied', 'interview', 'offer', 'closed'].includes(i.stage));
-        const responded = state.items.filter(i => ['interview', 'offer'].includes(i.stage));
-        const interviews = state.items.filter(i => i.stage === 'interview').length;
-        const offers = state.items.filter(i => i.stage === 'offer').length;
-
-        $('statActiveVal').textContent = active.length;
-        const ftCount = active.filter(i => i.type === 'fulltime').length;
-        const flCount = active.filter(i => i.type === 'freelance').length;
-        $('statActiveSub').textContent = `${ftCount} ${I18N[state.lang].filterFulltime} · ${flCount} ${I18N[state.lang].filterFreelance}`;
-
-        const rate = appliedPlus.length ? Math.round((responded.length / appliedPlus.length) * 100) : 0;
-        $('statResponseVal').textContent = rate + '%';
-        $('statInterviewsVal').textContent = interviews;
-        $('statOffersSub').textContent = state.lang === 'fr' ? `${offers} offre(s) en cours` : `${offers} active offer(s)`;
-
-        const withFollowup = active
-          .filter(i => i.followup)
-          .sort((a, b) => a.followup.localeCompare(b.followup));
-
-        const overdueCount = active.filter(i => {
-          if (!i.followup) return false;
-          const d = daysFromToday(i.followup);
-          return d !== null && d < 0;
-        }).length;
-        const badge = $('overdueCountBadge');
-        if (badge) badge.textContent = String(overdueCount);
-
-        if (withFollowup.length) {
-          const next = withFollowup[0];
-          const diff = daysFromToday(next.followup);
-          const t = I18N[state.lang];
-          let label = next.followup;
-          if (diff < 0) label = `⚠ ${t.overdue} (${Math.abs(diff)}d)`;
-          else if (diff === 0) label = `🔔 ${t.dueToday}`;
-          else label = `${next.followup} (+${diff}d)`;
-          $('statFollowupVal').textContent = label;
-          $('statFollowupSub').textContent = `${next.company} — ${next.role}`;
-        } else {
-          $('statFollowupVal').textContent = '—';
-          $('statFollowupSub').textContent = state.lang === 'fr' ? 'Aucune relance planifiée' : 'No follow-ups scheduled';
-        }
-      }
-
-      // ---------- Render Kanban ----------
-      function renderBoard() {
-        const board = $('kanbanBoard');
-        board.innerHTML = '';
-        const t = I18N[state.lang];
-        const q = state.search.trim().toLowerCase();
-
-        const filtered = state.items.filter(item => {
-          if (state.typeFilter === 'overdue') {
-            if (item.stage === 'closed' || !item.followup) return false;
-            const d = daysFromToday(item.followup);
-            if (d === null || d >= 0) return false;
-          } else if (state.typeFilter !== 'all' && item.type !== state.typeFilter) {
-            return false;
-          }
-          if (q) {
-            const hay = `${item.company} ${item.role} ${item.contact} ${item.location} ${item.notes}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        STAGES.forEach((stage, stageIdx) => {
-          const colItems = filtered.filter(i => i.stage === stage.id);
-          const col = document.createElement('div');
-          col.className = 'kanban-col';
-          col.dataset.stage = stage.id;
-
-          col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('drag-over'); });
-          col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
-          col.addEventListener('drop', (e) => {
-            e.preventDefault();
-            col.classList.remove('drag-over');
-            const id = e.dataTransfer.getData('text/plain');
-            const found = state.items.find(x => x.id === id);
-            if (found && found.stage !== stage.id) {
-              found.stage = stage.id;
-              saveItems();
-              renderAll();
-            }
-          });
-
-          col.innerHTML = `
-            <div class="col-head">
-              <div class="col-title"><span class="col-dot" style="background:${stage.color}"></span>${escapeHtml(t['stage_' + stage.id])}</div>
-              <span class="col-count">${colItems.length}</span>
-            </div>
-            <div class="col-cards"></div>
-          `;
-
-          const list = col.querySelector('.col-cards');
-          if (!colItems.length) {
-            const empty = document.createElement('div');
-            empty.className = 'col-empty';
-            empty.textContent = t.emptyCol;
-            list.appendChild(empty);
-          }
-          colItems.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'opp-card';
-            card.dataset.stage = item.stage;
-            card.tabIndex = 0;
-            card.setAttribute('role', 'button');
-            card.draggable = true;
-            card.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', item.id));
-            card.addEventListener('click', (e) => {
-              if (e.target.closest('.move-btn')) return;
-              openEditModal(item.id);
-            });
-            card.addEventListener('keydown', (e) => {
-              if (e.target.closest('.move-btn')) return;
-              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEditModal(item.id); }
-            });
-
-            let dueBadge = '';
-            if (item.followup && item.stage !== 'closed') {
-              const diff = daysFromToday(item.followup);
-              const safeShort = escapeHtml(String(item.followup).slice(5));
-              if (diff < 0) dueBadge = `<span class="badge badge-overdue">⏰ ${escapeHtml(t.overdue)}</span>`;
-              else if (diff === 0) dueBadge = `<span class="badge badge-due-soon">🔔 ${escapeHtml(t.dueToday)}</span>`;
-              else if (diff <= 3) dueBadge = `<span class="badge badge-due-soon">📅 ${safeShort}</span>`;
-              else dueBadge = `<span class="badge">📅 ${safeShort}</span>`;
-            }
-
-            const checks = item.checklist || [];
-            const doneCount = checks.filter(c => c.done).length;
-
-            card.innerHTML = `
-              <div class="opp-top">
-                <span class="opp-company">${escapeHtml(item.company)}</span>
-                <span class="opp-type">${escapeHtml(item.type === 'freelance' ? t.filterFreelance : t.filterFulltime)}</span>
-              </div>
-              <div class="opp-role">${escapeHtml(item.role)}</div>
-              <div class="opp-meta">
-                ${item.comp ? `<span class="badge badge-comp">${escapeHtml(item.comp)}</span>` : ''}
-                ${dueBadge}
-              </div>
-              <div class="opp-footer">
-                <span class="prep-mini">☑ ${doneCount}/${checks.length}</span>
-                <div class="move-btns">
-                  <button type="button" class="move-btn" data-dir="-1" ${stageIdx === 0 ? 'disabled' : ''} aria-label="Move to previous stage" title="Move left">←</button>
-                  <button type="button" class="move-btn" data-dir="1" ${stageIdx === STAGES.length - 1 ? 'disabled' : ''} aria-label="Move to next stage" title="Move right">→</button>
-                </div>
-              </div>
-            `;
-
-            card.querySelectorAll('.move-btn').forEach(btn => {
-              btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const dir = parseInt(btn.dataset.dir, 10);
-                const nextIdx = stageIdx + dir;
-                if (nextIdx >= 0 && nextIdx < STAGES.length) {
-                  item.stage = STAGES[nextIdx].id;
-                  saveItems();
-                  renderAll();
-                }
-              });
-            });
-
-            list.appendChild(card);
-          });
-
-          board.appendChild(col);
-        });
-      }
-
-      // ---------- Outreach Generator ----------
-      function populateOutreachSelect() {
-        const sel = $('outreachRoleSelect');
-        const prev = sel.value;
-        sel.innerHTML = '';
-        state.items.forEach(item => {
-          const opt = document.createElement('option');
-          opt.value = item.id;
-          opt.textContent = `${item.company} — ${item.role}`;
-          sel.appendChild(opt);
-        });
-        if (prev && state.items.some(i => i.id === prev)) sel.value = prev;
-        generateTemplateDraft();
-      }
-
-      function generateTemplateDraft() {
-        const id = $('outreachRoleSelect').value;
-        const item = state.items.find(i => i.id === id) || state.items[0];
-        if (!item) { $('outreachOutput').value = ''; return; }
-
-        const contact = item.contact ? item.contact.split(' ')[0] : (state.lang === 'fr' ? 'l’équipe' : 'there');
-        const me = $('senderNameInput').value.trim() || 'Salah';
-        const angle = $('senderAngleInput').value.trim() || 'shipped high-craft product systems';
-        const tpl = state.selectedTpl;
-
-        let text = '';
-        if (state.lang === 'en') {
-          if (tpl === 'cold') {
-            text = `Hi ${contact},\n\nI’ve been following ${item.company}’s work closely and saw the ${item.role} opening. Over the past few years I’ve ${angle}.\n\nI put together two quick ideas relevant to what your team is building—would you be open to a brief 15-minute chat next week?\n\nWarmly,\n${me}`;
-          } else if (tpl === 'thankyou') {
-            text = `Hi ${contact},\n\nThank you for the thoughtful conversation about the ${item.role} role at ${item.company}. Hearing how your team approaches the roadmap made me even more excited about the challenge.\n\nGiven my background—where I’ve ${angle}—I’d love to help accelerate those next milestones. Looking forward to next steps!\n\nBest,\n${me}`;
-          } else if (tpl === 'negotiate') {
-            text = `Hi ${contact},\n\nThank you so much for the ${item.role} offer at ${item.company}—I’m genuinely excited about joining the team.\n\nBased on my scope of impact (${angle}) and market benchmarks for this level, I’d love to explore adjusting the ${item.type === 'freelance' ? 'day rate' : 'base compensation'} closer to [Target]. Is there flexibility there so we can sign right away?\n\nWarmly,\n${me}`;
-          } else {
-            text = `Hi ${contact},\n\nHope your week is going smoothly! Just floating a quick, gentle note to check in on the ${item.role} process at ${item.company}.\n\nStill very enthusiastic about the team and happy to share any extra examples if helpful. No rush at all.\n\nBest,\n${me}`;
-          }
-        } else {
-          if (tpl === 'cold') {
-            text = `Bonjour ${contact},\n\nJe suis de près ce que construit ${item.company} et j’ai vu votre besoin autour du poste ${item.role}. Ces dernières années, j’ai ${angle}.\n\nJ’aurais plaisir à vous partager deux idées concrètes liées à vos enjeux actuels — seriez-vous disponible pour un rapide échange de 15 minutes la semaine prochaine ?\n\nBien cordialement,\n${me}`;
-          } else if (tpl === 'thankyou') {
-            text = `Bonjour ${contact},\n\nUn grand merci pour notre échange autour du poste ${item.role} chez ${item.company}. Découvrir vos priorités produit m’a donné encore plus envie de contribuer à la suite.\n\nAvec mon parcours (${angle}), je suis convaincu de pouvoir apporter de la valeur rapidement. Au plaisir de la suite !\n\nBien à vous,\n${me}`;
-          } else if (tpl === 'negotiate') {
-            text = `Bonjour ${contact},\n\nUn grand merci pour l’offre autour du poste ${item.role} chez ${item.company} — je suis vraiment enthousiaste à l’idée de rejoindre l’équipe.\n\nCompte tenu de mon expérience (${angle}) et des standards du marché sur ce périmètre, serait-il possible d’ajuster la rémunération vers [Cible] afin que nous puissions finaliser dès cette semaine ?\n\nBien cordialement,\n${me}`;
-          } else {
-            text = `Bonjour ${contact},\n\nJ’espère que votre semaine se passe bien ! Je me permets une petite relance toute simple concernant le processus ${item.role} chez ${item.company}.\n\nJe reste très enthousiaste à l’idée d’échanger avec l’équipe et disponible si vous avez besoin d’éléments complémentaires.\n\nBelle journée,\n${me}`;
-          }
-        }
-        $('outreachOutput').value = text;
-        $('aiStatusHint').textContent = '';
-        $('aiPrepBox').classList.remove('show');
-      }
-
-      // ---------- Add / Edit Modal + Checklist ----------
-      function renderChecklistUI() {
-        const box = $('checklistItems');
-        box.innerHTML = '';
-        const list = state.tempChecklist;
-        const done = list.filter(x => x.done).length;
-        $('prepProgressText').textContent = `${done}/${list.length}`;
-        $('prepProgressFill').style.width = list.length ? Math.round((done / list.length) * 100) + '%' : '0%';
-
-        list.forEach((entry, idx) => {
-          const row = document.createElement('div');
-          row.className = 'check-item' + (entry.done ? ' done' : '');
-          row.innerHTML = `<input type="checkbox" ${entry.done ? 'checked' : ''} /><span style="flex:1;">${escapeHtml(entry.text)}</span><button type="button" class="close-btn" style="width:24px;height:24px;font-size:11px;">✕</button>`;
-          row.querySelector('input').addEventListener('change', (e) => {
-            entry.done = e.target.checked;
-            renderChecklistUI();
-          });
-          row.querySelector('button').addEventListener('click', () => {
-            state.tempChecklist.splice(idx, 1);
-            renderChecklistUI();
-          });
-          box.appendChild(row);
-        });
-      }
-
-      function openAddModal() {
-        state.editingId = null;
-        state.tempChecklist = defaultChecklist();
-        $('roleModalTitle').textContent = I18N[state.lang].addRole;
-        $('roleForm').reset();
-        $('editRoleId').value = '';
-        $('fFollowup').value = offsetDate(5);
-        $('checklistSection').style.display = 'none';
-        $('deleteRoleBtn').style.display = 'none';
-        $('roleModal').classList.add('open');
-      }
-
-      function openEditModal(id) {
-        const item = state.items.find(x => x.id === id);
-        if (!item) return;
-        state.editingId = id;
-        state.tempChecklist = (item.checklist || defaultChecklist()).map(c => ({ ...c }));
-        $('roleModalTitle').textContent = `${item.company} — ${item.role}`;
-        $('editRoleId').value = item.id;
-        $('fCompany').value = item.company;
-        $('fRole').value = item.role;
-        $('fType').value = item.type;
-        $('fStage').value = item.stage;
-        $('fComp').value = item.comp || '';
-        $('fFollowup').value = item.followup || '';
-        $('fContact').value = item.contact || '';
-        $('fLocation').value = item.location || '';
-        $('fNotes').value = item.notes || '';
-        $('checklistSection').style.display = 'block';
-        $('deleteRoleBtn').style.display = 'inline-flex';
-        renderChecklistUI();
-        $('roleModal').classList.add('open');
-      }
-
-      function closeRoleModal() { $('roleModal').classList.remove('open'); }
-
-      $('openAddBtn').addEventListener('click', openAddModal);
-      $('closeRoleModal').addEventListener('click', closeRoleModal);
-      $('cancelRoleModal').addEventListener('click', closeRoleModal);
-      $('roleModal').addEventListener('click', (e) => { if (e.target === $('roleModal')) closeRoleModal(); });
-
-      $('addCheckItemBtn').addEventListener('click', () => {
-        const val = $('newCheckItemInput').value.trim();
-        if (!val) return;
-        state.tempChecklist.push({ text: val, done: false });
-        $('newCheckItemInput').value = '';
-        renderChecklistUI();
-      });
-
-      $('roleForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const payload = {
-          company: $('fCompany').value.trim(),
-          role: $('fRole').value.trim(),
-          type: $('fType').value,
-          stage: $('fStage').value,
-          comp: $('fComp').value.trim(),
-          followup: $('fFollowup').value,
-          contact: $('fContact').value.trim(),
-          location: $('fLocation').value.trim(),
-          notes: $('fNotes').value.trim(),
-          checklist: state.tempChecklist
-        };
-        if (state.editingId) {
-          const idx = state.items.findIndex(x => x.id === state.editingId);
-          if (idx !== -1) state.items[idx] = { ...state.items[idx], ...payload };
-        } else {
-          state.items.unshift({ id: 'opp_' + Date.now(), ...payload });
-        }
-        saveItems();
-        closeRoleModal();
-        renderAll();
-        showToast(I18N[state.lang].savedToast);
-      });
-
-      const deleteRoleBtn = $('deleteRoleBtn');
-      deleteRoleBtn.addEventListener('click', () => {
-        if (!state.editingId) return;
-        if (deleteRoleBtn.dataset.armed !== '1') {
-          deleteRoleBtn.dataset.armed = '1';
-          deleteRoleBtn.textContent = I18N[state.lang].confirmDelete;
-          setTimeout(() => {
-            deleteRoleBtn.dataset.armed = '0';
-            deleteRoleBtn.textContent = I18N[state.lang].deleteRole;
-          }, 3000);
-          return;
-        }
-        deleteRoleBtn.dataset.armed = '0';
-        deleteRoleBtn.textContent = I18N[state.lang].deleteRole;
-        state.items = state.items.filter(x => x.id !== state.editingId);
-        saveItems();
-        closeRoleModal();
-        renderAll();
-      });
-
-      // ---------- U30AI Free Lives & 5-Provider BYOK Engine ----------
-      const U30_PROVS = {
-        gemini:    { name: 'Google Gemini', model: 'gemini-2.5-flash', url: 'https://aistudio.google.com/apikey', placeholder: 'AIza...' },
-        anthropic: { name: 'Anthropic Claude', model: 'claude-sonnet-4-20250514', url: 'https://console.anthropic.com/settings/keys', placeholder: 'sk-ant-...' },
-        openai:    { name: 'OpenAI', model: 'gpt-4o-mini', url: 'https://platform.openai.com/api-keys', placeholder: 'sk-...' },
-        grok:      { name: 'xAI Grok', model: 'grok-3-mini', url: 'https://console.x.ai/', placeholder: 'xai-...' },
-        custom:    { name: 'Custom OpenAI-Compatible', model: 'gpt-4o-mini', url: '', placeholder: 'sk-...' }
-      };
-
-      const U30AI = {
-        app: 'day-17-careeros',
-        left: 0,
-        total: 5,
-        offline: false,
-        prov: 'gemini',
-        model: 'gemini-2.5-flash',
-        endpoint: '',
-        key: '',
-
-        loadConfig() {
-          try {
-            const cfg = JSON.parse(safeStore.get(STORAGE_BYOK, '{}') || '{}');
-            if (cfg.provider && U30_PROVS[cfg.provider]) this.prov = cfg.provider;
-            this.model = cfg.model || U30_PROVS[this.prov].model;
-            this.endpoint = cfg.endpoint || '';
-            this.key = cfg.key || '';
-          } catch (_) {}
-        },
-
-        saveConfig() {
-          safeStore.set(STORAGE_BYOK, JSON.stringify({
-            provider: this.prov,
-            model: this.model,
-            endpoint: this.endpoint,
-            key: this.key
-          }));
-        },
-
-        async fetchLives() {
-          try {
-            const r = await fetch(`/api/ai?app=${encodeURIComponent(this.app)}`, { cache: 'no-store' });
-            if (!r.ok) { this.offline = true; this.left = 0; this.renderLives(); return; }
-            const j = await r.json();
-            if (typeof j.left === 'number') {
-              this.left = j.left;
-              this.total = j.total || 5;
-              this.offline = false;
-            }
-          } catch (_) {
-            this.offline = true;
-            this.left = 0;
-          }
-          this.renderLives();
-        },
-
-        heartSvg(full, pop) {
-          return `<svg class="u30-heart ${full ? 'full' : 'lost'}${pop ? ' pop' : ''}" viewBox="0 0 11 10" aria-hidden="true"><rect x="1" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="0" y="2" width="5" height="3"/><rect x="6" y="2" width="5" height="3"/><rect x="1" y="5" width="9" height="2"/><rect x="2" y="7" width="7" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg>`;
-        },
-
-        renderLives(popIdx = -1) {
-          const bar = $('u30LivesBar');
-          if (!bar) return;
-          const isFr = state.lang === 'fr';
-          this.loadConfig();
-
-          if (this.key) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">AI CREDITS</span>
-              <span class="lives-own">∞ ${isFr ? 'Votre propre clé, sans limite' : 'Your own key, no limit'}</span>
-              <span class="lives-msg">${escapeHtml(U30_PROVS[this.prov].name)} · ${escapeHtml(this.model)}</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="livesChangeKeyBtn">🔑 ${isFr ? 'Changer de clé' : 'Manage Key'}</button>
-            `;
-            $('livesChangeKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          if (this.offline) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'MODE LOCAL' : 'LOCAL DESK'}</span>
-              <span class="lives-msg">${isFr ? 'Kanban, alertes et modèles sont prêts hors-ligne. Branchez votre clé pour les pitchs IA.' : 'Kanban, alerts & templates work offline. Plug in your own key for tailored AI pitches.'}</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-            return;
-          }
-
-          const hearts = Array.from({ length: this.total }, (_, i) => this.heartSvg(i < this.left, i === popIdx)).join('');
-          if (this.left > 0) {
-            bar.className = 'lives-bar';
-            bar.innerHTML = `
-              <span class="lives-lbl">${isFr ? 'VIES GRATUITES IA' : 'FREE AI LIVES'}</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">${this.left}/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Messages sur-mesure & questions d’entretien IA.' : 'Tailored outreach & interview prep questions via AI.'}</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          } else {
-            bar.className = 'lives-bar over';
-            bar.innerHTML = `
-              <span class="lives-lbl">GAME OVER</span>
-              <div class="lives-hearts">${hearts}</div>
-              <span class="lives-count">0/${this.total}</span>
-              <span class="lives-msg">${isFr ? 'Plus de vies gratuites. Les modèles locaux restent actifs, ou ajoutez votre clé.' : 'Out of free AI lives. Local templates still work, or plug in your own key.'}</span>
-              <button type="button" class="btn btn-primary btn-sm" id="livesUseKeyBtn">🔑 ${isFr ? 'Utiliser ma propre clé' : 'Use my own key'}</button>
-            `;
-            $('livesUseKeyBtn').addEventListener('click', openByokModal);
-          }
-        },
-
-        async call(prompt) {
-          this.loadConfig();
-          if (this.key) {
-            const p = this.prov;
-            const m = this.model || U30_PROVS[p].model;
-            if (p === 'gemini') {
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.key },
-                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Gemini error');
-              return j.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('') || '';
-            }
-            if (p === 'anthropic') {
-              const r = await fetch('https://api.anthropic.com/v1/messages', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': this.key,
-                  'anthropic-version': '2023-06-01',
-                  'anthropic-dangerous-direct-browser-access': 'true'
-                },
-                body: JSON.stringify({ model: m, max_tokens: 900, messages: [{ role: 'user', content: prompt }] })
-              });
-              const j = await r.json();
-              if (!r.ok) throw new Error(j.error?.message || 'Anthropic error');
-              return j.content?.map(c => c.text || '').join('') || '';
-            }
-            let url = 'https://api.openai.com/v1/chat/completions';
-            if (p === 'grok') url = 'https://api.x.ai/v1/chat/completions';
-            else if (p === 'custom' && this.endpoint) {
-              if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(this.endpoint)) {
-                throw new Error(state.lang === 'fr' ? 'L’endpoint personnalisé doit utiliser HTTPS (ou localhost).' : 'Custom endpoint must use HTTPS (or localhost).');
-              }
-              url = this.endpoint;
-            }
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.key },
-              body: JSON.stringify({ model: m, messages: [{ role: 'user', content: prompt }] })
-            });
-            const j = await r.json();
-            if (!r.ok) throw new Error(j.error?.message || 'AI error');
-            return j.choices?.[0]?.message?.content || '';
-          }
-
-          if (this.left <= 0) {
-            openByokModal();
-            throw new Error(state.lang === 'fr' ? 'Ajoutez votre propre clé API pour utiliser l’IA.' : 'Plug in your own API key to use AI.');
-          }
-
-          const r = await fetch('/api/ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app: this.app, prompt })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (typeof j.left === 'number') {
-            const lostIdx = j.left;
-            this.left = j.left;
-            this.renderLives(lostIdx);
-          }
-          if (!r.ok) {
-            if (r.status === 429) { this.left = 0; this.renderLives(); openByokModal(); }
-            throw new Error(j.error || 'AI service unavailable');
-          }
-          return j.text || '';
-        }
-      };
-
-      function renderModalProvider() {
-        const p = U30AI.prov;
-        const info = U30_PROVS[p];
-        const isFr = state.lang === 'fr';
-        $('provPills').querySelectorAll('.prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p));
-        $('customEndpointGroup').style.display = p === 'custom' ? 'grid' : 'none';
-        $('aiModelInput').value = U30AI.model || info.model;
-        $('aiKeyInput').placeholder = info.placeholder;
-        $('aiEndpointInput').value = U30AI.endpoint || '';
-        const linkHtml = info.url
-          ? `<a class="key-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isFr ? 'Obtenir une clé ' + info.name + ' →' : 'Get a ' + info.name + ' key →')}</a>`
-          : escapeHtml(isFr ? 'Utilisez un endpoint compatible OpenAI (HTTPS)' : 'Use any OpenAI-compatible HTTPS endpoint');
-        $('keyStepsBox').innerHTML = `
-          <div><strong>${isFr ? '3 étapes rapides :' : '3 quick steps:'}</strong></div>
-          <ol>
-            <li>${linkHtml}</li>
-            <li>${isFr ? 'Copiez et collez votre clé API ci-dessous.' : 'Copy and paste your API key below.'}</li>
-            <li>${isFr ? 'Enregistrez : elle reste dans votre navigateur (localStorage).' : 'Save: it stays in your browser localStorage only.'}</li>
-          </ol>
-        `;
-      }
-
-      function openByokModal() {
-        U30AI.loadConfig();
-        $('aiKeyInput').value = U30AI.key;
-        $('aiErrBox').textContent = '';
-        renderModalProvider();
-        $('byokModal').classList.add('open');
-      }
-
-      $('provPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('.prov-pill');
-        if (!btn) return;
-        U30AI.prov = btn.dataset.prov;
-        U30AI.model = U30_PROVS[U30AI.prov].model;
-        renderModalProvider();
-      });
-
-      $('openByokBtn').addEventListener('click', openByokModal);
-      $('closeByokModal').addEventListener('click', () => $('byokModal').classList.remove('open'));
-      $('byokModal').addEventListener('click', (e) => { if (e.target === $('byokModal')) $('byokModal').classList.remove('open'); });
-
-      $('saveKeyOnlyBtn').addEventListener('click', () => {
-        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = $('aiEndpointInput').value.trim();
-        U30AI.key = $('aiKeyInput').value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        $('byokModal').classList.remove('open');
-        showToast(state.lang === 'fr' ? 'Clé enregistrée ! ∞' : 'Key saved! ∞');
-      });
-
-      $('clearAiKeyBtn').addEventListener('click', () => {
-        safeStore.remove(STORAGE_BYOK);
-        U30AI.key = '';
-        $('aiKeyInput').value = '';
-        U30AI.renderLives();
-        showToast(state.lang === 'fr' ? 'Clé API supprimée' : 'API key cleared');
-      });
-
-      async function runAiOutreachAndPrep() {
-        const item = state.items.find(i => i.id === $('outreachRoleSelect').value) || state.items[0];
-        if (!item) return;
-        const langName = state.lang === 'fr' ? 'French' : 'English';
-        const prompt = `In ${langName}:
-1) Write a concise, human, non-cringe ${state.selectedTpl} outreach message (max 100 words) from ${$('senderNameInput').value || 'Salah'} to ${item.contact || 'Hiring Team'} at ${item.company} for the ${item.role} (${item.type}) role. Proof point: ${$('senderAngleInput').value}. Context: ${item.notes || 'none'}.
-2) Then add a clear separator "---INTERVIEW PREP---" followed by 3 sharp, role-specific interview prep questions to expect for ${item.role} at ${item.company}.`;
-
-        const btn = $('runAiQuickBtn');
-        const oldHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = '⏳…';
-        $('aiErrBox').textContent = state.lang === 'fr' ? 'Génération…' : 'Generating…';
-
-        try {
-          const reply = await U30AI.call(prompt);
-          const parts = reply.split(/---INTERVIEW PREP---/i);
-          $('outreachOutput').value = (parts[0] || reply).trim();
-          if (parts[1] && parts[1].trim()) {
-            $('aiPrepBox').textContent = (state.lang === 'fr' ? '🎯 3 Questions d’entretien ciblées :\n' : '🎯 3 Tailored Interview Prep Questions:\n') + parts[1].trim();
-            $('aiPrepBox').classList.add('show');
-          }
-          $('aiStatusHint').textContent = '✨ ' + (state.lang === 'fr' ? 'Généré via IA' : 'Generated via AI');
-          $('byokModal').classList.remove('open');
-        } catch (err) {
-          $('aiErrBox').textContent = 'Error: ' + err.message;
-          showToast(err.message);
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = oldHtml;
-        }
-      }
-
-      $('runAiQuickBtn').addEventListener('click', runAiOutreachAndPrep);
-      $('runAiPitchBtn').addEventListener('click', () => {
-        U30AI.model = $('aiModelInput').value.trim() || U30_PROVS[U30AI.prov].model;
-        U30AI.endpoint = $('aiEndpointInput').value.trim();
-        U30AI.key = $('aiKeyInput').value.trim();
-        U30AI.saveConfig();
-        U30AI.renderLives();
-        runAiOutreachAndPrep();
-      });
-
-      $('aiRolePrepBtn').addEventListener('click', async () => {
-        const company = $('fCompany').value.trim() || 'this company';
-        const role = $('fRole').value.trim() || 'this role';
-        const langName = state.lang === 'fr' ? 'French' : 'English';
-        const btn = $('aiRolePrepBtn');
-        btn.disabled = true;
-        try {
-          const reply = await U30AI.call(`In ${langName}, give 3 concise, high-signal interview prep questions (1 line each, bulleted) for a ${role} candidate at ${company}. Notes: ${$('fNotes').value || 'none'}.`);
-          const lines = reply.split('\n').map(l => l.replace(/^[-*•\d.)\s]+/, '').trim()).filter(Boolean).slice(0, 3);
-          lines.forEach(q => state.tempChecklist.push({ text: '🎯 ' + q, done: false }));
-          renderChecklistUI();
-          showToast(state.lang === 'fr' ? '3 questions ajoutées à la checklist !' : '3 AI prep questions added!');
-        } catch (err) {
-          showToast(err.message);
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      // ---------- Export / Import / Reset ----------
-      $('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'careeros-pipeline.json';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      $('importJsonBtn').addEventListener('click', () => $('importFileInput').click());
-      $('importFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 512 * 1024) {
-          showToast(state.lang === 'fr' ? 'Fichier trop lourd (max 512 Ko).' : 'File too large (max 512 KB).');
-          e.target.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '[]'));
-            if (!Array.isArray(parsed)) throw new Error('Invalid JSON');
-            const sanitized = parsed
-              .filter(it => it && typeof it.company === 'string' && typeof it.role === 'string')
-              .slice(0, 200)
-              .map((it, idx) => ({
-                id: typeof it.id === 'string' && it.id ? it.id : `opp_imp_${Date.now()}_${idx}`,
-                company: String(it.company).trim().slice(0, 120),
-                role: String(it.role).trim().slice(0, 160),
-                type: it.type === 'freelance' ? 'freelance' : 'fulltime',
-                stage: VALID_STAGE_IDS.has(it.stage) ? it.stage : 'wishlist',
-                comp: String(it.comp || '').slice(0, 80),
-                followup: /^\d{4}-\d{2}-\d{2}$/.test(String(it.followup || '')) ? String(it.followup) : '',
-                contact: String(it.contact || '').slice(0, 120),
-                location: String(it.location || '').slice(0, 120),
-                notes: String(it.notes || '').slice(0, 2000),
-                checklist: Array.isArray(it.checklist)
-                  ? it.checklist.filter(c => c && typeof c.text === 'string').slice(0, 40).map(c => ({ text: String(c.text).slice(0, 240), done: Boolean(c.done) }))
-                  : defaultChecklist()
-              }));
-            if (!sanitized.length) throw new Error('No valid entries');
-            state.items = sanitized;
-            saveItems();
-            renderAll();
-            showToast(state.lang === 'fr' ? `${sanitized.length} piste(s) importée(s) ✓` : `Imported ${sanitized.length} opportunity(ies) ✓`);
-          } catch (_) {
-            showToast(state.lang === 'fr' ? 'JSON invalide ou incompatible.' : 'Invalid or incompatible JSON file.');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      $('exportCsvBtn').addEventListener('click', () => {
-        const cols = ['company', 'role', 'type', 'stage', 'comp', 'followup', 'contact', 'location', 'notes'];
-        const csvEscape = (v) => {
-          let s = String(v || '');
-          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-          return `"${s.replace(/"/g, '""')}"`;
-        };
-        const rows = [cols.join(','), ...state.items.map(i => cols.map(c => csvEscape(i[c])).join(','))];
-        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'careeros-pipeline.csv';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      const resetDemoBtn = $('resetDemoBtn');
-      resetDemoBtn.addEventListener('click', () => {
-        if (resetDemoBtn.dataset.armed !== '1') {
-          resetDemoBtn.dataset.armed = '1';
-          resetDemoBtn.textContent = I18N[state.lang].confirmReset;
-          setTimeout(() => {
-            resetDemoBtn.dataset.armed = '0';
-            resetDemoBtn.textContent = I18N[state.lang].resetDemo;
-          }, 3000);
-          return;
-        }
-        resetDemoBtn.dataset.armed = '0';
-        resetDemoBtn.textContent = I18N[state.lang].resetDemo;
-        state.items = getDemoData();
-        saveItems();
-        renderAll();
-        showToast(I18N[state.lang].demoResetToast);
-      });
-
-      // ---------- Event Wiring ----------
-      $('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderBoard(); });
-      $('typeFilters').addEventListener('click', (e) => {
-        const btn = e.target.closest('.pill');
-        if (!btn) return;
-        $('typeFilters').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        state.typeFilter = btn.dataset.type;
-        renderBoard();
-      });
-
-      $('outreachRoleSelect').addEventListener('change', generateTemplateDraft);
-      $('senderNameInput').addEventListener('input', () => { saveProfile(); generateTemplateDraft(); });
-      $('senderAngleInput').addEventListener('input', () => { saveProfile(); generateTemplateDraft(); });
-      $('regenerateDraftBtn').addEventListener('click', generateTemplateDraft);
-      $('tplTabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('.tpl-tab');
-        if (!btn) return;
-        $('tplTabs').querySelectorAll('.tpl-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.selectedTpl = btn.dataset.tpl;
-        generateTemplateDraft();
-      });
-
-      $('copyDraftBtn').addEventListener('click', async () => {
-        const text = $('outreachOutput').value;
-        try { await navigator.clipboard.writeText(text); } catch (_) {
-          $('outreachOutput').select();
-          document.execCommand('copy');
-        }
-        showToast(I18N[state.lang].copiedToast);
-      });
-
-      // ---------- Keyboard Shortcuts ----------
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
-        if (e.key === 'Escape') {
-          if ($('roleModal').classList.contains('open')) closeRoleModal();
-          if ($('byokModal').classList.contains('open')) $('byokModal').classList.remove('open');
-          return;
-        }
-        if (typing) return;
-        if (e.key === '/') {
-          e.preventDefault();
-          $('searchInput').focus();
-        } else if (e.key.toLowerCase() === 'n') {
-          e.preventDefault();
-          openAddModal();
-        }
-      });
-
-      // ---------- Language & Download HTML ----------
-      function applyLanguage() {
-        const t = I18N[state.lang];
-        document.documentElement.lang = state.lang;
-        $('langToggle').textContent = state.lang === 'en' ? 'FR' : 'EN';
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.dataset.i18n;
-          if (t[k]) el.textContent = t[k];
-        });
-        if ($('searchInput')) $('searchInput').placeholder = t.searchPlaceholder;
-        if ($('newCheckItemInput')) $('newCheckItemInput').placeholder = t.addTaskPlaceholder;
-        renderAll();
-      }
-
-      $('langToggle').addEventListener('click', () => {
-        state.lang = state.lang === 'en' ? 'fr' : 'en';
-        applyLanguage();
-      });
-
-      $('downloadHtmlBtn').addEventListener('click', () => {
-        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'day-17-careeros.html';
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      function renderAll() {
-        renderStats();
-        renderBoard();
-        populateOutreachSelect();
-        U30AI.renderLives();
-      }
-
-      loadProfile();
-      state.items = loadItems();
-      U30AI.loadConfig();
-      U30AI.fetchLives();
-      applyLanguage();
-    })();
-  </script>
+  <div class="tabs" id="tabs"></div>
+  <section class="board" id="board" aria-label="Pipeline"></section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">It doesn't read your inbox. You copy the draft and send it yourself, which is also why it can't spam anyone.</li>
+      <li data-i18n="u2">The CV check counts words, it doesn't understand meaning. "Led a team" and "management" are different words to it.</li>
+      <li data-i18n="u3">Everything lives in this browser. Export a backup if you switch devices or clear your history.</li>
+    </ul>
+  </section>
+  <footer class="pg"><button class="btn sm ghost" id="exp" data-i18n="exp">Export backup (.json)</button><button class="btn sm ghost" id="csv" data-i18n="csv">Export CSV</button><button class="btn sm ghost" id="imp" data-i18n="imp">Import backup</button><input type="file" id="impF" accept=".json,application/json" hidden><span data-i18n="foot">No account. Nothing leaves your browser.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dT">
+  <header><h3 id="dT"></h3><button class="btn sm ghost" id="dClose" aria-label="Close">✕</button></header>
+  <div class="body" id="dBody"></div>
+  <footer><button class="btn sm ghost" id="dDel" data-i18n="del">Delete</button><button class="btn ink" id="dSave" data-i18n="saveB">Save</button></footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const STAGES=['spot','applied','talk','interview','offer','closed'];
+// days until the next follow-up when a card enters a stage
+const RULE={spot:3,applied:7,talk:4,interview:1,offer:2,closed:null};
+let D={items:[],cv:'',goal:5,tab:'applied'};
+try{const o=JSON.parse(localStorage.getItem('u30_d17_v2')||'null');if(o&&Array.isArray(o.items))D=Object.assign(D,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d17_v2',JSON.stringify(D))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const addD=(n,from)=>{const d=from?new Date(from+'T00:00'):today();d.setDate(d.getDate()+n);return iso(d)};
+const daysFrom=s=>s?Math.round((new Date(s+'T00:00')-today())/864e5):null;
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 17 · CAREEROS',lede:'Job searches die in the follow-up. This one tells you who to nudge today.',story:'Most people apply, wait, and never write again. The ones who get the interview often just sent a short, polite second message. This board does the remembering: every move sets the next follow-up, and the message is already drafted.',todayT:'Today',todayH:'Overdue first. Open a card to see the draft, copy it, send it from your own email, then mark it done.',matchT:'Does my CV match this job?',matchH:'Paste the job post and your CV. You get the words the post repeats that your CV never says. Nothing is sent anywhere.',post:'Job post',postPh:'Paste the job description…',cv:'Your CV (kept in this browser)',cvPh:'Paste your CV text…',add:'+ Add an opportunity',searchPh:'Search company, role, contact…',demo:'Load example',unfT:"What's still unfinished",u1:"It doesn't read your inbox. You copy the draft and send it yourself, which is also why it can't spam anyone.",u2:'The CV check counts words, it doesn\'t understand meaning. "Led a team" and "management" are different words to it.',u3:'Everything lives in this browser. Export a backup if you switch devices or clear your history.',exp:'Export backup (.json)',csv:'Export CSV',imp:'Import backup',foot:'No account. Nothing leaves your browser.',del:'Delete',saveB:'Save',
+ st:{spot:'Spotted',applied:'Applied',talk:'Talking',interview:'Interview',offer:'Offer',closed:'Closed'},
+ stats:{active:'active',applied:'applied this week',resp:'reply rate',int:'interviews'},goal:n=>`goal ${n}/week`,
+ clear:'Nothing to chase today. Add an opportunity, or enjoy the quiet.',
+ over:n=>`${n} day${n>1?'s':''} late`,due:'today',inD:n=>`in ${n} d`,
+ why:{spot:'You saved it 3 days ago. Apply or drop it.',applied:'No news since you applied. A short nudge is normal.',talk:'Keep the thread warm.',interview:'Send a thank-you within 24 hours.',offer:'Answer or ask your questions.'},
+ draft:'Draft',copy:'Copy',done:'Done, next in…',snooze:'+3 days',open:'Open',
+ f:{role:'Role',company:'Company',contact:'Contact name',email:'Contact email',link:'Job link',stage:'Stage',next:'Next follow-up',kind:'Type',notes:'Notes',source:'Where you found it'},kinds:{job:'Job',free:'Freelance'},
+ newT:'New opportunity',history:'History',moved:(a)=>`Moved to ${a}`,touched:'Followed up',created:'Added',
+ saved:'Saved.',copied:'Copied. Send it from your own email.',confirmDel:'Delete this opportunity?',imported:n=>`${n} opportunities imported.`,bad:'Not a CareerOS backup.',
+ score:(p)=>`${p}% of the job post's key words appear in your CV.`,missing:'Missing from your CV',present:'Already there',needBoth:'Paste both texts to see the match.',
+ tpl:{
+  spot:c=>`Hi ${c.contact||'there'},\n\nI came across the ${c.role} role at ${c.company} and it looks like a strong fit with what I've been doing. Before I apply, is there anything about the team or the priorities for this role you'd tell a candidate?\n\nThanks,\n`,
+  applied:c=>`Hi ${c.contact||'there'},\n\nI applied for the ${c.role} position at ${c.company} on ${c.appliedOn||'recently'} and wanted to check in. I'm still very interested, and happy to share anything that would help with the review.\n\nThank you for your time,\n`,
+  talk:c=>`Hi ${c.contact||'there'},\n\nThanks again for our conversation about ${c.role}. Just following up on next steps: is there anything else you need from me?\n\nBest,\n`,
+  interview:c=>`Hi ${c.contact||'there'},\n\nThank you for the interview today for the ${c.role} role. I enjoyed learning more about ${c.company}, and the conversation made me even more interested in the position.\n\nLooking forward to hearing about next steps,\n`,
+  offer:c=>`Hi ${c.contact||'there'},\n\nThank you for the offer for the ${c.role} role. I'm excited about it. Before I confirm, could we have a short call to go over a couple of details?\n\nBest regards,\n`}},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 17 · CAREEROS',lede:"Une recherche d'emploi meurt dans la relance. Celui-ci vous dit qui relancer aujourd'hui.",story:"La plupart des gens postulent, attendent, et ne réécrivent jamais. Ceux qui décrochent l'entretien ont souvent juste envoyé un deuxième message court et poli. Ce tableau se souvient à votre place : chaque étape fixe la prochaine relance, et le message est déjà rédigé.",todayT:"Aujourd'hui",todayH:"En retard d'abord. Ouvrez une carte pour voir le brouillon, copiez-le, envoyez-le depuis votre messagerie, puis marquez-le fait.",matchT:'Mon CV colle-t-il à cette offre ?',matchH:"Collez l'offre et votre CV. Vous obtenez les mots que l'offre répète et que votre CV ne dit jamais. Rien n'est envoyé.",post:"L'offre",postPh:"Collez la description du poste…",cv:'Votre CV (gardé dans ce navigateur)',cvPh:'Collez le texte de votre CV…',add:'+ Ajouter une opportunité',searchPh:'Chercher entreprise, poste, contact…',demo:"Charger un exemple",unfT:"Ce qui n'est pas fini",u1:"Il ne lit pas votre boîte mail. Vous copiez le brouillon et l'envoyez vous-même, c'est aussi pour ça qu'il ne peut spammer personne.",u2:"La vérification du CV compte des mots, elle ne comprend pas le sens. « Encadré une équipe » et « management » sont deux mots différents pour elle.",u3:"Tout vit dans ce navigateur. Exportez une sauvegarde si vous changez d'appareil ou videz l'historique.",exp:'Exporter la sauvegarde (.json)',csv:'Exporter en CSV',imp:'Importer une sauvegarde',foot:'Pas de compte. Rien ne quitte votre navigateur.',del:'Supprimer',saveB:'Enregistrer',
+ st:{spot:'Repérée',applied:'Postulée',talk:'En échange',interview:'Entretien',offer:'Offre',closed:'Close'},
+ stats:{active:'actives',applied:'candidatures cette semaine',resp:'taux de réponse',int:'entretiens'},goal:n=>`objectif ${n}/semaine`,
+ clear:"Personne à relancer aujourd'hui. Ajoutez une opportunité, ou profitez du calme.",
+ over:n=>`${n} j de retard`,due:"aujourd'hui",inD:n=>`dans ${n} j`,
+ why:{spot:"Repérée il y a 3 jours. Postulez ou laissez tomber.",applied:"Pas de nouvelles depuis la candidature. Une relance courte est normale.",talk:"Gardez le fil chaud.",interview:"Envoyez un remerciement sous 24 heures.",offer:"Répondez ou posez vos questions."},
+ draft:'Brouillon',copy:'Copier',done:'Fait, prochaine dans…',snooze:'+3 jours',open:'Ouvrir',
+ f:{role:'Poste',company:'Entreprise',contact:'Nom du contact',email:'E-mail du contact',link:"Lien de l'offre",stage:'Étape',next:'Prochaine relance',kind:'Type',notes:'Notes',source:'Où vous l\'avez trouvée'},kinds:{job:'Emploi',free:'Freelance'},
+ newT:'Nouvelle opportunité',history:'Historique',moved:(a)=>`Passée en ${a}`,touched:'Relance faite',created:'Ajoutée',
+ saved:'Enregistré.',copied:'Copié. Envoyez-le depuis votre messagerie.',confirmDel:'Supprimer cette opportunité ?',imported:n=>`${n} opportunités importées.`,bad:"Ce n'est pas une sauvegarde CareerOS.",
+ score:(p)=>`${p} % des mots clés de l'offre apparaissent dans votre CV.`,missing:'Absents de votre CV',present:'Déjà présents',needBoth:'Collez les deux textes pour voir la correspondance.',
+ tpl:{
+  spot:c=>`Bonjour ${c.contact||''},\n\nJ'ai vu le poste de ${c.role} chez ${c.company} et il correspond bien à ce que je fais. Avant de postuler, y a-t-il quelque chose sur l'équipe ou les priorités du poste que vous diriez à un candidat ?\n\nMerci,\n`,
+  applied:c=>`Bonjour ${c.contact||''},\n\nJ'ai postulé au poste de ${c.role} chez ${c.company} le ${c.appliedOn||'récemment'} et je me permets de revenir vers vous. Je reste très intéressé·e, et disponible pour tout élément utile à l'étude de ma candidature.\n\nMerci pour votre temps,\n`,
+  talk:c=>`Bonjour ${c.contact||''},\n\nMerci encore pour notre échange sur le poste de ${c.role}. Je reviens vers vous pour la suite : avez-vous besoin d'autre chose de ma part ?\n\nBien à vous,\n`,
+  interview:c=>`Bonjour ${c.contact||''},\n\nMerci pour l'entretien d'aujourd'hui pour le poste de ${c.role}. J'ai apprécié d'en apprendre plus sur ${c.company}, et l'échange m'a encore plus donné envie de rejoindre l'équipe.\n\nAu plaisir d'avoir des nouvelles pour la suite,\n`,
+  offer:c=>`Bonjour ${c.contact||''},\n\nMerci pour cette offre pour le poste de ${c.role}. Elle me réjouit. Avant de confirmer, pourrions-nous prendre un court appel pour revoir quelques détails ?\n\nBien cordialement,\n`}}
+};
+const t=k=>T[lang][k];
+
+/* ---------- stats ---------- */
+function drawStats(){
+  const act=D.items.filter(i=>i.stage!=='closed');
+  const weekAgo=addD(-7);const appliedWeek=D.items.filter(i=>i.appliedOn&&i.appliedOn>=weekAgo).length;
+  const applied=D.items.filter(i=>i.appliedOn).length;const replied=D.items.filter(i=>i.appliedOn&&i.replied).length;
+  const ints=D.items.filter(i=>i.interviewed).length;
+  $('#stats').innerHTML=`<div class="stat"><b>${act.length}</b><span>${t('stats').active}</span></div>
+   <div class="stat"><b>${appliedWeek}</b><span>${t('stats').applied}</span><div class="goal"><i style="width:${Math.min(100,appliedWeek/D.goal*100)}%"></i></div><span>${t('goal')(D.goal)}</span></div>
+   <div class="stat"><b>${applied?Math.round(replied/applied*100):0}%</b><span>${t('stats').resp}</span></div>
+   <div class="stat"><b>${ints}</b><span>${t('stats').int}</span></div>`;
+}
+
+/* ---------- today ---------- */
+function drawToday(){
+  const list=D.items.filter(i=>i.stage!=='closed'&&i.next&&daysFrom(i.next)<=0).sort((a,b)=>a.next.localeCompare(b.next));
+  $('#todayN').textContent=list.length;
+  $('#todo').innerHTML=list.length?list.map(i=>{const d=-daysFrom(i.next);const cls=d>0?'over':'due';const msg=t('tpl')[i.stage]?t('tpl')[i.stage](i):'';
+    return `<div class="td ${cls}"><div class="h"><b>${esc(i.company)}</b><small>${esc(i.role)} · ${esc(t('st')[i.stage])} · ${d>0?esc(t('over')(d)):esc(t('due'))}</small></div>
+      <div class="why">${esc(t('why')[i.stage]||'')}</div>
+      ${msg?`<details><summary>${esc(t('draft'))}</summary><textarea data-msg="${i.id}">${esc(msg)}</textarea></details>`:''}
+      <div class="a">${msg?`<button class="btn sm ink" data-copy="${i.id}">${esc(t('copy'))}</button>`:''}<button class="btn sm go" data-touch="${i.id}">✓ ${esc(t('done'))} ${RULE[i.stage]||3} d</button><button class="btn sm ghost" data-snooze="${i.id}">${esc(t('snooze'))}</button><button class="btn sm ghost" data-edit="${i.id}">${esc(t('open'))}</button></div></div>`}).join(''):`<p class="clear">${esc(t('clear'))}</p>`;
+}
+
+/* ---------- board ---------- */
+let q='';
+function drawBoard(){
+  const items=D.items.filter(i=>!q||[i.company,i.role,i.contact,i.notes].join(' ').toLowerCase().includes(q));
+  $('#tabs').innerHTML=STAGES.map(s=>`<button data-tab="${s}" aria-pressed="${D.tab===s}">${esc(t('st')[s])} ${items.filter(i=>i.stage===s).length}</button>`).join('');
+  $('#board').innerHTML=STAGES.map(s=>{const its=items.filter(i=>i.stage===s);return `<div class="col${D.tab===s?' show':''}" data-col="${s}"><h3>${esc(t('st')[s])}<span>${its.length}</span></h3>
+    ${its.map(i=>{const d=daysFrom(i.next);const cls=i.stage==='closed'||d==null?'':d<0?'over':d===0?'due':'ok';return `<button class="cd" draggable="true" data-edit="${i.id}" data-id="${i.id}"><b>${esc(i.role||'?')}</b><span class="co">${esc(i.company)}${i.kind==='free'?' · '+esc(t('kinds').free):''}</span>${i.stage!=='closed'&&i.next?`<span class="nx"><i class="dot ${cls}"></i>${d<0?esc(t('over')(-d)):d===0?esc(t('due')):esc(t('inD')(d))}</span>`:i.stage==='closed'?`<span class="nx">${i.outcome==='won'?'🏆':'·'}</span>`:''}</button>`}).join('')}
+    ${s==='spot'?`<button class="addc" data-addin="spot">+</button>`:''}</div>`}).join('');
+}
+function drawAll(){drawStats();drawToday();drawBoard();save()}
+
+function setStage(i,s){if(i.stage===s)return;i.log=i.log||[];i.log.push({d:iso(today()),a:'moved',s});i.stage=s;
+  if(s==='applied'&&!i.appliedOn)i.appliedOn=iso(today());
+  if(['talk','interview','offer'].includes(s))i.replied=true;if(s==='interview')i.interviewed=true;
+  i.next=RULE[s]!=null?addD(s==='interview'?0:RULE[s]):'';}
+
+/* drag */
+let dragId=null;
+$('#board').addEventListener('dragstart',e=>{const c=e.target.closest('.cd');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('#board').addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.col').forEach(c=>c.classList.remove('over'))});
+$('#board').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('over',x===c))});
+$('#board').addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();const i=D.items.find(x=>x.id===dragId);setStage(i,c.dataset.col);toast(t('moved')(t('st')[c.dataset.col]));drawAll()});
+
+/* ---------- drawer ---------- */
+let editing=null;
+function openDrawer(id,stage){
+  editing=id?D.items.find(x=>x.id===id):{id:uid(),stage:stage||'spot',kind:'job',company:'',role:'',contact:'',email:'',link:'',source:'',notes:'',next:addD(RULE[stage||'spot']),log:[{d:iso(today()),a:'created'}],_new:true};
+  const f=t('f'),i=editing;
+  $('#dT').textContent=i._new?t('newT'):`${i.role} · ${i.company}`;
+  $('#dBody').innerHTML=`<div class="g2"><label>${f.company}<input data-k="company" value="${esc(i.company)}" maxlength="80"></label><label>${f.role}<input data-k="role" value="${esc(i.role)}" maxlength="80"></label></div>
+   <div class="g2"><label>${f.stage}<select data-k="stage">${STAGES.map(s=>`<option value="${s}"${s===i.stage?' selected':''}>${esc(t('st')[s])}</option>`).join('')}</select></label><label>${f.next}<input type="date" data-k="next" value="${esc(i.next)}"></label></div>
+   <div class="g2"><label>${f.contact}<input data-k="contact" value="${esc(i.contact)}" maxlength="60"></label><label>${f.email}<input type="email" data-k="email" value="${esc(i.email)}" maxlength="100"></label></div>
+   <div class="g2"><label>${f.kind}<select data-k="kind"><option value="job"${i.kind==='job'?' selected':''}>${t('kinds').job}</option><option value="free"${i.kind==='free'?' selected':''}>${t('kinds').free}</option></select></label><label>${f.source}<input data-k="source" value="${esc(i.source)}" maxlength="60"></label></div>
+   <label>${f.link}<input type="url" data-k="link" value="${esc(i.link)}" maxlength="300"></label>
+   <label>${f.notes}<textarea data-k="notes" maxlength="2000">${esc(i.notes)}</textarea></label>
+   ${i.stage==='closed'?`<label>Outcome<select data-k="outcome"><option value="lost"${i.outcome!=='won'?' selected':''}>✕</option><option value="won"${i.outcome==='won'?' selected':''}>🏆</option></select></label>`:''}
+   ${i.log&&i.log.length?`<div><b style="font-size:13px">${t('history')}</b><div class="log">${i.log.slice().reverse().map(l=>`<span>${esc(l.d)} · ${esc(l.a==='moved'?t('moved')(t('st')[l.s]):l.a==='touch'?t('touched'):t('created'))}</span>`).join('')}</div></div>`:''}`;
+  $('#dDel').hidden=!!i._new;$('#drawer').hidden=false;$('#scrim').hidden=false;setTimeout(()=>$('#dBody input').focus(),30);
+}
+function closeDrawer(){$('#drawer').hidden=true;$('#scrim').hidden=true;editing=null}
+$('#dSave').addEventListener('click',()=>{
+  const i=editing;const vals={};document.querySelectorAll('#dBody [data-k]').forEach(el=>vals[el.dataset.k]=el.value.trim());
+  const newStage=vals.stage;delete vals.stage;Object.assign(i,vals);
+  if(i._new){delete i._new;i.stage='spot';D.items.push(i)}
+  if(newStage!==i.stage){const nx=vals.next;setStage(i,newStage);if(nx&&nx!==editing.next)i.next=nx}
+  if(!i.company&&!i.role){i.role='?'}
+  closeDrawer();drawAll();toast(t('saved'));
+});
+$('#dDel').addEventListener('click',()=>{if(!confirm(t('confirmDel')))return;D.items=D.items.filter(x=>x!==editing);closeDrawer();drawAll()});
+$('#dClose').addEventListener('click',closeDrawer);$('#scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeDrawer()});
+
+/* ---------- match ---------- */
+const STOP=new Set(('a an the and or of to in on for with as at by from is are be will you your our we us this that it its their they who what which can may must should would able ability strong good great new work working team teams role job position company including include etc years year experience experiences plus also within across about into using use used other such well more than all any both each per via who whom whose not no yes '+
+ 'le la les un une des du de et ou à au aux en dans pour par sur avec sans est sont être sera vous votre vos nous notre nos ce cette ces il elle ils elles qui que quoi dont où plus moins très bien bon bonne nouveau nouvelle poste emploi entreprise équipe travail ans année expérience expériences ainsi aussi tout tous toute toutes chaque').split(' '));
+function terms(txt){const w=(txt.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').match(/[a-z][a-z+#.\-]{1,}/g)||[]).map(x=>x.replace(/[.\-]+$/,'')).filter(x=>x.length>1&&!STOP.has(x));
+  const c=new Map();w.forEach(x=>c.set(x,(c.get(x)||0)+1));
+  for(let k=0;k<w.length-1;k++){const bg=w[k]+' '+w[k+1];c.set(bg,(c.get(bg)||0)+.9)}
+  return c}
+function drawMatch(){
+  const post=$('#post').value.trim(),cv=$('#cv').value.trim();
+  if(!post||!cv){$('#matchOut').innerHTML=`<p class="hint" style="margin-top:10px">${esc(t('needBoth'))}</p>`;return}
+  const P=terms(post);const cvn=' '+cv.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9+#.\- ]+/g,' ').replace(/\s+/g,' ')+' ';
+  let top=[...P].filter(([k,v])=>v>=(k.includes(' ')?1.8:2)||(/[+#]|^[a-z]{2,}\d/.test(k))).sort((a,b)=>b[1]-a[1]).slice(0,28).map(([k])=>k);
+  const bis=top.filter(k=>k.includes(' '));for(let k=top.length-1;k>=0;k--){if(!top[k].includes(' ')&&bis.some(b=>b.split(' ').includes(top[k])))top.splice(k,1)}
+  const has=top.filter(k=>cvn.includes(' '+k));const miss=top.filter(k=>!has.includes(k));
+  const p=top.length?Math.round(has.length/top.length*100):0;
+  $('#matchOut').innerHTML=`<div class="score"><div class="ring" style="--p:${p}"><span>${p}%</span></div><p>${esc(t('score')(p))}</p></div>
+   <p style="font-size:13px;font-weight:600;margin-top:10px">${esc(t('missing'))}</p><div class="kw">${miss.map(k=>`<span class="miss">${esc(k)}</span>`).join('')||'–'}</div>
+   <p style="font-size:13px;font-weight:600;margin-top:8px">${esc(t('present'))}</p><div class="kw">${has.map(k=>`<span class="has">${esc(k)}</span>`).join('')||'–'}</div>`;
+}
+let mt;$('#post').addEventListener('input',()=>{clearTimeout(mt);mt=setTimeout(drawMatch,300)});
+$('#cv').addEventListener('input',e=>{D.cv=e.target.value;save();clearTimeout(mt);mt=setTimeout(drawMatch,300)});
+
+/* ---------- actions ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.tab){D.tab=d.tab;drawBoard();save();return}
+  if(d.edit){openDrawer(d.edit);return}
+  if(d.addin){openDrawer(null,d.addin);return}
+  if(d.copy){const ta=document.querySelector(`[data-msg="${d.copy}"]`);const txt=ta?ta.value:'';try{await navigator.clipboard.writeText(txt)}catch(_){}toast(t('copied'));return}
+  if(d.touch){const i=D.items.find(x=>x.id===d.touch);i.log=i.log||[];i.log.push({d:iso(today()),a:'touch'});i.next=addD(RULE[i.stage]||3);drawAll();return}
+  if(d.snooze){const i=D.items.find(x=>x.id===d.snooze);i.next=addD(3);drawAll();return}
+});
+$('#add').addEventListener('click',()=>openDrawer(null,'spot'));
+$('#search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawBoard()});
+$('#demo').addEventListener('click',()=>{const fr=lang==='fr';const ex=[
+  {company:'Northwind',role:fr?'Chef de projet formation':'Learning Project Lead',stage:'applied',contact:'Maya',appliedOn:addD(-9),next:addD(-2)},
+  {company:'Blue Harbor',role:fr?'Responsable opérations':'Operations Manager',stage:'interview',contact:'Tom',appliedOn:addD(-14),replied:true,interviewed:true,next:addD(0)},
+  {company:'Lumen Studio',role:fr?'Mission freelance IA':'AI workshop (freelance)',stage:'talk',contact:'Ana',kind:'free',replied:true,appliedOn:addD(-6),next:addD(2)},
+  {company:'Kestrel',role:fr?'Chargé·e de projet digital':'Digital Project Manager',stage:'spot',next:addD(-1)},
+  {company:'Orbit Labs',role:'Program Manager',stage:'closed',appliedOn:addD(-30),outcome:'lost'}];
+  ex.forEach(x=>D.items.push(Object.assign({id:uid(),kind:'job',email:'',link:'',source:'',notes:'',log:[{d:iso(today()),a:'created'}]},x)));drawAll()});
+function dlFile(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600)}
+$('#exp').addEventListener('click',()=>dlFile('careeros-backup.json',JSON.stringify({app:'careeros',v:2,items:D.items},null,1),'application/json'));
+$('#csv').addEventListener('click',()=>{const cols=['company','role','stage','contact','email','link','appliedOn','next','kind','source','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dlFile('careeros.csv',[cols.join(','),...D.items.map(i=>cols.map(c=>q(c==='stage'?t('st')[i.stage]:i[c])).join(','))].join('\n'),'text/csv')});
+$('#imp').addEventListener('click',()=>$('#impF').click());
+$('#impF').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=='careeros'||!Array.isArray(o.items))throw 0;let n=0;o.items.forEach(x=>{if(!STAGES.includes(x.stage))return;if(D.items.some(y=>y.id===x.id))return;D.items.push(x);n++});drawAll();toast(t('imported')(n))}catch(_){toast(t('bad'))}});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));drawAll();drawMatch()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlFile('careeros-day-17.html',html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html')});
+$('#cv').value=D.cv||'';
+applyLang();
+</script>
 </body>
 </html>
