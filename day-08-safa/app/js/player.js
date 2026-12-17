@@ -1,5 +1,8 @@
-// Recitation player. One <audio> element, one verse file at a time (everyayah),
-// but the user only ever sees one surah timeline that starts at 0:00.
+// Recitation player. One verse file at a time (everyayah), but the user only ever
+// sees one surah timeline that starts at 0:00.
+// Gapless: two <audio> elements. While one plays, the other loads the next verse,
+// already moved past the long silence some files open with. The switch happens just
+// before the file ends, so there is no network wait and no stutter between verses.
 import { S, save, data, dayKey, getDay } from './store.js';
 import { t, lang } from './i18n.js';
 import { toast } from './ui.js';
@@ -17,7 +20,17 @@ const pad = (n, l = 3) => String(n).padStart(l, '0');
 export const verseUrl = (s, v, r = S.q.reciter) => `https://everyayah.com/data/${r}/${pad(s)}${pad(v)}.mp3`;
 const wordUrl = (s, v, w) => `https://audio.qurancdn.com/wbw/${pad(s)}_${pad(v)}_${pad(w)}.mp3`;
 
-const audio = new Audio(); audio.preload = 'auto';
+const mk = () => { const a = new Audio(); a.preload = 'auto'; return a; };
+const els = [mk(), mk()];
+let audio = els[0];
+const other = () => audio === els[0] ? els[1] : els[0];
+const keyOf = v => `${S.q.reciter}|${v === 0 ? 0 : P.s}|${v}`;
+// Word timings (ms) of a verse: where the voice starts and ends inside its file.
+const flatOf = v => v === 0 ? P.basTim : (P.tim && P.tim[v - 1]);
+function voiceStart(v) { const f = flatOf(v); if (!f || !f.length) return 0; let m = Infinity; for (let i = 2; i < f.length; i += 4) m = Math.min(m, f[i]); return Number.isFinite(m) ? m : 0; }
+function voiceEnd(v) { const f = flatOf(v); if (!f || !f.length) return 0; let m = 0; for (let i = 3; i < f.length; i += 4) m = Math.max(m, f[i]); return m; }
+// Keep a natural breath (0.4 s) before the voice, cut the rest of the opening silence.
+const headStart = v => Math.max(0, voiceStart(v) - 400) / 1000;
 // P.v = 0 means the basmala prelude (verse 1:1 of the same reciter) before surahs other than 1 and 9.
 export const P = { sleep: 0, s: null, v: null, n: 0, name: '', mode: 'off', a: 0, b: 0, word: false, durs: null, real: {}, tim: null, listeners: new Set(), seekTo: 0 };
 const emit = () => P.listeners.forEach(f => { try { f(); } catch (e) { /* view gone */ } });
@@ -44,10 +57,24 @@ export const currentTime = () => audio.currentTime * 1000;
 
 function src(v) { return v === 0 ? verseUrl(1, 1) : verseUrl(P.s, v); }
 export function playVerse(v, offsetMs = 0) {
-  clearTimeout(gapT); P.gap = false;
-  P.v = v; P.word = false; P.seekTo = offsetMs / 1000;
-  audio.src = src(v); audio.playbackRate = S.q.speed;
-  audio.play().catch(() => {});
+  clearTimeout(gapT); clearTimeout(crossT); P.gap = false;
+  P.v = v; P.word = false;
+  const o = other(), k = keyOf(v);
+  if (!offsetMs && o.dataset.k === k && o.readyState >= 1) {
+    // The next verse is already loaded in the other element: switch, no wait.
+    const old = audio; audio = o; P.seekTo = 0;
+    audio.playbackRate = S.q.speed;
+    if (Math.abs(audio.currentTime - headStart(v)) > 0.25) { try { audio.currentTime = headStart(v); } catch (e) { /* ignore */ } }
+    audio.play().then(() => { old.pause(); }).catch(() => {
+      // Some phones refuse to start a second element in the background: fall back to the one that was playing.
+      old.pause(); audio = old; o.dataset.k = ''; audio.src = src(v); P.seekTo = headStart(v); audio.play().catch(() => {});
+    });
+    if (P.real[v] == null && Number.isFinite(audio.duration)) P.real[v] = audio.duration * 1000;
+  } else {
+    P.seekTo = offsetMs ? offsetMs / 1000 : headStart(v);
+    audio.src = src(v); audio.dataset.k = k; audio.playbackRate = S.q.speed;
+    audio.play().catch(() => {});
+  }
   if (v >= 1) { S.q.heard = { s: P.s, v, n: P.name, at: Date.now() }; const d = getDay(dayKey(), true); if (!d.r) d.r = 1; save(); }
   meta(); emit();
 }
@@ -77,7 +104,7 @@ export function toggle() { if (P.v == null) return playFrom(1); if (audio.paused
 export function stopAtEnd(sv) { P.stopAt = sv; emit(); }
 export function setSleep(x) { if (x !== 'hizb') P.stopAt = null; if (x === 'hizb') return; P.sleep = x === 'end' ? 'end' : x ? Date.now() + x * 60000 : 0; if (x === 'end' && P.mode !== 'off') P.mode = 'off'; emit(); }
 export const sleepLeft = () => P.sleep === 'end' ? 'end' : P.sleep ? Math.max(0, P.sleep - Date.now()) : 0;
-export function stop() { clearTimeout(gapT); P.gap = false; P.stopAt = null; audio.pause(); audio.removeAttribute('src'); P.v = null; P.mode = 'off'; P.word = false; emit(); }
+export function stop() { clearTimeout(gapT); clearTimeout(crossT); P.gap = false; P.stopAt = null; els.forEach(a => { a.pause(); a.removeAttribute('src'); a.dataset.k = ''; }); P.v = null; P.mode = 'off'; P.word = false; emit(); }
 export function seek(ms) {
   if (!P.durs) return;
   let v = hasBasmala(P.s) ? 0 : 1, acc = 0;
@@ -89,13 +116,22 @@ export function seek(ms) {
 export function next() { if (P.v != null && P.v < P.n) playVerse(P.v + 1); }
 export function prev() { if (P.v == null) return; if (audio.currentTime > 2 || P.v <= 1) audio.currentTime = 0; else playVerse(P.v - 1); }
 export function setReciter(r) { S.q.reciter = r; save(); }
-export function setSpeed(x) { S.q.speed = x; audio.playbackRate = x; save(); emit(); }
+export function setSpeed(x) { S.q.speed = x; els.forEach(a => { a.playbackRate = x; }); save(); emit(); }
 export function playWord(s, v, w) {
   if (isPlaying()) return false;
-  P.word = true; audio.src = wordUrl(s, v, w); audio.playbackRate = Math.min(1, S.q.speed); audio.play().catch(() => {}); return true;
+  P.word = true; audio.dataset.k = ''; audio.src = wordUrl(s, v, w); audio.playbackRate = Math.min(1, S.q.speed); audio.play().catch(() => {}); return true;
 }
 
-audio.addEventListener('loadedmetadata', () => {
+const on = (ev, f) => els.forEach(a => a.addEventListener(ev, e => { if (e.target === audio) f(e); }));
+// The element in waiting: once it knows its length, move it past the opening silence.
+els.forEach(a => a.addEventListener('loadedmetadata', () => {
+  if (a === audio || !a.dataset.k) return;
+  const [r, s, v] = a.dataset.k.split('|'); const vv = +v;
+  if (r !== S.q.reciter || (vv !== 0 && +s !== P.s)) return;
+  if (Number.isFinite(a.duration) && a.duration > 0 && P.real[vv] == null) P.real[vv] = a.duration * 1000;
+  const h = headStart(vv); if (h > 0) { try { a.currentTime = h; } catch (e) { /* ignore */ } }
+}));
+on('loadedmetadata', () => {
   if (P.word || P.v == null) return;
   if (Number.isFinite(audio.duration) && audio.duration > 0) P.real[P.v] = audio.duration * 1000;
   if (P.seekTo) { try { audio.currentTime = P.seekTo; } catch (e) { /* ignore */ } P.seekTo = 0; }
@@ -103,10 +139,45 @@ audio.addEventListener('loadedmetadata', () => {
 });
 export const __ended = () => audio.dispatchEvent(new Event('ended')); // for automated checks
 // A silence before each repetition, so the listener can recite it back.
-let gapT = 0;
+let gapT = 0, crossT = 0;
+// The verse that follows the current one without any pause, or null (silence, stop, other surah).
+// Mirrors the 'ended' rules below.
+function upcoming() {
+  if (P.word || P.v == null) return null;
+  if (P.stopAt && P.mode === 'off' && (P.s > P.stopAt[0] || (P.s === P.stopAt[0] && P.v >= P.stopAt[1]))) return null;
+  const g = +S.q.gap || 0;
+  if (P.mode === 'verse') return g ? null : P.v;
+  if (P.mode === 'range') return P.v < P.b ? P.v + 1 : g ? null : P.a;
+  if (P.gB && P.v >= P.gB && P.sleep !== 'end') return pm() === 'repeat' && !g ? (P.gA === 1 && hasBasmala(P.s) ? 0 : P.gA) : null;
+  if (S.q.echo && P.mode === 'off' && P.v > 0 && P.v < P.n) return null;
+  if (P.v < P.n) return P.v + 1;
+  return null;
+}
+function preloadNext() {
+  const nv = upcoming(); if (nv == null) return null;
+  const o = other(), k = keyOf(nv);
+  if (o.dataset.k !== k) { o.pause(); o.dataset.k = k; o.playbackRate = S.q.speed; o.src = src(nv); o.load(); }
+  return nv;
+}
+// Switch to the next verse just before this file ends, keeping 0.35 s after the voice.
+function armCross() {
+  clearTimeout(crossT);
+  if (audio.paused || P.word || P.v == null || !Number.isFinite(audio.duration) || !audio.duration) return;
+  const nv = preloadNext(); if (nv == null) return;
+  const ve = voiceEnd(P.v) / 1000, d = audio.duration;
+  const cut = Math.min(d - 0.06, ve ? Math.max(ve + 0.35, d - 1.2) : d - 0.06);
+  const rem = (cut - audio.currentTime) / (audio.playbackRate || 1);
+  if (rem > 1.5) return; // re-armed by the next timeupdate
+  const el = audio, v0 = P.v;
+  crossT = setTimeout(() => {
+    if (el !== audio || el.paused || P.v !== v0 || upcoming() !== nv) return;
+    P.ends = (P.ends || 0) + 1;
+    playVerse(nv);
+  }, Math.max(0, rem * 1000));
+}
 function again(f) { const g = +S.q.gap || 0; clearTimeout(gapT); if (!g) return f(); P.gap = true; emit(); gapT = setTimeout(() => { P.gap = false; if (P.v != null) f(); }, g * 1000); }
 export function setGap(g) { S.q.gap = g; save(); emit(); }
-audio.addEventListener('ended', () => {
+on('ended', () => {
   if (P.word) { P.word = false; emit(); return; }
   if (P.v == null) return;
   P.ends = (P.ends || 0) + 1;
@@ -125,13 +196,17 @@ audio.addEventListener('ended', () => {
   if ((pm() === 'next' || P.stopAt) && P.s < 114) { gotoSurah(P.s + 1, true); return; }
   P.v = null; emit(); position();
 });
-audio.addEventListener('error', () => {
+// An error on the element in waiting only cancels the preload.
+els.forEach(a => a.addEventListener('error', () => { if (a !== audio) a.dataset.k = ''; }));
+on('error', () => {
   if (!audio.getAttribute('src')) return;
   toast(t('Audio needs a connection, or a download in reader settings.'));
   P.word = false; if (P.v != null) stop();
 });
-['play', 'pause'].forEach(e => audio.addEventListener(e, () => { emit(); position(); }));
-audio.addEventListener('timeupdate', () => { position(); if (typeof P.sleep === 'number' && P.sleep && Date.now() >= P.sleep) { P.sleep = 0; audio.pause(); toast(t('Sleep timer: recitation stopped.')); emit(); } });
+['play', 'pause'].forEach(e => on(e, () => { emit(); position(); }));
+on('pause', () => clearTimeout(crossT));
+on('playing', () => { preloadNext(); armCross(); });
+on('timeupdate', () => { position(); armCross(); if (typeof P.sleep === 'number' && P.sleep && Date.now() >= P.sleep) { P.sleep = 0; audio.pause(); toast(t('Sleep timer: recitation stopped.')); emit(); } });
 
 /* Lock screen / notification controls show the surah, not the verse file. */
 function meta() {
