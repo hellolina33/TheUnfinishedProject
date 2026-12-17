@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_setup">Ouvre safa. une fois pour voir les heures</string>
+  <string name="widget_desc">Prochaine prière et son heure</string>
+</resources>
