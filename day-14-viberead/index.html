@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listen Later · Day 14/30 · The Unfinished 30</title>
+<meta name="description" content="Turn a PDF, an article or pasted text into a clean audiobook in your browser. Headers and page numbers removed, chapters found, and it remembers where you stopped.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23F7F2E7'/%3E%3Cpath d='M9 18v-2a7 7 0 0 1 14 0v2' fill='none' stroke='%231C1B19' stroke-width='2.5'/%3E%3Crect x='7' y='17' width='5' height='8' rx='2' fill='%23E2572B'/%3E%3Crect x='20' y='17' width='5' height='8' rx='2' fill='%23E2572B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F2E7;--card:#FFFDF8;--ink:#1C1B19;--muted:#6E685C;--line:#E3DACB;--acc:#E2572B;--hl:#FFE7A3;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--f:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh;padding-bottom:120px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero{padding:36px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:32px;align-items:end}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,86px);line-height:.95;letter-spacing:-.02em;margin-top:8px}
+h1 i{color:var(--acc)}
+.lede{font-family:var(--serif);font-size:22px;margin-top:12px;max-width:30ch;line-height:1.3}
+.story{color:var(--muted);margin-top:10px;max-width:58ch}
+.in{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:16px;display:grid;gap:10px}
+.drop{border:1.5px dashed var(--muted);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.drop b{display:block;color:var(--ink);font-size:17px}
+.drop.over{background:var(--hl);border-color:var(--ink)}
+.in textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:14px;resize:vertical;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{height:34px;font-size:13px;padding:0 12px}
+.recent{font-size:13px;color:var(--muted)}
+.recent button{border:0;background:none;text-decoration:underline;color:var(--ink);font-size:13px}
+
+.reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+@media (max-width:900px){.reader{grid-template-columns:1fr}}
+.toc{position:sticky;top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;max-height:calc(100vh - 160px);overflow:auto}
+@media (max-width:900px){.toc{position:static;max-height:260px}}
+.toc h3{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:2px 4px 8px}
+.toc button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px;font-size:14px}
+.toc button:hover{background:#F2EBDD}
+.toc button[aria-current=true]{background:var(--ink);color:#fff}
+.toc button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc button small{font-size:12px;opacity:.7}
+.toc .pbar{height:3px;background:var(--line);border-radius:3px;grid-column:1/-1;overflow:hidden}
+.toc .pbar i{display:block;height:100%;background:var(--acc)}
+.doc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,48px)}
+.doc .dt{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.doc .dm{color:var(--muted);font-size:14px;margin:6px 0 20px}
+.doc .clean{font-size:13px;color:var(--muted);background:#F2EBDD;border-radius:10px;padding:8px 12px;margin-bottom:18px}
+.doc h2{font-family:var(--serif);font-weight:600;font-size:26px;margin:28px 0 10px;scroll-margin-top:30px}
+.doc p{font-family:var(--serif);font-size:clamp(19px,1.6vw,21px);line-height:1.65;margin-bottom:14px;max-width:66ch}
+.s{border-radius:4px;cursor:pointer;transition:background .15s}
+.s:hover{background:#F4EEDF}
+.s.on{background:var(--hl);box-shadow:0 0 0 3px var(--hl)}
+.s.read{color:#6E685C}
+
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:40;padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom))}
+.player .in2{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:820px){.player .in2{grid-template-columns:1fr;gap:8px}.player .ctl{justify-content:center}.player .ex{flex-wrap:nowrap;justify-content:stretch!important}.player .ex select{flex:1;min-width:0;max-width:none}.ctl .pp{width:48px;height:48px}.ctl button{width:38px;height:38px}}
+.now{min-width:0}
+.now b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now small{color:#B9B2A4;font-size:12px}
+.prog{height:4px;background:#3A3834;border-radius:4px;margin-top:6px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;background:var(--acc)}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{width:42px;height:42px;border-radius:50%;border:1.5px solid #4A463F;background:none;color:#fff;font-size:15px}
+.ctl .pp{width:56px;height:56px;background:#fff;color:var(--ink);border:0;font-size:20px}
+.ex{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.ex select{height:34px;border-radius:999px;background:#2A2824;border:1.5px solid #4A463F;color:#fff;padding:0 10px;font-size:13px;max-width:190px}
+
+.unf{border:1.5px dashed #CDBFA8;border-radius:18px;padding:18px;margin:30px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:20px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,40px);opacity:0;visibility:hidden;background:var(--acc);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:.25s;z-index:70;max-width:90vw}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 14/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">DAY 14 · LISTEN LATER</p>
+      <h1>Listen <i data-i18n="h1b">Later</i></h1>
+      <p class="lede" data-i18n="lede">The PDF you won't read at your desk, read to you on the walk home.</p>
+      <p class="story" data-i18n="story">I prepare trainings from reports and long articles I never finish. Text-to-speech tools read everything: the header on every page, "Page 14", the footnotes, words cut in half by a hyphen. This one cleans the text first, finds the chapters, and remembers where you stopped.</p>
+    </div>
+    <div class="in">
+      <div class="drop" id="drop" tabindex="0" role="button"><b data-i18n="dropT">Drop a PDF, .txt or .md</b><span data-i18n="dropH">Or paste an article below. Nothing is uploaded.</span></div>
+      <input type="file" id="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
+      <textarea id="paste" data-i18n-ph="pastePh" placeholder="Paste an article or your notes here…"></textarea>
+      <div class="row"><button class="btn ink" id="usePaste" data-i18n="usePaste">Read this text</button><button class="btn" id="pick" data-i18n="pick">Choose a file</button><button class="btn" id="sample" data-i18n="sample">Sample</button></div>
+      <p class="recent" id="recent"></p>
+    </div>
+  </section>
+
+  <section class="reader" id="reader" hidden>
+    <nav class="toc" aria-label="Chapters"><h3 data-i18n="chapters">CHAPTERS</h3><div id="toc"></div></nav>
+    <article class="doc" id="doc" aria-live="off"></article>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Voices come from your device. Quality ranges from great (recent iPhone, Mac, Edge) to robotic (some Android and Linux).</li>
+      <li data-i18n="u2">On phones, the voice usually stops when the screen locks. Keep the screen on, or use a laptop.</li>
+      <li data-i18n="u3">Scanned PDFs (pictures of text) have nothing to read. Tables and two-column layouts come out in a messy order.</li>
+      <li data-i18n="u4">It can't save the audio as a file: browser voices don't allow recording.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Your documents never leave this tab. Only your place in each one is saved.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="in2">
+    <div class="now"><b id="pTitle"></b><small id="pMeta"></small><div class="prog" id="prog"><i id="progI"></i></div></div>
+    <div class="ctl">
+      <button id="prevCh" aria-label="Previous chapter">⏮</button>
+      <button id="back" aria-label="Previous sentence">↶</button>
+      <button class="pp" id="pp" aria-label="Play">▶</button>
+      <button id="fwd" aria-label="Next sentence">↷</button>
+      <button id="nextCh" aria-label="Next chapter">⏭</button>
+    </div>
+    <div class="ex">
+      <select id="rate" aria-label="Speed"></select>
+      <select id="voice" aria-label="Voice"></select>
+      <select id="sleep" aria-label="Sleep timer"></select>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const synth=window.speechSynthesis;
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const T={
+en:{dl:'Download HTML',kick:'DAY 14 · LISTEN LATER',h1b:'Later',lede:"The PDF you won't read at your desk, read to you on the walk home.",story:'I prepare trainings from reports and long articles I never finish. Text-to-speech tools read everything: the header on every page, "Page 14", the footnotes, words cut in half by a hyphen. This one cleans the text first, finds the chapters, and remembers where you stopped.',dropT:'Drop a PDF, .txt or .md',dropH:'Or paste an article below. Nothing is uploaded.',pastePh:'Paste an article or your notes here…',usePaste:'Read this text',pick:'Choose a file',sample:'Sample',chapters:'CHAPTERS',unfT:"What's still unfinished",u1:'Voices come from your device. Quality ranges from great (recent iPhone, Mac, Edge) to robotic (some Android and Linux).',u2:'On phones, the voice usually stops when the screen locks. Keep the screen on, or use a laptop.',u3:'Scanned PDFs (pictures of text) have nothing to read. Tables and two-column layouts come out in a messy order.',u4:"It can't save the audio as a file: browser voices don't allow recording.",foot:'Your documents never leave this tab. Only your place in each one is saved.',
+ cleaned:(h,n,hy)=>`Cleaned before reading: ${h} repeated header/footer lines, ${n} page numbers, ${hy} split words rejoined.`,
+ meta:(w,m)=>`${w.toLocaleString()} words · about ${m} min at this speed`,left:m=>`${m} min left`,ch:(a,b)=>`Chapter ${a}/${b}`,intro:'Start',
+ resume:p=>`Picked up where you stopped (${p}%).`,resumeL:'Continue:',noVoice:'No voice found in this browser. Try Chrome, Edge or Safari.',noText:'No text found. Is it a scanned PDF?',libs:'The PDF reader did not load. Check your connection.',reading:'Reading the file…',sleepOff:'Sleep: off',sleepCh:'Sleep: end of chapter',sleepM:m=>`Sleep: ${m} min`,slept:'Sleep timer: paused.',empty:'Paste some text first.',auto:'Auto voice',
+ sampleTitle:'How to read more without reading more',
+ sampleText:`# How to read more without reading more\n\nMost of us save articles we never open again. The list grows, the guilt grows, and the reading doesn't happen.\n\nThe problem is rarely motivation. It is the moment. Long text asks for a desk, a quiet hour and both eyes. Those hours are rare.\n\n# Use the moments you already have\n\nA commute, a walk, the dishes, a queue. Twenty minutes a day is about two hours a week. That is a short book every month.\n\nListening is not the same as reading. You remember less detail. But a document you hear is better than a document you never open.\n\n# Make it a habit\n\nPick one document a week. Listen to the first chapter on the way home. If it is good, finish it. If it is not, delete it without guilt.\n\nThat is the whole method.`},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 14 · LISTEN LATER',h1b:'Later',lede:'Le PDF que vous ne lirez pas au bureau, lu pour vous sur le chemin du retour.',story:"Je prépare des formations à partir de rapports et d'articles longs que je ne finis jamais. Les outils de synthèse vocale lisent tout : l'en-tête de chaque page, « Page 14 », les notes, les mots coupés par un tiret. Celui-ci nettoie d'abord le texte, trouve les chapitres, et se souvient où vous vous êtes arrêté.",dropT:'Déposez un PDF, .txt ou .md',dropH:'Ou collez un article ci-dessous. Rien n\'est envoyé.',pastePh:'Collez un article ou vos notes ici…',usePaste:'Lire ce texte',pick:'Choisir un fichier',sample:'Exemple',chapters:'CHAPITRES',unfT:"Ce qui n'est pas fini",u1:"Les voix viennent de votre appareil. La qualité va de très bonne (iPhone récent, Mac, Edge) à robotique (certains Android et Linux).",u2:"Sur téléphone, la voix s'arrête souvent quand l'écran se verrouille. Gardez l'écran allumé, ou utilisez un ordinateur.",u3:"Les PDF scannés (des images de texte) n'ont rien à lire. Tableaux et mises en page sur deux colonnes sortent dans le désordre.",u4:"Impossible d'enregistrer l'audio en fichier : les voix du navigateur ne le permettent pas.",foot:'Vos documents ne quittent jamais cet onglet. Seule votre position dans chacun est gardée.',
+ cleaned:(h,n,hy)=>`Nettoyé avant lecture : ${h} lignes d'en-tête ou pied de page répétées, ${n} numéros de page, ${hy} mots coupés recollés.`,
+ meta:(w,m)=>`${w.toLocaleString('fr-FR')} mots · environ ${m} min à cette vitesse`,left:m=>`${m} min restantes`,ch:(a,b)=>`Chapitre ${a}/${b}`,intro:'Début',
+ resume:p=>`Reprise là où vous vous étiez arrêté (${p} %).`,resumeL:'Reprendre :',noVoice:'Aucune voix dans ce navigateur. Essayez Chrome, Edge ou Safari.',noText:'Aucun texte trouvé. Est-ce un PDF scanné ?',libs:"Le lecteur PDF ne s'est pas chargé. Vérifiez la connexion.",reading:'Lecture du fichier…',sleepOff:'Minuteur : non',sleepCh:'Minuteur : fin du chapitre',sleepM:m=>`Minuteur : ${m} min`,slept:'Minuteur : pause.',empty:"Collez d'abord du texte.",auto:'Voix auto',
+ sampleTitle:'Lire plus sans lire plus',
+ sampleText:`# Lire plus sans lire plus\n\nOn garde tous des articles qu'on ne rouvre jamais. La liste grandit, la culpabilité aussi, et la lecture n'arrive pas.\n\nLe problème est rarement la motivation. C'est le moment. Un texte long demande un bureau, une heure calme et les deux yeux. Ces heures sont rares.\n\n# Utiliser les moments qu'on a déjà\n\nUn trajet, une marche, la vaisselle, une file d'attente. Vingt minutes par jour, c'est environ deux heures par semaine. Un petit livre par mois.\n\nÉcouter n'est pas lire. On retient moins de détails. Mais un document entendu vaut mieux qu'un document jamais ouvert.\n\n# En faire une habitude\n\nChoisissez un document par semaine. Écoutez le premier chapitre en rentrant. S'il est bon, finissez-le. Sinon, supprimez-le sans culpabilité.\n\nC'est toute la méthode.`}
+};
+const t=k=>T[lang][k];
+
+/* ---------- document model ---------- */
+let D=null; // {title,id,lang,chapters:[{title,start}],sents:[{text,para,ch}],paras:[{ch,heading}],stats}
+let cur=0,playing=false,rate=1,voiceURI='',sleepMode='off',sleepAt=0,sleepCh=-1;
+
+function detectLang(txt){const s=' '+txt.slice(0,4000).toLowerCase()+' ';const fr=(s.match(/ (le|la|les|des|une|est|pas|que|qui|dans|pour|avec|sur) /g)||[]).length;const en=(s.match(/ (the|and|is|are|of|to|in|that|with|for|this|you) /g)||[]).length;return fr>en?'fr':'en'}
+function splitSentences(p,lg){
+  if(window.Intl&&Intl.Segmenter){try{return [...new Intl.Segmenter(lg,{granularity:'sentence'}).segment(p)].map(x=>x.segment.trim()).filter(Boolean)}catch(e){}}
+  return p.match(/[^.!?…]+[.!?…]+["'»”)]*\s*|[^.!?…]+$/g)?.map(s=>s.trim()).filter(Boolean)||[p];
+}
+function chunkLong(s){ // keep utterances short; browsers cut long ones
+  if(s.length<=220)return [s];const out=[];let rest=s;while(rest.length>220){let k=rest.lastIndexOf(', ',220);if(k<80)k=rest.lastIndexOf(' ',220);out.push(rest.slice(0,k+1).trim());rest=rest.slice(k+1)}if(rest.trim())out.push(rest.trim());return out}
+function build(title,blocks,stats){ // blocks: [{h:true,text}|{text}]
+  const all=blocks.map(b=>b.text).join(' ');const lg=detectLang(all);
+  const chapters=[],paras=[],sents=[];
+  blocks.forEach(b=>{
+    if(b.h){chapters.push({title:b.text,start:sents.length});paras.push({ch:chapters.length-1,heading:true});sents.push({text:b.text,para:paras.length-1,ch:chapters.length-1,h:true});return}
+    if(!chapters.length)chapters.push({title:t('intro'),start:0});
+    paras.push({ch:chapters.length-1});
+    splitSentences(b.text,lg).flatMap(chunkLong).forEach(s=>sents.push({text:s,para:paras.length-1,ch:chapters.length-1}));
+  });
+  const words=all.split(/\s+/).length;
+  const id='d'+hash(title+'|'+all.slice(0,400)+'|'+all.length);
+  return {title,id,lang:lg,chapters,paras,sents,stats,words};
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function fromText(title,raw){
+  raw=raw.replace(/\r/g,'');
+  let hy=0;raw=raw.replace(/(\w)-\n(\w)/g,(m,a,b)=>{hy++;return a+b});
+  const blocks=[];
+  raw.split(/\n\s*\n/).forEach(chunk=>{
+    const lines=chunk.split('\n').map(l=>l.trim()).filter(Boolean);if(!lines.length)return;
+    lines.forEach((l,i)=>{const m=l.match(/^#{1,3}\s+(.*)/);if(m){blocks.push({h:true,text:m[1].trim()});lines[i]=''}});
+    const body=lines.filter(Boolean).join(' ').replace(/\s+/g,' ').replace(/\*\*|__|`/g,'').trim();
+    if(body)blocks.push({text:body});
+  });
+  if(!title){const first=blocks.find(b=>b.h);title=first?first.text:(blocks[0]?.text.slice(0,60)||'Text')}
+  return build(title,blocks,{h:0,n:0,hy});
+}
+async function fromPdf(name,bytes){
+  const pdf=await pdfjsLib.getDocument({data:bytes}).promise;const pages=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const pg=await pdf.getPage(p);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
+    const lines=[];// group items by y
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim()){if(it.hasEOL&&lines.length)lines[lines.length-1].eol=true;return}const y=Math.round(it.transform[5]),hgt=Math.abs(it.transform[3])||it.height||10;
+      let L=lines.find(l=>Math.abs(l.y-y)<=hgt*.4);if(!L){L={y,h:hgt,x:it.transform[4],parts:[]};lines.push(L)}L.parts.push({x:it.transform[4],s:it.str});L.h=Math.max(L.h,hgt)});
+    lines.forEach(l=>{l.parts.sort((a,b)=>a.x-b.x);l.text=l.parts.map(p=>p.s).join(' ').replace(/\s+/g,' ').trim()});
+    lines.sort((a,b)=>b.y-a.y);
+    pages.push({h:vp.height,lines});
+  }
+  // repeated header/footer lines (top/bottom 10%, seen on >= 40% of pages, digits ignored)
+  const norm=s=>s.toLowerCase().replace(/\d+/g,'#').trim();const edgeCount=new Map();
+  pages.forEach(pg=>{const seen=new Set();pg.lines.forEach(l=>{if(l.y>pg.h*.93||l.y<pg.h*.07){const k=norm(l.text);if(!seen.has(k)){seen.add(k);edgeCount.set(k,(edgeCount.get(k)||0)+1)}}})});
+  const rep=new Set([...edgeCount].filter(([k,c])=>pages.length>=3&&c>=Math.max(2,pages.length*.4)).map(([k])=>k));
+  let hd=0,pn=0;const all=[];
+  pages.forEach(pg=>pg.lines.forEach(l=>{
+    const edge=l.y>pg.h*.93||l.y<pg.h*.07;
+    if(edge&&rep.has(norm(l.text))){if(/^[\d\s\/#]+$/.test(l.text))pn++;else hd++;return}
+    if(/^(page\s*)?\d{1,4}(\s*(\/|of|sur|de)\s*\d{1,4})?$/i.test(l.text)){pn++;return}
+    all.push(l)}));
+  if(!all.length)return null;
+  const hs=all.map(l=>l.h).sort((a,b)=>a-b);const med=hs[Math.floor(hs.length/2)]||10;
+  const blocks=[];let buf=[],lastY=null,lastH=med,hy=0;
+  const flush=()=>{if(!buf.length)return;let s='';buf.forEach(x=>{if(/[A-Za-zÀ-ÿ]-$/.test(s)&&/^[a-zà-ÿ]/.test(x)){s=s.slice(0,-1)+x;hy++}else s+=(s?' ':'')+x});blocks.push({text:s.replace(/\s+/g,' ').trim()});buf=[]};
+  all.forEach(l=>{
+    const isHead=l.h>=med*1.3&&l.text.length<90&&!/[.,;:]$/.test(l.text);
+    if(isHead){flush();const prev=blocks[blocks.length-1];if(prev&&prev.h&&prev._y-l.y<l.h*1.8)prev.text+=' '+l.text;else blocks.push({h:true,text:l.text,_y:l.y});lastY=null;return}
+    if(lastY!=null&&(lastY-l.y>lastH*1.75||lastY-l.y<0))flush();
+    buf.push(l.text);lastY=l.y;lastH=l.h});
+  flush();
+  return build(name.replace(/\.pdf$/i,''),blocks.filter(b=>b.text&&b.text.length>1),{h:hd,n:pn,hy});
+}
+
+/* ---------- render ---------- */
+function open(doc){
+  if(!doc||!doc.sents.length){toast(t('noText'));return}
+  stop();D=doc;
+  const pos=loadPos(D.id);cur=Math.min(pos,D.sents.length-1);
+  renderDoc();renderToc();$('#reader').hidden=false;$('#player').hidden=false;
+  fillVoices();updatePlayer();
+  rememberRecent();
+  if(cur>0)toast(t('resume')(Math.round(cur/D.sents.length*100)));
+  setTimeout(()=>{$('#reader').scrollIntoView({behavior:'smooth'});focusSent(false)},100);
+}
+function renderDoc(){
+  const parts=[];let open=-1;
+  const st=D.stats;const clean=st&&(st.h||st.n||st.hy)?`<p class="clean">${esc(t('cleaned')(st.h,st.n,st.hy))}</p>`:'';
+  const dup=D.chapters[0]&&D.chapters[0].title===D.title&&D.sents[0]&&D.sents[0].h;
+  let html=`${dup?'':`<h1 class="dt">${esc(D.title)}</h1>`}<p class="dm" id="dm"></p>${clean}`;
+  D.paras.forEach((p,pi)=>{
+    const ss=D.sents.map((s,i)=>[s,i]).filter(([s])=>s.para===pi);
+    if(p.heading)html+=`<h2 id="ch${p.ch}">${ss.map(([s,i])=>`<span class="s" data-i="${i}">${esc(s.text)}</span>`).join(' ')}</h2>`;
+    else html+=`<p>${ss.map(([s,i])=>`<span class="s" data-i="${i}">${esc(s.text)}</span>`).join(' ')}</p>`;
+  });
+  $('#doc').innerHTML=html;$('#doc').lang=D.lang;
+  markRead();
+}
+function renderToc(){
+  const lens=D.chapters.map((c,i)=>(D.chapters[i+1]?.start??D.sents.length)-c.start);
+  $('#toc').innerHTML=D.chapters.map((c,i)=>{const end=c.start+lens[i];const done=Math.max(0,Math.min(1,(cur-c.start)/Math.max(1,lens[i])));
+    const words=D.sents.slice(c.start,end).reduce((a,s)=>a+s.text.split(/\s+/).length,0);
+    return `<button data-ch="${i}" aria-current="${curCh()===i}"><span>${esc(c.title)}</span><small>${Math.max(1,Math.round(words/(165*rate)))}′</small><span class="pbar"><i style="width:${done*100}%"></i></span></button>`}).join('');
+}
+const curCh=()=>D?D.sents[cur].ch:0;
+function markRead(){document.querySelectorAll('#doc .s').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('on',i===cur);el.classList.toggle('read',i<cur)})}
+function focusSent(smooth=true){const el=document.querySelector(`#doc .s[data-i="${cur}"]`);if(!el)return;const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)el.scrollIntoView({block:'center',behavior:smooth?'smooth':'auto'})}
+function updatePlayer(){
+  if(!D)return;
+  const wordsLeft=D.sents.slice(cur).reduce((a,s)=>a+s.text.split(/\s+/).length,0);
+  $('#pTitle').textContent=D.title;
+  $('#pMeta').textContent=`${t('ch')(curCh()+1,D.chapters.length)} · ${t('left')(Math.max(1,Math.round(wordsLeft/(165*rate))))}`;
+  $('#progI').style.width=(cur/Math.max(1,D.sents.length-1)*100)+'%';
+  $('#pp').textContent=playing?'❚❚':'▶';$('#pp').setAttribute('aria-label',playing?'Pause':'Play');
+  const dm=$('#dm');if(dm)dm.textContent=t('meta')(D.words,Math.max(1,Math.round(D.words/(165*rate))));
+  savePos();
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:D.title,artist:D.chapters[curCh()].title,album:'Listen Later'});navigator.mediaSession.playbackState=playing?'playing':'paused'}catch(e){}}
+}
+
+/* ---------- speech ---------- */
+let voices=[];
+function fillVoices(){
+  voices=synth?synth.getVoices():[];
+  const lg=D?D.lang:lang;
+  const mine=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lg));
+  const rank=v=>(/natural|neural|premium|enhanced|google|siri/i.test(v.name)?0:1);
+  mine.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+  $('#voice').innerHTML=`<option value="">${esc(t('auto'))}</option>`+mine.map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===voiceURI?' selected':''}>${esc(v.name.replace(/Microsoft |Google /,''))}</option>`).join('');
+}
+function pickVoice(){const lg=D.lang;if(voiceURI){const v=voices.find(v=>v.voiceURI===voiceURI);if(v)return v}const mine=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lg));return mine.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||mine.find(v=>v.default)||mine[0]||null}
+let gen=0;
+function speak(){
+  if(!synth){toast(t('noVoice'));return}
+  const my=++gen;synth.cancel();
+  const s=D.sents[cur];const u=new SpeechSynthesisUtterance(s.text);
+  const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:(D.lang==='fr'?'fr-FR':'en-US');u.rate=rate;
+  u.onend=()=>{if(my!==gen||!playing)return;
+    if(sleepMode==='ch'&&D.sents[cur+1]&&D.sents[cur+1].ch!==sleepCh){pause();toast(t('slept'));return}
+    if(sleepAt&&Date.now()>=sleepAt){sleepAt=0;$('#sleep').value='off';pause();toast(t('slept'));return}
+    if(cur<D.sents.length-1){cur++;markRead();focusSent();updatePlayer();renderTocLight();setTimeout(()=>{if(my===gen&&playing)speak()},s.h?350:60)}else{playing=false;updatePlayer()}};
+  u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;playing=false;updatePlayer()};
+  synth.speak(u);
+}
+let tocTimer;function renderTocLight(){clearTimeout(tocTimer);tocTimer=setTimeout(renderToc,300)}
+function play(){if(!D)return;if(!voices.length)fillVoices();playing=true;if(sleepMode==='ch')sleepCh=curCh();speak();updatePlayer()}
+function pause(){playing=false;gen++;synth&&synth.cancel();updatePlayer()}
+function stop(){playing=false;gen++;synth&&synth.cancel()}
+function jump(i){if(!D)return;cur=Math.max(0,Math.min(D.sents.length-1,i));markRead();focusSent();updatePlayer();renderToc();if(playing)speak()}
+if(synth){synth.onvoiceschanged=fillVoices;fillVoices()}
+// Chrome stops long sessions silently; keep it alive
+setInterval(()=>{if(playing&&synth&&!synth.speaking&&!synth.pending){speak()}},4000);
+
+/* ---------- persistence ---------- */
+function loadPos(id){try{return +(JSON.parse(localStorage.getItem('u30_ll_pos')||'{}')[id]?.i||0)}catch(e){return 0}}
+function savePos(){if(!D)return;try{const o=JSON.parse(localStorage.getItem('u30_ll_pos')||'{}');o[D.id]={i:cur,n:D.sents.length,title:D.title,at:Date.now()};localStorage.setItem('u30_ll_pos',JSON.stringify(o))}catch(e){}}
+function rememberRecent(){showRecent()}
+function showRecent(){try{const o=JSON.parse(localStorage.getItem('u30_ll_pos')||'{}');const list=Object.values(o).filter(x=>x.i>0&&x.i<x.n-1).sort((a,b)=>b.at-a.at).slice(0,3);
+  $('#recent').innerHTML=list.length?`${esc(t('resumeL'))} `+list.map(x=>`${esc(x.title)} (${Math.round(x.i/x.n*100)}%)`).join(' · ')+(lang==='fr'?' · rouvrez le même fichier pour reprendre.':' · open the same file again to resume.'):''}catch(e){}}
+
+/* ---------- inputs ---------- */
+async function handleFile(f){
+  if(!f)return;
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){
+    if(!window.pdfjsLib){toast(t('libs'));return}
+    toast(t('reading'));try{open(await fromPdf(f.name,new Uint8Array(await f.arrayBuffer())))}catch(e){console.error(e);toast(t('noText'))}
+  }else{open(fromText(f.name.replace(/\.(txt|md)$/i,''),await f.text()))}
+}
+$('#pick').addEventListener('click',()=>$('#file').click());
+$('#drop').addEventListener('click',()=>$('#file').click());
+$('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}});
+$('#file').addEventListener('change',e=>{handleFile(e.target.files[0]);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();$('#drop').classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,()=>$('#drop').classList.remove('over')));
+document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();handleFile(e.dataTransfer.files[0])}});
+$('#usePaste').addEventListener('click',()=>{const v=$('#paste').value.trim();if(!v){toast(t('empty'));return}open(fromText('',v))});
+$('#sample').addEventListener('click',()=>open(fromText(t('sampleTitle'),t('sampleText'))));
+
+/* ---------- player events ---------- */
+$('#pp').addEventListener('click',()=>playing?pause():play());
+$('#back').addEventListener('click',()=>jump(cur-1));
+$('#fwd').addEventListener('click',()=>jump(cur+1));
+$('#prevCh').addEventListener('click',()=>{const c=curCh();const st=D.chapters[c].start;jump(cur-st>2||c===0?st:D.chapters[c-1].start)});
+$('#nextCh').addEventListener('click',()=>{const c=curCh();if(D.chapters[c+1])jump(D.chapters[c+1].start)});
+$('#prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();jump(Math.round((e.clientX-r.left)/r.width*(D.sents.length-1)))});
+$('#doc').addEventListener('click',e=>{const s=e.target.closest('.s');if(s)jump(+s.dataset.i)});
+$('#toc').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)jump(D.chapters[+b.dataset.ch].start)});
+$('#rate').addEventListener('change',e=>{rate=+e.target.value;try{localStorage.setItem('u30_ll_rate',rate)}catch(_){}updatePlayer();renderToc();if(playing)speak()});
+$('#voice').addEventListener('change',e=>{voiceURI=e.target.value;if(playing)speak()});
+$('#sleep').addEventListener('change',e=>{const v=e.target.value;sleepMode=v==='ch'?'ch':'off';sleepAt=/^\d+$/.test(v)?Date.now()+v*60000:0;sleepCh=curCh()});
+document.addEventListener('keydown',e=>{if(!D||e.target.matches('input,textarea,select'))return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();e.shiftKey?$('#prevCh').click():jump(cur-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();e.shiftKey?$('#nextCh').click():jump(cur+1)}});
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pause);navigator.mediaSession.setActionHandler('nexttrack',()=>$('#nextCh').click());navigator.mediaSession.setActionHandler('previoustrack',()=>$('#prevCh').click())}catch(e){}}
+
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3000)}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('#rate').innerHTML=[0.8,1,1.15,1.3,1.5,1.75,2].map(r=>`<option value="${r}"${r===rate?' selected':''}>${r}×</option>`).join('');
+  $('#sleep').innerHTML=`<option value="off">${t('sleepOff')}</option><option value="ch">${t('sleepCh')}</option>`+[10,20,30,45].map(m=>`<option value="${m}">${t('sleepM')(m)}</option>`).join('');
+  fillVoices();showRecent();if(D){updatePlayer();renderToc()}
+}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='listen-later-day-14.html';a.click()});
+try{rate=+localStorage.getItem('u30_ll_rate')||1}catch(e){}
+applyLang();
+</script>
+</body>
+</html>

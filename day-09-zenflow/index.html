@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZenFlow: a 2-minute reset · Day 9/30 · The Unfinished 30</title>
+<meta name="description" content="Pick what you need, breathe for two minutes, and see if it worked. Cyclic sighing, box breathing, 4-7-8 and resonance breathing with sound, voice and haptic cues.">
+<meta name="theme-color" content="#0F2A33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2A33'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%237FD6C2' opacity='.35'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%237FD6C2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F2A33;--bg2:#163A45;--ink:#EAF4F1;--muted:#9FB9B4;--line:#2A4E59;--mint:#7FD6C2;--sun:#FFC98B;--card:#14343E;
+--s:"Fraunces",Georgia,serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 var(--f);min-height:100vh;background:radial-gradient(1200px 700px at 50% -10%,#1E4E5A 0%,var(--bg) 60%)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+.hero{padding:30px 0 6px;text-align:center}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mint)}
+h1{font-family:var(--s);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:6px 0 10px;letter-spacing:-.01em}
+h1 i{color:var(--sun)}
+.lede{color:var(--muted);max-width:52ch;margin:0 auto}
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+@media (max-width:720px){.needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.need{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:grid;gap:2px;min-height:96px}
+.need b{font-size:16px}.need span{font-size:13px;color:var(--muted)}
+.need em{font-style:normal;font-size:12px;color:var(--mint);font-weight:700;margin-top:4px}
+.need[aria-pressed=true]{border-color:var(--mint);background:#18414A;box-shadow:0 0 0 3px #7FD6C233}
+.opts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px}
+.pill{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.pill button{background:none;border:0;padding:8px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.pill button[aria-pressed=true]{background:var(--mint);color:#0F2A33}
+.tog{background:none;border:1.5px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.tog[aria-pressed=true]{border-color:var(--mint);color:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;margin:4px auto 0;width:min(440px,88vw);aspect-ratio:1}
+.ring{position:absolute;inset:0}
+.ring circle{fill:none;stroke-width:3}
+.orb{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#B8F0E2 0%,#7FD6C2 38%,#3E9C8B 75%,#2B7468 100%);box-shadow:0 0 80px #7FD6C255,inset 0 -18px 40px #0F2A3355;transform:scale(.45);will-change:transform}
+.orb.hold{box-shadow:0 0 110px #FFC98B66,inset 0 -18px 40px #0F2A3355}
+.center{position:relative;text-align:center;pointer-events:none;color:#0F2A33}
+.center .ph{font-family:var(--s);font-size:clamp(24px,5vw,34px);font-weight:600;line-height:1.1}
+.center .cnt{font-size:15px;font-weight:700;opacity:.8;margin-top:2px}
+
+.under{text-align:center;color:var(--muted);font-size:14px;min-height:22px;margin-top:8px}
+.ctl{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.btn{height:50px;padding:0 24px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ink)}
+.btn.go{background:var(--sun);border-color:var(--sun);color:#2B1A05;min-width:180px}
+.btn.s{height:40px;padding:0 16px;font-size:13px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.panel h2{font-family:var(--s);font-weight:400;font-size:24px}
+.panel p.sub{color:var(--muted);font-size:14px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:12px}
+.scale button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:#0F2A33;font-weight:700}
+.scale button[aria-pressed=true]{background:var(--mint);color:#0F2A33;border-color:var(--mint)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.result{font-family:var(--s);font-size:22px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:560px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:12px;line-height:1.3;display:block}}
+.stat{background:#0F2A33;border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--s);font-size:28px;font-weight:600}
+.stat span{font-size:13px;color:var(--muted)}
+.hist{display:grid;gap:6px;margin-top:12px}
+.hist div{display:grid;grid-template-columns:92px minmax(0,1fr) 70px;gap:8px;font-size:14px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.hist .d{color:var(--muted);font-size:13px}
+.hist .v{text-align:right;font-weight:700}
+.dn{color:var(--mint)}.up{color:var(--sun)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.why{color:var(--muted);font-size:14px;margin-top:8px}
+.why a{color:var(--ink)}
+.unf{border:1.5px dashed var(--line);border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-family:var(--s);font-weight:400;font-size:20px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:.2s;z-index:9}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body.focus .bar,body.focus .hero,body.focus .needs,body.focus .opts,body.focus .panel,body.focus .unf,body.focus footer{opacity:.06;pointer-events:none;transition:opacity .8s}
+body.focus .stage{transform:scale(1.04);transition:transform .8s}
+@media (prefers-reduced-motion:reduce){.orb{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 9/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 9 · ZENFLOW</p>
+    <h1 id="h1"></h1>
+    <p class="lede" data-i18n="lede">Between two meetings, pick what you need. Breathe with the circle. Then check if it actually worked.</p>
+  </section>
+
+  <div class="needs" id="needs" role="group" aria-label="What do you need?"></div>
+  <div class="opts">
+    <div class="pill" id="dur" role="group" aria-label="Duration"></div>
+    <button class="tog" id="tSound" aria-pressed="true" data-i18n="sound">🔔 Sound</button>
+    <button class="tog" id="tVoice" aria-pressed="false" data-i18n="voice">🗣 Voice</button>
+    <button class="tog" id="tBuzz" aria-pressed="false" data-i18n="buzz">📳 Vibrate</button>
+  </div>
+
+  <div class="stage idle" id="stage">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" stroke="#2A4E59"/><circle id="prog" cx="50" cy="50" r="48" stroke="#FFC98B" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" transform="rotate(-90 50 50)"/></svg>
+    <div class="orb" id="orb"></div>
+    <div class="center" aria-live="polite"><div class="ph" id="ph"></div><div class="cnt" id="cnt"></div></div>
+  </div>
+  <p class="under" id="under"></p>
+  <div class="ctl"><button class="btn go" id="go" data-i18n="start">Start</button><button class="btn s" id="stop" hidden data-i18n="stop">Stop</button></div>
+
+  <section class="panel" id="before">
+    <h2 data-i18n="beforeT">How tense are you right now?</h2>
+    <p class="sub" data-i18n="beforeS">Optional. Tap a number before you start, and again at the end. That's how you find the pattern that works for you.</p>
+    <div class="scale" id="sB"></div><div class="ends"><span data-i18n="lo">1 · calm</span><span data-i18n="hi">10 · about to explode</span></div>
+  </section>
+  <section class="panel" id="after" hidden>
+    <h2 data-i18n="afterT">And now?</h2>
+    <div class="scale" id="sA"></div><div class="ends"><span data-i18n="lo">1 · calm</span><span data-i18n="hi">10 · about to explode</span></div>
+    <p class="result" id="res"></p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="youT">What works for you</h2>
+    <div class="stats" id="stats"></div>
+    <div class="hist" id="hist"></div>
+    <div class="row"><button class="btn s" id="share" data-i18n="share">Copy a reset link for your team</button><button class="btn s" id="csv" data-i18n="csv">Export CSV</button><button class="btn s" id="clear" data-i18n="clear">Clear history</button></div>
+    <p class="why" id="why"></p>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Before/after is self-rated. It is honest data about you, not a medical measure.</li>
+      <li data-i18n="u2">Vibration works on Android browsers; iPhones ignore it.</li>
+      <li data-i18n="u3">Voice cues use your device's built-in voices, so quality varies.</li>
+      <li data-i18n="u4">If breathing exercises make you dizzy, stop and breathe normally. Skip the holds if you are pregnant or have a heart or lung condition.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Runs in your browser. Your history stays on this device.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* phase: k = in|top|hold|out|rest, s = seconds, to = orb size 0..1 at end of phase */
+const P={
+ sigh:{ph:[{k:'in',s:2,to:.8},{k:'top',s:1,to:1},{k:'out',s:6,to:0}]},
+ box:{ph:[{k:'in',s:4,to:1},{k:'hold',s:4,to:1},{k:'out',s:4,to:0},{k:'rest',s:4,to:0}]},
+ coh:{ph:[{k:'in',s:5.5,to:1},{k:'out',s:5.5,to:0}]},
+ sleep:{ph:[{k:'in',s:4,to:1},{k:'hold',s:7,to:1},{k:'out',s:8,to:0}]}
+};
+const ORDER=['sigh','box','coh','sleep'];
+const T={
+en:{dl:'Download HTML',kick:'DAY 9 · ZENFLOW',h1:'Two minutes. <i>One breath at a time.</i>',lede:'Between two meetings, pick what you need. Breathe with the circle. Then check if it actually worked.',
+ need:{sigh:['Calm down now','Stressed, tight chest','Cyclic sighing · 2-1-6'],box:['Get focused','Scattered, too many tabs','Box breathing · 4-4-4-4'],coh:['Find balance','Okay, but a bit wired','Resonance · 5.5 in, 5.5 out'],sleep:['Wind down','Evening, before bed','4-7-8 breathing']},
+ sound:'🔔 Sound',voice:'🗣 Voice',buzz:'📳 Vibrate',min:m=>m+' min',start:'Start',pause:'Pause',resume:'Resume',stop:'Stop',
+ k:{in:'Breathe in',top:'Top up',hold:'Hold',out:'Breathe out',rest:'Hold'},say:{in:'In',top:'Again',hold:'Hold',out:'Out',rest:'Hold'},
+ ready:'Ready',left:s=>`${s} left`,idleU:'Breathe through your nose if you can. Shoulders down.',
+ tipU:{sigh:'Two inhales through the nose, the second one short. Then a long, slow sigh out of the mouth.',box:'Same count on every side of the box. Keep the holds soft, no strain.',coh:'Smooth and even, like a slow wave. About five and a half breaths a minute.',sleep:'Exhale through the mouth with a soft whoosh. If the hold feels long, shorten it.'},
+ doneU:'Done. Take one normal breath before you open your next tab.',
+ beforeT:'How tense are you right now?',beforeS:"Optional. Tap a number before you start, and again at the end. That's how you find the pattern that works for you.",lo:'1 · calm',hi:'10 · about to explode',afterT:'And now?',
+ res:(b,a)=>a<b?`From ${b} to ${a}. That's ${b-a} point${b-a>1?'s':''} lower.`:a===b?`Same as before (${a}). Try another pattern next time, or a longer session.`:`Up from ${b} to ${a}. Some people find holds stressful: try cyclic sighing instead.`,
+ youT:'What works for you',sess:'sessions',streak:'days in a row',best:'your best pattern',bestNone:'Rate before and after to find it',avg:d=>`${d>0?'−':'+'}${Math.abs(d).toFixed(1)} on average`,
+ empty:'No sessions yet. Your first one is two minutes away.',share:'Copy a reset link for your team',csv:'Export CSV',clear:'Clear history',linkCopied:'Link copied. Paste it in your team chat before the next standup.',cleared:'History cleared.',confirmClear:'Tap again to clear',
+ why:'Why these four: a 2023 Stanford study (Balban et al., Cell Reports Medicine) found five minutes a day of cyclic sighing improved mood more than mindfulness meditation. Box and resonance breathing slow you to about four to six breaths a minute. 4-7-8 is a popular wind-down routine with less research behind it.',
+ unfT:"What's still unfinished",u1:'Before/after is self-rated. It is honest data about you, not a medical measure.',u2:'Vibration works on Android browsers; iPhones ignore it.',u3:"Voice cues use your device's built-in voices, so quality varies.",u4:'If breathing exercises make you dizzy, stop and breathe normally. Skip the holds if you are pregnant or have a heart or lung condition.',foot:'Runs in your browser. Your history stays on this device.',
+ sharedFrom:'A teammate sent you this reset. Press Start when you are ready.'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 9 · ZENFLOW',h1:'Deux minutes. <i>Une respiration à la fois.</i>',lede:"Entre deux réunions, choisissez ce dont vous avez besoin. Respirez avec le cercle. Puis vérifiez si ça a vraiment marché.",
+ need:{sigh:['Me calmer tout de suite','Stressé, poitrine serrée','Soupir cyclique · 2-1-6'],box:['Me concentrer','Dispersé, trop d\'onglets','Respiration carrée · 4-4-4-4'],coh:['Retrouver l\'équilibre','Ça va, mais un peu tendu','Cohérence · 5,5 / 5,5'],sleep:['Ralentir','Le soir, avant de dormir','Respiration 4-7-8']},
+ sound:'🔔 Son',voice:'🗣 Voix',buzz:'📳 Vibration',min:m=>m+' min',start:'Commencer',pause:'Pause',resume:'Reprendre',stop:'Arrêter',
+ k:{in:'Inspirez',top:'Encore un peu',hold:'Retenez',out:'Expirez',rest:'Retenez'},say:{in:'Inspirez',top:'Encore',hold:'Retenez',out:'Expirez',rest:'Retenez'},
+ ready:'Prêt',left:s=>`encore ${s}`,idleU:'Respirez par le nez si vous pouvez. Épaules basses.',
+ tipU:{sigh:'Deux inspirations par le nez, la seconde courte. Puis un long soupir lent par la bouche.',box:'Le même compte sur chaque côté du carré. Des rétentions douces, sans forcer.',coh:'Régulier et fluide, comme une vague lente. Environ cinq respirations et demie par minute.',sleep:'Expirez par la bouche avec un léger souffle. Si la rétention est trop longue, raccourcissez-la.'},
+ doneU:'Terminé. Une respiration normale avant d\'ouvrir le prochain onglet.',
+ beforeT:'Quel est votre niveau de tension, là, maintenant ?',beforeS:"Facultatif. Choisissez un chiffre avant de commencer, puis à la fin. C'est comme ça que vous trouverez la technique qui marche pour vous.",lo:'1 · calme',hi:'10 · prêt à exploser',afterT:'Et maintenant ?',
+ res:(b,a)=>a<b?`De ${b} à ${a}. ${b-a} point${b-a>1?'s':''} de moins.`:a===b?`Pareil qu'avant (${a}). Essayez une autre technique, ou une séance plus longue.`:`De ${b} à ${a}, en hausse. Les rétentions stressent certaines personnes : essayez le soupir cyclique.`,
+ youT:'Ce qui marche pour vous',sess:'séances',streak:'jours d\'affilée',best:'votre meilleure technique',bestNone:'Notez avant et après pour la trouver',avg:d=>`${d>0?'−':'+'}${Math.abs(d).toFixed(1).replace('.',',')} en moyenne`,
+ empty:'Aucune séance pour l\'instant. La première est à deux minutes d\'ici.',share:'Copier un lien de pause pour l\'équipe',csv:'Exporter en CSV',clear:'Effacer l\'historique',linkCopied:'Lien copié. Collez-le dans le chat de l\'équipe avant le prochain point.',cleared:'Historique effacé.',confirmClear:'Touchez encore pour effacer',
+ why:"Pourquoi ces quatre-là : une étude de Stanford de 2023 (Balban et al., Cell Reports Medicine) a montré que cinq minutes par jour de soupir cyclique amélioraient l'humeur plus que la méditation de pleine conscience. La respiration carrée et la cohérence ralentissent à environ quatre à six respirations par minute. Le 4-7-8 est une routine du soir populaire, moins étudiée.",
+ unfT:"Ce qui n'est pas fini",u1:"L'avant/après est une auto-évaluation. Ce sont des données honnêtes sur vous, pas une mesure médicale.",u2:'La vibration marche sur Android ; les iPhone l\'ignorent.',u3:'La voix utilise celles de votre appareil, la qualité varie.',u4:'Si un exercice vous donne le vertige, arrêtez et respirez normalement. Évitez les rétentions si vous êtes enceinte ou avez un problème cardiaque ou pulmonaire.',foot:"Tourne dans votre navigateur. L'historique reste sur cet appareil.",
+ sharedFrom:'Un collègue vous a envoyé cette pause. Appuyez sur Commencer quand vous êtes prêt.'}
+};
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const t=k=>T[lang][k];
+let S={p:'sigh',d:2,sound:true,voice:false,buzz:false,hist:[]};
+try{const o=JSON.parse(localStorage.getItem('u30_d09')||'null');if(o&&typeof o==='object'){S=Object.assign(S,o);if(!Array.isArray(S.hist))S.hist=[]}if(o&&o.lang)lang=o.lang}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d09',JSON.stringify(Object.assign({},S,{lang})))}catch(e){}};
+let shared=false;
+(function(){const m=location.hash.match(/p=(\w+)(?:&d=(\d+))?/);if(m&&P[m[1]]){S.p=m[1];if(m[2]&&[1,2,3,5].includes(+m[2]))S.d=+m[2];shared=true}})();
+const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+let before=null,after=null;
+
+/* ---------- audio ---------- */
+let AC,osc,gain,filt;
+function audio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();osc.type='triangle';filt=AC.createBiquadFilter();filt.type='lowpass';filt.frequency.value=900;gain=AC.createGain();gain.gain.value=0;osc.connect(filt).connect(gain).connect(AC.destination);osc.frequency.value=196;osc.start()}
+function tone(k,s){if(!AC||!S.sound)return;const n=AC.currentTime;const f=osc.frequency,g=gain.gain;f.cancelScheduledValues(n);g.cancelScheduledValues(n);f.setValueAtTime(f.value,n);g.setValueAtTime(g.value,n);
+  if(k==='in'||k==='top'){f.linearRampToValueAtTime(k==='top'?294:262,n+s);g.linearRampToValueAtTime(.07,n+Math.min(.6,s/2))}
+  else if(k==='out'){f.linearRampToValueAtTime(165,n+s);g.setValueAtTime(.07,n+.05);g.linearRampToValueAtTime(.012,n+s)}
+  else{g.linearRampToValueAtTime(.015,n+.6)}}
+function bell(){if(!AC||!S.sound)return;const n=AC.currentTime;[523,659,784].forEach((fq,i)=>{const o=AC.createOscillator(),gg=AC.createGain();o.frequency.value=fq;o.type='sine';gg.gain.setValueAtTime(0,n+i*.25);gg.gain.linearRampToValueAtTime(.08,n+i*.25+.02);gg.gain.exponentialRampToValueAtTime(.0001,n+i*.25+2.4);o.connect(gg).connect(AC.destination);o.start(n+i*.25);o.stop(n+i*.25+2.5)})}
+function quiet(){if(!AC)return;const n=AC.currentTime;gain.gain.cancelScheduledValues(n);gain.gain.setValueAtTime(gain.gain.value,n);gain.gain.linearRampToValueAtTime(0,n+.5)}
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function say(k){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t('say')[k]);u.lang=lang==='fr'?'fr-FR':'en-US';const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;u.rate=.85;u.pitch=.9;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
+function buzz(k){if(S.buzz&&navigator.vibrate)try{navigator.vibrate(k==='out'?[60,80,60]:k==='in'?120:30)}catch(e){}}
+
+/* ---------- session engine ---------- */
+let run=null,raf=0,wake=null;
+const cycleLen=p=>P[p].ph.reduce((a,b)=>a+b.s,0);
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sizeFor(p,el){/* returns {i,phase,frac,scale} for elapsed seconds el within the cycle */
+  const ph=P[p].ph,L=cycleLen(p);let x=el%L,from=ph[ph.length-1].to;
+  for(let i=0;i<ph.length;i++){const q=ph[i];if(x<q.s){const fr=x/q.s;return {i,q,frac:fr,scale:from+(q.to-from)*ease(fr)}}x-=q.s;from=q.to}
+  return {i:0,q:ph[0],frac:0,scale:from}}
+function start(){audio();if(AC&&AC.state==='suspended')AC.resume();
+  const total=Math.max(cycleLen(S.p),Math.round(S.d*60/cycleLen(S.p))*cycleLen(S.p)); // whole cycles only
+  run={p:S.p,total,t0:performance.now(),paused:0,pauseAt:null,lastPh:-1,lastCycle:-1};
+  document.body.classList.add('focus');$('#stage').classList.remove('idle');$('#go').textContent=t('pause');$('#stop').hidden=false;$('#after').hidden=true;after=null;
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}
+  $('#under').textContent=t('tipU')[S.p];$('#stage').scrollIntoView({behavior:'smooth',block:'center'});tick()}
+function tick(){if(!run)return;if(run.pauseAt!=null)return;const el=(performance.now()-run.t0-run.paused)/1000;
+  if(el>=run.total){finish(true);return}
+  const st=sizeFor(run.p,el);const cyc=Math.floor(el/cycleLen(run.p));
+  $('#orb').style.transform=`scale(${(.45+.55*st.scale).toFixed(4)})`;$('#orb').classList.toggle('hold',st.q.k==='hold'||st.q.k==='rest');
+  if(st.i!==run.lastPh||cyc!==run.lastCycle){run.lastPh=st.i;run.lastCycle=cyc;$('#ph').textContent=t('k')[st.q.k];tone(st.q.k,st.q.s);say(st.q.k);buzz(st.q.k)}
+  $('#cnt').textContent=Math.ceil(st.q.s*(1-st.frac));
+  const left=Math.ceil(run.total-el),mm=Math.floor(left/60),ss=String(left%60).padStart(2,'0');
+  $('#prog').style.strokeDashoffset=(301.6*(1-el/run.total)).toFixed(1);$('#prog').setAttribute('aria-valuenow',Math.round(el/run.total*100));
+  const ul=t('left')(`${mm}:${ss}`)+' · '+t('tipU')[run.p];if($('#under').textContent!==ul)$('#under').textContent=ul;
+  raf=requestAnimationFrame(tick)}
+function pauseToggle(){if(!run){start();return}
+  if(run.pauseAt==null){run.pauseAt=performance.now();quiet();try{speechSynthesis.cancel()}catch(e){}$('#go').textContent=t('resume');document.body.classList.remove('focus')}
+  else{run.paused+=performance.now()-run.pauseAt;run.pauseAt=null;run.lastPh=-1;$('#go').textContent=t('pause');document.body.classList.add('focus');tick()}}
+function finish(done){cancelAnimationFrame(raf);quiet();try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release();wake=null}catch(e){}
+  const r=run;run=null;document.body.classList.remove('focus');$('#stage').classList.add('idle');$('#go').textContent=t('start');$('#stop').hidden=true;
+  $('#orb').style.transform='scale(.45)';$('#orb').classList.remove('hold');$('#prog').style.strokeDashoffset=301.6;$('#cnt').textContent='';
+  if(!r)return;const el=(((r.pauseAt??performance.now())-r.t0-r.paused)/1000);
+  if(done||el>=30){bell();S.hist.unshift({at:Date.now(),p:r.p,sec:Math.round(Math.min(el,r.total)),b:before,a:null});S.hist=S.hist.slice(0,200);save();
+    $('#ph').textContent=done?'✓':t('ready');$('#under').textContent=t('doneU');$('#after').hidden=false;drawScale('#sA',null);$('#res').textContent='';$('#after').scrollIntoView({behavior:'smooth',block:'center'})}
+  else{$('#ph').textContent=t('ready');$('#under').textContent=t('idleU')}
+  renderStats()}
+
+/* ---------- UI ---------- */
+function drawScale(sel,v){$(sel).innerHTML=Array.from({length:10},(_,i)=>`<button data-sc="${sel}" data-v="${i+1}" aria-pressed="${v===i+1}">${i+1}</button>`).join('')}
+function renderNeeds(){$('#needs').innerHTML=ORDER.map(k=>{const n=t('need')[k];return `<button class="need" data-p="${k}" aria-pressed="${S.p===k}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span><em>${esc(n[2])}</em></button>`}).join('');
+  $('#dur').innerHTML=[1,2,3,5].map(m=>`<button data-d="${m}" aria-pressed="${S.d===m}">${t('min')(m)}</button>`).join('');
+  ['Sound','Voice','Buzz'].forEach(k=>$('#t'+k).setAttribute('aria-pressed',S[k.toLowerCase()]))}
+function dayKey(ts){const d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function renderStats(){const H=S.hist;const days=new Set(H.map(h=>dayKey(h.at)));let streak=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
+  const by={};H.filter(h=>h.b&&h.a).forEach(h=>{(by[h.p]=by[h.p]||[]).push(h.b-h.a)});
+  let best=null;Object.entries(by).forEach(([p,a])=>{const m=a.reduce((x,y)=>x+y,0)/a.length;if(!best||m>best.m)best={p,m,n:a.length}});
+  $('#stats').innerHTML=`<div class="stat"><b>${H.length}</b><span>${esc(t('sess'))}</span></div><div class="stat"><b>${streak}</b><span>${esc(t('streak'))}</span></div><div class="stat"><b>${best?esc(t('need')[best.p][2].split(' · ')[0]):'·'}</b><span>${best?esc(t('best'))+', '+esc(t('avg')(best.m)):esc(t('bestNone'))}</span></div>`;
+  $('#hist').innerHTML=H.length?H.slice(0,8).map(h=>{const dd=new Date(h.at).toLocaleString(lang==='fr'?'fr-FR':'en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'});const delta=h.b&&h.a?h.a-h.b:null;
+    return `<div><span class="d">${esc(dd)}</span><span>${esc(t('need')[h.p][2])} · ${Math.round(h.sec/60*10)/10} min</span><span class="v ${delta==null?'':delta<0?'dn':'up'}">${delta==null?'':(h.b+' → '+h.a)}</span></div>`}).join(''):`<p class="sub" style="color:var(--muted)">${esc(t('empty'))}</p>`}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('#h1').innerHTML=t('h1');$('#why').textContent=t('why');renderNeeds();renderStats();drawScale('#sB',before);if(!$('#after').hidden)drawScale('#sA',after);
+  if(!run){$('#ph').textContent=t('ready');$('#under').textContent=shared?t('sharedFrom'):t('idleU');$('#go').textContent=t('start')}save()}
+
+let clearArmed=0;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.p&&!run){S.p=d.p;save();renderNeeds();$('#under').textContent=t('tipU')[S.p];return}
+  if(d.d&&!run){S.d=+d.d;save();renderNeeds();return}
+  if(d.sc){const v=+d.v;if(d.sc==='#sB'){before=before===v?null:v;drawScale('#sB',before)}else{after=v;drawScale('#sA',after);const h=S.hist[0];if(h){h.a=v;if(h.b==null&&before!=null)h.b=before;save();$('#res').textContent=h.b?t('res')(h.b,v):'';renderStats()}}return}
+  if(b.id==='tSound'||b.id==='tVoice'||b.id==='tBuzz'){const k=b.id.slice(1).toLowerCase();S[k]=!S[k];save();renderNeeds();if(k==='buzz'&&S.buzz)buzz('in');if(k==='sound'&&!S.sound)quiet();return}
+});
+$('#go').addEventListener('click',pauseToggle);
+$('#stop').addEventListener('click',()=>finish(false));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();pauseToggle()}if(e.key==='Escape'&&run)finish(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&run.pauseAt==null)pauseToggle()});
+$('#share').addEventListener('click',async()=>{const u=location.origin+location.pathname+'#p='+S.p+'&d='+S.d;try{await navigator.clipboard.writeText(u)}catch(e){}toast(t('linkCopied'))});
+$('#csv').addEventListener('click',()=>{const rows=[['date','pattern','seconds','before','after']].concat(S.hist.map(h=>[new Date(h.at).toISOString(),h.p,h.sec,h.b??'',h.a??'']));const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zenflow-history.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)});
+$('#clear').addEventListener('click',e=>{if(Date.now()-clearArmed>3000){clearArmed=Date.now();toast(t('confirmClear'));return}S.hist=[];save();renderStats();toast(t('cleared'))});
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const blob=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zenflow-day-09.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)});
+applyLang();
+</script>
+</body>
+</html>

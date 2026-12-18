@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infinite Webtoon · Day 29/30 · The Unfinished 30</title>
+<meta name="description" content="Turn a work moment into a 4-panel comic in a minute, then export it as a LinkedIn carousel PDF, a 4:5 image or a vertical webtoon strip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFF'/%3E%3Crect x='3' y='3' width='12' height='12' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23FFD400' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='3' y='17' width='12' height='12' fill='%23FF5DA2' stroke='%23111' stroke-width='2.5'/%3E%3Crect x='17' y='17' width='12' height='12' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF6;--card:#fff;--ink:#111;--muted:#666;--line:#111;--y:#FFD400;--p:#FF5DA2;
+--d:"Bangers",Impact,sans-serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh;background-image:radial-gradient(#0001 1px,transparent 1.4px);background-size:12px 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{padding:26px 0 14px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(48px,8vw,96px);line-height:.9;letter-spacing:.02em;margin-top:4px}
+h1 span{background:var(--y);padding:0 .1em;border:3px solid var(--ink);display:inline-block;transform:rotate(-2deg)}
+.lede{font-size:19px;margin-top:10px;max-width:46ch}
+.story{color:var(--muted);margin-top:6px;max-width:62ch}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px;align-items:start}
+@media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--line);padding:14px;display:grid;gap:10px}
+.box h2{font-family:var(--d);font-weight:400;font-size:26px;letter-spacing:.03em}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pre{border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.pre:hover{background:var(--y)}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.who input{min-width:0;width:100%}
+.pn select{max-width:100%;min-width:0}
+.who{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.who input{height:36px;border:1.5px solid #ccc;border-radius:8px;padding:0 8px;font-weight:700}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #999}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw .hair{width:auto;border-radius:6px;padding:0 6px;height:24px;font-size:11px;font-weight:700;background:#fff;border:1.5px solid #ccc;box-shadow:none}
+.sw .hair[aria-pressed=true]{border-color:var(--ink);background:var(--y)}
+.panels{display:grid;gap:10px}
+.pn{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.pn .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pn .h b{font-family:var(--d);font-weight:400;font-size:20px;margin-right:auto}
+.pn select{height:32px;border:1.5px solid #ccc;border-radius:8px;font-size:13px;background:#fff}
+.pn .ln{display:grid;grid-template-columns:124px minmax(0,1fr);gap:6px;align-items:center}
+.pn .ln select{width:100%}
+.pn textarea{width:100%;min-height:38px;border:1.5px solid #ccc;border-radius:8px;padding:6px 8px;font-size:14px;resize:vertical}
+.pn input.cap{height:32px;border:1.5px dashed #bbb;border-radius:8px;padding:0 8px;font-size:13px}
+.stage{position:sticky;top:12px;display:grid;gap:10px}
+@media (max-width:1000px){.stage{position:static}}
+.stage canvas{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:6px;background:#fff;box-shadow:5px 5px 0 var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--line)}
+.btn.y{background:var(--y)}.btn.p{background:var(--p);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.5}
+.tt input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-weight:800;width:100%}
+.ai{font-size:13px;color:var(--muted)}
+.unf{border:3px dashed #BBB;border-radius:14px;padding:18px;margin:26px 0 20px;color:var(--muted);background:#fff}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 29/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 29 · INFINITE WEBTOON</p>
+    <h1>Infinite <span>Webtoon</span></h1>
+    <p class="lede" data-i18n="lede">A work moment, in four panels, ready to post as a carousel.</p>
+    <p class="story" data-i18n="story">The posts people remember are the ones that make them say "that's my Monday". A comic does that faster than a paragraph. Pick a script or write your own, and it exports the LinkedIn carousel PDF directly.</p>
+  </section>
+  <div class="app">
+    <section class="box">
+      <h2 data-i18n="s1">1 · Story</h2>
+      <div class="presets" id="presets"></div>
+      <div class="tt"><input id="title" maxlength="50" aria-label="Title"></div>
+      <h2 data-i18n="s2">2 · Cast</h2>
+      <div class="cast" id="cast"></div>
+      <h2 data-i18n="s3">3 · Panels</h2>
+      <div class="panels" id="panels"></div>
+      <div class="row"><button class="btn" id="aiBtn" hidden data-i18n="ai">✨ Write a script with AI</button><span class="ai" id="aiLine"></span></div>
+    </section>
+    <section class="stage">
+      <canvas id="cv" width="1080" height="1350" aria-label="Comic preview"></canvas>
+      <div class="row"><button class="btn p" id="pdf" data-i18n="pdf">LinkedIn carousel (PDF)</button><button class="btn y" id="png" data-i18n="png">Image 4:5</button><button class="btn" id="strip" data-i18n="strip">Vertical strip</button></div>
+    </section>
+  </div>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Two characters, five expressions, six scenes. Simple on purpose: the words do the work.</li>
+      <li data-i18n="u2">Bubbles fit their text, but very long lines get small. Keep each line under 80 characters.</li>
+      <li data-i18n="u3">The AI script button uses a few free tries on this site; the script presets work without it.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Drawn in your browser. Nothing is uploaded.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const SKIN=['#F6D2B5','#E4B08A','#C68A5E','#8D5A3B','#5E3B26'],SHIRT=['#2E6BFF','#FF5DA2','#1FA67A','#FFB020','#7C4DFF','#222'],HAIRS=['short','long','bun','bald','curly'];
+const EXPR=['happy','neutral','worried','shocked','smug'],SCENES=['office','meeting','home','coffee','chat','night'];
+const T={
+en:{dl:'Download HTML',kick:'DAY 29 · INFINITE WEBTOON',lede:'A work moment, in four panels, ready to post as a carousel.',story:'The posts people remember are the ones that make them say "that\'s my Monday". A comic does that faster than a paragraph. Pick a script or write your own, and it exports the LinkedIn carousel PDF directly.',s1:'1 · Story',s2:'2 · Cast',s3:'3 · Panels',ai:'✨ Write a script with AI',pdf:'LinkedIn carousel (PDF)',png:'Image 4:5',strip:'Vertical strip',unfT:"What's still unfinished",u1:'Two characters, five expressions, six scenes. Simple on purpose: the words do the work.',u2:'Bubbles fit their text, but very long lines get small. Keep each line under 80 characters.',u3:'The AI script button uses a few free tries on this site; the script presets work without it.',foot:'Drawn in your browser. Nothing is uploaded.',
+ panel:n=>'Panel '+n,expr:{happy:'Happy',neutral:'Neutral',worried:'Worried',shocked:'Shocked',smug:'Smug'},scenes:{office:'Desk',meeting:'Meeting room',home:'Home office',coffee:'Coffee',chat:'Chat screen',night:'Late night'},cap:'Caption (optional)',silent:'(silent)',swipe:'Swipe →',by:'by',
+ aiOn:n=>`${n} free AI scripts left on this device.`,aiWait:'Writing…',aiFail:'The AI did not answer. Try a preset.',aiAsk:'Describe the situation in one line:',
+ presets:{sync:['The quick sync',[['meeting','neutral',"Just a quick 15-minute sync.",'happy',"Sure!",''],['meeting','neutral',"…and one more thing.",'worried',"It's been 50 minutes.",'Minute 50'],['meeting','happy',"Great, let's schedule a follow-up.",'shocked',"To discuss what?",''],['meeting','smug',"This meeting.",'neutral','',"Week 3"]]],
+  ai:['AI will do it',[['office','happy',"I'll just ask AI to write the report.",'neutral',"Nice.",''],['office','worried',"It made up three numbers.",'smug',"Classic.",''],['office','neutral',"Now I'm fact-checking the AI.",'happy',"So… you're writing the report.",''],['night','shocked',"I'm writing the report.",'happy',"With extra steps.",'11:47 PM']]],
+  reply:['Reply all',[['chat','neutral',"Who's bringing cake on Friday?",'happy',"Me!",'To: all-company (2,300)'],['chat','worried',"Replying all to say: please don't reply all.",'shocked',"",''],['chat','shocked',"Same.",'shocked',"+1",''],['night','smug',"Anyway, I'll bring cake.",'happy',"Hero.",'Friday']]],
+  deadline:['The deadline',[['office','happy',"The deadline is in two weeks. Plenty of time.",'happy',"Totally.",'Monday'],['coffee','neutral',"Still plenty of time.",'smug',"Mm-hm.",'Week 2, Thursday'],['night','shocked',"Tomorrow?!",'worried',"Tomorrow.",'Day before'],['home','happy',"I work best under pressure.",'smug',"Nobody works best under pressure.",'']]]},
+ defTitle:'The quick sync'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 29 · INFINITE WEBTOON',lede:'Un moment de bureau, en quatre cases, prêt à poster en carrousel.',story:"Les posts dont on se souvient sont ceux qui font dire « c'est mon lundi ». Une BD le fait plus vite qu'un paragraphe. Choisissez un scénario ou écrivez le vôtre, il exporte directement le carrousel PDF pour LinkedIn.",s1:'1 · Histoire',s2:'2 · Personnages',s3:'3 · Cases',ai:"✨ Écrire un scénario avec l'IA",pdf:'Carrousel LinkedIn (PDF)',png:'Image 4:5',strip:'Bande verticale',unfT:"Ce qui n'est pas fini",u1:'Deux personnages, cinq expressions, six décors. Simple exprès : ce sont les mots qui font le travail.',u2:'Les bulles s\'adaptent au texte, mais les très longues répliques deviennent petites. Restez sous 80 caractères.',u3:'Le bouton IA utilise quelques essais gratuits sur ce site ; les scénarios prêts marchent sans lui.',foot:'Dessiné dans votre navigateur. Rien n\'est envoyé.',
+ panel:n=>'Case '+n,expr:{happy:'Content',neutral:'Neutre',worried:'Inquiet',shocked:'Choqué',smug:'Narquois'},scenes:{office:'Bureau',meeting:'Salle de réunion',home:'Télétravail',coffee:'Machine à café',chat:'Écran de chat',night:'Tard le soir'},cap:'Légende (facultatif)',silent:'(silence)',swipe:'Glissez →',by:'par',
+ aiOn:n=>`${n} scénarios IA gratuits restants sur cet appareil.`,aiWait:'Écriture…',aiFail:"L'IA n'a pas répondu. Essayez un scénario prêt.",aiAsk:'Décrivez la situation en une ligne :',
+ presets:{sync:['Le petit point rapide',[['meeting','neutral',"Juste un petit point de 15 minutes.",'happy',"Avec plaisir !",''],['meeting','neutral',"…et une dernière chose.",'worried',"Ça fait 50 minutes.",'Minute 50'],['meeting','happy',"Super, on cale un point de suivi.",'shocked',"Pour parler de quoi ?",''],['meeting','smug',"De ce point.",'neutral','',"Semaine 3"]]],
+  ai:["L'IA va le faire",[['office','happy',"Je vais demander le rapport à l'IA.",'neutral',"Pas bête.",''],['office','worried',"Elle a inventé trois chiffres.",'smug',"Classique.",''],['office','neutral',"Maintenant je vérifie l'IA.",'happy',"Donc… tu écris le rapport.",''],['night','shocked',"J'écris le rapport.",'happy',"Avec des étapes en plus.",'23 h 47']]],
+  reply:['Répondre à tous',[['chat','neutral',"Qui apporte le gâteau vendredi ?",'happy',"Moi !",'À : toute-la-boîte (2 300)'],['chat','worried',"Je réponds à tous pour dire : ne répondez pas à tous.",'shocked',"",''],['chat','shocked',"Pareil.",'shocked',"+1",''],['night','smug',"Bref, j'apporte le gâteau.",'happy',"Héros.",'Vendredi']]],
+  deadline:['La deadline',[['office','happy',"La deadline est dans deux semaines. On a le temps.",'happy',"Carrément.",'Lundi'],['coffee','neutral',"On a encore le temps.",'smug',"Mmh.",'Semaine 2, jeudi'],['night','shocked',"Demain ?!",'worried',"Demain.",'La veille'],['home','happy',"Je travaille mieux sous pression.",'smug',"Personne ne travaille mieux sous pression.",'']]]},
+ defTitle:'Le petit point rapide'}
+};
+const t=k=>T[lang][k];
+let S={title:'',cast:[{name:'Sam',skin:1,shirt:0,hair:'short'},{name:'Alex',skin:3,shirt:1,hair:'curly'}],panels:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d29')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d29',JSON.stringify(S))}catch(e){}};
+function loadPreset(k){const p=t('presets')[k];S.title=p[0];S.panels=p[1].map(r=>({scene:r[0],e0:r[1],l0:r[2],e1:r[3],l1:r[4],cap:r[5]}));render()}
+
+/* ---------- drawing ---------- */
+const cv=$('#cv'),C=cv.getContext('2d');
+function scene(x,k,X,Y,W,H){
+  const bg={office:'#E8F1FF',meeting:'#FFF3D6',home:'#EAF7EE',coffee:'#F7E9DD',chat:'#EEF0F5',night:'#1C2140'}[k];x.fillStyle=bg;x.fillRect(X,Y,W,H);x.lineWidth=5;x.strokeStyle='#111';
+  x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
+  if(k==='office'){x.fillStyle='#fff';x.fillRect(X+W*.62,Y+H*.1,W*.3,H*.28);x.strokeRect(X+W*.62,Y+H*.1,W*.3,H*.28);x.beginPath();x.moveTo(X+W*.77,Y+H*.1);x.lineTo(X+W*.77,Y+H*.38);x.stroke()}
+  if(k==='meeting'){x.fillStyle='#fff';x.fillRect(X+W*.15,Y+H*.08,W*.7,H*.26);x.strokeRect(X+W*.15,Y+H*.08,W*.7,H*.26);x.fillStyle='#FF5DA2';[.3,.45,.6].forEach((p,i)=>x.fillRect(X+W*(.22+i*.18),Y+H*(.3-p*.3),W*.1,H*p*.3));x.fillStyle='#111';x.font=`700 ${W*.04}px Inter,sans-serif`;x.fillText('Q4',X+W*.18,Y+H*.13)}
+  if(k==='home'){x.fillStyle='#7CC68C';x.beginPath();x.arc(X+W*.85,Y+H*.3,W*.06,0,7);x.fill();x.stroke();x.fillStyle='#C58B4B';x.fillRect(X+W*.82,Y+H*.34,W*.06,H*.08);x.strokeRect(X+W*.82,Y+H*.34,W*.06,H*.08)}
+  if(k==='coffee'){x.fillStyle='#fff';x.fillRect(X+W*.72,Y+H*.12,W*.18,H*.3);x.strokeRect(X+W*.72,Y+H*.12,W*.18,H*.3);x.fillStyle='#6B3E26';x.fillRect(X+W*.77,Y+H*.3,W*.08,H*.08)}
+  if(k==='chat'){for(let i=0;i<5;i++){x.fillStyle=i%2?'#DCE6FF':'#fff';const w=W*(.3+((i*37)%30)/100);x.fillRect(i%2?X+W-w-W*.05:X+W*.05,Y+H*(.06+i*.075),w,H*.055);x.lineWidth=2;x.strokeRect(i%2?X+W-w-W*.05:X+W*.05,Y+H*(.06+i*.075),w,H*.055);x.lineWidth=5}}
+  if(k==='night'){x.fillStyle='#FFE89A';x.beginPath();x.arc(X+W*.82,Y+H*.18,W*.06,0,7);x.fill();x.fillStyle='#fff';for(let i=0;i<14;i++){x.fillRect(X+((i*97)%100)/100*W,Y+((i*53)%40)/100*H,3,3)}}
+  x.fillStyle=k==='night'?'#2B315C':'#D9C9B0';x.fillRect(X,Y+H*.8,W,H*.2);x.beginPath();x.moveTo(X,Y+H*.8);x.lineTo(X+W,Y+H*.8);x.stroke();
+  x.restore();
+}
+function person(x,cx,by,s,p,expr,flip){ // by = baseline y, s = scale
+  x.save();x.translate(cx,by);if(flip)x.scale(-1,1);x.lineWidth=5*s/1;x.strokeStyle='#111';x.lineJoin='round';x.lineCap='round';
+  const hw=56*s,hy=-210*s;
+  x.fillStyle=SHIRT[p.shirt];x.beginPath();x.moveTo(-70*s,0);x.quadraticCurveTo(-75*s,-120*s,0,-130*s);x.quadraticCurveTo(75*s,-120*s,70*s,0);x.closePath();x.fill();x.stroke();
+  x.fillStyle=SKIN[p.skin];x.beginPath();x.ellipse(0,hy,hw,hw*1.08,0,0,7);x.fill();x.stroke();
+  x.fillStyle='#2A1C14';
+  if(p.hair==='short'){x.beginPath();x.ellipse(0,hy-hw*.55,hw*1.02,hw*.6,0,Math.PI,0);x.fill();x.stroke()}
+  if(p.hair==='long'){x.beginPath();x.moveTo(-hw*1.05,hy+hw*.9);x.lineTo(-hw*1.05,hy-hw*.2);x.ellipse(0,hy-hw*.3,hw*1.05,hw*.85,0,Math.PI,0);x.lineTo(hw*1.05,hy+hw*.9);x.lineTo(hw*.75,hy+hw*.9);x.lineTo(hw*.75,hy-hw*.3);x.lineTo(-hw*.75,hy-hw*.3);x.lineTo(-hw*.75,hy+hw*.9);x.closePath();x.fill();x.stroke()}
+  if(p.hair==='bun'){x.beginPath();x.ellipse(0,hy-hw*.55,hw*1.02,hw*.6,0,Math.PI,0);x.fill();x.stroke();x.beginPath();x.arc(0,hy-hw*1.25,hw*.35,0,7);x.fill();x.stroke()}
+  if(p.hair==='curly'){for(let a=-1;a<=1;a+=.33){x.beginPath();x.arc(Math.sin(a)*hw*.9,hy-Math.cos(a)*hw*.85,hw*.32,0,7);x.fill()}}
+  // face
+  const ey=hy-hw*.05,ex=hw*.36;x.fillStyle='#111';
+  const eye=(dx)=>{if(expr==='smug'){x.beginPath();x.moveTo(dx-9*s,ey);x.lineTo(dx+9*s,ey);x.stroke()}else if(expr==='shocked'){x.fillStyle='#fff';x.beginPath();x.arc(dx,ey,12*s,0,7);x.fill();x.stroke();x.fillStyle='#111';x.beginPath();x.arc(dx,ey,4*s,0,7);x.fill()}else if(expr==='happy'){x.beginPath();x.arc(dx,ey+3*s,8*s,Math.PI,0);x.stroke()}else{x.beginPath();x.arc(dx,ey,6*s,0,7);x.fill()}};
+  eye(-ex);eye(ex);
+  if(expr==='worried'){x.beginPath();x.moveTo(-ex-12*s,ey-22*s);x.lineTo(-ex+10*s,ey-16*s);x.moveTo(ex+12*s,ey-22*s);x.lineTo(ex-10*s,ey-16*s);x.stroke();x.fillStyle='#7FD1FF';x.beginPath();x.ellipse(hw*.85,hy-hw*.35,6*s,10*s,0,0,7);x.fill()}
+  const my=hy+hw*.45;x.beginPath();
+  if(expr==='happy'){x.arc(0,my-10*s,20*s,.15*Math.PI,.85*Math.PI)}else if(expr==='shocked'){x.ellipse(0,my,11*s,15*s,0,0,7)}else if(expr==='worried'){x.moveTo(-16*s,my+4*s);x.quadraticCurveTo(0,my-10*s,16*s,my+4*s)}else if(expr==='smug'){x.moveTo(-14*s,my);x.quadraticCurveTo(4*s,my+8*s,20*s,my-8*s)}else{x.moveTo(-14*s,my);x.lineTo(14*s,my)}
+  x.stroke();x.restore();
+}
+function bubble(x,text,cx,ty,maxW,tailX,tailY,X,W){
+  if(!text)return;let fs=36;let lines;x.textAlign='center';
+  const wrap=()=>{x.font=`700 ${fs}px "Comic Neue","Comic Sans MS",cursive`;const ws=text.split(' ');lines=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW-36&&l){lines.push(l);l=w}else l=tt});lines.push(l)};
+  wrap();while(lines.length>4&&fs>20){fs-=2;wrap()}
+  const lh=fs*1.15,bw=Math.min(maxW,Math.max(...lines.map(l=>x.measureText(l).width))+44),bh=lines.length*lh+28;
+  let bx=Math.max(X+12,Math.min(X+W-bw-12,cx-bw/2));
+  x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=4;
+  x.beginPath();x.moveTo(Math.max(bx+20,Math.min(bx+bw-40,tailX-14)),ty+bh-2);x.lineTo(tailX,tailY);x.lineTo(Math.max(bx+40,Math.min(bx+bw-20,tailX+14)),ty+bh-2);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.roundRect?x.roundRect(bx,ty,bw,bh,22):x.rect(bx,ty,bw,bh);x.fill();x.stroke();
+  x.beginPath();x.moveTo(Math.max(bx+21,Math.min(bx+bw-39,tailX-12)),ty+bh-2);x.lineTo(Math.max(bx+39,Math.min(bx+bw-21,tailX+12)),ty+bh-2);x.strokeStyle='#fff';x.lineWidth=6;x.stroke();
+  x.fillStyle='#111';lines.forEach((l,i)=>x.fillText(l,bx+bw/2,ty+18+lh*(i+.8)));
+  return ty+bh;
+}
+function panel(x,p,X,Y,W,H,n){
+  scene(x,p.scene,X,Y,W,H);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
+  const s=H/560;const base=Y+H*.98;
+  person(x,X+W*.27,base,s,S.cast[0],p.e0,false);person(x,X+W*.73,base,s,S.cast[1],p.e1,true);
+  const top=Y+(p.cap?H*.12:H*.05);const headY=base-(210+70)*s;
+  if(p.l0&&p.l1){bubble(x,p.l0,X+W*.3,top,W*.56,X+W*.27,headY,X,W);const yb=bubble(x,'',0,0,0);bubble(x,p.l1,X+W*.7,top+(p.l0.length>40?H*.24:H*.17),W*.56,X+W*.73,headY,X,W)}
+  else if(p.l0)bubble(x,p.l0,X+W*.35,top,W*.7,X+W*.27,headY,X,W);
+  else if(p.l1)bubble(x,p.l1,X+W*.65,top,W*.7,X+W*.73,headY,X,W);
+  if(p.cap){x.font=`700 ${Math.round(H*.045)}px Inter,sans-serif`;const w=x.measureText(p.cap).width+28;x.fillStyle='#FFD400';x.fillRect(X+12,Y+12,w,H*.07);x.strokeStyle='#111';x.lineWidth=4;x.strokeRect(X+12,Y+12,w,H*.07);x.fillStyle='#111';x.textAlign='left';x.fillText(p.cap,X+26,Y+12+H*.052)}
+  x.restore();x.lineWidth=7;x.strokeStyle='#111';x.strokeRect(X,Y,W,H);
+}
+function grid(x,W,H){x.fillStyle='#fff';x.fillRect(0,0,W,H);const pad=36,top=130;x.fillStyle='#111';x.textAlign='left';x.font='64px Bangers,Impact,sans-serif';x.fillText((S.title||'').toUpperCase(),pad,94);
+  x.font='600 26px Inter,sans-serif';x.fillStyle='#666';x.textAlign='right';x.fillText(S.cast.map(c=>c.name).filter(Boolean).join(' & '),W-pad,94);
+  const g=18,pw=(W-pad*2-g)/2,ph=(H-top-pad-g)/2;S.panels.forEach((p,i)=>panel(x,p,pad+(i%2)*(pw+g),top+Math.floor(i/2)*(ph+g),pw,ph,i+1))}
+function render(){
+  $('#title').value=S.title;
+  $('#presets').innerHTML=Object.entries(t('presets')).map(([k,v])=>`<button class="pre" data-pre="${k}">${esc(v[0])}</button>`).join('');
+  $('#cast').innerHTML=S.cast.map((c,i)=>`<div class="who"><input data-cn="${i}" value="${esc(c.name)}" maxlength="14" aria-label="Name"><div class="sw">${SKIN.map((s,k)=>`<button data-skin="${i}:${k}" aria-pressed="${c.skin===k}" style="background:${s}" aria-label="Skin ${k+1}"></button>`).join('')}</div><div class="sw">${SHIRT.map((s,k)=>`<button data-shirt="${i}:${k}" aria-pressed="${c.shirt===k}" style="background:${s}" aria-label="Shirt ${k+1}"></button>`).join('')}</div><div class="sw">${HAIRS.map(h=>`<button class="hair" data-hair="${i}:${h}" aria-pressed="${c.hair===h}">${h}</button>`).join('')}</div></div>`).join('');
+  $('#panels').innerHTML=S.panels.map((p,i)=>`<div class="pn" data-p="${i}"><div class="h"><b>${esc(t('panel')(i+1))}</b><select data-k="scene" aria-label="Scene">${SCENES.map(s=>`<option value="${s}"${s===p.scene?' selected':''}>${t('scenes')[s]}</option>`).join('')}</select></div>
+    ${[0,1].map(c=>`<div class="ln"><select data-k="e${c}" aria-label="${esc(S.cast[c].name)}">${EXPR.map(e=>`<option value="${e}"${e===p['e'+c]?' selected':''}>${esc(S.cast[c].name)}: ${t('expr')[e]}</option>`).join('')}</select><textarea data-k="l${c}" maxlength="120" placeholder="${esc(t('silent'))}">${esc(p['l'+c])}</textarea></div>`).join('')}
+    <input class="cap" data-k="cap" value="${esc(p.cap)}" maxlength="40" placeholder="${esc(t('cap'))}"></div>`).join('');
+  draw();save();
+}
+function draw(){grid(C,1080,1350)}
+let dt;document.addEventListener('input',e=>{const el=e.target;const pn=el.closest('.pn');
+  if(pn&&el.dataset.k){S.panels[+pn.dataset.p][el.dataset.k]=el.value;save();clearTimeout(dt);dt=setTimeout(draw,120);return}
+  if(el.dataset.cn!=null){S.cast[+el.dataset.cn].name=el.value;save();clearTimeout(dt);dt=setTimeout(()=>{draw();document.querySelectorAll(`[data-k="e${el.dataset.cn}"] option`).forEach(o=>o.textContent=el.value+': '+t('expr')[o.value])},200);return}
+  if(el.id==='title'){S.title=el.value;save();clearTimeout(dt);dt=setTimeout(draw,120)}});
+document.addEventListener('change',e=>{const pn=e.target.closest('.pn');if(pn&&e.target.tagName==='SELECT'){S.panels[+pn.dataset.p][e.target.dataset.k]=e.target.value;save();draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.pre){loadPreset(d.pre);return}
+  for(const k of ['skin','shirt','hair'])if(d[k]){const [i,v]=d[k].split(':');S.cast[+i][k]=k==='hair'?v:+v;render();return}});
+
+/* ---------- exports ---------- */
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const slug=()=>(S.title||'comic').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'comic';
+$('#png').addEventListener('click',()=>cv.toBlob(b=>dlBlob(b,slug()+'-4x5.png'),'image/png'));
+$('#strip').addEventListener('click',()=>{const W=1080,ph=900,c=document.createElement('canvas');c.width=W;c.height=160+S.panels.length*(ph+30)+60;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#111';x.font='76px Bangers,Impact,sans-serif';x.textAlign='center';x.fillText((S.title||'').toUpperCase(),W/2,110);S.panels.forEach((p,i)=>panel(x,p,30,160+i*(ph+30),W-60,ph,i+1));c.toBlob(b=>dlBlob(b,slug()+'-strip.png'),'image/png')});
+function pageCanvas(i){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#FFFDF6';x.fillRect(0,0,1080,1350);
+  if(i<0){x.fillStyle='#FFD400';x.fillRect(60,380,960,360);x.strokeStyle='#111';x.lineWidth=10;x.strokeRect(60,380,960,360);x.fillStyle='#111';x.textAlign='center';x.font='120px Bangers,Impact,sans-serif';
+    const words=(S.title||'').toUpperCase().split(' ');let l1='',l2='';words.forEach(w=>{if(x.measureText(l1+' '+w).width<880&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim()});x.fillText(l1,540,l2?560:600);if(l2)x.fillText(l2,540,680);
+    person(x,330,1240,.95,S.cast[0],'happy',false);person(x,750,1240,.95,S.cast[1],'smug',true);x.font='700 44px Inter,sans-serif';x.fillText(t('swipe'),540,300);return c}
+  panel(x,S.panels[i],40,40,1000,1270,i+1);x.fillStyle='#111';x.font='700 28px Inter,sans-serif';x.textAlign='right';x.fillText(`${i+1}/${S.panels.length}`,1020,1335);return c}
+function jpegBytes(c){const d=atob(c.toDataURL('image/jpeg',.9).split(',')[1]);const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return u}
+function buildPdf(canvases){ // minimal PDF with one JPEG per page
+  const enc=new TextEncoder();const parts=[];let len=0;const offs=[];const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const n=canvases.length;const W=1080*.75,H=1350*.75;push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(id,body)=>{offs[id]=len;push(`${id} 0 obj\n`);body();push('\nendobj\n')};
+  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${canvases.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+  canvases.forEach((c,i)=>{const p=3+i*3,img=p+1,cs=p+2;const j=jpegBytes(c);const content=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${img} 0 R >> >> /Contents ${cs} 0 R >>`));
+    obj(img,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`);push(j);push('\nendstream')});
+    obj(cs,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`))});
+  const total=3+n*3;const xref=len;push(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let i=1;i<total;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+$('#pdf').addEventListener('click',()=>{const pages=[pageCanvas(-1),...S.panels.map((_,i)=>pageCanvas(i))];dlBlob(buildPdf(pages),slug()+'-carousel.pdf')});
+
+/* ---------- optional AI ---------- */
+let aiLeft=0;
+async function aiStatus(){try{const r=await fetch('/api/ai?app=day-29-infinite-webtoon',{cache:'no-store'});if(r.ok){const j=await r.json();aiLeft=j.left||0}}catch(e){}$('#aiBtn').hidden=!(aiLeft>0);$('#aiLine').textContent=aiLeft>0?t('aiOn')(aiLeft):''}
+$('#aiBtn').addEventListener('click',async()=>{const sit=prompt(t('aiAsk'));if(!sit)return;const b=$('#aiBtn');b.disabled=true;b.textContent=t('aiWait');
+  const pr=`Language: ${lang}. Situation: ${sit}. Two characters: ${S.cast[0].name} (A) and ${S.cast[1].name} (B). Return exactly 4 lines, one per panel, in this format: A: <line max 70 chars> | B: <line max 70 chars>. First line: Title: <short title>. No other text.`;
+  try{const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:'day-29-infinite-webtoon',prompt:pr})});const j=await r.json();if(typeof j.left==='number')aiLeft=j.left;
+    const lines=(j.text||'').split('\n').map(s=>s.trim()).filter(Boolean);const tl=lines.find(l=>/^title:/i.test(l));const rows=lines.filter(l=>/A:.*\|.*B:/i.test(l)).slice(0,4);
+    if(rows.length<4)throw 0;if(tl)S.title=tl.replace(/^title:\s*/i,'').replace(/\*/g,'').slice(0,50);
+    rows.forEach((r,i)=>{const m=r.match(/A:\s*(.*?)\s*\|\s*B:\s*(.*)/i);S.panels[i].l0=(m[1]||'').replace(/\*/g,'').slice(0,120);S.panels[i].l1=(m[2]||'').replace(/\*/g,'').slice(0,120)});render()}
+  catch(e){alert(t('aiFail'))}b.disabled=false;b.textContent=t('ai');aiStatus()});
+
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));if(!S.panels.length)loadPreset('sync');else render();aiStatus()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlBlob(new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}),'infinite-webtoon-day-29.html')});
+document.fonts&&document.fonts.ready.then(()=>S.panels.length&&draw());
+applyLang();
+</script>
+</body>
+</html>

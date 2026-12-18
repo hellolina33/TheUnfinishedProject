@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le carnet des 8 missions · Day 30/30 · The Unfinished 30</title>
+<meta name="description" content="Le compagnon du livre « Tu n'es pas paresseux, tu es cramé » : une mission par semaine pendant 8 semaines, un suivi de batterie, un générateur de non et des cartes à partager.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF6EE'/%3E%3Crect x='9' y='5' width='14' height='24' rx='2' fill='none' stroke='%23171614' stroke-width='2.5'/%3E%3Crect x='11' y='22' width='10' height='4' fill='%23C81E1E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--card:#FFFDF8;--ink:#171614;--muted:#5A544C;--line:#E3DACB;--red:#C81E1E;--red2:#FBE9E7;--ok:#2F7D4F;--ok2:#E6F2EA;--half:#B7791F;--half2:#FBF1DE;
+--s:"Fraunces",Georgia,serif;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--f);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
+@media (max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+.kick{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+h1{font-family:var(--s);font-weight:900;font-size:clamp(36px,6.2vw,64px);line-height:1;letter-spacing:-.02em;margin:8px 0 12px}
+h1 em{font-style:italic;color:var(--red)}
+.lede{font-size:19px;max-width:44ch}
+.status{margin-top:12px;font-size:14px;color:var(--muted);max-width:56ch}
+.status a{color:var(--ink);font-weight:700}
+.cover{aspect-ratio:2/3;background:var(--ink);color:var(--paper);border-radius:4px 10px 10px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:10px 12px 0 #0001,inset 6px 0 0 #0006;position:relative;transform:rotate(2deg)}
+.cover::after{content:"";position:absolute;right:22px;top:0;width:14px;height:58px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.cover b{font-family:var(--s);font-size:23px;line-height:1.05;font-weight:900}
+.cover b i{color:#FF6B5E}
+.cover small{font-size:11px;letter-spacing:.08em;opacity:.8}
+@media (max-width:700px){.cover{display:none!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+h2{font-family:var(--s);font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.start{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--red2);border-color:#F3C9C4}
+.start p{flex:1 1 280px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.k{background:var(--ink);color:var(--paper)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{height:36px;font-size:13px;padding:0 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:14px;position:relative}
+.path::before{content:"";position:absolute;left:6%;right:6%;top:22px;height:2px;background:var(--line);z-index:0}
+.st{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;font-size:11px;color:var(--muted);font-weight:600}
+.st i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--s);font-weight:900;font-size:16px;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+.st.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.st.half i{background:var(--half2);border-color:var(--half);color:var(--half)}
+.st.no i{background:#fff;border-color:#bbb;color:#999;text-decoration:line-through}
+.st[aria-current=true] i{border-color:var(--red);color:var(--red);box-shadow:0 0 0 4px var(--red2)}
+.st[aria-current=true]{color:var(--red)}
+@media (max-width:560px){.st span{display:none}.st i{width:34px;height:34px;font-size:13px}.path::before{top:17px}}
+.mission{display:grid;gap:16px}
+.mh{display:flex;gap:14px;align-items:flex-start}
+.num{font-family:var(--s);font-weight:900;font-size:64px;line-height:.85;color:var(--red)}
+.mh h2{font-size:clamp(22px,3.4vw,30px)}
+.quote{font-family:var(--s);font-style:italic;font-size:18px;border-left:3px solid var(--red);padding:2px 0 2px 14px;color:#38332D}
+.pa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.pa{grid-template-columns:minmax(0,1fr)}}
+.pa div{border-radius:12px;padding:12px 14px;font-size:15px}
+.pa .p{background:#F4EFE6}.pa .a{background:var(--ok2)}
+.pa b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.pa .p b{color:var(--muted)}.pa .a b{color:var(--ok)}
+.task{border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;background:#fff}
+.task .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.task h3{font-family:var(--s);font-size:22px;line-height:1.2}
+.task p.m{font-size:17px}
+.days{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.days span{font-size:14px;color:var(--muted);margin-right:4px}
+.days button{min-width:44px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chk{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.chk .opts{display:flex;gap:8px;flex-wrap:wrap}
+.chk .opts button{height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.chk .opts button[data-r=done][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk .opts button[data-r=half][aria-pressed=true]{background:var(--half);border-color:var(--half);color:#fff}
+.chk .opts button[data-r=no][aria-pressed=true]{background:#777;border-color:#777;color:#fff}
+.mini{background:var(--half2);border-radius:10px;padding:10px 12px;font-size:15px}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2 .card{margin:0}
+.batt{display:grid;gap:10px}
+.bl{display:flex;align-items:baseline;gap:10px}
+.bl b{font-family:var(--s);font-size:44px;font-weight:900;line-height:1}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+svg.spark{width:100%;height:110px;display:block}
+.warn{background:var(--red2);border-radius:10px;padding:10px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tabs button{height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pane{margin-top:14px;display:grid;gap:12px}
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.sel{grid-template-columns:minmax(0,1fr)}}
+.sel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+select{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;width:100%}
+.no{font-family:var(--s);font-size:20px;line-height:1.4;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px}
+.tip{font-size:14px;color:var(--muted)}
+.dict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:start}
+@media (max-width:700px){.dict{grid-template-columns:minmax(0,1fr)}}
+.terms{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+.terms button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700}
+.terms button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--red2)}
+#dc{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.log{display:grid;gap:8px}
+.log div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:14px;align-items:start}
+.log i{font-style:normal;font-family:var(--s);font-weight:900;color:var(--red)}
+.log small{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unf{border:1.5px dashed #C9BFAE;border-radius:16px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-family:var(--s);font-size:20px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:.2s;z-index:9}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media print{.bar,.tools,.start,.unf,footer,.nav,.days,.chk .opts,.btn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 30/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Langue"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Télécharger le HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kick" data-i18n="kick">JOUR 30 · LE COMPAGNON DU LIVRE</p>
+      <h1 id="h1"></h1>
+      <p class="lede" data-i18n="lede">Huit chapitres, huit missions. Une par semaine. Pas une de plus.</p>
+      <p class="status" id="status"></p>
+    </div>
+    <div class="cover" aria-hidden="true"><small>SALAH KHENISSI</small><b id="coverT"></b><small id="coverS"></small></div>
+  </section>
+
+  <section class="card start" id="start"></section>
+
+  <section class="card">
+    <h2 data-i18n="pathT">Ton parcours</h2>
+    <p class="sub" id="pathSub"></p>
+    <nav class="path" id="path" aria-label="Chapitres"></nav>
+  </section>
+
+  <section class="card mission" id="mission" aria-live="polite"></section>
+
+  <div class="grid2">
+    <section class="card batt">
+      <h2 data-i18n="battT">Ta batterie, chaque semaine</h2>
+      <p class="sub" data-i18n="battSub">Une note honnête, une fois par semaine. La courbe dit ce que tu ne dis pas.</p>
+      <div class="bl"><b id="bv">50%</b><span class="sub" id="bw"></span></div>
+      <input type="range" id="br" min="0" max="100" step="5" value="50" aria-label="Batterie">
+      <div class="row"><button class="btn k s" id="bsave" data-i18n="bsave">Enregistrer cette semaine</button></div>
+      <svg class="spark" id="spark" viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Batterie"></svg>
+      <p class="warn" id="bwarn" hidden></p>
+    </section>
+    <section class="card">
+      <h2 data-i18n="logT">Ton carnet</h2>
+      <p class="sub" data-i18n="logSub">Ce que tu as fait, et ce que ça a changé.</p>
+      <div class="log" id="log" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px"><button class="btn s" id="txt" data-i18n="txt">Exporter (.txt)</button><button class="btn s" id="json" data-i18n="json">Sauvegarde</button><label class="btn s"><span data-i18n="restore">Restaurer</span><input type="file" id="rest" accept=".json,application/json" hidden></label><button class="btn s" id="print" data-i18n="print">Imprimer</button></div>
+    </section>
+  </div>
+
+  <section class="card tools">
+    <h2 data-i18n="toolsT">La boîte à outils</h2>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="no" aria-selected="true" data-i18n="tabNo">Dire non</button><button role="tab" data-tab="dict" aria-selected="false" data-i18n="tabDict">Cartes du dictionnaire</button></div>
+    <div class="pane" id="pNo">
+      <div class="sel">
+        <label><span data-i18n="who">Qui demande</span><select id="nWho"></select></label>
+        <label><span data-i18n="what">Quoi</span><select id="nWhat"></select></label>
+        <label><span data-i18n="tone">Ton</span><select id="nTone"></select></label>
+      </div>
+      <p class="no" id="noOut"></p>
+      <div class="row"><button class="btn k" id="noCopy" data-i18n="copy">Copier</button><button class="btn" id="noAlt" data-i18n="noAlt">Autre version</button></div>
+      <p class="tip" data-i18n="noTip">Une seule excuse, pas trois. Une alternative, pas une promesse.</p>
+    </div>
+    <div class="pane" id="pDict" hidden>
+      <div class="dict">
+        <div><div class="terms" id="terms"></div><div class="row" style="margin-top:12px"><button class="btn r" id="dPng" data-i18n="dPng">Télécharger la carte (PNG)</button><button class="btn" id="dRand" data-i18n="dRand">Au hasard</button></div><p class="tip" style="margin-top:8px" data-i18n="dTip">Format 4:5, prêt pour LinkedIn ou Instagram.</p></div>
+        <canvas id="dc" width="1080" height="1350" aria-label="Carte"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">Ce qui n'est pas fini</h3>
+    <ul>
+      <li data-i18n="u1">Le livre lui-même. Ce carnet en est le premier morceau public.</li>
+      <li data-i18n="u2">Pas de rappels automatiques : le bouton calendrier crée un seul rendez-vous par mission.</li>
+      <li data-i18n="u3">Tout reste dans ce navigateur. Fais une sauvegarde si tu changes d'appareil.</li>
+      <li data-i18n="u4">Ce carnet ne remplace ni un médecin ni un psy. Si ça va vraiment mal, parles-en à quelqu'un aujourd'hui.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Rien n'est envoyé. Tout reste sur ton appareil.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const CH=[{"n":"01","id":"hamster","fr":{"t":"La Sur-Ambition : Le Hamster sous Stéroïdes","s":"L’arnaque du « potentiel illimité »","q":"« L’ambition est un abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible. »","p":"Confondre mouvement frénétique et progression réelle. Plus la roue tourne vite, plus tu te crois important… alors que tu fais du sur-place.","a":"Remplace la quantité brute par 1 à 3 priorités non-négociables. Le reste est du bruit décoratif.","at":"L’Antidote : Arrêter le loto de l’effort","mt":"Mission : Tue un zombie","m":"Identifie un projet ou une tâche morte-vivante que tu traînes depuis 3 mois par ego, et enterre-la officiellement aujourd’hui."},"en":{"t":"Over-Ambition: The Hamster on Steroids","s":"The \"unlimited potential\" scam","q":"\"Ambition is a premium subscription to an endless race. The first month is free; cancellation is impossible.\"","p":"Confusing frantic motion with real progress. The faster the wheel spins, the more important you feel, while staying in the exact same spot.","a":"Replace raw volume with 1 to 3 non-negotiable priorities. Everything else is decorative noise.","at":"The Antidote: Quit the effort lottery","mt":"Mission: Kill a zombie","m":"Pick one dead-weight project you have been dragging around for 3 months out of ego, and officially bury it today."}},{"n":"02","id":"elephant","fr":{"t":"Le Déni : L’Éléphant dans l’Open Space","s":"Les trois saveurs du bullshit interne","q":"« Résilience : compétence qui consiste à dire “ça va super” avec un sourire de VRP, alors que ton cerveau fait ses valises pour les Bahamas. »","p":"« C’est juste une mauvaise passe », « Les autres y arrivent bien », « Je dormirai quand je serai mort ».","a":"Observer les signaux physiques (mâchoire serrée, cynisme automatique, oublis) comme des faits bruts, pas des faiblesses morales.","at":"L’Antidote : Devenir détective de soi-même","mt":"Mission : Briser le silence une fois","m":"Dis honnêtement à une personne de confiance : « En ce moment, ma bande passante est à sec. »"},"en":{"t":"Denial: The Elephant in the Open Space","s":"The three flavors of internal bullshit","q":"\"Resilience: the skill of saying ‘doing great!’ with a sales-rep smile while your brain is packing its bags for the Bahamas.\"","p":"\"It’s just a busy quarter\", \"Everyone else handles it\", \"I’ll rest after this launch\".","a":"Read physical signals (clenched jaw, automatic cynicism, brain fog) as raw telemetry, not moral weakness.","at":"The Antidote: Become a detective of yourself","mt":"Mission: Break the silence once","m":"Tell one trusted person honestly: \"Right now, my bandwidth is completely drained.\""}},{"n":"03","id":"caniche","fr":{"t":"La Quête de Validation : Le Caniche Corporate","s":"Les KPIs de l’estime de soi","q":"« Ton estime de soi ne devrait pas dépendre d’un pouce levé sur Slack à 22h14. »","p":"Attendre sa croquette (un compliment, un bonus, un « merci ») pour se sentir légitime. Résultat : tu dis oui à tout.","a":"Définir tes propres critères de fierté interne avant de chercher l’applaudissement externe.","at":"L’Antidote : Sevrer le caniche, nourrir le loup","mt":"Mission : L’acte invisible","m":"Fais quelque chose de bien pour toi aujourd’hui sans le poster, sans le mentionner en meeting, sans chercher de témoin."},"en":{"t":"Validation Seeking: The Corporate Poodle","s":"The KPIs of self-worth","q":"\"Your self-worth shouldn’t depend on a Slack thumbs-up at 10:14 PM.\"","p":"Waiting for your treat (praise, a bonus, a quick \"thanks\") to feel legitimate. Result: you say yes to everything.","a":"Define your own internal scorecard before seeking external applause.","at":"The Antidote: Wean the poodle, feed the wolf","mt":"Mission: The invisible act","m":"Do something good for yourself today without posting it, mentioning it in standup, or needing a witness."}},{"n":"04","id":"batman","fr":{"t":"Le Refus de Déléguer : Le Batman qui fait sa Compta","s":"L’alliance des tyrans intérieurs","q":"« Déléguer : action de confier une tâche pour ensuite la refaire soi-même en secret à 23h. »","p":"« Ça ira plus vite si je le fais moi-même. » Tu protèges ton ego de perfectionniste au prix de ton système nerveux.","a":"Accepter qu’un livrable à 80% fait par quelqu’un d’autre vaut mieux qu’un 100% qui te crame.","at":"L’Antidote : Paresseux mais intelligent","mt":"Mission : La micro-délégation","m":"Confie une tâche de 30 minutes cette semaine et interdis-toi d’y retoucher après livraison."},"en":{"t":"Refusal to Delegate: Batman Doing His Own Taxes","s":"The alliance of inner tyrants","q":"\"Delegating: handing off a task only to secretly redo it yourself at 11 PM.\"","p":"\"It’s faster if I just do it myself.\" You protect your perfectionist ego at the expense of your nervous system.","a":"Accept that an 80% outcome delivered by someone else beats a 100% outcome that burns you out.","at":"The Antidote: Strategically lazy","mt":"Mission: Micro-delegation","m":"Hand off one 30-minute task this week and forbid yourself from touching it afterward."}},{"n":"05","id":"martyr","fr":{"t":"Le Sacrifice du Bien-Être : Le Martyr de l’Open Space","s":"Le carburant confondu avec la récompense","q":"« Passion : justification socialement acceptable pour travailler gratuitement le soir et le week-end. »","p":"Traiter le sommeil, le sport et les repas comme des options « quand j’aurai le temps ».","a":"Protège tes pauses comme tu protèges un call client VIP.","at":"L’Antidote : Ton bien-être est un actif stratégique","mt":"Mission : Respecter une clause","m":"Fixe une heure de déconnexion stricte ce soir et respecte-la comme un contrat signé."},"en":{"t":"Sacrificing Well-Being: The Open-Space Martyr","s":"Confusing fuel with reward","q":"\"Passion: a socially acceptable excuse to work for free on evenings and weekends.\"","p":"Treating sleep, movement, and real meals as optional perks for \"when things calm down\".","a":"Guard your recovery blocks the way you guard a VIP client call.","at":"The Antidote: Treat well-being as a strategic asset","mt":"Mission: Honor one clause","m":"Set a hard shutdown hour tonight and honor it like a signed contract."}},{"n":"06","id":"isolation","fr":{"t":"L’Isolement : Perdre ses Amis avec une Bonne Connexion","s":"Confondre connexion et lien","q":"« On reste en contact : le “Je t’aime” du monde professionnel. N’entraîne aucune obligation contractuelle. »","p":"200 messages Slack par jour, mais zéro vraie conversation où tu peux enlever ton armure.","a":"Un vrai café sans ordre du jour vaut mieux que 50 réactions emoji.","at":"L’Antidote : Traiter tes relations comme un jardin","mt":"Mission : Arroser une plante","m":"Envoie un message vocal ou texte à un vrai ami hors-boulot aujourd’hui, sans parler de travail."},"en":{"t":"Isolation: Losing Friends With High-Speed Wi-Fi","s":"Confusing connectivity with connection","q":"\"Let’s stay in touch: the corporate ‘I love you’. Carries zero contractual obligation.\"","p":"200 Slack messages a day, yet zero real conversations where you can take off the armor.","a":"One unhurried coffee with no agenda beats 50 emoji reactions.","at":"The Antidote: Tend relationships like a garden","mt":"Mission: Water one plant","m":"Text or call one real friend outside work today, with a strict ban on work talk."}},{"n":"07","id":"battery","fr":{"t":"Le Point de Bascule : Le Syndrome de la Batterie à 1%","s":"L’anatomie de l’effondrement","q":"« Burn-out : état dans lequel ton café a besoin d’un café. »","p":"Croire qu’on peut forcer le redémarrage d’un téléphone à 1% en augmentant la luminosité.","a":"Réduire la voilure immédiatement : supprimer le superflu, prévenir, consulter si besoin.","at":"L’Antidote : Protocole d’arrêt d’urgence","mt":"Mission Vitale : Brancher la prise","m":"Coupe les notifications non-essentielles pour 24h et dors sans réveil si possible."},"en":{"t":"The Tipping Point: The 1% Battery Syndrome","s":"The anatomy of collapse","q":"\"Burnout: a state where your coffee needs a coffee.\"","p":"Believing you can keep a phone at 1% alive by turning up the screen brightness.","a":"Cut non-essential load immediately, communicate boundaries, and seek professional support if needed.","at":"The Antidote: Emergency shutdown protocol","mt":"Vital Mission: Plug in the charger","m":"Mute non-essential notifications for 24 hours and prioritize real rest tonight."}},{"n":"08","id":"safemode","fr":{"t":"Redémarrer en Mode Sans Échec","s":"Accepter le « Point Zéro »","q":"« Le Manifeste du Hamster Libéré : je ne suis pas une ressource humaine, je suis un humain avec des ressources limitées. »","p":"Vouloir « rattraper le temps perdu » dès qu’on va un peu mieux et relancer la roue à fond.","a":"« Est-ce que ce choix nourrit ma paix ou mon ego ? » + La Sainte Trinité (Dormir, Marcher, Manger).","at":"La Question Unique pour Reconstruire","mt":"Mission Finale : Choisir sa vitesse","m":"Écris une règle personnelle que tu refuses désormais de négocier, même sous pression."},"en":{"t":"Rebooting in Safe Mode","s":"Accepting \"Point Zero\"","q":"\"The Liberated Hamster Manifesto: I am not a human resource; I am a human with finite resources.\"","p":"Trying to \"make up for lost time\" the moment you feel slightly better and sprinting right back into the wheel.","a":"\"Does this choice feed my peace or my ego?\" + The Holy Trinity (Sleep, Walk, Eat).","at":"The One Question to Rebuild","mt":"Final Mission: Choose your speed","m":"Write down one personal boundary you now refuse to negotiate, even under pressure."}}];
+const DICT=[{"term":"AMBITION (n.f.)","fr":"Abonnement premium à la course sans fin. Le premier mois est gratuit, la résiliation est impossible.","en":"Premium subscription to an endless race. First month free; cancellation impossible."},{"term":"ASAP","fr":"Acronyme magique transformant le manque d’organisation d’autrui en votre stress immédiat.","en":"Magic acronym that turns someone else’s lack of planning into your immediate emergency."},{"term":"BURN-OUT (n.m.)","fr":"État dans lequel ton café a besoin d’un café.","en":"A state where your coffee needs a coffee."},{"term":"CHARGE MENTALE","fr":"Avoir 157 onglets ouverts dans son cerveau, dont 156 concernent des choses à ne pas oublier pour les autres.","en":"Having 157 browser tabs open in your head, 156 of which are reminders for other people."},{"term":"DEADLINE (n.f.)","fr":"Horizon mythique qui recule à mesure que tu sprintes vers lui.","en":"A mythical horizon that moves further away the faster you sprint toward it."},{"term":"DÉLÉGUER (v.)","fr":"Action de confier une tâche pour ensuite la refaire soi-même en secret à 23h.","en":"Handing off a task only to secretly redo it yourself at 11 PM."},{"term":"ÉQUILIBRE VIE PRO/PERSO","fr":"Concept marketing inventé par le service RH pour décorer les murs de l’open space.","en":"A marketing phrase invented to decorate open-space walls."},{"term":"« JUSTE 5 MINUTES »","fr":"Unité de temps flexible pouvant durer de 30 minutes à une demi-journée, surtout le vendredi à 17h.","en":"A flexible unit of time lasting anywhere from 30 minutes to half a day, especially on Friday at 5 PM."},{"term":"KPI (n.m.)","fr":"L’art de transformer une intuition en graphique coloré pour donner l’impression qu’on contrôle quelque chose.","en":"The art of turning a hunch into a colorful chart to pretend someone is in control."},{"term":"MEETING (n.m.)","fr":"Rassemblement où les minutes sont comptées, mais les heures sont perdues.","en":"A gathering where minutes are taken and hours are lost."},{"term":"MULTITÂCHE (adj.)","fr":"Art de faire plusieurs choses en même temps, mais toutes mal.","en":"The art of doing several things at once, all of them poorly."},{"term":"NOTIFICATION (n.f.)","fr":"Le TOC-TOC digital qui transforme une pensée profonde en « Ah, un mail de Martine ».","en":"The digital knock-knock that turns deep thought into \"Oh, an email from Brenda.\""},{"term":"« ON RESTE EN CONTACT »","fr":"Le « Je t’aime » du monde professionnel. N’entraîne aucune obligation contractuelle.","en":"The corporate \"I love you\". Carries zero contractual obligation."},{"term":"PASSION (n.f.)","fr":"Justification socialement acceptable pour travailler gratuitement le soir et le week-end.","en":"Socially acceptable excuse to work for free on evenings and weekends."},{"term":"PROACTIF (adj.)","fr":"Anticiper des problèmes qui n’existeraient pas si on arrêtait de tout compliquer.","en":"Anticipating problems that wouldn’t exist if everyone stopped overcomplicating things."},{"term":"RÉSILIENCE (n.f.)","fr":"Dire « ça va super » avec un sourire de VRP alors que ton cerveau fait ses valises pour les Bahamas.","en":"Saying \"doing great!\" with a sales smile while your brain packs for the Bahamas."},{"term":"SLACK (n.m.)","fr":"Logiciel qui a brillamment remplacé le travail par des discussions sur le travail, ponctuées d’emojis.","en":"Software that brilliantly replaced work with talking about work, punctuated by emojis."},{"term":"TO-DO LIST","fr":"Œuvre de fiction interactive dont le talent principal est de s’allonger plus vite que vous ne la cochez.","en":"Interactive fiction whose main talent is growing faster than you can check it off."},{"term":"URGENT (adj.)","fr":"Adjectif poli pour décrire le manque d’anticipation de quelqu’un d’autre.","en":"Polite adjective describing someone else’s lack of planning."},{"term":"WEEKEND (n.m.)","fr":"Période de deux jours où vous êtes autorisé à travailler depuis votre canapé plutôt que votre bureau.","en":"A two-day window when you are allowed to work from your couch instead of your desk."}];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MINI={fr:["Barre une tâche de ta liste sans la faire. Juste la barrer.","Ce soir, note ta fatigue de 1 à 5. Juste le chiffre.","Envoie un mail sans le relire trois fois.","Laisse passer une coquille dans le travail de quelqu'un, sans la corriger.","Mange ton déjeuner loin d'un écran, une fois.","Réponds à un ami avec une vraie phrase, pas un emoji.","Coupe les notifications pendant une heure.","Termine cette phrase : « Cette semaine, je ne négocie pas… »"],
+ en:["Cross one task off your list without doing it. Just cross it off.","Tonight, rate your tiredness from 1 to 5. Just the number.","Send one email without rereading it three times.","Let one typo in someone else's work slide, uncorrected.","Eat lunch away from a screen, once.","Reply to a friend with a real sentence, not an emoji.","Mute notifications for one hour.","Finish this sentence: \"This week, I don't negotiate on…\""]};
+const SHORT={fr:['Hamster','Éléphant','Caniche','Batman','Martyr','Isolement','Batterie 1 %','Mode sans échec'],en:['Hamster','Elephant','Poodle','Batman','Martyr','Isolation','1% battery','Safe mode']};
+const D18={ham:0,ele:1,can:2,bat:3,mar:4};
+const T={
+fr:{dl:'Télécharger le HTML',kick:'JOUR 30 · LE COMPAGNON DU LIVRE',h1:"Tu n'es pas paresseux, <em>tu es cramé.</em>",cover:"Tu n'es pas paresseux, <i>tu es cramé.</i>",coverS:'LE CARNET DES 8 MISSIONS',lede:'Huit chapitres, huit missions. Une par semaine. Pas une de plus.',
+ status:"Le livre n'est pas encore sorti. Ce carnet en est le premier morceau : la partie qu'on fait, pas celle qu'on lit. Pour savoir quand il sort, <a href=\"https://www.linkedin.com/in/salahkhenissi/\" target=\"_blank\" rel=\"noopener\">suis-moi sur LinkedIn</a>.",
+ st18:(n,c)=>`<p><b>Ton test des saboteurs dit : ${esc(n)}.</b> On commence donc par le chapitre ${c}. Les autres attendront, c'est le principe.</p>`,
+ stNo:`<p><b>Tu ne sais pas par où commencer ?</b> Le test des saboteurs (Jour 18) te le dit en deux minutes. Sinon, commence au chapitre 01.</p>`,
+ goTest:'Faire le test (2 min)',goStart:'Commencer ici',redo:'Refaire le test',
+ pathT:'Ton parcours',pathSub:(d,n)=>`${d} mission${d>1?'s':''} faite${d>1?'s':''} sur 8. Mission en cours : chapitre ${n}.`,
+ poison:'Le poison',ch:'Chapitre',missionLab:'Ta mission de la semaine',when:'Je la fais le',days:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],ics:'Ajouter au calendrier',
+ chk:'Bilan, quand la semaine est passée',r:{done:'Fait',half:'À moitié',no:'Pas fait'},miniLab:'Version mini, pour la semaine prochaine : ',noteL:"Qu'est-ce que ça a changé ? (une phrase suffit)",noteP:'Ex. : personne ne s\'en est rendu compte, et j\'ai dormi.',
+ prev:'← Chapitre précédent',next:'Mission suivante →',all:'Les 8 missions sont derrière toi. La règle du chapitre 08 est la seule qui compte maintenant.',
+ battT:'Ta batterie, chaque semaine',battSub:'Une note honnête, une fois par semaine. La courbe dit ce que tu ne dis pas.',bsave:'Enregistrer cette semaine',bw:w=>`Semaine du ${w}`,bSaved:'Batterie enregistrée.',
+ bWarn:"Deux semaines de suite sous 20 %. Ce n'est plus de la fatigue, c'est un signal. Parle à ton médecin cette semaine, et dis-le à une personne de confiance aujourd'hui.",bLow:"Sous 20 %. Fais seulement la version mini de ta mission cette semaine, et rien d'autre de nouveau.",bEmpty:'La courbe apparaît après deux semaines.',
+ logT:'Ton carnet',logSub:'Ce que tu as fait, et ce que ça a changé.',logEmpty:'Rien encore. Ta première mission est juste au-dessus.',txt:'Exporter (.txt)',json:'Sauvegarde',restore:'Restaurer',print:'Imprimer',restored:'Carnet restauré.',badFile:'Fichier illisible.',
+ toolsT:'La boîte à outils',tabNo:'Dire non',tabDict:'Cartes du dictionnaire',who:'Qui demande',what:'Quoi',tone:'Ton',copy:'Copier',copied:'Copié.',noAlt:'Autre version',noTip:'Une seule excuse, pas trois. Une alternative, pas une promesse.',
+ dPng:'Télécharger la carte (PNG)',dRand:'Au hasard',dTip:'Format 4:5, prêt pour LinkedIn ou Instagram.',dictLab:'DICTIONNAIRE NON EXHAUSTIF DU BURN-OUT',
+ unfT:"Ce qui n'est pas fini",u1:'Le livre lui-même. Ce carnet en est le premier morceau public.',u2:'Pas de rappels automatiques : le bouton calendrier crée un seul rendez-vous par mission.',u3:'Tout reste dans ce navigateur. Fais une sauvegarde si tu changes d\'appareil.',u4:"Ce carnet ne remplace ni un médecin ni un psy. Si ça va vraiment mal, parles-en à quelqu'un aujourd'hui.",foot:"Rien n'est envoyé. Tout reste sur ton appareil.",
+ sab:['Le Hamster sous Stéroïdes',"L'Éléphant dans l'Open Space",'Le Caniche Corporate','Le Batman qui fait sa compta',"Le Martyr de l'Open Space"],
+ N:{who:{boss:'Mon manager',coll:'Un collègue',client:'Un client',friend:'Un ami / la famille'},what:{meet:'Une réunion',proj:'Un projet en plus',urgent:'Une « urgence »',evening:'Un soir / un week-end'},tone:{soft:'Doux',firm:'Ferme'}},
+ open:{soft:['Merci d\'avoir pensé à moi.','Je comprends que ce soit important pour toi.'],firm:['Je vais être direct.','Réponse claire :']},
+ core:{meet:'je ne vais pas participer à cette réunion',proj:'je ne peux pas prendre ce projet en plus',urgent:'je ne peux pas traiter ça aujourd\'hui',evening:'je ne serai pas disponible ce soir-là'},
+ why:{boss:['Ma semaine est déjà pleine avec les priorités qu\'on a fixées, et je veux les livrer correctement.','Si je dis oui, quelque chose d\'autre sera mal fait, et je préfère te le dire maintenant.'],coll:['Mes priorités de la semaine sont déjà pleines.','Je n\'ai pas la place de bien le faire cette semaine.'],client:['Mon planning est complet sur cette période et je ne veux pas vous livrer un travail bâclé.','Pour garder la qualité de ce qui est en cours, je ne peux pas l\'ajouter maintenant.'],friend:['J\'ai besoin d\'une soirée calme pour recharger.','Je suis à plat, et je serais de mauvaise compagnie.']},
+ alt:{boss:['Si c\'est prioritaire, dis-moi ce que j\'arrête à la place.','On peut regarder ensemble ce qui glisse à la semaine prochaine ?'],coll:['Envoie-moi le compte rendu, je le lirai.','Je peux te donner 15 minutes jeudi pour t\'aider à démarrer.'],client:['Je peux vous proposer un créneau à partir de la semaine prochaine.','Je peux vous recommander quelqu\'un de confiance si c\'est urgent.'],friend:['On se voit la semaine prochaine ?','Je t\'appelle dimanche, promis.']},
+ who2:{meet:'réunion',proj:'projet',urgent:'urgence',evening:'soirée'}
+},
+en:{dl:'Download HTML',kick:'DAY 30 · THE BOOK COMPANION',h1:"You're not lazy, <em>you're burnt out.</em>",cover:"You're not lazy, <i>you're burnt out.</i>",coverS:'THE 8-MISSION NOTEBOOK',lede:'Eight chapters, eight missions. One a week. Not one more.',
+ status:"The book is written in French and not out yet. This notebook is the first piece: the part you do, not the part you read. To know when it's out, <a href=\"https://www.linkedin.com/in/salahkhenissi/\" target=\"_blank\" rel=\"noopener\">follow me on LinkedIn</a>.",
+ st18:(n,c)=>`<p><b>Your saboteur test says: ${esc(n)}.</b> So we start with chapter ${c}. The rest can wait, that's the point.</p>`,
+ stNo:`<p><b>Not sure where to start?</b> The saboteur test (Day 18) tells you in two minutes. Otherwise, start at chapter 01.</p>`,
+ goTest:'Take the test (2 min)',goStart:'Start here',redo:'Retake the test',
+ pathT:'Your path',pathSub:(d,n)=>`${d} of 8 missions done. Current mission: chapter ${n}.`,
+ poison:'The poison',ch:'Chapter',missionLab:'Your mission this week',when:"I'll do it on",days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],ics:'Add to calendar',
+ chk:'Check-in, once the week is over',r:{done:'Done',half:'Half',no:'Not done'},miniLab:'Mini version, for next week: ',noteL:'What did it change? (one sentence is enough)',noteP:'E.g. nobody noticed, and I slept.',
+ prev:'← Previous chapter',next:'Next mission →',all:'All 8 missions are behind you. The rule from chapter 08 is the only one that matters now.',
+ battT:'Your battery, every week',battSub:"One honest number, once a week. The curve says what you don't.",bsave:'Save this week',bw:w=>`Week of ${w}`,bSaved:'Battery saved.',
+ bWarn:"Two weeks in a row under 20%. That's not tiredness any more, it's a signal. See your doctor this week, and tell one person you trust today.",bLow:'Under 20%. Only do the mini version of your mission this week, and take on nothing new.',bEmpty:'The curve shows up after two weeks.',
+ logT:'Your notebook',logSub:'What you did, and what it changed.',logEmpty:'Nothing yet. Your first mission is right above.',txt:'Export (.txt)',json:'Backup',restore:'Restore',print:'Print',restored:'Notebook restored.',badFile:'Unreadable file.',
+ toolsT:'The toolbox',tabNo:'Say no',tabDict:'Dictionary cards',who:"Who's asking",what:'What',tone:'Tone',copy:'Copy',copied:'Copied.',noAlt:'Another version',noTip:'One apology, not three. One alternative, not a promise.',
+ dPng:'Download card (PNG)',dRand:'Random',dTip:'4:5 format, ready for LinkedIn or Instagram.',dictLab:'THE NON-EXHAUSTIVE BURNOUT DICTIONARY',
+ unfT:"What's still unfinished",u1:'The book itself. This notebook is its first public piece.',u2:'No automatic reminders: the calendar button creates one event per mission.',u3:'Everything stays in this browser. Make a backup if you switch devices.',u4:"This notebook doesn't replace a doctor or a therapist. If things are really bad, tell someone today.",foot:'Nothing is uploaded. Everything stays on your device.',
+ sab:['The Hamster on Steroids','The Elephant in the Open Space','The Corporate Poodle','Batman Doing His Own Taxes','The Open-Space Martyr'],
+ N:{who:{boss:'My manager',coll:'A colleague',client:'A client',friend:'A friend / family'},what:{meet:'A meeting',proj:'An extra project',urgent:'An "emergency"',evening:'An evening / weekend'},tone:{soft:'Soft',firm:'Firm'}},
+ open:{soft:['Thanks for thinking of me.','I get that this matters to you.'],firm:["I'll be direct.",'Clear answer:']},
+ core:{meet:"I won't join this meeting",proj:"I can't take on this extra project",urgent:"I can't handle this today",evening:"I won't be available that evening"},
+ why:{boss:["My week is already full with the priorities we agreed on, and I want to deliver them properly.","If I say yes, something else will be done badly, and I'd rather tell you now."],coll:['My priorities this week are already full.',"I don't have room to do it well this week."],client:["My schedule is full for that period and I don't want to hand you rushed work.","To keep the quality of what's in progress, I can't add it right now."],friend:['I need a quiet evening to recharge.',"I'm running on empty and I'd be bad company."]},
+ alt:{boss:["If it's a priority, tell me what I should drop instead.",'Can we look at what moves to next week together?'],coll:["Send me the notes, I'll read them.","I can give you 15 minutes on Thursday to help you get started."],client:['I can offer a slot from next week.',"If it's urgent, I can recommend someone I trust."],friend:['Next week instead?',"I'll call you on Sunday, promise."]}
+}};
+let lang='fr';
+try{const l=localStorage.getItem('u30_d30_lang');if(l==='en'||l==='fr')lang=l}catch(e){}
+const t=k=>T[lang][k];
+let S={start:null,cur:0,m:{},batt:{}};
+try{const o=JSON.parse(localStorage.getItem('u30_d30')||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d30',JSON.stringify(S))}catch(e){}};
+const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
+/* Day 18 result, if the reader took the test on this site */
+function d18(){try{const o=JSON.parse(localStorage.getItem('u30_d18')||'null');if(!o||!Array.isArray(o.A)||o.A.length!==18||o.A.some(v=>v==null))return null;
+  const sc=[0,0,0,0,0];o.A.forEach((v,i)=>{const k=i%6;if(k<5)sc[k]+=+v||0});const max=Math.max(...sc);return max>0?sc.indexOf(max):null}catch(e){return null}}
+
+const order=()=>{const s=S.start??0;return CH.map((_,i)=>(s+i)%8)}; // start chapter first, then the rest in book order
+function renderStart(){const k=d18();const box=$('#start');
+  if(k!=null){box.innerHTML=t('st18')(t('sab')[k],CH[k].n)+`<div class="row"><a class="btn k" href="#mission" data-go="${k}">${esc(t('goStart'))}</a><a class="btn s" href="/day-18-burnout-hamster/">${esc(t('redo'))}</a></div>`}
+  else box.innerHTML=t('stNo')+`<div class="row"><a class="btn r" href="/day-18-burnout-hamster/">${esc(t('goTest'))}</a><a class="btn" href="#mission" data-go="0">${esc(t('goStart'))}</a></div>`;
+  if(S.start==null&&k!=null){S.start=k;S.cur=k;save()}}
+function renderPath(){const done=Object.values(S.m).filter(x=>x&&x.r==='done').length;
+  $('#pathSub').textContent=t('pathSub')(done,CH[S.cur].n);
+  $('#path').innerHTML=CH.map((c,i)=>{const r=S.m[c.id]&&S.m[c.id].r;return `<button class="st ${r||''}" data-ch="${i}" aria-current="${i===S.cur}" aria-label="${esc(t('ch'))} ${c.n}: ${esc(c[lang].t)}"><i>${c.n}</i><span>${esc(SHORT[lang][i])}</span></button>`}).join('')}
+function renderMission(){const i=S.cur,c=CH[i],L=c[lang],st=S.m[c.id]||{};const [h1,h2]=L.t.includes(' : ')?L.t.split(' : '):L.t.includes(': ')?L.t.split(': '):[L.t,''];
+  $('#mission').innerHTML=`<div class="mh"><span class="num">${c.n}</span><div><p class="kick">${esc(t('ch'))} ${c.n} · ${esc(h1)}</p><h2>${esc(h2||h1)}</h2><p class="sub">${esc(L.s)}</p></div></div>
+  <p class="quote">${esc(L.q)}</p>
+  <div class="pa"><div class="p"><b>${esc(t('poison'))}</b>${esc(L.p)}</div><div class="a"><b>${esc(L.at)}</b>${esc(L.a)}</div></div>
+  <div class="task"><span class="lab">${esc(t('missionLab'))}</span><h3>${esc(L.mt.replace(/^[^:]*:\s*/,''))}</h3><p class="m">${esc(L.m)}</p>
+   <div class="days"><span>${esc(t('when'))}</span>${t('days').map((d,k)=>`<button data-day="${k}" aria-pressed="${st.day===k}">${d}</button>`).join('')}<button class="btn s" id="ics" ${st.day==null?'disabled':''}>📅 ${esc(t('ics'))}</button></div>
+   <div class="chk"><b>${esc(t('chk'))}</b><div class="opts">${['done','half','no'].map(r=>`<button data-r="${r}" aria-pressed="${st.r===r}">${esc(t('r')[r])}</button>`).join('')}</div>
+    ${st.r&&st.r!=='done'?`<p class="mini"><b>${esc(t('miniLab'))}</b>${esc(MINI[lang][i])}</p>`:''}
+    <label class="sub" for="note">${esc(t('noteL'))}</label><textarea id="note" placeholder="${esc(t('noteP'))}">${esc(st.note||'')}</textarea></div>
+  </div>
+  <div class="nav"><button class="btn s" id="prevC" ${i===0?'disabled':''}>${esc(t('prev'))}</button>${Object.values(S.m).filter(x=>x&&x.r==='done').length===8?`<p class="sub" style="flex:1 1 200px;text-align:center">${esc(t('all'))}</p>`:''}<button class="btn k s" id="nextC">${esc(t('next'))}</button></div>`}
+function nextOpen(){const o=order();const pos=o.indexOf(S.cur);for(let k=1;k<=8;k++){const j=o[(pos+k)%8];if(!(S.m[CH[j].id]&&S.m[CH[j].id].r==='done'))return j}return (S.cur+1)%8}
+
+/* battery */
+function weekKey(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)}
+function fmtW(k){return new Date(k+'T00:00:00').toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'})}
+function renderBatt(){const wk=weekKey();const v=S.batt[wk];const r=$('#br');if(v!=null&&document.activeElement!==r)r.value=v;$('#bv').textContent=r.value+'%';$('#bw').textContent=t('bw')(fmtW(wk));
+  const keys=Object.keys(S.batt).sort().slice(-12);const svg=$('#spark');
+  if(keys.length<2){svg.innerHTML=`<text x="200" y="60" text-anchor="middle" font-size="14" fill="#5A544C" font-family="Inter,sans-serif">${esc(t('bEmpty'))}</text>`}
+  else{const W=400,H=110,px=i=>14+i*(W-28)/(keys.length-1),py=v=>H-14-(v/100)*(H-28);
+    const pts=keys.map((k,i)=>`${px(i).toFixed(1)},${py(S.batt[k]).toFixed(1)}`).join(' ');
+    svg.innerHTML=`<rect x="0" y="${py(20)}" width="${W}" height="${H-14-py(20)}" fill="#FBE9E7"/><line x1="0" x2="${W}" y1="${py(20)}" y2="${py(20)}" stroke="#C81E1E" stroke-dasharray="4 4" stroke-width="1"/><polyline points="${pts}" fill="none" stroke="#171614" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${keys.map((k,i)=>`<circle cx="${px(i)}" cy="${py(S.batt[k])}" r="4" fill="${S.batt[k]<=20?'#C81E1E':'#171614'}"><title>${fmtW(k)}: ${S.batt[k]}%</title></circle>`).join('')}`}
+  const all=Object.keys(S.batt).sort();const last2=all.slice(-2).map(k=>S.batt[k]);const w=$('#bwarn');
+  if(last2.length===2&&last2.every(x=>x<=20)){w.hidden=false;w.textContent=t('bWarn')}else if(last2.length&&last2[last2.length-1]<=20){w.hidden=false;w.textContent=t('bLow')}else w.hidden=true}
+
+function renderLog(){const items=order().map(i=>({c:CH[i],m:S.m[CH[i].id]})).filter(x=>x.m&&x.m.r);
+  $('#log').innerHTML=items.length?items.map(({c,m})=>`<div><i>${c.n}</i><span><b>${esc(c[lang].mt.replace(/^[^:]*:\s*/,''))}</b> · ${esc(t('r')[m.r])}${m.note?`<br><small>${esc(m.note)}</small>`:''}</span></div>`).join(''):`<p class="sub">${esc(t('logEmpty'))}</p>`}
+
+/* say no */
+let noSeed=0;
+function fillNo(){const N=t('N');[['nWho','who'],['nWhat','what'],['nTone','tone']].forEach(([id,k])=>{const el=$('#'+id),v=el.value;el.innerHTML=Object.entries(N[k]).map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('');if(v)el.value=v});makeNo()}
+function makeNo(){const L=T[lang],w=$('#nWho').value,q=$('#nWhat').value,tn=$('#nTone').value,p=(a)=>a[noSeed%a.length];
+  const core=L.core[q];const head=p(L.open[tn]);const why=p(L.why[w]);const alt=p(L.alt[w]);
+  const s=tn==='firm'?`${head} ${core[0].toUpperCase()+core.slice(1)}. ${why} ${alt}`:`${head} ${lang==='fr'?'Mais ':'But '}${core}. ${why} ${alt}`;
+  $('#noOut').textContent=s}
+
+/* dictionary cards */
+let term=0;
+function wrapText(x,s,maxW){const ws=s.split(' ');const out=[];let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){out.push(l);l=w}else l=tt});out.push(l);return out}
+function drawCard(){const c=$('#dc'),x=c.getContext('2d'),d=DICT[term];x.fillStyle='#FAF6EE';x.fillRect(0,0,1080,1350);
+  x.strokeStyle='#C81E1E';x.lineWidth=3;x.strokeRect(50,50,980,1250);x.lineWidth=1;x.strokeRect(62,62,956,1226);
+  x.fillStyle='#C81E1E';x.beginPath();x.moveTo(880,50);x.lineTo(940,50);x.lineTo(940,200);x.lineTo(910,175);x.lineTo(880,200);x.fill();
+  x.fillStyle='#C81E1E';x.font='700 26px Inter,sans-serif';x.textAlign='left';x.fillText(t('dictLab'),120,170);
+  x.fillStyle='#171614';let fs=96;x.font=`900 ${fs}px Fraunces,Georgia,serif`;let tl=wrapText(x,d.term,840);while(tl.length>2&&fs>60){fs-=6;x.font=`900 ${fs}px Fraunces,Georgia,serif`;tl=wrapText(x,d.term,840)}
+  let y=430;tl.forEach(l=>{x.fillText(l,120,y);y+=fs*1.05});
+  x.fillStyle='#C81E1E';x.fillRect(120,y-10,120,6);y+=70;
+  let ds=54;x.font=`italic 500 ${ds}px Fraunces,Georgia,serif`;let dl=wrapText(x,d[lang],840);while(dl.length>8&&ds>36){ds-=4;x.font=`italic 500 ${ds}px Fraunces,Georgia,serif`;dl=wrapText(x,d[lang],840)}
+  x.fillStyle='#171614';dl.forEach(l=>{x.fillText(l,120,y);y+=ds*1.3});
+  x.fillStyle='#5A544C';x.font='700 26px Inter,sans-serif';x.fillText(lang==='fr'?"Tu n'es pas paresseux, tu es cramé.":"You're not lazy, you're burnt out.",120,1200);
+  x.font='400 24px Inter,sans-serif';x.fillText('Salah Khenissi',120,1240)}
+function renderTerms(){$('#terms').innerHTML=DICT.map((d,i)=>`<button data-term="${i}" aria-pressed="${i===term}">${esc(d.term)}</button>`).join('');drawCard()}
+
+/* calendar */
+function icsFor(i,day){const now=new Date();const d=new Date(now);d.setHours(9,0,0,0);let diff=(day-((now.getDay()+6)%7)+7)%7;if(diff===0&&now.getHours()>=9)diff=7;d.setDate(d.getDate()+diff);
+  const f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const e=new Date(d.getTime()+30*60000);const L=CH[i][lang];
+  const escI=s=>String(s).replace(/([,;\\])/g,'\\$1');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Unfinished 30//Day 30//EN','BEGIN:VEVENT','UID:d30-'+CH[i].id+'-'+Date.now()+'@unfinished30','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:'+escI(L.mt),'DESCRIPTION:'+escI(L.m),'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:'+escI(L.mt),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+
+function renderAll(){$('#h1').innerHTML=t('h1');$('#coverT').innerHTML=t('cover');$('#coverS').textContent=t('coverS');$('#status').innerHTML=t('status');renderStart();renderPath();renderMission();renderBatt();renderLog();fillNo();renderTerms()}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));try{localStorage.setItem('u30_d30_lang',lang)}catch(e){}renderAll()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.go!=null){S.cur=+d.go;if(S.start==null)S.start=+d.go;save();renderPath();renderMission();return}
+  if(d.ch!=null){S.cur=+d.ch;save();renderPath();renderMission();$('#mission').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.day!=null){const id=CH[S.cur].id;S.m[id]=Object.assign(S.m[id]||{},{day:+d.day});save();renderMission();return}
+  if(d.r){const id=CH[S.cur].id;const m=S.m[id]=Object.assign(S.m[id]||{},{});m.r=m.r===d.r?null:d.r;m.at=Date.now();save();renderMission();renderPath();renderLog();return}
+  if(d.term!=null){term=+d.term;renderTerms();return}
+  if(d.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pNo').hidden=d.tab!=='no';$('#pDict').hidden=d.tab!=='dict';if(d.tab==='dict')drawCard();return}
+  if(b.id==='nextC'){S.cur=nextOpen();save();renderPath();renderMission();$('#mission').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='prevC'){S.cur=Math.max(0,S.cur-1);save();renderPath();renderMission();return}
+  if(b.id==='ics'){const st=S.m[CH[S.cur].id];if(st&&st.day!=null)dlBlob(new Blob([icsFor(S.cur,st.day)],{type:'text/calendar'}),'mission-'+CH[S.cur].n+'.ics');return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='note'){const id=CH[S.cur].id;S.m[id]=Object.assign(S.m[id]||{},{note:e.target.value.slice(0,600)});save();clearTimeout(renderLog.t);renderLog.t=setTimeout(renderLog,400)}
+  if(e.target.id==='br')$('#bv').textContent=e.target.value+'%'});
+document.addEventListener('change',e=>{if(['nWho','nWhat','nTone'].includes(e.target.id))makeNo()});
+$('#bsave').addEventListener('click',()=>{S.batt[weekKey()]=+$('#br').value;save();renderBatt();toast(t('bSaved'))});
+$('#noAlt').addEventListener('click',()=>{noSeed++;makeNo()});
+$('#noCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#noOut').textContent)}catch(e){}toast(t('copied'))});
+$('#dRand').addEventListener('click',()=>{term=(term+1+Math.floor(Math.random()*(DICT.length-1)))%DICT.length;renderTerms()});
+$('#dPng').addEventListener('click',()=>{drawCard();$('#dc').toBlob(b=>dlBlob(b,'dictionnaire-'+DICT[term].term.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.png'),'image/png')});
+$('#txt').addEventListener('click',()=>{const L=[lang==='fr'?"TU N'ES PAS PARESSEUX, TU ES CRAMÉ · Le carnet des 8 missions":"YOU'RE NOT LAZY, YOU'RE BURNT OUT · The 8-mission notebook",''];
+  order().forEach(i=>{const c=CH[i],m=S.m[c.id]||{};L.push(`${c.n} · ${c[lang].mt}`,`   ${c[lang].m}`,`   ${m.r?t('r')[m.r]:'-'}${m.note?' · '+m.note:''}`,'')});
+  const bk=Object.keys(S.batt).sort();if(bk.length){L.push(t('battT'));bk.forEach(k=>L.push(`   ${fmtW(k)}: ${S.batt[k]}%`))}
+  dlBlob(new Blob([L.join('\n')],{type:'text/plain'}),'carnet-8-missions.txt')});
+$('#json').addEventListener('click',()=>dlBlob(new Blob([JSON.stringify({v:1,app:'u30-day30',S},null,1)],{type:'application/json'}),'carnet-8-missions.json'));
+$('#rest').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||f.size>256000)return toast(t('badFile'));
+  try{const o=JSON.parse(await f.text());const s=o&&o.S;if(!s||typeof s!=='object'||typeof s.m!=='object'||typeof s.batt!=='object')throw 0;
+    const m={};CH.forEach(c=>{const x=s.m[c.id];if(x&&typeof x==='object')m[c.id]={r:['done','half','no'].includes(x.r)?x.r:null,note:String(x.note||'').slice(0,600),day:Number.isInteger(x.day)&&x.day>=0&&x.day<7?x.day:null,at:+x.at||0}});
+    const b={};Object.entries(s.batt).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&+v>=0&&+v<=100)b[k]=+v});
+    S={start:Number.isInteger(s.start)&&s.start>=0&&s.start<8?s.start:null,cur:Number.isInteger(s.cur)&&s.cur>=0&&s.cur<8?s.cur:0,m,batt:b};save();renderAll();toast(t('restored'))}catch(err){toast(t('badFile'))}});
+$('#print').addEventListener('click',()=>window.print());
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dlBlob(new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}),'carnet-8-missions-day-30.html')});
+document.fonts&&document.fonts.ready.then(()=>drawCard());
+applyLang();
+</script>
+</body>
+</html>

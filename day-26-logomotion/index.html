@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LogoMotion · Day 26/30 · The Unfinished 30</title>
+<meta name="description" content="A starter brand kit for a side project in two minutes: a clean geometric logo, favicons, a LinkedIn banner and a 3-second animated intro for your videos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FFD23F' stroke-width='3'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23FF5C8A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F1;--card:#fff;--ink:#111;--muted:#6A6A64;--line:#DEDED8;--acc:#FF5C8A;
+--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px}
+.kick{font:12px var(--m);color:var(--muted)}
+h1{font-weight:800;font-size:clamp(40px,7vw,76px);line-height:.95;letter-spacing:-.04em;margin-top:6px}
+h1 span{color:var(--acc)}
+.lede{font-size:19px;margin-top:10px;max-width:44ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:960px){.app{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:12px}
+.panel label.l{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.panel input{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);min-width:0;width:100%}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mk{aspect-ratio:1;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.mk[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mk svg{width:100%;height:100%;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:34px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw{display:inline-flex}
+.sw i{width:12px;height:16px;display:block}
+.sw i:first-child{border-radius:4px 0 0 4px}.sw i:last-child{border-radius:0 4px 4px 0}
+.main{display:grid;gap:14px}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px}
+.lockup{display:flex;align-items:center;justify-content:center;min-height:260px;border-radius:14px}
+.lockup svg{max-width:100%;height:auto}
+.prev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.prev{grid-template-columns:1fr 1fr}}
+.pv{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--muted);text-align:center}
+.pv .tab{display:flex;align-items:center;gap:6px;background:#E9E9E4;border-radius:8px 8px 0 0;padding:6px 10px;font-size:12px;color:var(--ink);width:100%}
+.pv .tab img{width:16px;height:16px}
+.pv .phone{width:64px;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pv .avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.pv .dark{background:#111;border-radius:10px;padding:10px;width:100%;display:grid;place-items:center}
+.motion{background:#111;border-radius:22px;padding:16px;display:grid;gap:10px;color:#fff}
+.motion canvas{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;display:block;border-radius:12px}
+.motion .row{justify-content:center}
+.motion .btn:not(.acc){color:var(--ink)}
+.motion .chip{background:#1E1E1E;border-color:#333;color:#fff}
+.motion .chip[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.kit .btn{justify-content:center;height:auto;min-height:56px;flex-direction:column;gap:0;padding:8px}
+.kit .btn small{font:500 11px var(--m);color:var(--muted)}
+.status{font:12px var(--m);color:#aaa;text-align:center;min-height:1.2em}
+.unf{border:1.5px dashed #CFCFC6;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 26/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 26 · LOGOMOTION</p>
+    <h1>Logo<span>Motion</span></h1>
+    <p class="lede" data-i18n="lede">A starter brand kit for a side project, in two minutes.</p>
+    <p class="story" data-i18n="story">Every prototype in this challenge needed a favicon, an avatar and something to open its demo video. Paying a designer for a weekend project makes no sense, and a blank tab icon looks abandoned. Pick a mark, two colours, and download every file at once.</p>
+  </section>
+  <div class="app">
+    <aside class="panel">
+      <div class="g2"><label class="l"><span data-i18n="name">Name</span><input id="name" maxlength="24"></label><label class="l"><span data-i18n="init">Letters</span><input id="init" maxlength="2"></label></div>
+      <label class="l"><span data-i18n="tag">Tagline</span><input id="tag" maxlength="48"></label>
+      <label class="l"><span data-i18n="mark">Mark</span></label><div class="marks" id="marks"></div>
+      <label class="l"><span data-i18n="pal">Colours</span></label><div class="chips" id="pals"></div>
+      <label class="l"><span data-i18n="font">Letters style</span></label><div class="chips" id="fonts"></div>
+    </aside>
+    <section class="main">
+      <div class="stage"><div class="lockup" id="lockup"></div>
+        <div class="prev">
+          <div class="pv"><div class="tab"><img id="fav" alt=""><span id="tabName"></span></div><span data-i18n="pTab">Browser tab</span></div>
+          <div class="pv"><div class="phone" id="phone"></div><span data-i18n="pPhone">Phone icon</span></div>
+          <div class="pv"><div class="avatar" id="avatar"></div><span data-i18n="pAvatar">Profile picture</span></div>
+          <div class="pv"><div class="dark" id="dark"></div><span data-i18n="pDark">On dark</span></div>
+        </div></div>
+      <div class="motion"><canvas id="cv" width="1080" height="1080" aria-label="Intro animation"></canvas>
+        <div class="row" id="moves"></div>
+        <div class="row"><button class="btn" id="replay" data-i18n="replay">↻ Replay</button><button class="btn acc" id="vid" data-i18n="vid">Download intro video</button></div>
+        <p class="status" id="status" aria-live="polite"></p></div>
+      <div class="panel"><b data-i18n="kitT">Download the kit</b><div class="kit">
+        <button class="btn ink" id="zipAll" data-i18n-html="kAll">Everything<small>7 files</small></button>
+        <button class="btn" data-get="svg">Logo<small>logo.svg</small></button>
+        <button class="btn" data-get="lockup">Logo + name<small>lockup.svg</small></button>
+        <button class="btn" data-get="png">Logo PNG<small>1024 px, transparent</small></button>
+        <button class="btn" data-get="fav">Favicon<small>32 px + 180 px</small></button>
+        <button class="btn" data-get="avatar">Avatar<small>800 px</small></button>
+        <button class="btn" data-get="banner">LinkedIn banner<small>1584×396</small></button>
+      </div></div>
+    </section>
+  </div>
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Eight geometric marks and system fonts only, so the SVG looks the same everywhere. It's a starter kit, not a brand identity.</li>
+      <li data-i18n="u2">The intro video records in real time (3 seconds) as MP4 or WebM depending on the browser.</li>
+      <li data-i18n="u3">"Everything" downloads the files one after another; your browser may ask to allow multiple downloads.</li>
+    </ul>
+  </section>
+  <footer><span data-i18n="foot">Made in your browser. Nothing is uploaded.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+const PALS={ink:['#111111','#FFD23F'],coral:['#FF5C5C','#FFF1E6'],ocean:['#0B4F6C','#7FD1E8'],forest:['#1F4D3A','#E6D3A3'],grape:['#5B2A86','#FFB8DE'],mono:['#FFFFFF','#111111']};
+const FONTS={geo:"'Arial Black','Helvetica Neue',Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"'Courier New',Courier,monospace",round:"ui-rounded,'Arial Rounded MT Bold','Trebuchet MS',sans-serif"};
+const WEIGHT={geo:900,serif:700,mono:700,round:800};
+const MARKS=['circle','square','ring','split','orbit','stamp','corner','block'];
+let S={name:'Rain Room',init:'R',tag:'',mark:'orbit',pal:'ink',font:'geo',move:'pop'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d26')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d26',JSON.stringify(S))}catch(e){}};
+const T={
+en:{dl:'Download HTML',kick:'DAY 26 · LOGOMOTION',lede:'A starter brand kit for a side project, in two minutes.',story:'Every prototype in this challenge needed a favicon, an avatar and something to open its demo video. Paying a designer for a weekend project makes no sense, and a blank tab icon looks abandoned. Pick a mark, two colours, and download every file at once.',name:'Name',init:'Letters',tag:'Tagline',mark:'Mark',pal:'Colours',font:'Letters style',pTab:'Browser tab',pPhone:'Phone icon',pAvatar:'Profile picture',pDark:'On dark',replay:'↻ Replay',vid:'Download intro video',kitT:'Download the kit',kAll:'Everything<small>7 files</small>',unfT:"What's still unfinished",u1:"Eight geometric marks and system fonts only, so the SVG looks the same everywhere. It's a starter kit, not a brand identity.",u2:'The intro video records in real time (3 seconds) as MP4 or WebM depending on the browser.',u3:'"Everything" downloads the files one after another; your browser may ask to allow multiple downloads.',foot:'Made in your browser. Nothing is uploaded.',
+ pals:{ink:'Ink',coral:'Coral',ocean:'Ocean',forest:'Forest',grape:'Grape',mono:'Mono'},fonts:{geo:'Bold',serif:'Serif',mono:'Mono',round:'Round'},moves:{pop:'Pop',draw:'Draw',slide:'Slide',spin:'Spin'},rec:'Recording 3 s…',done:f=>`Saved ${f}`},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 26 · LOGOMOTION',lede:'Un kit de marque pour un projet perso, en deux minutes.',story:"Chaque prototype de ce défi avait besoin d'un favicon, d'un avatar et de quelque chose pour ouvrir sa vidéo de démo. Payer un designer pour un projet du week-end n'a pas de sens, et un onglet sans icône a l'air abandonné. Choisissez un symbole, deux couleurs, et téléchargez tous les fichiers d'un coup.",name:'Nom',init:'Lettres',tag:'Accroche',mark:'Symbole',pal:'Couleurs',font:'Style des lettres',pTab:'Onglet',pPhone:'Icône téléphone',pAvatar:'Photo de profil',pDark:'Sur fond sombre',replay:'↻ Rejouer',vid:"Télécharger la vidéo d'intro",kitT:'Télécharger le kit',kAll:'Tout<small>7 fichiers</small>',unfT:"Ce qui n'est pas fini",u1:"Huit symboles géométriques et des polices système, pour que le SVG soit identique partout. C'est un kit de départ, pas une identité de marque.",u2:"La vidéo d'intro s'enregistre en temps réel (3 secondes), en MP4 ou WebM selon le navigateur.",u3:"« Tout » télécharge les fichiers les uns après les autres ; votre navigateur peut demander d'autoriser plusieurs téléchargements.",foot:'Fait dans votre navigateur. Rien n\'est envoyé.',
+ pals:{ink:'Encre',coral:'Corail',ocean:'Océan',forest:'Forêt',grape:'Raisin',mono:'Mono'},fonts:{geo:'Gras',serif:'Serif',mono:'Mono',round:'Rond'},moves:{pop:'Pop',draw:'Tracé',slide:'Glisse',spin:'Tour'},rec:'Enregistrement 3 s…',done:f=>`Enregistré : ${f}`}
+};
+const t=k=>T[lang][k];
+
+/* ---------- SVG marks (viewBox 0 0 200 200) ---------- */
+function letters(c,size=96,y=100){const L=esc((S.init||S.name[0]||'A').toUpperCase().slice(0,2));const fs=L.length>1?size*.72:size;return `<text x="100" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${FONTS[S.font]}" font-weight="${WEIGHT[S.font]}" font-size="${fs}" fill="${c}" letter-spacing="${L.length>1?-2:0}">${L}</text>`}
+const isDark=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))<90};
+function markSVG(kind,bg,onDark){let [a,b]=PALS[S.pal];if(onDark&&isDark(a)){a='#FFFFFF'}let inner='';
+  switch(kind||S.mark){
+   case 'circle':inner=`<circle cx="100" cy="100" r="96" fill="${a}"/>${letters(b)}`;break;
+   case 'square':inner=`<rect x="4" y="4" width="192" height="192" rx="44" fill="${a}"/>${letters(b)}`;break;
+   case 'ring':inner=`<circle cx="100" cy="100" r="84" fill="none" stroke="${a}" stroke-width="18"/>${letters(a,84)}`;break;
+   case 'split':inner=`<defs><clipPath id="cl"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="200" fill="${a}"/><path d="M0 200 L200 0 L200 200Z" fill="${b}"/></g>${letters(b===('#FFFFFF')?a:'#FFFFFF',90)}`;break;
+   case 'orbit':inner=`<circle cx="100" cy="100" r="76" fill="none" stroke="${a}" stroke-width="14"/><circle cx="158" cy="42" r="22" fill="${b===('#111111')?a:b}" stroke="${a}" stroke-width="6"/>${letters(a,78)}`;break;
+   case 'stamp':inner=`<circle cx="100" cy="100" r="96" fill="${a}"/><circle cx="100" cy="100" r="78" fill="none" stroke="${b}" stroke-width="4" stroke-dasharray="6 7"/>${letters(b,80)}`;break;
+   case 'corner':inner=`<rect x="4" y="4" width="192" height="192" rx="28" fill="${a}"/><path d="M196 120 A76 76 0 0 1 120 196 L168 196 A28 28 0 0 0 196 168Z" fill="${b}"/><circle cx="168" cy="168" r="46" fill="${b}"/>${letters(b,96,92)}`;break;
+   case 'block':inner=`<rect x="30" y="30" width="166" height="166" rx="16" fill="${b}"/><rect x="4" y="4" width="166" height="166" rx="16" fill="${a}"/>${letters(b,90,87).replace('x="100"','x="87"')}`;break;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">${bg?`<rect width="200" height="200" fill="${bg}"/>`:''}${inner}</svg>`;
+}
+function lockupSVG(dark){const [a]=PALS[S.pal];const ink=dark?'#FFFFFF':(a==='#FFFFFF'?'#111111':'#111111');const name=esc(S.name||'Name'),tag=esc(S.tag||'');
+  const w=Math.max(560,260+Math.max(name.length*38,tag.length*15)+20);const mk=markSVG(S.mark,null,dark).replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">','').replace('</svg>','');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 220" width="${w}" height="220"><g transform="translate(10 10)">${mk}</g><text x="240" y="${tag?104:120}" font-family="${FONTS[S.font]}" font-weight="${WEIGHT[S.font]}" font-size="64" fill="${ink}" letter-spacing="-1">${name}</text>${tag?`<text x="242" y="150" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="26" fill="${dark?'#BBBBBB':'#666666'}">${tag}</text>`:''}</svg>`}
+const url=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function toImg(svg){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.src=url(svg)})}
+
+/* ---------- UI ---------- */
+function controls(){
+  $('#marks').innerHTML=MARKS.map(k=>`<button class="mk" data-mark="${k}" aria-pressed="${S.mark===k}" aria-label="${k}">${markSVG(k)}</button>`).join('');
+  $('#pals').innerHTML=Object.entries(PALS).map(([k,v])=>`<button class="chip" data-pal="${k}" aria-pressed="${S.pal===k}"><span class="sw"><i style="background:${v[0]};box-shadow:inset 0 0 0 1px #0002"></i><i style="background:${v[1]};box-shadow:inset 0 0 0 1px #0002"></i></span>${t('pals')[k]}</button>`).join('');
+  $('#fonts').innerHTML=Object.keys(FONTS).map(k=>`<button class="chip" data-font="${k}" aria-pressed="${S.font===k}" style="font-family:${FONTS[k]};font-weight:${WEIGHT[k]}">${t('fonts')[k]}</button>`).join('');
+  $('#moves').innerHTML=Object.keys(t('moves')).map(k=>`<button class="chip" data-move="${k}" aria-pressed="${S.move===k}">${t('moves')[k]}</button>`).join('');
+}
+let markImg=null,lockImg=null;
+async function render(){
+  controls();const mono=S.pal==='mono';
+  $('#lockup').innerHTML=lockupSVG(false);$('#lockup').style.background=mono?'#222':'#FAFAF7';if(mono)$('#lockup').innerHTML=lockupSVG(true);
+  const m=url(markSVG());$('#fav').src=url(markSVG());$('#tabName').textContent=S.name||'Name';
+  $('#phone').innerHTML=`<img src="${url(markSVG(S.mark,PALS[S.pal][S.mark==='ring'||S.mark==='orbit'?1:0]===PALS[S.pal][0]&&(S.mark==='ring'||S.mark==='orbit')?'#fff':'#ffffff'))}" style="width:100%;height:100%" alt="">`;
+  $('#avatar').innerHTML=`<img src="${url(markSVG(S.mark,'#ffffff'))}" style="width:100%;height:100%" alt="">`;
+  $('#dark').innerHTML=`<img src="${url(markSVG(S.mark,null,true))}" style="width:56px;height:56px" alt="">`;
+  markImg=await toImg(markSVG(S.mark,null,motionDark()));lockImg=await toImg(lockupSVG(true));save();play();
+}
+
+/* ---------- motion ---------- */
+const motionDark=()=>S.pal==='mono'||!isDark(PALS[S.pal][0]);
+const cv=$('#cv'),cx=cv.getContext('2d');const DUR=3;let t0=0,raf=0;
+const ease=x=>1-Math.pow(1-x,3),back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function frame(s){
+  const W=1080;const dk=motionDark();cx.fillStyle=dk?'#0F0F0F':'#F6F6F2';cx.fillRect(0,0,W,W);
+  const p=Math.min(1,s/1.2),q=Math.max(0,Math.min(1,(s-1.0)/0.8)),size=420;
+  cx.save();cx.translate(W/2,W/2-70);
+  if(S.move==='pop'){const k=back(Math.max(0,p));cx.scale(k,k)}
+  if(S.move==='spin'){const k=ease(p);cx.rotate((1-k)*Math.PI*1.5);cx.scale(.3+.7*k,.3+.7*k)}
+  if(S.move==='slide'){cx.translate(0,(1-ease(p))*260);cx.globalAlpha=ease(p)}
+  if(S.move==='draw'){cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,size,-Math.PI/2,-Math.PI/2+Math.PI*2*ease(p));cx.closePath();cx.clip()}
+  if(p>0)cx.drawImage(markImg,-size/2,-size/2,size,size);
+  cx.restore();cx.globalAlpha=1;
+  // name letter by letter
+  const name=S.name||'';cx.font=`${WEIGHT[S.font]} 92px ${FONTS[S.font]}`;cx.textAlign='center';cx.fillStyle=dk?'#fff':'#111';
+  const n=Math.floor(q*name.length+0.0001);const shown=name.slice(0,n);cx.fillText(shown,W/2,W/2+270);
+  if(S.tag&&s>2){cx.globalAlpha=Math.min(1,(s-2)/.5);cx.font='500 40px system-ui,sans-serif';cx.fillStyle=dk?'#BDBDBD':'#555';cx.fillText(S.tag,W/2,W/2+340);cx.globalAlpha=1}
+}
+function play(onEnd){cancelAnimationFrame(raf);t0=performance.now();const loop=()=>{const s=(performance.now()-t0)/1000;frame(Math.min(DUR,s));if(s<DUR)raf=requestAnimationFrame(loop);else onEnd&&onEnd()};loop()}
+$('#replay').addEventListener('click',()=>play());
+$('#vid').addEventListener('click',()=>{const types=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];const ty=types.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';
+  const st=cv.captureStream(30);const ch=[];const r=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:5e6}:undefined);r.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  r.onstop=()=>{const ext=(r.mimeType||ty).includes('mp4')?'mp4':'webm';const f=slug()+'-intro.'+ext;dl(new Blob(ch,{type:r.mimeType||ty}),f);$('#status').textContent=t('done')(f);$('#vid').disabled=false};
+  $('#vid').disabled=true;$('#status').textContent=t('rec');r.start(100);play(()=>setTimeout(()=>r.stop(),400))});
+
+/* ---------- kit ---------- */
+const slug=()=>(S.name||'logo').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'logo';
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+async function png(svg,w,h,bg,pad=0){const im=await toImg(svg);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,pad,pad,w-pad*2,h-pad*2);return new Promise(r=>c.toBlob(r,'image/png'))}
+async function banner(){const W=1584,H=396,[a,b]=PALS[S.pal];const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=S.pal==='mono'?'#111':a;x.fillRect(0,0,W,H);x.globalAlpha=.12;x.fillStyle=S.pal==='mono'?'#fff':b;for(let i=0;i<9;i++){x.beginPath();x.arc(W-120-i*60,H/2,40+i*40,0,7);x.lineWidth=3;x.strokeStyle=x.fillStyle;x.stroke()}x.globalAlpha=1;
+  // LinkedIn covers bottom-left with the profile photo: keep content right of 450px
+  const im=await toImg(markSVG(S.mark));x.fillStyle='#fff';x.beginPath();x.arc(560,H/2,92,0,7);x.fill();x.drawImage(im,480,H/2-80,160,160);
+  x.fillStyle=S.pal==='mono'?'#fff':(a==='#FFFFFF'?'#111':b);x.font=`${WEIGHT[S.font]} 76px ${FONTS[S.font]}`;x.textBaseline='middle';x.fillText(S.name||'',690,S.tag?H/2-28:H/2);
+  if(S.tag){x.font='500 34px system-ui,sans-serif';x.globalAlpha=.85;x.fillText(S.tag,694,H/2+38);x.globalAlpha=1}
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+async function get(k){const s=slug();
+  if(k==='svg')dl(new Blob([markSVG()],{type:'image/svg+xml'}),s+'-logo.svg');
+  if(k==='lockup')dl(new Blob([lockupSVG(false)],{type:'image/svg+xml'}),s+'-lockup.svg');
+  if(k==='png')dl(await png(markSVG(),1024,1024),s+'-logo-1024.png');
+  if(k==='fav'){dl(await png(markSVG(),32,32),'favicon-32.png');await new Promise(r=>setTimeout(r,300));dl(await png(markSVG(S.mark,'#ffffff'),180,180,'#ffffff',14),'apple-touch-icon.png')}
+  if(k==='avatar')dl(await png(markSVG(S.mark,'#ffffff'),800,800,'#ffffff',90),s+'-avatar.png');
+  if(k==='banner')dl(await banner(),s+'-linkedin-banner.png');
+}
+$('#zipAll').addEventListener('click',async()=>{for(const k of ['svg','lockup','png','fav','avatar','banner']){await get(k);await new Promise(r=>setTimeout(r,400))}});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.get){get(d.get);return}
+  for(const k of ['mark','pal','font','move'])if(d[k]){S[k]=d[k];render();return}});
+['name','init','tag'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='name'&&!$('#init').dataset.touched){S.init=(S.name.trim()[0]||'').toUpperCase();$('#init').value=S.init}if(k==='init')$('#init').dataset.touched=1;clearTimeout(window._r);window._r=setTimeout(render,200)}));
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=T[lang][el.dataset.i18nHtml]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));render()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}dl(new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}),'logomotion-day-26.html')});
+$('#name').value=S.name;$('#init').value=S.init;$('#tag').value=S.tag;
+applyLang();
+</script>
+</body>
+</html>

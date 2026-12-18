@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CommuniDeck · Day 15/30 · The Unfinished 30</title>
+<meta name="description" content="Show, don't speak. Phrase cards in Thai, Japanese and Spanish for taxis, food allergies, pharmacies and emergencies, shown full screen to the person in front of you. Works offline.">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Crect x='6' y='8' width='20' height='14' rx='3' fill='%23FFF8EC'/%3E%3Cpath d='M11 22l-2 5 6-5' fill='%23FFF8EC'/%3E%3Ctext x='16' y='19' font-size='9' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%23D7263D'%3E%E0%B8%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Noto+Sans+Thai:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--card:#fff;--ink:#14213D;--muted:#5D6577;--line:#E8DDC8;--red:#D7263D;
+--c-eat:#FFB347;--c-go:#4CC9F0;--c-med:#7AE582;--c-sos:#FF5C7A;--c-buy:#C3A6FF;--c-talk:#FFD166;
+--f:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;--th:"Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;--jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2346FF;outline-offset:2px;border-radius:6px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:#0E1638;color:#F6F4FB;font-size:13px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid #2A3766;border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 10px;font-size:12px;font-weight:700;color:#AEB6D4}
+.seg button[aria-pressed=true]{background:#FFD84D;color:#17141F}
+.dl{background:none;border:1px solid #2A3766;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#F6F4FB}
+@media (max-width:560px){.bar .who,.bar .long{display:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 0 16px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+h1{font-weight:800;font-size:clamp(40px,7vw,76px);line-height:.95;letter-spacing:-.04em;margin-top:6px}
+h1 .stamp{display:inline-block;color:var(--red);border:3px solid var(--red);border-radius:10px;padding:0 .14em;transform:rotate(-4deg);font-size:.55em;vertical-align:middle;margin-left:.2em;letter-spacing:0}
+.lede{font-size:19px;margin-top:10px;max-width:46ch}
+.story{color:var(--muted);margin-top:8px;max-width:62ch}
+
+.setup{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px;margin:16px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;text-transform:none;letter-spacing:0}
+.pill[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.search{flex:1;min-width:200px}
+.search input{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;width:100%;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+.search input:focus{border-color:var(--ink);outline:none}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.cat{flex:none;height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.cat i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.cat[aria-pressed=true]{background:var(--c);}
+
+.builder{background:var(--ink);color:#fff;border-radius:18px;padding:16px;margin-bottom:16px;display:grid;gap:10px}
+.builder h2{font-size:18px}
+.builder p{color:#B7C0D6;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:36px;padding:0 12px;border-radius:99px;border:1.5px solid #3A4A70;background:none;color:#fff;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.builder input{height:44px;border-radius:12px;border:1.5px solid #3A4A70;background:#1D2C4F;color:#fff;padding:0 12px;font-size:16px;width:100%}
+.builder .row{display:flex;gap:8px;flex-wrap:wrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.card .en{font-size:13px;color:var(--muted);font-weight:600;padding-top:4px}
+.card .tx{font-size:24px;line-height:1.25;font-weight:700;word-break:break-word}
+.card .tx.th{font-family:var(--th)}.card .tx.ja{font-family:var(--jp)}
+.card .ro{font-size:13px;color:var(--muted);font-style:italic}
+.card .acts{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.card .acts button{height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;padding:0 10px}
+.card .acts button.show{background:var(--ink);border-color:var(--ink);color:#fff;flex:1}
+.card .acts button[aria-pressed=true]{background:#FFF0C2;border-color:#E2B53A}
+.empty{color:var(--muted);padding:30px;text-align:center;border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.sosnums{font-size:14px;background:#FFE3E8;border:2px solid var(--red);border-radius:14px;padding:10px 14px;margin-bottom:12px;color:#7A0F20}
+.sosnums b{font-size:18px}
+
+/* show mode */
+.smode{position:fixed;inset:0;z-index:90;background:#fff;color:#000;display:flex;flex-direction:column}
+.smode.dark{background:#000;color:#fff}
+.smode header{display:flex;gap:8px;padding:10px max(12px,env(safe-area-inset-left));align-items:center}
+.smode header .sp{margin-left:auto;display:flex;gap:8px}
+.smode header button{height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid currentColor;background:none;font-weight:800;font-size:15px}
+.smode .big{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 20px;gap:18px;overflow:auto}
+.smode .big .tx{font-weight:700;line-height:1.25;overflow-wrap:normal;word-break:keep-all;line-break:strict;max-width:100%}
+.smode .big .tx.th{font-family:var(--th)}.smode .big .tx.ja{font-family:var(--jp)}
+.smode .big .addr{font-size:clamp(22px,4vw,40px);font-weight:600;border-top:3px solid currentColor;padding-top:14px;max-width:24ch;white-space:pre-wrap}
+.smode .big .mine{font-size:16px;opacity:.6}
+.smode footer{display:flex;gap:8px;justify-content:center;padding:10px 12px max(12px,env(safe-area-inset-bottom));flex-wrap:wrap}
+.smode footer button{height:50px;padding:0 18px;border-radius:14px;border:2px solid currentColor;background:none;font-weight:800;font-size:15px}
+
+.unf{border:2px dashed #D9C9A8;border-radius:18px;padding:18px;margin:26px 0 20px;color:var(--muted)}
+.unf h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.unf ul{padding-left:18px}
+footer.pg{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer.pg a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:95;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/"><span class="long">The Unfinished 30 · </span>Day 15/30</a>
+  <a class="who" href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">by Salah Khenissi</a>
+  <div class="sp">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+    <button class="dl" id="dl" data-i18n="dl">Download HTML</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kick" data-i18n="kick">DAY 15 · COMMUNIDECK</p>
+    <h1>CommuniDeck<span class="stamp" data-i18n="stamp">show it</span></h1>
+    <p class="lede" data-i18n="lede">When you can't say it, show it. Big, polite, correct.</p>
+    <p class="story" data-i18n="story">I live in Bangkok and I'm still a beginner in Thai. My pronunciation turns "no spicy" into a puzzle for the vendor. What always works: turning the phone around. These cards are made to be shown, not read by you: one sentence, huge, with the polite ending that matches who is speaking.</p>
+  </section>
+
+  <section class="setup">
+    <div class="fld"><span data-i18n="target">Show in</span><div class="pills" id="targets"></div></div>
+    <div class="fld"><span data-i18n="speaker">I speak as</span><div class="pills" id="speakers"></div></div>
+    <label class="fld search"><span data-i18n="find">Find a phrase</span><input id="q" type="search" data-i18n-ph="findPh" placeholder="taxi, peanut, fever…"></label>
+  </section>
+
+  <nav class="cats" id="cats" aria-label="Situations"></nav>
+  <div id="sos" class="sosnums" hidden></div>
+  <section class="builder" id="builder" hidden></section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="unf">
+    <h3 data-i18n="unfT">What's still unfinished</h3>
+    <ul>
+      <li data-i18n="u1">Phrases are hand-picked and checked, not machine-translated, so the list is short on purpose. It is not a dictionary or a medical translator.</li>
+      <li data-i18n="u2">The read-aloud button uses the voices on your phone. If no Thai or Japanese voice is installed, it stays silent.</li>
+      <li data-i18n="u3">Thai, Japanese and Spanish only for now. Adding a language means checking every sentence with a native speaker first.</li>
+    </ul>
+  </section>
+  <footer class="pg"><span data-i18n="foot">Works offline once loaded. Your saved cards and address stay on this phone.</span> · <a href="https://www.linkedin.com/in/salahkhenissi/" target="_blank" rel="noopener">Salah Khenissi</a></footer>
+</main>
+
+<div class="smode" id="show" hidden role="dialog" aria-modal="true" aria-label="Phrase card">
+  <header><button id="sClose" aria-label="Close">✕</button><div class="sp"><button id="sSpeak" aria-label="Read aloud">🔊</button><button id="sDark" aria-label="Dark mode">🌙</button><button id="sMinus" aria-label="Smaller">A−</button><button id="sPlus" aria-label="Bigger">A+</button></div></header>
+  <div class="big" id="sBig"></div>
+  <footer id="sFoot"></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+let S={tgt:'th',sp:'m',cat:'eat',q:'',fav:[],addr:'',allergen:'peanut',symptom:'head',size:1,dark:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('u30_d15')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('u30_d15',JSON.stringify(S))}catch(e){}};
+
+/* ---------- language data ---------- */
+// Thai polite particle and pronoun depend on the speaker
+const TH={p:{m:'ครับ',f:'ค่ะ'},pr:{m:'kráp',f:'khâ'},q:{m:'ครับ',f:'คะ'},qr:{m:'kráp',f:'khá'},me:{m:'ผม',f:'ฉัน'},mer:{m:'phǒm',f:'chǎn'}};
+const ES={a:{m:'o',f:'a'}};
+const ITEMS={
+ allergen:{
+  peanut:{en:'peanuts',fr:'cacahuètes',th:['ถั่วลิสง','thùa li-sǒng'],ja:['ピーナッツ','pīnattsu'],es:'los cacahuetes (maní)',esNo:'cacahuetes'},
+  shrimp:{en:'shrimp',fr:'crevettes',th:['กุ้ง','kûng'],ja:['えび','ebi'],es:'las gambas (camarones)',esNo:'gambas'},
+  seafood:{en:'seafood',fr:'fruits de mer',th:['อาหารทะเล','aa-hǎan tha-lee'],ja:['魚介類','gyokairui'],es:'el marisco',esNo:'marisco'},
+  milk:{en:'milk',fr:'lait',th:['นมวัว','nom wua'],ja:['牛乳','gyūnyū'],es:'la leche',esNo:'leche'},
+  egg:{en:'eggs',fr:'œufs',th:['ไข่','khài'],ja:['卵','tamago'],es:'el huevo',esNo:'huevo'},
+  wheat:{en:'wheat (gluten)',fr:'blé (gluten)',th:['แป้งสาลี','pɛ̂ɛng sǎa-lii'],ja:['小麦','komugi'],es:'el trigo (gluten)',esNo:'trigo'}
+ },
+ symptom:{
+  head:{en:'a headache',fr:'mal à la tête',th:['ปวดหัว','pùat hǔa'],ja:['頭が痛いです','atama ga itai desu'],es:'Me duele la cabeza.'},
+  stomach:{en:'a stomach ache',fr:'mal au ventre',th:['ปวดท้อง','pùat thɔ́ɔng'],ja:['お腹が痛いです','onaka ga itai desu'],es:'Me duele el estómago.'},
+  fever:{en:'a fever',fr:'de la fièvre',th:['เป็นไข้','pen khâi'],ja:['熱があります','netsu ga arimasu'],es:'Tengo fiebre.'},
+  cough:{en:'a cough',fr:'de la toux',th:['ไอ','ai'],ja:['咳が出ます','seki ga demasu'],es:'Tengo tos.'},
+  diarrhea:{en:'diarrhoea',fr:'la diarrhée',th:['ท้องเสีย','thɔ́ɔng sǐa'],ja:['下痢です','geri desu'],es:'Tengo diarrea.'},
+  bites:{en:'mosquito bites',fr:'des piqûres de moustique',th:['ยุงกัด','yung kàt'],ja:['蚊に刺されました','ka ni sasaremashita'],es:'Me picaron los mosquitos.'}
+ }
+};
+// each phrase: cat, en/fr meaning, and per target a function(sp) => [text, romanization]
+const P=(th,thr)=>sp=>[th.replace(/\{q\}/g,TH.q[sp]).replace(/\{p\}/g,TH.p[sp]).replace(/\{me\}/g,TH.me[sp]),thr.replace(/\{q\}/g,TH.qr[sp]).replace(/\{p\}/g,TH.pr[sp]).replace(/\{me\}/g,TH.mer[sp])];
+const PHRASES=[
+ // talk
+ {k:'hello',cat:'talk',en:'Hello',fr:'Bonjour',th:P('สวัสดี{p}','sa-wàt-dii {p}'),ja:()=>['こんにちは','konnichiwa'],es:()=>['Hola, buenos días.','']},
+ {k:'thanks',cat:'talk',en:'Thank you',fr:'Merci',th:P('ขอบคุณ{p}','khɔ̀ɔp-khun {p}'),ja:()=>['ありがとうございます','arigatō gozaimasu'],es:()=>['Muchas gracias.','']},
+ {k:'slow',cat:'talk',en:'Please speak slowly',fr:'Parlez lentement, s\'il vous plaît',th:P('พูดช้าๆ หน่อย{p}','phûut cháa-cháa nɔ̀i {p}'),ja:()=>['ゆっくり話してください','yukkuri hanashite kudasai'],es:()=>['Hable más despacio, por favor.','']},
+ {k:'point',cat:'talk',en:'Can you point to it?',fr:'Pouvez-vous me le montrer du doigt ?',th:P('ช่วยชี้ให้ดูหน่อย{p}','chûay chíi hâi duu nɔ̀i {p}'),ja:()=>['指で指してもらえますか','yubi de sashite moraemasu ka'],es:()=>['¿Me lo puede señalar?','']},
+ {k:'toilet',cat:'talk',en:'Where is the toilet?',fr:'Où sont les toilettes ?',th:P('ห้องน้ำอยู่ที่ไหน{q}','hɔ̂ɔng-náam yùu thîi-nǎi {q}'),ja:()=>['トイレはどこですか','toire wa doko desu ka'],es:()=>['¿Dónde está el baño?','']},
+ // eat
+ {k:'nospicy',cat:'eat',en:'Not spicy, please',fr:'Pas épicé, s\'il vous plaît',th:P('ไม่เผ็ด{p}','mâi phèt {p}'),ja:()=>['辛くしないでください','karaku shinaide kudasai'],es:()=>['Sin picante, por favor.','']},
+ {k:'little',cat:'eat',en:'Just a little spicy',fr:'Juste un peu épicé',th:P('เผ็ดนิดหน่อย{p}','phèt nít-nɔ̀i {p}'),ja:()=>['少しだけ辛くしてください','sukoshi dake karaku shite kudasai'],es:()=>['Solo un poco picante, por favor.','']},
+ {k:'veg',cat:'eat',en:"I'm vegetarian",fr:'Je suis végétarien(ne)',th:P('{me}กินมังสวิรัติ{p}','{me} kin mang-sa-wí-rát {p}'),ja:()=>['私はベジタリアンです','watashi wa bejitarian desu'],es:sp=>[`Soy vegetarian${ES.a[sp]}.`,'']},
+ {k:'nopork',cat:'eat',en:'No pork, please',fr:'Sans porc, s\'il vous plaît',th:P('ไม่ใส่หมู{p}','mâi sài mǔu {p}'),ja:()=>['豚肉を入れないでください','butaniku o irenaide kudasai'],es:()=>['Sin cerdo, por favor.','']},
+ {k:'allergy',cat:'eat',slot:'allergen',en:x=>`I'm allergic to ${x.en}. Please don't add any.`,fr:x=>`Je suis allergique : ${x.fr}. N'en mettez pas, s'il vous plaît.`,
+  th:(sp,x)=>[`${TH.me[sp]}แพ้${x.th[0]} ไม่ใส่${x.th[0]}นะ${TH.q[sp]}`,`${TH.mer[sp]} phɛ́ɛ ${x.th[1]}, mâi sài ${x.th[1]} ná ${TH.qr[sp]}`],
+  ja:(sp,x)=>[`私は${x.ja[0]}アレルギーです。${x.ja[0]}を入れないでください。`,`watashi wa ${x.ja[1]} arerugī desu. ${x.ja[1]} o irenaide kudasai.`],
+  es:(sp,x)=>[`Soy alérgic${ES.a[sp]} a ${x.es.replace(/^(los|las|el|la) /,m=>({'los ':'los ','las ':'las ','el ':'el ','la ':'la '})[m])}. Sin ${x.esNo}, por favor.`.replace(' a el ',' al '),'']},
+ // go
+ {k:'addr',cat:'go',addr:true,en:'Please take me to this address',fr:'Emmenez-moi à cette adresse, s\'il vous plaît',th:P('ไปที่นี่{p}','pai thîi-nîi {p}'),ja:()=>['この住所までお願いします','kono jūsho made onegaishimasu'],es:()=>['Lléveme a esta dirección, por favor.','']},
+ {k:'meter',cat:'go',en:'Please use the meter',fr:'Mettez le compteur, s\'il vous plaît',th:P('เปิดมิเตอร์ด้วย{p}','pə̀ət mí-təə dûay {p}'),ja:()=>['メーターでお願いします','mētā de onegaishimasu'],es:()=>['¿Puede poner el taxímetro, por favor?','']},
+ {k:'stop',cat:'go',en:'Stop here, please',fr:'Arrêtez-vous ici',th:P('จอดตรงนี้{p}','jɔ̀ɔt trong-níi {p}'),ja:()=>['ここで止めてください','koko de tomete kudasai'],es:()=>['Pare aquí, por favor.','']},
+ {k:'left',cat:'go',en:'Turn left',fr:'Tournez à gauche',th:P('เลี้ยวซ้าย{p}','líao sáai {p}'),ja:()=>['左に曲がってください','hidari ni magatte kudasai'],es:()=>['Gire a la izquierda, por favor.','']},
+ {k:'right',cat:'go',en:'Turn right',fr:'Tournez à droite',th:P('เลี้ยวขวา{p}','líao khwǎa {p}'),ja:()=>['右に曲がってください','migi ni magatte kudasai'],es:()=>['Gire a la derecha, por favor.','']},
+ {k:'straight',cat:'go',en:'Go straight',fr:'Tout droit',th:P('ตรงไป{p}','trong pai {p}'),ja:()=>['まっすぐ行ってください','massugu itte kudasai'],es:()=>['Siga recto, por favor.','']},
+ // buy
+ {k:'howmuch',cat:'buy',en:'How much is this?',fr:'Combien ça coûte ?',th:P('อันนี้เท่าไหร่{q}','an-níi thâo-rài {q}'),ja:()=>['これはいくらですか','kore wa ikura desu ka'],es:()=>['¿Cuánto cuesta esto?','']},
+ {k:'write',cat:'buy',en:'Can you write the price?',fr:'Pouvez-vous écrire le prix ?',th:P('ช่วยเขียนราคาให้หน่อย{p}','chûay khǐan raa-khaa hâi nɔ̀i {p}'),ja:()=>['値段を書いてもらえますか','nedan o kaite moraemasu ka'],es:()=>['¿Me puede escribir el precio?','']},
+ {k:'cheaper',cat:'buy',en:'Can you make it a bit cheaper?',fr:'Vous pouvez faire un petit prix ?',th:P('ลดได้ไหม{q}','lót dâi mǎi {q}'),ja:()=>['もう少し安くなりますか','mō sukoshi yasuku narimasu ka'],es:()=>['¿Me puede hacer un descuento?','']},
+ {k:'card',cat:'buy',en:'Can I pay by card?',fr:'Je peux payer par carte ?',th:P('จ่ายบัตรได้ไหม{q}','jàai bàt dâi mǎi {q}'),ja:()=>['カードで払えますか','kādo de haraemasu ka'],es:()=>['¿Puedo pagar con tarjeta?','']},
+ {k:'softer',cat:'buy',en:'Massage: softer, please',fr:'Massage : plus doux, s\'il vous plaît',th:P('เบาๆ หน่อย{p}','bao-bao nɔ̀i {p}'),ja:()=>['もう少し弱くしてください','mō sukoshi yowaku shite kudasai'],es:()=>['Más suave, por favor.','']},
+ {k:'stronger',cat:'buy',en:'Massage: stronger, please',fr:'Massage : plus fort, s\'il vous plaît',th:P('แรงๆ หน่อย{p}','rɛɛng-rɛɛng nɔ̀i {p}'),ja:()=>['もう少し強くしてください','mō sukoshi tsuyoku shite kudasai'],es:()=>['Más fuerte, por favor.','']},
+ // med
+ {k:'symptom',cat:'med',slot:'symptom',en:x=>`I have ${x.en}.`,fr:x=>`J'ai ${x.fr}.`,
+  th:(sp,x)=>[`${TH.me[sp]}${x.th[0]}${TH.p[sp]}`,`${TH.mer[sp]} ${x.th[1]} ${TH.pr[sp]}`],ja:(sp,x)=>[x.ja[0],x.ja[1]],es:(sp,x)=>[x.es,'']},
+ {k:'medicine',cat:'med',en:'Do you have medicine for this?',fr:'Vous avez un médicament pour ça ?',th:P('มียาสำหรับอาการนี้ไหม{q}','mii yaa sǎm-ràp aa-kaan níi mǎi {q}'),ja:()=>['この症状に効く薬はありますか','kono shōjō ni kiku kusuri wa arimasu ka'],es:()=>['¿Tiene algún medicamento para esto?','']},
+ {k:'howtake',cat:'med',en:'How many times a day?',fr:'Combien de fois par jour ?',th:P('กินวันละกี่ครั้ง{q}','kin wan lá kìi khráng {q}'),ja:()=>['一日に何回飲みますか','ichinichi ni nankai nomimasu ka'],es:()=>['¿Cuántas veces al día?','']},
+ // sos
+ {k:'help',cat:'sos',en:'Help!',fr:'À l\'aide !',th:()=>['ช่วยด้วย!','chûay dûay!'],ja:()=>['助けて！','tasukete!'],es:()=>['¡Ayuda!','']},
+ {k:'ambulance',cat:'sos',en:'Please call an ambulance',fr:'Appelez une ambulance',th:P('ช่วยเรียกรถพยาบาลหน่อย{p}','chûay rîak rót pha-yaa-baan nɔ̀i {p}'),ja:()=>['救急車を呼んでください','kyūkyūsha o yonde kudasai'],es:()=>['Llame a una ambulancia, por favor.','']},
+ {k:'doctor',cat:'sos',en:'I need a doctor',fr:'J\'ai besoin d\'un médecin',th:P('{me}ต้องการหมอ{p}','{me} tɔ̂ng-kaan mɔ̌ɔ {p}'),ja:()=>['医者が必要です','isha ga hitsuyō desu'],es:()=>['Necesito un médico.','']},
+ {k:'police',cat:'sos',en:'Please call the police',fr:'Appelez la police',th:P('ช่วยเรียกตำรวจหน่อย{p}','chûay rîak tam-rùat nɔ̀i {p}'),ja:()=>['警察を呼んでください','keisatsu o yonde kudasai'],es:()=>['Llame a la policía, por favor.','']}
+];
+const TARGETS={th:{name:'ไทย · Thai',voice:'th',sos:'🚑 1669 · 👮 191 · Tourist police 1155'},ja:{name:'日本語 · Japanese',voice:'ja',sos:'🚑 119 · 👮 110'},es:{name:'Español · Spanish',voice:'es',sos:'🚑 👮 112 (EU) · 911 (Mexico, US)'}};
+const CATS=[['fav','★','#FFD166'],['eat','🍜','var(--c-eat)'],['go','🚕','var(--c-go)'],['buy','🛍️','var(--c-buy)'],['med','💊','var(--c-med)'],['sos','🆘','var(--c-sos)'],['talk','💬','var(--c-talk)']];
+const CATCOL={eat:'var(--c-eat)',go:'var(--c-go)',buy:'var(--c-buy)',med:'var(--c-med)',sos:'var(--c-sos)',talk:'var(--c-talk)'};
+
+const T={
+en:{dl:'Download HTML',kick:'DAY 15 · COMMUNIDECK',stamp:'show it',lede:"When you can't say it, show it. Big, polite, correct.",story:'I live in Bangkok and I\'m still a beginner in Thai. My pronunciation turns "no spicy" into a puzzle for the vendor. What always works: turning the phone around. These cards are made to be shown, not read by you: one sentence, huge, with the polite ending that matches who is speaking.',target:'Show in',speaker:'I speak as',find:'Find a phrase',findPh:'taxi, peanut, fever…',unfT:"What's still unfinished",u1:'Phrases are hand-picked and checked, not machine-translated, so the list is short on purpose. It is not a dictionary or a medical translator.',u2:'The read-aloud button uses the voices on your phone. If no Thai or Japanese voice is installed, it stays silent.',u3:'Thai, Japanese and Spanish only for now. Adding a language means checking every sentence with a native speaker first.',foot:'Works offline once loaded. Your saved cards and address stay on this phone.',
+ sp:{m:'a man',f:'a woman'},spHint:{th:'Changes ครับ / ค่ะ and ผม / ฉัน',es:'Changes vegetariano / vegetariana',ja:'Japanese stays the same'},
+ cats:{fav:'Saved',eat:'Food',go:'Taxi',buy:'Shop & massage',med:'Pharmacy',sos:'Emergency',talk:'Basics'},
+ show:'Show',save:'Save',saved:'Saved',empty:'Nothing here yet. Tap Save on any card to keep it in this tab.',noMatch:'No phrase matches. Try "taxi", "spicy" or "fever".',
+ addrT:'Your address, ready for the driver',addrH:'Paste it in the local language (copy it from Google Maps, Grab or your hotel email). It appears under the sentence, big.',addrPh:'e.g. Hotel name, street, district',
+ alT:'What are you allergic to?',syT:'What do you have?',sosT:'Emergency numbers here:',
+ reply:'They answer',replyH:'Hand the phone back and let them point:',yes:'Yes',no:'No',again:'Again, slower',close:'Close',noVoice:'No voice for this language on your device.',
+ mine:'You said:'},
+fr:{dl:'Télécharger le HTML',kick:'JOUR 15 · COMMUNIDECK',stamp:'montrez',lede:"Quand vous ne pouvez pas le dire, montrez-le. En grand, poli, juste.",story:"Je vis à Bangkok et je suis encore débutant en thaï. Ma prononciation transforme « pas épicé » en devinette pour le vendeur. Ce qui marche à chaque fois : retourner le téléphone. Ces cartes sont faites pour être montrées, pas lues par vous : une phrase, énorme, avec la formule de politesse qui correspond à qui parle.",target:'Montrer en',speaker:'Je parle en tant que',find:'Chercher',findPh:'taxi, cacahuète, fièvre…',unfT:"Ce qui n'est pas fini",u1:"Les phrases sont choisies et vérifiées à la main, pas traduites par une machine : la liste est courte exprès. Ce n'est ni un dictionnaire ni un traducteur médical.",u2:"Le bouton lecture utilise les voix de votre téléphone. Sans voix thaï ou japonaise installée, il reste muet.",u3:"Thaï, japonais et espagnol pour l'instant. Ajouter une langue, c'est faire vérifier chaque phrase par un natif d'abord.",foot:'Fonctionne hors ligne une fois chargé. Vos cartes et votre adresse restent sur ce téléphone.',
+ sp:{m:'un homme',f:'une femme'},spHint:{th:'Change ครับ / ค่ะ et ผม / ฉัน',es:'Change vegetariano / vegetariana',ja:'Le japonais ne change pas'},
+ cats:{fav:'Gardées',eat:'Manger',go:'Taxi',buy:'Achats et massage',med:'Pharmacie',sos:'Urgence',talk:'Les bases'},
+ show:'Montrer',save:'Garder',saved:'Gardée',empty:'Rien ici. Touchez Garder sur une carte pour la retrouver dans cet onglet.',noMatch:'Aucune phrase. Essayez « taxi », « épicé » ou « fièvre ».',
+ addrT:'Votre adresse, prête pour le chauffeur',addrH:"Collez-la dans la langue locale (depuis Google Maps, Grab ou l'e-mail de l'hôtel). Elle s'affiche en grand sous la phrase.",addrPh:"ex. nom de l'hôtel, rue, quartier",
+ alT:'À quoi êtes-vous allergique ?',syT:"Qu'avez-vous ?",sosT:"Numéros d'urgence ici :",
+ reply:'Sa réponse',replyH:'Rendez le téléphone et laissez-le montrer :',yes:'Oui',no:'Non',again:'Encore, plus lentement',close:'Fermer',noVoice:'Aucune voix pour cette langue sur votre appareil.',
+ mine:'Vous avez dit :'}
+};
+const t=k=>T[lang][k];
+const REPLY={th:{yes:['ใช่','châi'],no:['ไม่ใช่','mâi châi'],again:['พูดอีกครั้งช้าๆ','phûut ìik khráng cháa-cháa']},ja:{yes:['はい','hai'],no:['いいえ','iie'],again:['もう一度ゆっくり','mō ichido yukkuri']},es:{yes:['Sí',''],no:['No',''],again:['Otra vez, más despacio','']}};
+
+/* ---------- build cards ---------- */
+function meaning(p){const x=p.slot?ITEMS[p.slot][S[p.slot]]:null;const m=p[lang];return typeof m==='function'?m(x):m}
+function render(p){const x=p.slot?ITEMS[p.slot][S[p.slot]]:null;return p[S.tgt](S.sp,x)}
+function list(){
+  const q=S.q.trim().toLowerCase();
+  let ps=PHRASES;
+  if(q){ps=ps.filter(p=>{const all=[p.en,p.fr].map(v=>typeof v==='function'?Object.values(ITEMS[p.slot]).map(v2=>v(v2)).join(' '):v).join(' ')+' '+render(p).join(' ')+' '+p.cat+' '+t('cats')[p.cat];return all.toLowerCase().includes(q)})}
+  else if(S.cat==='fav')ps=ps.filter(p=>S.fav.includes(p.k));
+  else ps=ps.filter(p=>p.cat===S.cat);
+  return ps;
+}
+function draw(){
+  $('#targets').innerHTML=Object.entries(TARGETS).map(([k,v])=>`<button class="pill" data-tgt="${k}" aria-pressed="${S.tgt===k}">${esc(v.name)}</button>`).join('');
+  $('#speakers').innerHTML=['m','f'].map(k=>`<button class="pill" data-sp="${k}" aria-pressed="${S.sp===k}" title="${esc(t('spHint')[S.tgt])}">${esc(t('sp')[k])}</button>`).join('');
+  $('#cats').innerHTML=CATS.map(([k,ic,c])=>`<button class="cat" data-cat="${k}" style="--c:${c}" aria-pressed="${!S.q&&S.cat===k}"><i></i>${ic} ${esc(t('cats')[k])}${k==='fav'&&S.fav.length?` (${S.fav.length})`:''}</button>`).join('');
+  const sosOn=!S.q&&S.cat==='sos';$('#sos').hidden=!sosOn;if(sosOn)$('#sos').innerHTML=`${esc(t('sosT'))} <b>${esc(TARGETS[S.tgt].sos)}</b>`;
+  // builder
+  const b=$('#builder');let bh='';
+  if(!S.q&&S.cat==='go')bh=`<h2>${esc(t('addrT'))}</h2><p>${esc(t('addrH'))}</p><input id="addr" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" maxlength="200">`;
+  if(!S.q&&S.cat==='eat')bh=`<h2>${esc(t('alT'))}</h2><div class="chips">${Object.entries(ITEMS.allergen).map(([k,v])=>`<button class="chip" data-allergen="${k}" aria-pressed="${S.allergen===k}">${esc(v[lang])}</button>`).join('')}</div>`;
+  if(!S.q&&S.cat==='med')bh=`<h2>${esc(t('syT'))}</h2><div class="chips">${Object.entries(ITEMS.symptom).map(([k,v])=>`<button class="chip" data-symptom="${k}" aria-pressed="${S.symptom===k}">${esc(v[lang])}</button>`).join('')}</div>`;
+  b.hidden=!bh;b.innerHTML=bh;
+  const ps=list();const cls=S.tgt==='th'?'th':S.tgt==='ja'?'ja':'';
+  $('#grid').innerHTML=ps.length?ps.map(p=>{const [tx,ro]=render(p);const fav=S.fav.includes(p.k);return `<article class="card" style="--c:${CATCOL[p.cat]}">
+    <span class="en">${esc(meaning(p))}</span><span class="tx ${cls}" lang="${S.tgt}">${esc(tx)}</span>${ro?`<span class="ro">${esc(ro)}</span>`:''}
+    <div class="acts"><button class="show" data-show="${p.k}">${esc(t('show'))} ⤢</button><button data-say="${p.k}" aria-label="Read aloud">🔊</button><button data-fav="${p.k}" aria-pressed="${fav}">${fav?'★':'☆'}</button></div></article>`}).join(''):`<p class="empty">${esc(S.cat==='fav'&&!S.q?t('empty'):t('noMatch'))}</p>`;
+  save();
+}
+
+/* ---------- show mode ---------- */
+let cur=null;
+function fit(){const el=$('#sBig .tx');if(!el)return;const box=$('#sBig');const maxW=box.clientWidth-40,maxH=box.clientHeight*.62;
+  let lo=20,hi=220,best=20;el.style.whiteSpace='normal';
+  for(let k=0;k<12;k++){const mid=(lo+hi)/2;el.style.fontSize=mid+'px';const ok=el.scrollWidth<=maxW+1&&el.scrollHeight<=maxH;if(ok){best=mid;lo=mid}else hi=mid}
+  el.style.fontSize=Math.max(20,best*Math.min(1,S.size))+'px';if(S.size>1)el.style.fontSize=Math.min(best*S.size,best*1.6)+'px'}
+function showCard(k,reply){
+  const p=PHRASES.find(x=>x.k===k);cur=p;const [tx,ro]=reply?REPLY[S.tgt][reply]:render(p);const cls=S.tgt==='th'?'th':S.tgt==='ja'?'ja':'';
+  const addr=p&&p.addr&&S.addr&&!reply?`<div class="addr">${esc(S.addr)}</div>`:'';
+  $('#sBig').innerHTML=`<div class="tx ${cls}" lang="${S.tgt}">${esc(tx)}</div>${addr}${ro?`<div class="mine">${esc(ro)}</div>`:''}<div class="mine">${esc(reply?t(reply):meaning(p))}</div>`;
+  $('#sFoot').innerHTML=reply?`<button data-back="1">← ${esc(meaning(p))}</button>`:`<span style="align-self:center;opacity:.6;font-size:14px">${esc(t('replyH'))}</span><button data-reply="yes">${esc(REPLY[S.tgt].yes[0])} · ${esc(t('yes'))}</button><button data-reply="no">${esc(REPLY[S.tgt].no[0])} · ${esc(t('no'))}</button><button data-reply="again">${esc(t('again'))}</button>`;
+  $('#show').hidden=false;$('#show').classList.toggle('dark',!!S.dark);document.body.style.overflow='hidden';fit();
+  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{window._wl=l}).catch(()=>{})}catch(e){}
+  $('#sClose').focus();
+}
+function closeShow(){$('#show').hidden=true;document.body.style.overflow='';try{window._wl&&window._wl.release()}catch(e){}}
+function say(text){
+  const s=window.speechSynthesis;if(!s)return;const vs=s.getVoices();const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(TARGETS[S.tgt].voice));
+  if(!v){toast(t('noVoice'));return}s.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.85;s.speak(u);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){lang=d.lang;applyLang();return}
+  if(d.tgt){S.tgt=d.tgt;draw();return}
+  if(d.sp){S.sp=d.sp;draw();return}
+  if(d.cat){S.cat=d.cat;S.q='';$('#q').value='';draw();return}
+  if(d.allergen){S.allergen=d.allergen;draw();return}
+  if(d.symptom){S.symptom=d.symptom;draw();return}
+  if(d.fav){const i=S.fav.indexOf(d.fav);i>=0?S.fav.splice(i,1):S.fav.push(d.fav);draw();return}
+  if(d.show){showCard(d.show);return}
+  if(d.say){say(render(PHRASES.find(x=>x.k===d.say))[0]);return}
+  if(d.reply){showCard(cur.k,d.reply);return}
+  if(d.back){showCard(cur.k);return}
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+document.addEventListener('input',e=>{if(e.target.id==='addr'){S.addr=e.target.value;save()}});
+$('#sClose').addEventListener('click',closeShow);
+$('#sDark').addEventListener('click',()=>{S.dark=!S.dark;$('#show').classList.toggle('dark',S.dark);save()});
+$('#sPlus').addEventListener('click',()=>{S.size=Math.min(1.8,S.size+.15);fit();save()});
+$('#sMinus').addEventListener('click',()=>{S.size=Math.max(.5,S.size-.15);fit();save()});
+$('#sSpeak').addEventListener('click',()=>{const el=$('#sBig .tx');if(el)say(el.textContent)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#show').hidden)closeShow()});
+window.addEventListener('resize',fit);
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));draw()}
+$('#dl').addEventListener('click',async()=>{let html;try{const r=await fetch(location.pathname,{cache:'no-store'});if(r.ok)html=await r.text()}catch(e){}const b=new Blob([html||'<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='communideck-day-15.html';a.click()});
+if(window.speechSynthesis)speechSynthesis.getVoices();
+applyLang();
+</script>
+</body>
+</html>
